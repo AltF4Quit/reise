@@ -419,7 +419,7 @@ function jetztBild() {
   if (!ziel) {
     const m = D.reise.tage[D.reise.tage.indexOf(h) + 1], mt = m && D.tage[m.name], erster = mt && lage(mt).zeiten[0];
     return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}<h1>${l.zeiten.length ? 'Für heute ist alles geschafft' : 'Heute ist noch nichts geplant'}</h1>${erster ? `<p class="sagt">Morgen geht es los in</p><div class="rest" id="l-rest"></div><p class="um">um ${uhr(erster.l)} Uhr</p>` : ''}</div>
-      ${erster ? `<div class="karte"><p class="mut">Morgen zuerst</p><h2>${esc(name1(erster.p))}</h2>${weg(erster.p)}<button class="k" data-tu="tag" data-w="${esc(m.name)}">Plan für morgen</button></div>${zDabei(mt, 'Morgen dabei haben')}` : ''}${!l.zeiten.length && (IDEEN || []).some(x => x.ort === h.ort) ? `<ul class="z"><li>${zeile('ideen', '', `<b>Ideen für ${esc(h.ort)}</b><small>Sehen und Essen, nach Nähe sortiert</small>`, '', ic('stern'))}</li></ul>` : ''}${zettel}`,
+      ${erster ? `<div class="karte"><p class="mut">Morgen zuerst</p><h2>${esc(name1(erster.p))}</h2>${weg(erster.p)}<button class="k" data-tu="tag" data-w="${esc(m.name)}">Plan für morgen</button></div>${zDabei(mt, 'Morgen dabei haben')}` : ''}${!l.zeiten.length && (IDEEN || []).some(x => x.ort === h.ort) ? `<ul class="z"><li>${zeile('ideen', '', `<b>Ideen für ${esc(h.ort)}</b><small>Sehen und Essen</small>`, '', ic('stern'))}</li></ul>` : ''}${zettel}`,
       uhr: uhr(n.min), rest: erster ? (erster.l + 1440) * 60 - sek : null };
   }
   const p = ziel.p, hier = !l.unterwegs && l.letzter, b = buchungVon(p), ende = (l.unterwegs ? ziel.a : ziel.l) * 60, start = (l.unterwegs ? ziel.l : hier ? l.letzter.a : ziel.l - 60) * 60;
@@ -506,9 +506,9 @@ function freieZeit(l, nun) {
 function passtRein(l, nun) {
   const zeit = freieZeit(l, nun), tag = heuteTag();
   if (zeit < 75 || !l.letzter) return [];
-  const da = ortFrisch() && hier, ort = ortVon(l.letzter.p.nach), von = da && (!ort || meter(da, ort) < 20000) ? da : ort;
+  const da = ortFrisch() && hier, ort = ortVon(l.letzter.p.nach), von = da && (!ort || meter(da, ort) < 20000) ? da : ort, ab = von === da ? '' : ` ab ${name1(l.letzter.p)}`;
   if (!von) return [];
-  return (IDEEN || []).filter(x => x.art !== 'Essen' && x.p && x.ort === tag.ort).map(x => ({ x, g: gehMin(meter(von, x.p)) })).filter(y => y.g <= 25 && 2 * y.g + y.x.dauer + 10 <= zeit)
+  return (IDEEN || []).filter(x => x.art !== 'Essen' && x.p && x.ort === tag.ort).map(x => ({ x, ab, g: gehMin(meter(von, x.p)) })).filter(y => y.g <= 25 && 2 * y.g + y.x.dauer + 10 <= zeit)
     .map(y => ({ ...y, bis: offenBis(y.x, tag.name, nun + y.g) })).filter(y => y.bis && y.bis - nun - y.g >= Math.min(60, y.x.dauer)).sort((a, b) => a.g - b.g).filter(y => !imPlan(y.x)).slice(0, 4);
 }
 let tippWeg = []; try { tippWeg = JSON.parse(merken.lies('handy-tipp-weg')) || []; } catch (e) {}
@@ -522,7 +522,7 @@ function tippFuer(t, l, ziel, nun, spaet) {
     for (const x of z) { const e = ersatzFuer(x.p).find(y => wohlOffen(y, tag, x.a + 20) && !imPlan(y)); if (e) { neu.push({ k: 'regen' + x.p.zeile, tu: 'planB', w: tag + '|' + x.p.zeile, ic: 'regen', titel: `${name1(x.p).split(',')[0]} bei Regen?`, text: `${w.ab * 60 > nun ? `Regen ab etwa ${w.ab} Uhr. ` : ''}Drinnen wäre zum Beispiel: ${e.name}` }); break; } }
   }
   const p = passtRein(l, nun);
-  if (p.length) neu.push({ k: 'frei' + l.letzter.p.zeile, tu: 'luecke', w: '', ic: 'stern', titel: `Noch gut ${lang(rund(freieZeit(l, nun)))} frei`, text: `${p[0].x.name} ist etwa ${Math.ceil(p[0].g / 5) * 5} Min zu Fuß weg` });
+  if (p.length) neu.push({ k: 'frei' + l.letzter.p.zeile, tu: 'luecke', w: '', ic: 'stern', titel: `Noch gut ${lang(rund(freieZeit(l, nun)))} frei`, text: `${p[0].x.name} ist etwa ${Math.ceil(p[0].g / 5) * 5} Min zu Fuß${p[0].ab || ' weg'}` });
   return neu.find(x => !tippWeg.includes(tag + x.k));
 }
 function zTipp(t, l, ziel, nun, spaet) {
@@ -532,7 +532,7 @@ function zTipp(t, l, ziel, nun, spaet) {
 function luecke() {
   const t = D.tage[heuteTag().name], l = lage(t), nun = jetzt().min, p = passtRein(l, nun); ideenVon = null;
   blatt(`<h2>Das passt in eure freie Zeit</h2><p class="mut">Weiter geht es um ${uhr(l.naechster ? l.naechster.l : 0)}. Hin- und Rückweg sind eingerechnet, die Wege zu Fuß geschätzt.</p>
-    ${p.length ? `<ul class="z">${p.map(y => `<li>${zeile('idee', IDEEN.indexOf(y.x), `<b>${esc(y.x.name)}</b><small>${esc(y.x.darum)}</small><small class="gut">Etwa ${y.g} Min hin, offen bis ${uhr(y.bis)}</small>`, '', ic(y.x.drinnen ? 'haus' : 'stern'))}</li>`).join('')}</ul>` : '<p>Gerade passt keine Idee mehr in die Zeit.</p>'}`);
+    ${p.length ? `<ul class="z">${p.map(y => `<li>${zeile('idee', IDEEN.indexOf(y.x), `<b>${esc(y.x.name)}</b><small>${esc(y.x.darum)}</small><small class="gut">Etwa ${y.g} Min hin${esc(y.ab)}, offen bis ${uhr(y.bis)}</small>`, '', ic(y.x.drinnen ? 'haus' : 'stern'))}</li>`).join('')}</ul>` : '<p>Gerade passt keine Idee mehr in die Zeit.</p>'}`);
 }
 function restText(s) {
   s = Math.max(0, s);
@@ -757,7 +757,7 @@ function zMehr() {
   const heim = heimweg(), kachel = (w, icon, text) => `<button class="kachel" data-tu="mehr" data-w="${w}">${ic(icon)}<b>${text}</b></button>`;
   return `<div class="tk kopfzeile"><div><h1>Mehr</h1></div><button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button></div>
     ${heim ? `<div class="heim"><a class="k voll" target="_blank" rel="noopener" href="${esc(heim.url)}">${ic('hotel')}Zurück zum Hotel</a></div>` : ''}
-    <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen in der Nähe</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen in Euro')}${kachel('notruf', 'sos', 'Notfall')}</div>
+    <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen je Stadt</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen in Euro')}${kachel('notruf', 'sos', 'Notfall')}</div>
     <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
     <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${m('kosten', 'Kosten')}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
     <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an, bleibt auf diesem Handy' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} kopieren</b>`)}</li></ul>
@@ -917,7 +917,7 @@ let K = null, kartenDaten = {}, kAuswahl = -1, kTag = '', kAnsicht = '', hier = 
 try { kartenDaten = JSON.parse(merken.lies('handy-karten')) || {}; } catch (e) {}
 const KSTRICH = { schiff: '10 8', seil: '1 9', zahn: '14 5', flug: '4 10', fuss: '1 9', offen: '2 12' };
 const kSichern = () => merken.setz('handy-karten', JSON.stringify(kartenDaten));
-const meter = (a, b) => Math.hypot((a[0] - b[0]) * 111000, (a[1] - b[1]) * 111000 * Math.cos(a[0] * Math.PI / 180));
+const meter = (a, b) => { const r = Math.PI / 180, s = (x, y) => Math.sin((y - x) * r / 2) ** 2; return 12742000 * Math.asin(Math.min(1, Math.sqrt(s(a[0], b[0]) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * s(a[1], b[1])))); };
 const weit = m => m < 950 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: m < 9500 ? 1 : 0 }) + ' km';
 function dekodieren(s) {
   const o = []; let i = 0, a = 0, b = 0;
@@ -1072,7 +1072,7 @@ function kZuMir() {
   K.map.setView(hier, Math.max(15.5, K.map.getZoom()), { animate: true });
 }
 function kOrtKnopf() { const k = $('kort'); if (k) k.classList.toggle('an', ortUhr != null && folgeMir); }
-const einmalOrt = () => hier && ortUhr != null ? Promise.resolve(hier) : new Promise((g, s) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(o => { hier = [o.coords.latitude, o.coords.longitude]; merken.setz('handy-standort', '1'); g(hier); }, s, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }) : s());
+const einmalOrt = () => hier && ortUhr != null ? Promise.resolve(hier) : new Promise((g, s) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(o => { hier = [o.coords.latitude, o.coords.longitude]; ortStand = Date.now(); ortGenau = o.coords.accuracy; merken.setz('handy-standort', '1'); g(hier); }, s, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }) : s());
 const kPlatz = () => `<div id="kartenplatz"><div id="kmeld" role="status" hidden></div><button class="kknopf" id="kort" style="top:12px" data-tu="kOrt" aria-label="Mein Standort">${ic('ziel')}</button><button class="kknopf" style="top:70px" data-tu="kAlles" aria-label="Alles zeigen">${ic('alles')}</button><div id="kinfo" hidden></div></div>`;
 const zurueckKnopf = (w, text) => `<button class="zurueck" data-tu="ansicht" data-w="${w}">${ic('links')}${text}</button>`;
 const zReisekarte = () => `<div class="tk kopfzeile"><div>${zurueckKnopf('mehr', 'Mehr')}<h1>Ganze Reise</h1></div></div>${kPlatz()}`;
@@ -1133,12 +1133,12 @@ function ortSuchen() {
   sucheUhr = setTimeout(() => {
     if (!$('orte')) return;
     $('orte').innerHTML = '<p class="mut">Suche läuft …</p>';
-    ruf('handyOrtSuchen', schluessel, q, hier || ortMitte(N.tag)).then(r => {
+    const mitte = ortMitte(N.tag), da = hier && (!mitte || meter(hier, mitte) < 80000) ? hier : null;
+    ruf('handyOrtSuchen', schluessel, q, da || mitte).then(r => {
       if (nr !== sucheNr || !$('orte')) return;
       suchErgebnis = ideen.map(x => ({ name: x.name, adresse: x.adresse, p: x.p, dauer: x.dauer, kosten: x.yen || '' })).concat(JSON.parse(r));
       if (/^https:/.test(q) && suchErgebnis.length === 1) return TU.neuOrt(0);
-      const m = hier || ortMitte(N.tag);
-      $('orte').innerHTML = suchErgebnis.length ? `<ul class="z">${suchErgebnis.map((o, i) => `<li>${zeile('neuOrt', i, `<b>${esc(o.name || o.adresse)}</b><small>${esc(o.name ? o.adresse : '')}</small>`, m && meter(m, o.p) < 80000 ? weit(meter(m, o.p)) : '')}</li>`).join('')}</ul>` : '<p class="mut">Nichts gefunden. Mit einem Link aus Google Maps klappt es fast immer.</p>';
+      $('orte').innerHTML = suchErgebnis.length ? `<ul class="z">${suchErgebnis.map((o, i) => `<li>${zeile('neuOrt', i, `<b>${esc(o.name || o.adresse)}</b><small>${esc(o.name ? o.adresse : '')}</small>`, da && o.p && meter(da, o.p) < 80000 ? weit(meter(da, o.p)) + ' von euch' : '')}</li>`).join('')}</ul>` : '<p class="mut">Nichts gefunden. Mit einem Link aus Google Maps klappt es fast immer.</p>';
     }).catch(e => { if (nr === sucheNr && $('orte') && !abgemeldet(e)) $('orte').innerHTML = `<p class="warn">${esc(/Link|Japan/.test(e.message) ? e.message : 'Die Suche braucht Internet.')}</p>`; });
   }, 600);
 }
@@ -1164,18 +1164,19 @@ let IDEEN = null, ideenOrt = '', ideenArt = 'alle', ideenVon = null;
 try { IDEEN = JSON.parse(merken.lies('handy-ideen')); } catch (e) {}
 const ideenLaden = () => ruf('handyIdeen', schluessel).then(r => { if (r !== JSON.stringify(IDEEN)) { IDEEN = JSON.parse(r); merken.setz('handy-ideen', r); if (ansicht === 'ideen') zeichne(); } }).catch(() => {});
 const imPlan = x => { for (const r of D.reise.tage) { const t = D.tage[r.name]; const p = t && t.punkte.find(q => !aus(q) && (q.nach === x.adresse || namen(q.was).gross === x.name)); if (p) return r.name; } return ''; };
-const ideeZeile = (x, von, mehr) => zeile('idee', IDEEN.indexOf(x), `<b>${esc(x.name)}</b><small>${esc(x.darum)}</small>${mehr || ''}${imPlan(x) ? `<small class="gut">Im Plan am ${esc(imPlan(x))}.</small>` : ''}`, von && x.p ? weit(meter(von, x.p)) : '', ic(x.art === 'Essen' ? 'essen' : x.drinnen ? 'haus' : 'stern'));
+// ab sagt immer dazu, von wo gemessen wird, z. B. "vom Hotel"
+const ideeZeile = (x, von, ab, mehr) => zeile('idee', IDEEN.indexOf(x), `<b>${esc(x.name)}</b><small>${esc(x.darum)}</small>${von && x.p ? `<small>${weit(meter(von, x.p))} ${ab}</small>` : ''}${mehr || ''}${imPlan(x) ? `<small class="gut">Im Plan am ${esc(imPlan(x))}.</small>` : ''}`, '', ic(x.art === 'Essen' ? 'essen' : x.drinnen ? 'haus' : 'stern'));
 function zIdeen() {
   const orte = [...new Set((IDEEN || []).map(x => x.ort))], h = heuteTag();
   if (!orte.includes(ideenOrt)) ideenOrt = h && orte.includes(h.ort) ? h.ort : orte[0] || '';
-  const u = D.buchungen.unterkuenfte.find(x => x.was.startsWith(ideenOrt)), hotel = u && ortVon(u.adresse), nah = hier && (IDEEN || []).some(x => x.ort === ideenOrt && x.p && meter(x.p, hier) < 40000), von = nah ? hier : hotel;
+  const u = D.buchungen.unterkuenfte.find(x => x.was.startsWith(ideenOrt)), hotel = u && ortVon(u.adresse), ich = hier && Date.now() - ortStand < 900000 ? hier : null, fern = ich ? Math.min(...(IDEEN || []).filter(x => x.ort === ideenOrt && x.p).map(x => meter(x.p, ich))) : 0, nah = ich && fern < 40000, von = nah ? ich : hotel;
   const l = (IDEEN || []).filter(x => x.ort === ideenOrt && (ideenArt === 'alle' || (ideenArt === 'essen' ? x.art === 'Essen' : ideenArt === 'drinnen' ? x.drinnen && x.art !== 'Essen' : x.art !== 'Essen')));
   if (von) l.sort((a, b) => (a.p ? meter(a.p, von) : 1e9) - (b.p ? meter(b.p, von) : 1e9));
-  return `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ideen</h1><p>${nah ? 'Sortiert nach Nähe zu euch' : von ? 'Sortiert nach Nähe zum Hotel' : ''}</p></div>
+  return `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ideen</h1><p>${nah ? 'Entfernungen von euch aus, das Nächste zuerst' : (ich && fern < 1e9 ? `Ihr seid gerade rund ${weit(fern)} von ${esc(ideenOrt)} entfernt. ` : '') + (von ? `Entfernungen ab eurem Hotel in ${esc(ideenOrt)}, das Nächste zuerst` : '')}</p></div>
     <div class="chips">${orte.map(o => `<button data-tu="ideenOrt" data-w="${esc(o)}" aria-pressed="${o === ideenOrt}">${esc(o)}</button>`).join('')}</div>
     <div class="seg">${[['alle', 'Alle'], ['sehen', 'Sehen'], ['essen', 'Essen'], ['drinnen', 'Bei Regen']].map(x => `<button data-tu="ideenArt" data-w="${x[0]}" aria-pressed="${ideenArt === x[0]}">${x[1]}</button>`).join('')}</div>
     ${!nah && h && h.ort === ideenOrt ? `<div class="heim"><button class="k" style="width:100%;background:var(--card)" data-tu="ideenNah">${ic('ziel')}Nach Nähe zu mir sortieren</button></div>` : ''}
-    <ul class="z">${l.map(x => `<li>${ideeZeile(x, von)}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`;
+    <ul class="z">${l.map(x => `<li>${ideeZeile(x, von, nah ? 'von euch' : 'vom Hotel')}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`;
 }
 function ideeBlatt(w) {
   const x = IDEEN[+w], statt = ideenVon, da = imPlan(x), f = [['Geöffnet', x.offen], ['Preis', x.preis], ['Dauer', 'etwa ' + lang(x.dauer)], ['Adresse', x.adresse]].filter(y => y[1]);
@@ -1193,7 +1194,7 @@ function planB(w) {
   if (hin) rest.sort((a, b) => (a.p ? meter(a.p, hin) : 1e9) - (b.p ? meter(b.p, hin) : 1e9));
   const l = vorzug.filter(x => !imPlan(x)).concat(rest).slice(0, 7), b = buchungVon(p);
   blatt(`<h2>Statt ${esc(name1(p))}</h2><p class="mut">${essen ? 'Essen in der Nähe, falls es dort nicht klappt' : 'Drinnen und in der Nähe, zum Beispiel bei Regen'}</p>${b && b.status === 'gebucht' ? '<p class="warn">Dieser Punkt ist gebucht. Denkt ans Stornieren.</p>' : ''}
-    ${l.length ? `<ul class="z">${l.map(x => `<li>${ideeZeile(x, hin, vorzug.includes(x) ? '<small class="gut">Passt besonders gut</small>' : '')}</li>`).join('')}</ul>` : '<p>In der Nähe steht noch nichts in euren Ideen.</p>'}<button class="k" data-tu="planBSuche">${ic('lupe')}Selbst etwas suchen</button>`);
+    ${l.length ? `<ul class="z">${l.map(x => `<li>${ideeZeile(x, hin, 'vom geplanten Ort', vorzug.includes(x) ? '<small class="gut">Passt besonders gut</small>' : '')}</li>`).join('')}</ul>` : '<p>In der Nähe steht noch nichts in euren Ideen.</p>'}<button class="k" data-tu="planBSuche">${ic('lupe')}Selbst etwas suchen</button>`);
 }
 
 // ---- Ausgaben ----
