@@ -190,6 +190,11 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;
 .app body{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 .app .oben{top:calc(env(safe-area-inset-top,0px) + 22px)}
 .app #pin{min-height:80dvh}
+
+.band .rund{color:var(--ink);margin-bottom:-4px}.band .zurueck{color:#fff;min-height:36px}.band+.gkarte{position:relative;z-index:3;margin-top:-20px}.band~.heim,.band~.kacheln{padding-inline:12px}.band~.naehe{padding-inline:12px}
+.band{position:relative;height:calc(150px + env(safe-area-inset-top,0px));overflow:hidden;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 34px;background:linear-gradient(var(--himmel))}.band>.bild{position:absolute;inset:auto 0 -70px;width:100%;height:auto}.band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,40,.72),rgba(12,10,40,.1) 75%);z-index:1}.band>div,.band>.rund{position:relative;z-index:2}.band h1{font-size:32px;font-weight:900;line-height:1.1}.band p{font-size:16px;font-weight:600;margin-top:2px}.band+.seg{position:relative;z-index:3;margin:-22px 12px 8px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.14)}.band+.seg [aria-pressed=true]{background:var(--c);color:#fff}.band+.heim,.band+.kacheln{position:relative;z-index:3;margin-top:-18px}
+#inhalt .z{margin-inline:12px;border-radius:16px;overflow:hidden}#inhalt .neu{margin-inline:12px;border-radius:16px}#inhalt .ab{margin-inline:12px;border-radius:16px}#inhalt .ab button{padding-right:14px}@media(min-width:900px){.band{border-radius:18px}.band>.bild{left:auto;right:0;width:430px;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}}
+.r>.mini,.vorschau .mini{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft);color:var(--mut)}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r:has(>.mini){padding-left:14px}.r small .nb{white-space:nowrap}.r small .warn{color:var(--warn);font-weight:700}.mini svg{width:24px;height:24px}.vorschau{float:right;margin:0 0 6px 14px}.vorschau .mini{width:84px;height:84px;border-radius:14px}
 </style>
 </head>
 <body>
@@ -561,7 +566,7 @@ function jetztBild() {
       <h1 class="${name1(l.unterwegs || !hier ? p : l.letzter.p).length > (l.unterwegs ? 14 : 26) && !/^Zurück/.test(p.was) ? 'eng' : ''}">${l.unterwegs ? (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : 'Guten Morgen'}</h1>
       <p class="sagt">${l.unterwegs ? 'Ankunft in' : puf ? (ziel.l - fertig > 30 ? 'Freie Zeit, noch' : 'Puffer läuft, noch') : hier ? 'Ihr habt hier noch' : 'Ihr habt noch'}</p><div class="rest" id="l-rest"></div>
       <div class="balken"><i id="l-balken"></i></div><p class="um">${l.unterwegs ? 'Ankunft um ' + uhr(ziel.a) : (da ? `Fertig um ${uhr(fertig)}<small>Losgehen um ${uhr(ziel.l)}</small>` : (puf ? 'Spätestens los um ' : 'Losgehen um ') + uhr(ziel.l))}</p></div>${rot}
-    <div class="karte"><p class="mut">${l.unterwegs ? 'So kommt ihr hin' : 'Als Nächstes'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${l.unterwegs && fahrtSatz(p) ? `<div class="fahrt">${ic('bahn')}<div><b>${esc(fahrtSatz(p))}</b></div></div>` : weg(p, n.min)}${woZeile(p)}${ticket}
+    <div class="karte">${!l.unterwegs && (D.ziele[p.ziel] || {}).bild ? `<button class="vorschau" data-tu="detail" data-w="${p.zeile}" aria-label="Foto von ${esc(name1(p))} und alle Infos">${klein(D.ziele[p.ziel].bild, 'karte')}</button>` : ''}<p class="mut">${l.unterwegs ? 'So kommt ihr hin' : 'Als Nächstes'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${l.unterwegs && fahrtSatz(p) ? `<div class="fahrt">${ic('bahn')}<div><b>${esc(fahrtSatz(p))}</b></div></div>` : weg(p, n.min)}${woZeile(p)}${ticket}
       ${mittel(p.weg) === 'flug' ? link(p.karte && p.karte.url, 'Flugstatus', 'voll', 'flug') : p.von !== p.nach ? fahrtKnopf(p, 'voll') || link(abHier(p), 'Weg in Google Maps öffnen', 'voll', 'route') : ''}
       <div class="paar" style="margin-top:10px"><button class="k" data-tu="losBlatt" data-w="${p.zeile}">Später losgehen</button>${b && b.status === 'gebucht' ? `<button class="k" data-tu="ticket" data-w="${b.zeile}">${ic('ticket')}Ticket</button>` : `<button class="k" data-tu="detail" data-w="${p.zeile}">Alle Infos</button>`}</div></div>
     ${danach('Später heute', l.zeiten.slice(i + 1, i + 4))}${!hier && !l.unterwegs ? zDabei(t, 'Heute dabei haben') : ''}${zettel}`,
@@ -878,7 +883,7 @@ function bein(p, w, heute, auf, vorbei, faehrt, vorAus, zeit) {
   return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene">${schiene}</span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}<span class="marken">${marken}</span>${min && !(m === 'fuss' && !f.length) ? `<small>${bahnAb && !vorAus ? `Bahn um ${bahnAb}, ` : ''}${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' neu' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
 }
 // Zeit zwischen „fertig“ und „losgehen“, aus den Zeiten der Tabelle gerechnet
-const puffer = (z, folgt, d) => { const n = z && folgt && minuten(z.p.an) != null ? folgt.l - z.a - d : 0; return n > 0 ? `<small class="fertig"><b>Fertig um ${uhr(z.a + d)}</b>, dann ${lang(n)} ${n > 30 ? 'frei' : 'Puffer'}</small>` : ''; };
+const puffer = (z, folgt, d) => { const n = z && folgt && minuten(z.p.an) != null ? folgt.l - z.a - d : 0; return n > 0 ? `<small class="fertig"><b>Fertig um ${uhr(z.a + d)}</b>, ${lang(n)} ${n > 30 ? 'frei' : 'Puffer'}</small>` : ''; };
 const standVon = l => (l.letzter ? l.letzter.p.zeile : 0) + (l.unterwegs ? 'u' : '');
 // Der Punkt, der mit der Uhr durch den Tag wandert. Er zeigt den Plan, nicht den Standort.
 function laufpunkt() {
@@ -948,18 +953,26 @@ function unterkunft(name) {
 }
 function bisTag(t) { const m = String(t || '').match(/(\d\d)\.(\d\d)\.(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : '9999'; }
 const offeneTickets = () => D.buchungen.tickets.filter(t => t.status === 'offen').sort((a, b) => bisTag(a.bis) < bisTag(b.bis) ? -1 : bisTag(a.bis) > bisTag(b.bis) ? 1 : a.zeile - b.zeile);
+// Foto zu einer Buchung: über den Programmpunkt, zu dem sie gehört
+const bildZu = t => { for (const x of Object.values(D.tage)) for (const p of x.punkte) if (p.buchung && p.buchung === t.schluessel) return (D.ziele[p.ziel] || {}).bild; return null; };
+const klein = (b, icon) => b && /^(https:|bilder\/)/.test(b.u) ? `<span class="mini">${ic(icon)}<img src="${esc(b.u.replace('/960px-', '/250px-'))}" alt="" loading="lazy" ${/^https:/.test(b.u) ? 'crossorigin="anonymous" ' : ''}onerror="this.remove()"></span>` : `<span class="mini">${ic(icon)}</span>`;
+// Schmales Bild der Stadt oben auf jeder Seite
+const band = (titel, unten, rechts, vorn) => { const s = szene(heuteTag()); return `<div class="band ${s}">${SZENE(s)}<div>${vorn || ''}<h1>${titel}</h1>${unten ? `<p>${unten}</p>` : ''}</div>${rechts || ''}</div>`; };
 function zTicket(t) {
   const n = t.status === 'offen' ? Math.round((Date.parse(bisTag(t.bis)) - jetztMs()) / 864e5) : 99;
-  return zeile('ticket', t.zeile, `<b>${esc(t.was)}</b><small>${t.status === 'offen' ? esc(t.schritt.replace(/^🛒\s*/, '').replace(/ bis .*/, '').replace('Start unbekannt, prüfen', 'Immer wieder nachsehen')) : 'Für ' + esc(t.wann)}</small>`,
-    t.status === 'gebucht' ? `<span class="gut">${esc(t.uhr || 'gebucht')}</span>` : t.status === 'offen' ? `<span class="${n <= 7 ? 'warn' : ''}">${n < 0 ? 'war bis' : 'bis'} ${esc(t.bis.slice(0, 6))}</span>` : '');
+  const frist = `<span class="nb ${n <= 7 ? 'warn' : ''}">${n < 0 ? 'war bis' : 'bis'} ${esc(t.bis.slice(0, 6))}</span>`, punkt = Object.values(D.tage).flatMap(x => x.punkte).find(p => p.buchung && p.buchung === t.schluessel);
+  const art = /^Flug/.test(t.was) ? 'flug' : punkt && /essen|frühstück|dinner|sushi|yaki|udon/i.test(punkt.was + (D.ziele[punkt.ziel] || {}).art) ? 'essen' : 'ticket';
+  return zeile('ticket', t.zeile, `<b>${esc(t.was)}</b><small>${t.status === 'offen' ? esc(t.schritt.replace(/^🛒\s*/, '').replace(/ bis .*/, '').replace('Start unbekannt, prüfen', 'Immer wieder nachsehen')) + ', ' + frist : 'Für ' + esc(t.wann)}</small>`, t.status === 'gebucht' ? `<span class="gut">${esc(t.uhr || 'gebucht')}</span>` : '', klein(bildZu(t), art));
 }
 function zBuchungen() {
   const b = D.buchungen, off = offeneTickets(), da = b.tickets.filter(t => t.status !== 'offen');
+  const tage = t => (Date.parse(bisTag(t.bis)) - jetztMs()) / 864e5, gruppe = (titel, l) => l.length ? `<h2 class="titel">${titel}</h2><ul class="z">${l.map(x => `<li>${zTicket(x)}</li>`).join('')}</ul>` : '';
+  const offenBild = gruppe('Frist ist vorbei, bitte prüfen', off.filter(t => tage(t) < -1)) + gruppe('In den nächsten 5 Wochen', off.filter(t => tage(t) >= -1 && tage(t) < 35)) + gruppe('Später', off.filter(t => tage(t) >= 35));
   const liste = { offen: off.map(zTicket), gebucht: da.map(zTicket),
     wohnen: [...b.unterkuenfte.map(u => zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^([^:]+):\s*(.*)$/, '$1'))}</b><small>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</small>`, esc(u.von.slice(4)) + ' bis ' + esc(u.bis.slice(4)))),
       ...b.fluege.map(f => zeile('flug', f.zeile, `<b>Flug ${esc(f.was)}</b><small>${esc(f.strecke)}</small>`, esc(f.wann.slice(4))))] }[fach];
-  return `<div class="tk"><h1>Buchungen</h1></div><div class="seg">${[['offen', 'Offen (' + off.length + ')'], ['gebucht', 'Gebucht (' + da.length + ')'], ['wohnen', 'Hotel, Flug']].map(x => `<button data-tu="fach" data-w="${x[0]}" aria-pressed="${fach === x[0]}">${x[1]}</button>`).join('')}</div>
-    <ul class="z">${liste.map(x => `<li>${x}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`;
+  return `${band('Buchungen', off.length ? `Noch ${off.length} offen` : 'Alles gebucht')}<div class="seg">${[['offen', 'Offen (' + off.length + ')'], ['gebucht', 'Gebucht (' + da.length + ')'], ['wohnen', 'Hotel, Flug']].map(x => `<button data-tu="fach" data-w="${x[0]}" aria-pressed="${fach === x[0]}">${x[1]}</button>`).join('')}</div>
+    ${fach === 'offen' && off.length ? offenBild : `<ul class="z">${liste.map(x => `<li>${x}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`}`;
 }
 const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(u.code)}</p></div>` : '<p class="warn">In der Tabelle steht noch kein Buchungscode.</p>'}
   <a class="k voll" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=${encodeURIComponent(zielText(u.adresse))}">${ic('route')}Weg zum Hotel in Google Maps</a>
@@ -969,7 +982,7 @@ function zMehr() {
   const offen = D.buchungen.aufgaben.filter(a => !a.haken).length;
   const m = (w, text, klein) => `<li>${zeile('mehr', w, `<b>${text}</b>${klein ? `<small>${klein}</small>` : ''}`)}</li>`;
   const heim = heimweg(), kachel = (w, icon, text) => `<button class="kachel" data-tu="mehr" data-w="${w}">${ic(icon)}<b>${text}</b></button>`;
-  return `<div class="tk kopfzeile"><div><h1>Mehr</h1></div><button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button></div>
+  return `${band('Mehr', '', `<button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button>`)}
     ${heim ? `<div class="heim"><a class="k voll" target="_blank" rel="noopener" href="${esc(heim.url)}">${ic('hotel')}Zurück zum Hotel</a></div>` : ''}
     <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen je Stadt</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen in Euro')}${kachel('notruf', 'sos', 'Notfall')}</div>
     <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
@@ -1399,7 +1412,7 @@ function zIdeen() {
   const u = D.buchungen.unterkuenfte.find(x => x.was.startsWith(ideenOrt)), hotel = u && ortVon(u.adresse), ich = ichHier(), fern = ich ? Math.min(...(IDEEN || []).filter(x => x.ort === ideenOrt && x.p).map(x => meter(x.p, ich))) : 0, nah = ich && fern < 40000, von = nah ? ich : hotel;
   const l = (IDEEN || []).filter(x => x.ort === ideenOrt && (ideenArt === 'alle' || (ideenArt === 'essen' ? x.art === 'Essen' : ideenArt === 'drinnen' ? x.drinnen && x.art !== 'Essen' : x.art !== 'Essen')));
   if (von) l.sort((a, b) => (a.p ? meter(a.p, von) : 1e9) - (b.p ? meter(b.p, von) : 1e9));
-  return `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ideen</h1><p>${nah ? 'Entfernungen von euch aus, das Nächste zuerst' : (ich && fern < 1e9 ? `Ihr seid gerade rund ${weit(fern)} von ${esc(ideenOrt)} entfernt. ` : '') + (von ? `Entfernungen ab eurem Hotel in ${esc(ideenOrt)}, das Nächste zuerst` : '')}</p></div>
+  return `${band('Ideen', '', '', zurueckKnopf('mehr', 'Mehr'))}<div class="tk" style="padding-top:4px"><p>${nah ? 'Entfernungen von euch aus, das Nächste zuerst' : (ich && fern < 1e9 ? `Ihr seid gerade rund ${weit(fern)} von ${esc(ideenOrt)} entfernt. ` : '') + (von ? `Entfernungen ab eurem Hotel in ${esc(ideenOrt)}, das Nächste zuerst` : '')}</p></div>
     <div class="chips">${orte.map(o => `<button data-tu="ideenOrt" data-w="${esc(o)}" aria-pressed="${o === ideenOrt}">${esc(o)}</button>`).join('')}</div>
     <div class="seg">${[['alle', 'Alle'], ['sehen', 'Sehen'], ['essen', 'Essen'], ['drinnen', 'Bei Regen']].map(x => `<button data-tu="ideenArt" data-w="${x[0]}" aria-pressed="${ideenArt === x[0]}">${x[1]}</button>`).join('')}</div>
     ${!nah && h && h.ort === ideenOrt ? `<div class="heim"><button class="k" style="width:100%;background:var(--card)" data-tu="ideenNah">${ic('ziel')}Nach Nähe zu mir sortieren</button></div>` : ''}
@@ -1508,7 +1521,7 @@ function beglichen(x, l) {
 }
 const mitreise = () => GELD && GELD.personen.find(p => p !== (wer() || GELD.personen[0]));
 function zGeld() {
-  const kopf = `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ausgaben</h1></div>`;
+  const kopf = band('Ausgaben', '', '', zurueckKnopf('mehr', 'Mehr'));
   if (!GELD) return kopf + '<p class="laden">Wird geladen …</p>';
   const st = geldStand(), [a, b] = GELD.personen, ich = wer(), g = st.s >= 0 ? b : a, n = st.s >= 0 ? a : b, alle = geldListe(), l = alle.filter(x => !(x.kennung.startsWith(ANTEIL) && alle.some(y => ANTEIL + y.kennung === x.kennung))), quitt = Math.abs(st.s) < .01, start = datum(D.reise.tage[0].name);
   const satz = quitt ? 'Alles ausgeglichen' : ich === g ? `Du schuldest ${esc(n)}` : ich === n ? `${esc(g)} schuldet dir` : `${esc(g)} schuldet ${esc(n)}`;
