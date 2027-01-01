@@ -227,7 +227,10 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;
 .app #pin{min-height:80dvh}
 
 .kopfbild .rund{color:var(--ink);margin-bottom:-4px}.kopfbild .zurueck{color:#fff;min-height:36px}.kopfbild+.gkarte{position:relative;z-index:3;margin-top:-20px}.kopfbild~.heim,.kopfbild~.kacheln{padding-inline:12px}.kopfbild~.naehe{padding-inline:12px}
-.kopfbild{position:relative;height:calc(150px + env(safe-area-inset-top,0px));overflow:hidden;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 34px;}.wbild{position:relative;height:260px;border-radius:16px;overflow:hidden;color:#fff}.wbild span{position:absolute;left:14px;top:12px;font-weight:700;font-size:16px;text-shadow:0 1px 6px rgb(0 0 0/.6)}.wbild .jetzt.kb{bottom:0}.jetzt.kb{position:absolute;inset:auto 0 -70px;padding:0;min-height:0;aspect-ratio:390/480;border-radius:0;z-index:0}.kopfbild:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,40,.72),rgba(12,10,40,.1) 75%);z-index:1}.kopfbild>div:not(.kb),.kopfbild>.rund{position:relative;z-index:2}.kopfbild h1{font-size:32px;font-weight:900;line-height:1.1}.kopfbild p{font-size:16px;font-weight:600;margin-top:2px}.kopfbild+.seg{position:relative;z-index:3;margin:-22px 12px 8px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.14)}.kopfbild+.seg [aria-pressed=true]{background:var(--c);color:#fff}.kopfbild+.heim,.kopfbild+.kacheln{position:relative;z-index:3;margin-top:-18px}
+.kopfbild{position:relative;height:calc(150px + env(safe-area-inset-top,0px));overflow:hidden;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 34px;}.wkopf{position:relative;height:310px;margin:-22px -20px 0;overflow:hidden;color:#fff}.wkopf .jetzt.kb{bottom:0}.wkopf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(8 14 40/.62),rgb(8 14 40/.3) 48%,transparent 80%)}.wtext{position:absolute;z-index:1;left:20px;top:22px;text-shadow:0 1px 8px rgb(0 0 0/.45);font-size:16px;font-weight:600;line-height:1.35}.wtext h2{padding:0;font-size:28px}.wtext strong{display:block;font-size:76px;font-weight:800;line-height:1;margin:18px 0 8px;letter-spacing:-.03em}.wtext p b{font-size:20px}.wkopf~.zu{background:rgb(10 16 30/.5);color:#fff}
+.worte{display:flex;gap:10px;margin:0 -20px;padding:6px 20px;overflow-x:auto;scrollbar-width:none}.worte button{position:relative;flex:0 0 104px;height:124px;border-radius:16px;overflow:hidden;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;background:#223}.worte button:after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(rgb(8 14 40/.5),transparent 45%,rgb(8 14 40/.55))}.worte [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}.worte b,.worte em{position:relative;z-index:1;font-style:normal;text-shadow:0 1px 5px rgb(0 0 0/.6)}.worte b{font-size:15px}.worte em{font-size:24px;font-weight:800;line-height:1}.worte .jetzt.mini{position:absolute;inset:0;padding:0;min-height:0;border-radius:0;display:block}.mini .bild{inset:auto -8px 0 -58px;width:auto}.mini :is(.regen,.schnee):before{animation:none!important}
+dialog .in>h3{font-size:17px;font-weight:800;margin:6px 0 -6px}.wstd{list-style:none;display:flex;gap:2px;margin:0 -20px;padding:0 14px;overflow-x:auto;scrollbar-width:none}.wstd li{flex:0 0 58px;display:grid;justify-items:center;gap:6px;font-size:17px}.wstd small{font-size:13px;color:var(--mut)}.wstd svg,.wtage svg{width:26px;height:26px}.wstd i,.wtage i{font-style:normal;font-size:13px;font-weight:700;color:light-dark(#1763a6,#7fc0f5);min-height:17px}
+.wtage{list-style:none;padding:0;margin:0}.wtage li{display:grid;grid-template-columns:78px 76px 34px 1fr 34px;align-items:center;gap:8px;min-height:50px;border-top:1px solid var(--line);font-size:16px}.wtage li:first-child{border:0}.wtage li>span:not(.wbalken){display:flex;align-items:center;gap:6px}.wtage em{font-style:normal;font-weight:700;text-align:right}.wtage em:first-of-type{color:var(--mut);font-weight:500}.wbalken{position:relative;height:6px;border-radius:3px;background:var(--soft)}.wbalken i{position:absolute;inset-block:0;min-height:0;border-radius:3px;background:linear-gradient(90deg,#5aa9e6,#f2b33d)}.jetzt.kb{position:absolute;inset:auto 0 -70px;padding:0;min-height:0;aspect-ratio:390/480;border-radius:0;z-index:0}.kopfbild:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,40,.72),rgba(12,10,40,.1) 75%);z-index:1}.kopfbild>div:not(.kb),.kopfbild>.rund{position:relative;z-index:2}.kopfbild h1{font-size:32px;font-weight:900;line-height:1.1}.kopfbild p{font-size:16px;font-weight:600;margin-top:2px}.kopfbild+.seg{position:relative;z-index:3;margin:-22px 12px 8px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.14)}.kopfbild+.seg [aria-pressed=true]{background:var(--c);color:#fff}.kopfbild+.heim,.kopfbild+.kacheln{position:relative;z-index:3;margin-top:-18px}
 #inhalt .z{margin-inline:12px;border-radius:16px;overflow:hidden}#inhalt .neu{margin-inline:12px;border-radius:16px}#inhalt .ab{margin-inline:12px;border-radius:16px}#inhalt .ab button{padding-right:14px}@media(min-width:900px){.kopfbild{border-radius:18px}.jetzt.kb{aspect-ratio:auto;height:530px}.kb .bild{left:auto;right:0;width:430px;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}}
 .r>.mini,.vorschau .mini{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft);color:var(--mut)}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r:has(>.mini){padding-left:14px}.r small .nb{white-space:nowrap}.r small .warn{color:var(--warn);font-weight:700}.mini svg{width:24px;height:24px}.vorschau{float:right;margin:0 0 6px 14px}.vorschau .mini{width:84px;height:84px;border-radius:14px}
 </style>
@@ -255,7 +258,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;
 <symbol id="karte" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
 <symbol id="neu" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></symbol>
 <symbol id="sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol>
-<symbol id="wolke" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 10.500 3.800 3.800 0 0 0 7 18z"/></symbol>
+<symbol id="schnee" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6.500 3.800 3.800 0 0 0 7 14zM8 18h.01M12 20h.01M16 18h.01"/></symbol><symbol id="gewitter" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6.500 3.800 3.800 0 0 0 7 14zM13 12l-3 5h4l-3 5"/></symbol><symbol id="nebel" viewBox="0 0 24 24"><path d="M5 8h14M3 12h12M18 12h3M6 16h13"/></symbol><symbol id="mond" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol><symbol id="heiter" viewBox="0 0 24 24"><path d="M9 19h8a3.500 3.500 0 0 0 .4-7A5 5 0 0 0 8 12.500 3.300 3.300 0 0 0 9 19zM5.500 11A4 4 0 0 1 12 6.500M9 2v1.500M3.300 4.300l1 1M2 10h1.500"/></symbol><symbol id="wolke" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 10.500 3.800 3.800 0 0 0 7 18z"/></symbol>
 <symbol id="regen" viewBox="0 0 24 24"><path d="M7 14h10a3.800 3.800 0 0 0 .5-7.500A6 6 0 0 0 6 7 3.600 3.600 0 0 0 7 14zM8 18l-1 3M12.500 18l-1 3M17 18l-1 3"/></symbol>
 <symbol id="lupe" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></symbol>
 <symbol id="sprache" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></symbol>
@@ -664,9 +667,10 @@ const SZENE = (() => {
     return [tags, nachts];
   }
   const mondPfad = f => { const r = 17, k = Math.cos(2 * Math.PI * f), b = Math.min(.72, Math.abs(k)) * r, zu = f < .5 ? 1 : -1; return [`M0 -${r}A${r} ${r} 0 0 1 0 ${r}A${r1(k > 0 ? b : Math.abs(k) * r)} ${r} 0 0 ${k > 0 ? 0 : 1} 0 -${r}z`, zu]; };
-  function licht(ms, code = 0) {
-    const el = document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (!el) return;
-    const name = el.dataset.szene, key = Math.floor(ms / 6e4) + '|' + code, tagNr = Math.floor((ms + 324e5) / 864e5); if (el.stand === key) return; el.stand = key;
+  function licht(ms, code = 0, ziel) {
+    const el = ziel || document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (!el) return;
+    const name = el.dataset.szene; if (name === 'Flug' || name === 'Reise') code = 0; // über den Wolken scheint die Sonne
+    const key = Math.floor(ms / 6e4) + '|' + code, tagNr = Math.floor((ms + 324e5) / 864e5); if (el.stand === key) return; el.stand = key;
     const s = sonnenstand(ms, LAGE[name]), h = s.hoehe, schnee = (code > 70 && code < 78) || code === 85 || code === 86, nebel0 = code > 44 && code < 50, grau = code < 2 ? 0 : code === 2 ? .2 : code < 4 ? .6 : nebel0 ? .7 : .85, nass = code > 50 && !schnee, trocken = code < 45, sturm = code > 94;
     const morgen = s.min < (s.auf + s.unter) / 2, tag = morgen ? stufe(-6, 7, h) : stufe(0, 16, h), nacht = stufe(-3, -12, h), an = Math.max(stufe(5, -3, h), sturm ? .95 : nass ? .45 : 0), frueh = morgen;
     const H = himmelFarben(name, h, frueh, sturm ? 1.1 : grau).map((v, i) => farb(sturm ? misch(v.map(x => x * [.5, .5, .6, .72][i]), [34, 32, 66], .22) : v));
@@ -683,9 +687,9 @@ const SZENE = (() => {
     }
     el.querySelector('.truebe').style.opacity = sturm ? 1 : grau > .5 ? .55 : 0;
     const gast = el.querySelector('.heute .sterne'); if (gast) gast.style.display = morgen ? 'none' : ''; // Feuerwerk und Laternen nur abends
-    el.parentNode.querySelector('.schnee').style.opacity = schnee ? .9 : 0;
+    el.parentNode.querySelector('.schnee').style.opacity = schnee ? ([71, 77, 85].includes(code) ? .65 : .95) : 0;
     el.parentNode.querySelector('.blitz').classList.toggle('an', sturm);
-    el.parentNode.querySelector('.dunst').style.opacity = nebel0 ? .8 : nass ? .3 : 0; el.parentNode.querySelector('.dunst').style.color = H[2];
+    el.parentNode.querySelector('.dunst').style.opacity = nebel0 ? 1 : nass ? .3 : 0; el.parentNode.querySelector('.dunst').style.color = H[2];
     el.classList.toggle('nass', nass); el.parentNode.classList.toggle('sturm', sturm); el.classList.toggle('grau', grau > .5);
     // Sonne und Mond
     const [x, y] = ort(name, (s.min - s.auf) / (s.unter - s.auf)), lang = 1440 - s.unter + s.auf, nm = (s.min < s.auf ? s.min + 1440 : s.min) - s.unter, [mx, my] = ort(name, nm / lang < 1.2 ? nm / lang : -1), tief = stufe(24, 0, h);
@@ -695,7 +699,7 @@ const SZENE = (() => {
     setz(mo, mx, my, 1); mo.style.opacity = stufe(-1, -7, h) * Math.max(0, 1 - grau * 1.2); mo.querySelector('.phase').setAttribute('d', pfad); mo.querySelector('.phase').setAttribute('transform', `rotate(${zu * 18}) scale(${zu} 1)`);
     const sp = el.querySelector('.spiegel'), beiTag = h > -2; if (sp) { sp.style.transform = `translateX(calc(${r1(beiTag ? x : mx)}*var(--u)))`; sp.style.opacity = (beiTag ? .25 + tief * .75 : .55 * stufe(-4, -9, h)) * (1 - grau * .8); }
     const st = el.style; st.setProperty('--an', an.toFixed(3)); st.setProperty('--stern', (stufe(-3, -11, h) * (1 - grau)).toFixed(3)); st.setProperty('--tags', (stufe(-4, 4, h) * (trocken ? 1 : 0)).toFixed(3));
-    el.parentNode.querySelector('.regen').style.opacity = sturm ? .9 : nass ? .5 : 0;
+    el.parentNode.querySelector('.regen').style.opacity = sturm ? .9 : !nass ? 0 : [65, 67, 82].includes(code) ? .85 : code < 58 ? .38 : [63, 81].includes(code) ? .65 : .5;
     // Farben
     const karte = Object.assign({}, TAG, TAG[name === 'Reise' ? 'Flug' : name]), merk = {}, rest = 1 - tag - nacht, nebel = zahl(H[2]);
     const ton = (c, art) => merk[c + art] || (merk[c + art] = (() => {
@@ -716,7 +720,7 @@ const SZENE = (() => {
   // Regentropfen machen Ringe auf Wasser und nassem Boden
   const ringe = y => { const r = zufall(y); return `<div class="ringe">${Array.from({ length: 9 }, (_, i) => M('ring', r0(20 + r() * 340), r0(y + r() * (470 - y)), 20, 6, '<ellipse cx="10" cy="3" rx="9" ry="2.500" stroke="#dbe9f5" vector-effect="non-scaling-stroke"/>'.replace('<ellipse', `<ellipse transform="translate(X Y)"`), `--v:${r1(i * .37)}s`)).join('').replace(/viewBox="(\S+) (\S+) 20 6"([^>]*)>(<ellipse transform="translate\()X Y/g, 'viewBox="$1 $2 20 6"$3>$4$1 $2')}</div>`; };
   const bild = name => `<div class="himmel"></div><div class="bild" data-szene="${name}" aria-hidden="true">${fertig[name] || (fertig[name] = name === 'Reise' ? A.Flug(true) : A[name]())}<div class="truebe">${[[-34, 210, 420, 30], [6, 150, 310, 250], [-20, 180, 360, 130], [44, 120, 270, 90], [26, 170, 390, 330]].map(([y, b, d, v]) => `<svg class="m zieh" viewBox="0 0 86 29" style="left:-20%;top:${r1(y / 4.8)}%;width:${r1(b / 3.9)}%;--d:${d}s;--v:${v}s">${WOLKE.replace('#fdf6f2', '#5f7087').replace('#eadbe0', '#536379')}</svg>`).join('')}</div><div class="heute"></div>${NASS[name] ? ringe(NASS[name]) : ''}</div><div class="dunst"></div><div class="regen"></div><div class="schnee"></div><div class="blitz"></div>`;
-  bild.licht = (ms, code) => { licht(ms, code); const el = document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (blick && el && el !== gesehen) { if (gesehen) blick.unobserve(gesehen); blick.observe(gesehen = el); } };
+  bild.licht = (ms, code, ziel) => { licht(ms, code, ziel); if (ziel) return; const el = document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (blick && el && el !== gesehen) { if (gesehen) blick.unobserve(gesehen); blick.observe(gesehen = el); } };
   return bild;
 })();
 const szene = h => !h ? 'Reise' : /Haneda/.test(h.ort + Object.values(unterkunft(h.name) || {}).join()) ? 'Haneda' : farbe(h.ort);
@@ -883,10 +887,10 @@ function live(j) {
 }
 // Wetter für das Bild: Regen erst ab der Stunde, ab der er vorhergesagt ist
 function bildLicht() {
-  const wb = document.querySelector('dialog[open] [data-wetter]'), h = heuteTag(), w = wb ? wetterIn(wb.dataset.wetter, jetzt().tag) : h && jetztMs() >= abflug() ? wetterAm(h.name) : null;
-  let c = w ? +w.code || 0 : 0;
-  if (himmel(c)[0] === 'regen') { if (w.regen < 50) c = 2; else if (w.ab == null || jetzt().min < w.ab * 60) c = 3; }
-  SZENE.licht(jetztMs(), c);
+  const blattBild = document.querySelector('dialog[open] [data-wetter]:not(.mini)'), h = heuteTag();
+  const w = blattBild ? wetterIn(blattBild.dataset.wetter, jetzt().tag) : h && jetztMs() >= abflug() ? wetterAm(h.name) : null;
+  SZENE.licht(jetztMs(), codeJetzt(w) || 0);
+  document.querySelectorAll('dialog[open] .mini .bild').forEach(el => SZENE.licht(jetztMs(), codeJetzt(wetterIn(el.parentNode.dataset.wetter, jetzt().tag)) || 0, el));
   randFarbe();
 }
 // Der Streifen unter Uhrzeit und Akku nimmt die Farbe von dem an, was darunter liegt. Er muss deckend bleiben, sonst zeichnet iOS dort weich.
@@ -989,12 +993,26 @@ const zDabei = (t, titel) => { const l = dabei(t); return l.length ? `<h2 class=
 
 // ---- Wetter ----
 const wetterAm = name => { const r = info(name), w = (D.wetter || {})[r.ort]; return w && w[datum(name)]; };
-const himmel = c => c < 2 ? ['sonne', 'sonnig'] : c < 4 ? ['wolke', c === 2 ? 'wolkig' : 'bedeckt'] : c < 50 ? ['wolke', 'neblig'] : (c > 70 && c < 78) || c === 85 || c === 86 ? ['regen', 'Schnee'] : c > 94 ? ['regen', 'Gewitter'] : ['regen', 'Regen'];
+// Alle Wettercodes von Open-Meteo: Symbol und Wort. Fehlt der Code, steht kein erfundenes Wetter da.
+const himmel = c => c == null ? ['wolke', 'wechselhaft'] : c < 1 ? ['sonne', 'sonnig'] : c < 2 ? ['sonne', 'meist sonnig'] : c < 3 ? ['heiter', 'leicht bewölkt'] : c < 4 ? ['wolke', 'bedeckt'] : c > 44 && c < 50 ? ['nebel', 'Nebel']
+  : c > 50 && c < 56 ? ['regen', 'Nieselregen'] : [56, 57, 66, 67].includes(c) ? ['regen', 'gefrierender Regen'] : c > 60 && c < 66 ? ['regen', c < 63 ? 'leichter Regen' : c < 65 ? 'Regen' : 'starker Regen']
+  : c > 70 && c < 78 ? ['schnee', c === 75 ? 'starker Schneefall' : 'Schnee'] : c > 79 && c < 83 ? ['regen', c > 81 ? 'starke Schauer' : 'Schauer'] : c === 85 || c === 86 ? ['schnee', 'Schneeschauer'] : c > 94 && c < 100 ? ['gewitter', c > 95 ? 'Gewitter mit Hagel' : 'Gewitter'] : ['wolke', 'wechselhaft'];
+const nass = c => c > 50 && c < 100;
+const gross = s => s[0].toUpperCase() + s.slice(1);
 function wetterText(w) {
-  const h = himmel(w.code), nass = w.regen >= 50;
-  return nass ? (w.ab != null ? `Regen ab etwa ${w.ab} Uhr` : 'Regen möglich') + `, bis ${w.max}°` : `${h[1] === 'Regen' ? 'kaum Regen' : h[1]}, bis ${w.max}°`;
+  const h = himmel(w.code), art = h[0] === 'schnee' ? 'Schnee' : h[0] === 'gewitter' ? 'Gewitter' : 'Regen';
+  return (w.regen >= 50 ? (w.ab != null ? `${art} ab etwa ${w.ab} Uhr` : `${art} möglich`) : nass(w.code) ? `kaum ${art}` : gross(h[1])) + `, bis ${w.max}°`;
 }
-const zWetter = (name, klasse) => { const w = wetterAm(name); return w ? `<button class="wetter ${klasse || ''}" data-tu="wetter" data-w="${esc(name)}">${ic(w.regen >= 50 ? 'regen' : himmel(w.code)[0] === 'regen' ? 'wolke' : himmel(w.code)[0])}<span>${esc(wetterText(w))}</span></button>` : ''; };
+// Das Wetter zu dieser Minute: aus der Stunde, sonst aus dem Tag geschätzt
+function codeJetzt(w) {
+  if (!w) return null;
+  const s = w.h && w.h[Math.floor(jetzt().min / 60)], bekannt = c => c != null && himmel(+c)[1] !== 'wechselhaft'; if (bekannt(s)) return +s;
+  if (!bekannt(w.code)) return 2; // unbekannter oder fehlender Code: ruhiges Bild mit etwas Wolken
+  if (!nass(w.code)) return +w.code;
+  return w.regen < 50 ? 2 : w.ab == null || jetzt().min < w.ab * 60 ? 3 : +w.code;
+}
+const wetterBild = w => w.regen < 50 && nass(w.code) ? 'wolke' : himmel(w.code)[0];
+const zWetter = (name, klasse) => { const w = wetterAm(name); return w ? `<button class="wetter ${klasse || ''}" data-tu="wetter" data-w="${esc(name)}">${ic(wetterBild(w))}<span>${esc(wetterText(w))}</span></button>` : ''; };
 // Bei Regen: welche Punkte draußen sind und einen Ersatz haben
 function regenTipps(name, w) {
   const t = D.tage[name], l = w.regen >= 50 && t ? t.punkte.filter(p => !aus(p) && !fest(p) && ersatzFuer(p).some(x => !imPlan(x) && !hatZu(x, name))) : [];
@@ -1006,18 +1024,24 @@ const staedte = () => [...new Set(D.reise.tage.map(t => t.ort))].filter(o => (D.
 const ersteStadt = () => staedte()[0] || (D.reise.tage.find(t => t.ort !== 'Flug') || {}).ort;
 // Vor dem Abflug bleibt das Flugzeug, die Städte erscheinen nur im Wetter-Blatt
 const szeneJetzt = h => szene(jetztMs() < abflug() ? null : h);
-const wetterBild = w => w.regen >= 50 ? 'regen' : himmel(w.code)[0] === 'regen' ? 'wolke' : himmel(w.code)[0];
 const zWetterVor = () => { const o = jetztMs() < abflug() && ersteStadt(), w = o && wetterIn(o, jetzt().tag); return w ? `<button class="wetter" data-tu="wetterVor" data-w="${esc(o)}">${ic(wetterBild(w))}<span>${esc(o)} heute: ${esc(wetterText(w))}</span></button>` : jetztMs() < abflug() ? `<p class="wetter">${ic('wolke')}<span>Wetter in ${esc(o || 'Japan')} ist gerade nicht abrufbar</span></p>` : ''; };
 function wetterVorBlatt(ort) {
-  const bild = szene({ ort, name: '' });
-  const heute = jetzt().tag, tage = Object.keys(D.wetter[ort]).filter(t => t >= heute).sort().slice(0, 10);
-  const name = (t, i) => (i === 0 ? 'Heute, ' : i === 1 ? 'Morgen, ' : '') + new Date(t + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.,', '');
-  blatt(`<h2>Wetter in ${esc(ort)}</h2><div class="wbild"><div class="jetzt kb ${bild}" data-wetter="${esc(ort)}" aria-hidden="true">${SZENE(bild)}</div><span>Jetzt dort, ${uhr(jetzt().min)} Uhr</span></div><div class="chips">${staedte().map(o => `<button data-tu="wetterVor" data-w="${esc(o)}" aria-pressed="${o === ort}">${esc(o)}</button>`).join('')}</div><ul class="z">${tage.map((t, i) => { const x = wetterIn(ort, t); return `<li><p class="r">${ic(wetterBild(x))}<span><b>${esc(name(t, i))}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Tage nach japanischer Zeit. Das Wetter für eure Reise kommt etwa zwei Wochen vorher. Vorhersage von Open-Meteo.com</p>`);
+  const bild = szene({ ort, name: '' }), heute = jetzt().tag, std = Math.floor(jetzt().min / 60), tage = Object.keys(D.wetter[ort]).filter(t => t >= heute).sort().slice(0, 10), w = wetterIn(ort, heute);
+  const name = (t, i) => i === 0 ? 'Heute' : i === 1 ? 'Morgen' : new Date(t + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.,', '');
+  const grad = (x, s) => x.g && x.g[s] != null ? x.g[s] : null, code = codeJetzt(w), nachts = s => s < 6 || s >= +String(w && w.sonne || '18').slice(0, 2) + 1;
+  const symbol = (c, s) => ic(c != null && c < 3 && nachts(s) ? 'mond' : himmel(c)[0]), wort = (c, s) => c != null && c < 2 && nachts(s) ? 'klar' : himmel(c)[1];
+  const alle = tage.map(t => wetterIn(ort, t)), tief = Math.min(...alle.map(x => x.min)), hoch = Math.max(...alle.map(x => x.max), tief + 1), stelle = g => ((g - tief) / (hoch - tief) * 100).toFixed(1);
+  const stunden = []; for (let i = 0; i < 24; i++) { const s = (std + i) % 24, x = wetterIn(ort, tage[std + i < 24 ? 0 : 1]); if (x && x.h && x.h[s] != null) stunden.push(`<li><small>${i ? s + ' Uhr' : 'Jetzt'}</small>${symbol(x.h[s], s)}<b>${grad(x, s)}°</b><i>${x.p && x.p[s] >= 20 ? x.p[s] + ' %' : ''}</i></li>`); }
+  const karte = o => { const x = wetterIn(o, heute), g = x && grad(x, std), b = szene({ ort: o, name: '' }); return `<button data-tu="wetterVor" data-w="${esc(o)}" aria-pressed="${o === ort}"><span class="jetzt mini ${b}" data-wetter="${esc(o)}" aria-hidden="true">${SZENE(b)}</span><b>${esc(o)}</b>${x ? `<em>${g != null ? g : x.max}°</em>` : ''}</button>`; };
+  const leiste = document.querySelector('.worte'), links = leiste ? leiste.scrollLeft : 0;
+  blatt(`<div class="wkopf"><div class="jetzt kb ${bild}" data-wetter="${esc(ort)}" aria-hidden="true">${SZENE(bild)}</div><div class="wtext"><h2>${esc(ort)}</h2><p>Dort ist es ${uhr(jetzt().min)} Uhr</p>${w ? `<strong>${grad(w, std) != null ? grad(w, std) : w.max}°</strong><p><b>${esc(gross(wort(code, std)))}</b></p><p>Heute ${w.min} bis ${w.max}°</p>` : ''}</div></div><div class="worte">${staedte().map(karte).join('')}</div>${stunden.length ? `<h3>Nächste 24 Stunden</h3><ol class="wstd">${stunden.join('')}</ol>` : ''}<h3>Nächste Tage</h3><ul class="wtage">${tage.map((t, i) => { const x = alle[i]; return `<li><b>${esc(name(t, i))}</b><span>${ic(wetterBild(x))}<i>${x.regen >= 10 ? x.regen + ' %' : ''}</i></span><em>${x.min}°</em><span class="wbalken" aria-hidden="true"><i style="left:${stelle(x.min)}%;right:${(100 - stelle(x.max)).toFixed(1)}%"></i></span><em>${x.max}°</em></li>`; }).join('')}</ul><p class="mut">Die Prozente sagen, wie wahrscheinlich es nass wird. Das Wetter für eure Reise kommt etwa zwei Wochen vorher. Vorhersage: Open-Meteo.com</p>`);
+  const neu = document.querySelector('.worte'); neu.scrollLeft = links; const an = neu.querySelector('[aria-pressed=true]'); if (an.offsetLeft < links || an.offsetLeft + an.offsetWidth > links + neu.clientWidth) neu.scrollLeft = an.offsetLeft - 20;
+  neu.querySelectorAll('.bild').forEach(b => b.classList.add('still'));
   bildLicht();
 }
 function wetterBlatt(name) {
   const i = D.reise.tage.findIndex(t => t.name === name), tage = D.reise.tage.slice(Math.max(0, i)).filter(t => wetterAm(t.name)).slice(0, 7), w = wetterAm(name);
-  blatt(`<h2>Wetter</h2><p class="mut">${esc(name)}., ${esc(info(name).ort)}${w.sonne ? ' · Sonnenuntergang ' + esc(w.sonne) : ''}</p>${regenTipps(name, w)}<ul class="z">${tage.map(t => { const x = wetterAm(t.name), h = himmel(x.code); return `<li><p class="r">${ic(h[0])}<span><b>${esc(t.name)}. ${esc(t.ort)}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Vorhersage von Open-Meteo.com, höchstens 16 Tage im Voraus</p>`);
+  blatt(`<h2>Wetter</h2><p class="mut">${esc(name)}., ${esc(info(name).ort)}${w.sonne ? ' · Sonnenuntergang ' + esc(w.sonne) : ''}</p>${regenTipps(name, w)}<ul class="z">${tage.map(t => { const x = wetterAm(t.name); return `<li><p class="r">${ic(wetterBild(x))}<span><b>${esc(t.name)}. ${esc(t.ort)}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Vorhersage von Open-Meteo.com, höchstens 16 Tage im Voraus</p>`);
 }
 
 // ---- Auf Japanisch ----
@@ -1977,7 +2001,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='7047c2b8423d';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='d092d670049e';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
