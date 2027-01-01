@@ -295,7 +295,9 @@ function namen(was) {
 const name1 = p => namen(p.was).gross;
 const mittel = t => /zu Fuß/.test(t) && !/Bahn|bahn|Bus|Zug|ropeway|Seil/i.test(t) ? 'fuss' : /^Taxi/.test(t) ? 'taxi' : /Flug|flug\b/.test(t) ? 'flug' : /schiff/i.test(t) ? 'schiff' :
   /Ropeway/.test(t) ? 'seil' : /^im Hotel/.test(t) ? 'hotel' : /Bahn|bahn|Zug|Line|Hikari/.test(t) ? 'bahn' : /Bus/.test(t) ? 'bus' : 'route';
-const abHier = p => 'https://www.google.com/maps/dir/?api=1&travelmode=' + (mittel(p.weg) === 'fuss' ? 'walking' : 'transit') + '&destination=' + encodeURIComponent(p.nach);
+// Hotels mit japanischer Adresse suchen: mit dem englischen Hotelnamen landet Google Maps in Tokyo beim falschen Haus
+const zielText = a => (D.buchungen.unterkuenfte.some(u => u.adresse === a) && japanisch(a)) || a;
+const abHier = p => 'https://www.google.com/maps/dir/?api=1&travelmode=' + (mittel(p.weg) === 'fuss' ? 'walking' : 'transit') + '&destination=' + encodeURIComponent(zielText(p.nach));
 const link = (url, text, klasse, icon) => /^https:/.test(url || '') ? `<a class="k ${klasse || ''}" href="${esc(url)}" target="_blank" rel="noopener">${icon ? ic(icon) : ''}${esc(text)}</a>` : '';
 const telefon = text => { const m = String(text || '').match(/\+81[\d\s-]{8,}\d/); return m ? m[0] : ''; };
 const zeile = (tu, w, kern, rechts, vorn, klasse) => `<button class="r ${klasse || ''}" data-tu="${tu}" data-w="${esc(w)}">${vorn || ''}<span>${kern}</span>${rechts ? `<em>${rechts}</em>` : ''}${ic('rechts')}</button>`;
@@ -581,7 +583,7 @@ function alleTageBlatt() {
 // ---- Hilfe unterwegs ----
 const sucheMaps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const NAEHE = [['Konbini', 'convenience store'], ['Geldautomat', '7-Eleven ATM'], ['Toilette', 'public toilet'], ['Schließfach', 'coin locker'], ['Apotheke', 'drugstore'], ['Café', 'cafe']];
-const heimweg = () => { const h = heuteTag(), u = h && unterkunft(h.name); return u && { u, url: 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + encodeURIComponent(u.adresse) }; };
+const heimweg = () => { const h = heuteTag(), u = h && unterkunft(h.name); return u && { u, url: 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + encodeURIComponent(zielText(u.adresse)) }; };
 
 function zPlan() {
   const r = info(tagName), t = D.tage[tagName], offen = t ? t.notizen.filter(n => n.haken === false).length : 0;
@@ -641,7 +643,7 @@ function zBuchungen() {
     <ul class="z">${liste.map(x => `<li>${x}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`;
 }
 const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(u.code)}</p></div>` : '<p class="warn">In der Tabelle steht noch kein Buchungscode.</p>'}
-  <a class="k voll" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=${encodeURIComponent(u.adresse)}">${ic('route')}Route ab hier</a>
+  <a class="k voll" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=${encodeURIComponent(zielText(u.adresse))}">${ic('route')}Route ab hier</a>
   <dl><div><dt>Adresse</dt><dd>${esc(u.adresse)}</dd></div><div><dt>Check-in</dt><dd>${esc(u.checkin)}</dd></div><div><dt>Check-out</dt><dd>${esc(u.checkout)}</dd></div><div><dt>Zugang</dt><dd>${esc(u.zugang)}</dd></div>${u.storno ? `<div><dt>Stornierbar</dt><dd>bis ${esc(u.storno)} Uhr</dd></div>` : ''}</dl>`;
 
 function zMehr() {
