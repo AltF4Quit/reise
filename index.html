@@ -1587,7 +1587,7 @@ const ortVon = adresse => { for (const t of Object.values(kartenDaten)) { for (c
 // MapLibre zeichnet die Karte aus eigenen Kartenstücken im Ordner karte/. Kommt erst beim ersten Öffnen dazu.
 const kLaden = () => window.maplibregl ? Promise.resolve() : new Promise((gut, schlecht) => {
   const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'karte.css'; document.head.appendChild(c);
-  const s = document.createElement('script'); s.src = 'karte.js'; s.onload = gut; s.onerror = () => { s.remove(); schlecht(new Error('Karte')); }; document.head.appendChild(s);
+  const s = document.createElement('script'); s.src = 'karte.js?9ed15dd0'; s.onload = gut; s.onerror = () => { s.remove(); schlecht(new Error('Karte')); }; document.head.appendChild(s);
 });
 const dunkel = () => matchMedia('(prefers-color-scheme: dark)').matches, LEER = { type: 'FeatureCollection', features: [] };
 const kFarbe = ort => (dunkel() ? { Tokyo: '#ff7566', Hakone: '#35c2b8', Kyoto: '#cf8be3', Osaka: '#ffa04d', Hiroshima: '#7fb0ff' } : { Tokyo: '#c8281a', Hakone: '#0b6f6a', Kyoto: '#76288a', Osaka: '#a94d00', Hiroshima: '#1c57b0' })[ort] || (dunkel() ? '#b4c0c5' : '#3a4650');
@@ -1601,7 +1601,7 @@ function kZeichen(art) {
 function kStil() {
   const q = K.quelle, farbe = ['get', 'farbe'], breit = (a, b) => ['interpolate', ['linear'], ['zoom'], 9, ['*', ['get', 'dick'], a], 15, ['*', ['get', 'dick'], b]], rund = { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'hoch'] };
   const wege = (id, filter, mehr) => ({ id, type: 'line', source: 'wege', filter, layout: rund, paint: { 'line-color': farbe, 'line-width': breit(3.5, 5.5), ...mehr } }), unten = KARTENSTIL(dunkel()), i = unten.findIndex(x => x.id === 'wassername');
-  return { version: 8, glyphs: K.ordner + 'f/{fontstack}/{range}.pbf', sources: { k: q, wege: { type: 'geojson', data: LEER }, genau: { type: 'geojson', data: LEER } }, layers: [...unten.slice(0, i),
+  return { version: 8, glyphs: K.ordner + 'f/{fontstack}/{range}.pbf', sources: { k: q, g: K.grob, wege: { type: 'geojson', data: LEER }, genau: { type: 'geojson', data: LEER } }, layers: [...unten.slice(0, i),
     { ...wege('w-rand', ['!=', ['get', 'strich'], 'fuss']), paint: { 'line-color': dunkel() ? '#0f1214' : '#fff', 'line-width': breit(6.5, 9), 'line-opacity': .9 } },
     { ...wege('w-randfuss', ['==', ['get', 'strich'], 'fuss']), paint: { 'line-color': dunkel() ? '#0f1214' : '#fff', 'line-width': breit(6, 9), 'line-opacity': .75 } },
     wege('w-voll', ['==', ['get', 'strich'], 'voll']), wege('w-fuss', ['==', ['get', 'strich'], 'fuss'], { 'line-dasharray': [.01, 1.7] }), wege('w-strich', ['==', ['get', 'strich'], 'strich'], { 'line-dasharray': [1.6, 1.8] }),
@@ -1619,8 +1619,8 @@ function karteEinsetzen() {
     kLaden().then(() => {
       K.ordner = new URL('karte/', document.baseURI).href;
       const pm = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', pm.tile); pm.add(new pmtiles.PMTiles(new KARTENSTUECKE(K.ordner)));
-      K.quelle = { type: 'vector', url: 'pmtiles://karte' };
-      K.map = new maplibregl.Map({ container: K.kasten.firstChild, style: kStil(), center: [139.76, 35.68], zoom: 11, minZoom: 3.5, maxZoom: 18.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 120, localIdeographFontFamily: '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif' });
+      K.quelle = { type: 'vector', url: 'pmtiles://karte' }; K.grob = { type: 'vector', tiles: ['pmtiles://karte/{z}/{x}/{y}'], minzoom: 0, maxzoom: 8 };
+      K.map = new maplibregl.Map({ container: K.kasten.firstChild, style: kStil(), center: [139.76, 35.68], zoom: 11, minZoom: 3.5, maxZoom: 18.5, maxBounds: [[117, 20], [155, 50]], attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 120, localIdeographFontFamily: '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif' });
       K.map.touchZoomRotate.disableRotation();
       K.map.on('styleimagemissing', e => { if (['pfeil', 'station', 'ausgang'].includes(e.id) && !K.map.hasImage(e.id)) K.map.addImage(e.id, kZeichen(e.id), { pixelRatio: 2 }); });
       let drueck = 0; const los = () => clearTimeout(drueck), neu = p => { if (ansicht === 'plan' && !$('blatt').open) neuBlatt({ p: [p.lat, p.lng] }); };
@@ -1745,10 +1745,14 @@ function kZahlen() {
   K.probe = { seg, voll, sicht: sicht.length };
 }
 const kUnten = () => { const k = $('kinfo'); return k && !k.hidden ? k.offsetHeight : 0; }, kRand = () => ({ top: 78, left: 48, right: 72, bottom: kUnten() + 48 });
+// Kartenstücke gibt es nur für Japan. Der Flug aus Frankfurt zählt darum nicht für den Ausschnitt, sonst läge er mitten über Sibirien.
+const inJapan = x => x && x[0] > 24 && x[0] < 46.5 && x[1] > 122 && x[1] < 150;
 function kPassend(grenze) {
-  const p = !/reise/.test(K.zeigt) && kPunkte(K.zeigt)[kAuswahl], alle = p ? [p.a, p.z].filter(Boolean).concat((p.teile || []).flatMap(t => kLinie(t) || [])) : grenze;
-  if (!alle || !alle.length) return;
-  const b = new maplibregl.LngLatBounds(); alle.forEach(x => b.extend([x[1], x[0]])); K.map.fitBounds(b, { padding: kRand(), maxZoom: 16.8, animate: false });
+  const p = !/reise/.test(K.zeigt) && kPunkte(K.zeigt)[kAuswahl], alle = (p ? [p.a, p.z].filter(Boolean).concat((p.teile || []).flatMap(t => t[0] === 'flug' && ![p.a, p.z].every(inJapan) ? [] : kLinie(t) || [])) : grenze).filter(inJapan), punkte = p ? alle : alle.concat(K.gruppen.map(g => g.ort).filter(inJapan));
+  const fern = !p && K.zeigt !== 'reise' && kPunkte(K.zeigt).some(x => x.art === 'flug' && ![x.a, x.z].every(inJapan)), nah = fern ? K.gruppen.map(g => g.ort).filter(inJapan).concat(kPunkte(K.zeigt).filter(x => x.art !== 'flug').flatMap(x => (x.teile || []).flatMap(t => kLinie(t) || [])).filter(inJapan)) : punkte;
+  const b = new maplibregl.LngLatBounds(); nah.forEach(x => b.extend([x[1], x[0]]));
+  if (b.isEmpty()) { K.map.jumpTo({ center: [138, 36.5], zoom: 4.6 }); return; }
+  K.map.fitBounds(b, { padding: kRand(), maxZoom: p && p.art === 'flug' ? 9 : 16.8, animate: false });
 }
 function kWaehlen(i) { kAuswahl = i; folgeMir = false; kOrtKnopf(); K.passt = true; kMalen(true); }
 function kNaechster() { const l = istHeute(K.zeigt) && D.tage[K.zeigt] && lage(D.tage[K.zeigt]), z = l && (l.unterwegs ? l.letzter : l.naechster), i = z ? kPunkte(K.zeigt).findIndex(x => x.was === z.p.was) : -1; return Math.max(0, i); }
@@ -2219,7 +2223,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='cfd1bf94d770';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='45624425e222';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();

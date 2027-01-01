@@ -72,6 +72,10 @@ window.KARTENSTIL = dunkel => {
   const text = (id, quelle, filter, groesse, farbe, layout, min) => ({ id, type: 'symbol', source: 'k', 'source-layer': quelle, filter, minzoom: min || 0, layout: { 'text-field': zwei, 'text-font': M, 'text-size': groesse, 'text-max-width': 8, 'text-padding': 4, ...layout }, paint: { 'text-color': farbe, ...hof } });
   return [
     { id: 'grund', type: 'background', paint: { 'background-color': f.wasser } },
+    // g = grobe Karte bis Stufe 8. Liegt darunter, damit es zwischen den Städten nicht leer ist.
+    { id: 'land-g', type: 'fill', source: 'g', 'source-layer': 'earth', minzoom: 8.9, paint: { 'fill-color': f.land } },
+    { id: 'wasser-g', type: 'fill', source: 'g', 'source-layer': 'water', minzoom: 8.9, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': f.wasser } },
+    { id: 'bahn-g', type: 'line', source: 'g', 'source-layer': 'roads', minzoom: 8.9, maxzoom: 13, filter: k('rail', 'highway', 'major_road'), paint: { 'line-color': f.bahn, 'line-width': 1, 'line-opacity': .6 } },
     { id: 'land', type: 'fill', source: 'k', 'source-layer': 'earth', paint: { 'fill-color': f.land } },
     { id: 'wald', type: 'fill', source: 'k', 'source-layer': 'landcover', filter: k('forest', 'grassland', 'scrub'), paint: { 'fill-color': f.wald, 'fill-opacity': .6 } },
     { id: 'stadt', type: 'fill', source: 'k', 'source-layer': 'landuse', filter: k('residential', 'commercial', 'industrial', 'railway'), paint: { 'fill-color': f.stadt } },
@@ -94,6 +98,7 @@ window.KARTENSTIL = dunkel => {
     { ...text('ausgang', 'pois', k('subway_entrance', 'station_entrance'), 11, f.leise, { 'text-field': ['coalesce', ['get', 'ref'], ''], 'text-offset': [0, .6], 'text-anchor': 'top', 'icon-image': 'ausgang', 'icon-size': 1, 'text-optional': true }, 16.3) },
     text('viertel', 'places', k('neighbourhood'), 12, f.leise, { 'text-font': R, 'text-field': name, 'text-padding': 24 }, 14.2),
     text('bezirk', 'places', k('macrohood'), 13, f.leise, { 'text-font': R, 'text-field': name, 'text-padding': 16 }, 11.5),
+    { ...text('orte-g', 'places', k('locality'), 14, f.text, { 'symbol-sort-key': ['+', 1000, ['coalesce', ['get', 'sort_rank'], 0]] }, 8.9), source: 'g', maxzoom: 13.5 },
     { ...text('orte', 'places', k('locality'), ['interpolate', ['linear'], ['zoom'], 5, 13, 11, 18], f.text, { 'symbol-sort-key': ['coalesce', ['get', 'sort_rank'], 0] }, 4), maxzoom: 13.5 }
   ];
 };
