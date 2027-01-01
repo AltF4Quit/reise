@@ -73,6 +73,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .jetzt{position:relative;overflow:hidden}.jetzt>*{position:relative}.jetzt .stadt{position:absolute;inset:auto 0 0;width:100%;height:110px;fill:#000;stroke:none;opacity:.17}
 .wetter{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;color:var(--mut)}.wetter svg{width:22px;height:22px}.jetzt .wetter{color:#fff;margin:2px 0 -18px}
 .wo{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-weight:700;font-size:16px;line-height:1.35;color:inherit;text-decoration:none}.wo[hidden]{display:none}.wo.eng{color:var(--warn)}.wo svg{flex:none}button.wo{background:none;border:0;padding:6px 0;text-align:left;font-family:inherit;width:100%}
+.tipp{display:flex;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line)}.tipp>.r{flex:1}.tipp .weg{flex:none;width:52px;border:0;background:none;color:var(--mut);display:grid;place-items:center}.tipp .weg svg{width:18px;height:18px}
 .hinweis{display:grid;gap:4px;margin:0 0 14px;font-weight:700;font-size:16px}
 .knapp{display:flex;gap:12px;align-items:center;width:100%;padding:14px 20px;background:var(--warn);color:var(--bg);font-size:16px;line-height:1.35}.knapp b{display:block;font-size:18px}
 .kopfzeile{display:flex;gap:10px;align-items:flex-start}.kopfzeile>div{flex:1}.rund{flex:none;width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center}
@@ -422,13 +423,13 @@ function jetztBild() {
   if (!ziel) {
     const m = D.reise.tage[D.reise.tage.indexOf(h) + 1], mt = m && D.tage[m.name], erster = mt && lage(mt).zeiten[0];
     return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}<h1>${l.zeiten.length ? 'Für heute ist alles geschafft' : 'Heute ist noch nichts geplant'}</h1>${erster ? `<p class="sagt">Morgen geht es los in</p><div class="rest" id="l-rest"></div><p class="um">um ${uhr(erster.l)} Uhr</p>` : ''}</div>
-      ${erster ? `<div class="karte"><p class="mut">Morgen zuerst</p><h2>${esc(name1(erster.p))}</h2>${weg(erster.p)}<button class="k" data-tu="tag" data-w="${esc(m.name)}">Plan für morgen</button></div>${zDabei(mt, 'Morgen dabei haben')}` : ''}${zettel}`,
+      ${erster ? `<div class="karte"><p class="mut">Morgen zuerst</p><h2>${esc(name1(erster.p))}</h2>${weg(erster.p)}<button class="k" data-tu="tag" data-w="${esc(m.name)}">Plan für morgen</button></div>${zDabei(mt, 'Morgen dabei haben')}` : ''}${!l.zeiten.length && (IDEEN || []).some(x => x.ort === h.ort) ? `<ul class="z"><li>${zeile('ideen', '', `<b>Ideen für ${esc(h.ort)}</b><small>Sehen und Essen, nach Nähe sortiert</small>`, '', ic('stern'))}</li></ul>` : ''}${zettel}`,
       uhr: uhr(n.min), rest: erster ? (erster.l + 1440) * 60 - sek : null };
   }
   const p = ziel.p, hier = !l.unterwegs && l.letzter, b = buchungVon(p), ende = (l.unterwegs ? ziel.a : ziel.l) * 60, start = (l.unterwegs ? ziel.l : hier ? l.letzter.a : ziel.l - 60) * 60;
-  const fehlt = l.zeiten.slice(i).map(z => [z, warnung(z.p, z.a)]).find(x => x[1]), zahl = zahlHinweis(p), t0 = b && b.status === 'gebucht' && minuten(b.uhr), frueh = t0 ? t0 - ziel.a : -1;
-  const hinweis = [b && b.status === 'gebucht' ? `<p class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}${frueh >= 5 ? ', ihr seid ' + lang(frueh) + ' vorher da' : ''}</p>` : b && b.status === 'offen' ? '<p class="warn">Noch nicht gebucht</p>' : '', zahl === 'bar' ? '<p>Bargeld mitnehmen</p>' : zahl === 'karte' ? '<p>Dort geht nur Zahlen ohne Bargeld</p>' : '', /^Zurück/.test(p.was) && ziel.l >= 1320 ? '<p class="warn">Die letzten Bahnen fahren oft gegen Mitternacht</p>' : ''].join('');
-  const ticket = hinweis && `<div class="hinweis">${hinweis}</div>`, rot = fehlt ? `<button class="knapp" data-tu="kuerzen" data-w="${fehlt[0].p.zeile}">${ic('heute')}<span><b>${esc(name1(fehlt[0].p))}</b>${esc(fehlt[1])}. Antippen für Hilfe.</span></button>` : '';
+  const spaet = verzug(ziel, l, n.min), fehlt = prognose(t, ziel, spaet).map(z => [z, warnung(z.p, z.a)]).find(x => x[1]), zahl = zahlHinweis(p), t0 = b && b.status === 'gebucht' && minuten(b.uhr), frueh = t0 ? t0 - ziel.a : -1;
+  const hinweis = [b && b.status === 'gebucht' ? `<p class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}${frueh >= 5 ? ', ihr seid ' + lang(frueh) + ' vorher da' : ''}</p>` : b && b.status === 'offen' ? '<p class="warn">Noch nicht gebucht</p>' : '', zahl === 'bar' ? '<p>Bargeld mitnehmen</p>' : zahl === 'karte' ? '<p>Dort geht nur Zahlen ohne Bargeld</p>' : '', rueckfahrt(ziel, l, n.min)].join('');
+  const ticket = hinweis && `<div class="hinweis">${hinweis}</div>`, rot = fehlt ? `<button class="knapp" data-tu="kuerzen" data-w="${fehlt[0].p.zeile}">${ic('heute')}<span><b>${esc(name1(fehlt[0].p))}</b>${esc(fehlt[1])}. Antippen für Hilfe.</span></button>` : zTipp(t, l, ziel, n.min, spaet);
   return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}
       <h1>${l.unterwegs ? (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : 'Guten Morgen'}</h1>
       <p class="sagt">${l.unterwegs ? 'Ankunft in' : hier ? 'Ihr habt hier noch' : 'Ihr habt noch'}</p><div class="rest" id="l-rest"></div>
@@ -442,6 +443,8 @@ function jetztBild() {
 // Wie weit ist es noch? Nur mit Erlaubnis, nur solange die Seite offen ist, nichts davon wird gespeichert oder verschickt.
 const ortAn = () => !!merken.lies('handy-standort'), ortFrisch = () => hier && ortUhr != null && Date.now() - ortStand < 180000 && ortGenau < 300;
 const gehMin = m => Math.ceil(m * 1.3 / 75);
+// Ab etwa 40 Min Fußweg rechnen wir grob mit Bahn oder Taxi
+const reiseMin = m => gehMin(m) > 40 ? 15 + Math.ceil(m / 250) : gehMin(m);
 function woZeile(p) {
   if (p.von === p.nach || mittel(p.weg) === 'flug' || !navigator.geolocation) return '';
   if (!ortAn()) return merken.lies('handy-standort-nein') ? '' : `<button class="wo" data-tu="ortAn">${ic('ziel')}<span>Zeigen, wie weit es von euch ist</span></button>`;
@@ -455,7 +458,8 @@ function woText(ziel, l, sek) {
   const m = meter(hier, z), fuss = mittel(p.weg) === 'fuss', g = gehMin(m), bisAn = Math.floor(ziel.a - sek / 60);
   if (m > 80000) return null;
   if (m < Math.max(120, ortGenau)) return [l.unterwegs ? 'Ihr seid da' : 'Das ist gleich bei euch', false];
-  if (fuss && g > bisAn + 2) return [l.unterwegs ? `Noch etwa ${g} Min zu Fuß, an gegen ${uhr(Math.ceil(sek / 60) + g)}` : `Etwa ${g} Min zu Fuß, geht am besten jetzt los`, true];
+  if (fuss && g > 40) return [`Ihr seid ${weit(m)} entfernt, nehmt besser die Route ab hier`, true];
+  if (fuss && g > bisAn + (l.unterwegs ? 5 : 2)) return [l.unterwegs ? `Noch etwa ${g} Min zu Fuß, an gegen ${uhr(Math.ceil(sek / 60) + g)}` : `Etwa ${g} Min zu Fuß, geht am besten jetzt los`, true];
   const a = !fuss && !l.unterwegs && ortVon(p.von), vom = a ? meter(hier, a) : 0;
   if (vom > 500 && gehMin(vom) > ziel.l - sek / 60) return [`Ihr seid ${weit(vom)} vom Startpunkt weg, ${fahrtZeiten(p) ? 'hier antippen für die Route ab euch' : 'nehmt die Route ab hier'}`, true];
   return [`Noch ${weit(m)}${fuss || m < 1500 ? `, etwa ${g} Min zu Fuß` : ' entfernt'}`, false];
@@ -465,6 +469,74 @@ function ortSchalten() {
   toast('Standort wird gesucht …');
   einmalOrt().then(() => { merken.setz('handy-standort-nein', null); zeichne(); toast(heuteTag() ? 'Standort ist an.' : 'Standort ist an. Auf der Reise seht ihr unter „Jetzt“, wie weit es noch ist.'); },
     e => { if (e && e.code === 1) { merken.setz('handy-standort-nein', '1'); zeichne(); } toast(e && e.code === 1 ? ORTZU : 'Euer Standort ist gerade nicht zu finden.'); });
+}
+
+// ---- Mitdenken: höchstens ein Hinweis zur Zeit, der wichtigste zuerst. Ändert nie von selbst etwas. ----
+// Minuten, die ihr laut Standort hinter dem Plan seid. Ohne Standort 0.
+function verzug(ziel, l, nun) {
+  const z = ortFrisch() && ziel.p.von !== ziel.p.nach && ortVon(ziel.p.nach), m = z ? meter(hier, z) : 0;
+  if (!z || m > 80000 || m < 300) return 0;
+  const a = ortVon(ziel.p.von);
+  if (l.unterwegs && a && meter(hier, a) < 200 && nun - ziel.l >= 5) return nun - ziel.l;
+  return mittel(ziel.p.weg) === 'fuss' ? Math.max(0, nun + reiseMin(m) - ziel.a - 5) : 0;
+}
+// Der Rest des Tages ab diesem Ziel, mit der Verspätung durchgerechnet
+const prognose = (t, ziel, spaet) => { if (spaet) return vorschau(t, ziel.p.zeile, { los: ziel.l + spaet }); const z = lage(t).zeiten; return z.slice(z.findIndex(x => x.p.zeile === ziel.p.zeile)).map(x => ({ ...x, d: dauerMin(x.p.dauer) })); };
+// Die letzte Bahn kennt die Seite nicht, darum eine vorsichtige Schätzung: eine halbe Stunde vor Mitternacht im Hotel
+const spaetestensZurueck = z => Math.floor((1410 - (z.a - z.l)) / 15) * 15;
+function rueckfahrt(z, l, nun) {
+  if (!/^Zurück/.test(z.p.was) || mittel(z.p.weg) !== 'bahn' || z.l < 1200 || l.unterwegs) return '';
+  const s = spaetestensZurueck(z), zuSpaet = z.l > s;
+  return `<p class="${zuSpaet ? 'warn' : ''}">Fahrt am besten bis ${uhr(s)} zurück. Das ist geschätzt, die letzten Bahnen fahren oft gegen Mitternacht.</p>`;
+}
+const WTAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const hatZu = (x, tag) => { const w = tag.slice(0, 2); return [...String(x.offen).matchAll(/(?:^|, |[a-z]\. )((?:(?:Mo|Di|Mi|Do|Fr|Sa|So|Feiertage)(?:, | und )?)+) zu\b/g)].some(m => m[1].split(/, | und /).includes(w)); };
+// Bis wann man dort anfangen kann (Minuten), null wenn zu oder unklar
+function offenBis(x, tag, ab) {
+  if (hatZu(x, tag)) return null;
+  const s = String(x.offen), q = s.match(/letzte[rn]? (?:Einlass|Bestellung)(?: um)? (\d{1,2})(?::(\d\d))?|Einlass bis (\d{1,2})(?::(\d\d))?/), ende = q ? (q[1] || q[3]) * 60 + +(q[2] || q[4] || 0) : 1e9;
+  const f = [...s.matchAll(/(\d{1,2})(?::(\d\d))? bis (\d{1,2})(?::(\d\d))? Uhr/g)].map(m => [m[1] * 60 + +(m[2] || 0), m[3] * 60 + +(m[4] || 0)]).find(z => z[0] <= ab && z[1] > ab);
+  return f && ab <= ende ? f[1] : null;
+}
+// Offen oder unklar, aber nicht sicher zu
+const wohlOffen = (x, tag, m) => !hatZu(x, tag) && (!/\d bis \d{1,2}(:\d\d)? Uhr/.test(x.offen) || offenBis(x, tag, m) != null);
+// Wie lange jetzt wirklich nichts ansteht
+function freieZeit(l, nun) {
+  const a = l.letzter, b = l.naechster; if (!a || !b || l.unterwegs) return 0;
+  const frei = /^(Pause|Freier|Ausruhen)/.test(sauber(a.p.was)), fertig = a.a + dauerMin(a.p.dauer);
+  return frei ? b.l - nun : dauerMin(a.p.dauer) && b.l - fertig >= 45 ? b.l - Math.max(nun, fertig) : 0;
+}
+// Ideen, die mit Hin- und Rückweg zu Fuß in die freie Zeit passen und offen haben
+function passtRein(l, nun) {
+  const zeit = freieZeit(l, nun), tag = heuteTag();
+  if (zeit < 75 || !l.letzter) return [];
+  const da = ortFrisch() && hier, ort = ortVon(l.letzter.p.nach), von = da && (!ort || meter(da, ort) < 20000) ? da : ort;
+  if (!von) return [];
+  return (IDEEN || []).filter(x => x.art !== 'Essen' && x.p && x.ort === tag.ort).map(x => ({ x, g: gehMin(meter(von, x.p)) })).filter(y => y.g <= 25 && 2 * y.g + y.x.dauer + 10 <= zeit)
+    .map(y => ({ ...y, bis: offenBis(y.x, tag.name, nun + y.g) })).filter(y => y.bis && y.bis - nun - y.g >= Math.min(60, y.x.dauer)).sort((a, b) => a.g - b.g).filter(y => !imPlan(y.x)).slice(0, 4);
+}
+let tippWeg = []; try { tippWeg = JSON.parse(merken.lies('handy-tipp-weg')) || []; } catch (e) {}
+const rund = m => Math.floor(m / 15) * 15;
+function tippFuer(t, l, ziel, nun, spaet) {
+  const tag = heuteTag().name, neu = [];
+  if (l.unterwegs && spaet >= 5 && mittel(ziel.p.weg) !== 'flug' && ortVon(ziel.p.von) && meter(hier, ortVon(ziel.p.von)) < 200) neu.push({ k: 'noch' + ziel.p.zeile, tu: 'losBlatt', w: ziel.p.zeile, ic: 'heute', titel: 'Ihr seid noch nicht los', text: 'Antippen und die neue Zeit eintragen' });
+  const w = wetterAm(tag);
+  if (w && w.regen >= 50 && w.ab != null) {
+    const z = l.zeiten.filter(x => x.a + dauerMin(x.p.dauer) >= Math.max(x.a, w.ab * 60) + 30 && x.l < nun + 180 && x.l > nun && !fest(x.p) && (buchungVon(x.p) || {}).status !== 'gebucht');
+    for (const x of z) { const e = ersatzFuer(x.p).find(y => wohlOffen(y, tag, x.a + 20) && !imPlan(y)); if (e) { neu.push({ k: 'regen' + x.p.zeile, tu: 'planB', w: tag + '|' + x.p.zeile, ic: 'regen', titel: `${name1(x.p).split(',')[0]} bei Regen?`, text: `${w.ab * 60 > nun ? `Regen ab etwa ${w.ab} Uhr. ` : ''}Drinnen wäre zum Beispiel: ${e.name}` }); break; } }
+  }
+  const p = passtRein(l, nun);
+  if (p.length) neu.push({ k: 'frei' + l.letzter.p.zeile, tu: 'luecke', w: '', ic: 'stern', titel: `Noch gut ${lang(rund(freieZeit(l, nun)))} frei`, text: `${p[0].x.name} ist etwa ${Math.ceil(p[0].g / 5) * 5} Min zu Fuß weg` });
+  return neu.find(x => !tippWeg.includes(tag + x.k));
+}
+function zTipp(t, l, ziel, nun, spaet) {
+  const x = tippFuer(t, l, ziel, nun, spaet);
+  return x ? `<div class="tipp">${zeile(x.tu, x.w, `<b>${esc(x.titel)}</b><small>${esc(x.text)}</small>`, '', ic(x.ic))}<button class="weg" data-tu="tippWeg" data-w="${esc(heuteTag().name + x.k)}" aria-label="Hinweis ausblenden">${ic('kreuz')}</button></div>` : '';
+}
+function luecke() {
+  const t = D.tage[heuteTag().name], l = lage(t), nun = jetzt().min, p = passtRein(l, nun); ideenVon = null;
+  blatt(`<h2>Das passt in eure freie Zeit</h2><p class="mut">Weiter geht es um ${uhr(l.naechster ? l.naechster.l : 0)}. Hin- und Rückweg sind eingerechnet, die Wege zu Fuß geschätzt.</p>
+    ${p.length ? `<ul class="z">${p.map(y => `<li>${zeile('idee', IDEEN.indexOf(y.x), `<b>${esc(y.x.name)}</b><small>${esc(y.x.darum)}</small><small class="gut">Etwa ${y.g} Min hin, offen bis ${uhr(y.bis)}</small>`, '', ic(y.x.drinnen ? 'haus' : 'stern'))}</li>`).join('')}</ul>` : '<p>Gerade passt keine Idee mehr in die Zeit.</p>'}`);
 }
 function restText(s) {
   s = Math.max(0, s);
@@ -497,6 +569,8 @@ function spaetestens(offen) {
   const enden = [...t.matchAll(/\d{1,2}(?::\d\d)?–(\d{1,2})(?::(\d\d))?/g)].map(m => m[1] * 60 + +(m[2] || 0));
   return enden.length ? { min: Math.max(...enden), text: 'Geöffnet' } : null;
 }
+// Minuten, um die eine Ankunft zu spät ist, sonst 0
+function ueber(p, an) { const m = warnung(p, an).match(/^(\d+) Min zu spät/), s = spaetestens((D.ziele[p.ziel] || {}).offen); return m ? +m[1] : s ? Math.max(0, an - s.min) : 0; }
 // Ein Satz, wenn eine Ankunft nicht passt, sonst ''
 function warnung(p, an) {
   const b = buchungVon(p), termin = b && b.status !== 'nicht nötig' ? minuten(b.uhr || (/^\d\d:\d\d$/.test(b.wunsch) && !/Flug|Zug|Shinkansen|Koffer/.test(b.was) ? b.wunsch : '')) : null;
@@ -531,10 +605,16 @@ function folgen(neu) {
 // Hilfe, wenn ein Punkt nicht mehr zu schaffen ist: früher los oder etwas davor weglassen
 function kuerzen(w) {
   punktTag = heuteTag().name;
-  const nun = jetzt().min, l = lage(D.tage[punktTag]), bis = l.zeiten.findIndex(x => x.p.zeile === +w), vor = l.zeiten.slice(0, bis + 1).filter(x => x.l > nun), z = vor.filter(x => !fest(x.p) && dauerMin(x.p.dauer)), ziel = l.zeiten[bis];
-  blatt(`<h2>${esc(name1(ziel.p))} wird knapp</h2><p class="warn">${esc(warnung(ziel.p, ziel.a) || 'Passt jetzt wieder')}</p>
-    ${vor.length && vor[0].l > nun + 5 ? `<button class="k voll" data-tu="losBlatt" data-w="${vor[0].p.zeile}">Früher losgehen (jetzt ${uhr(vor[0].l)})</button>` : ''}
-    ${z.length ? `<h3 class="mut">Oder etwas weglassen</h3><ul class="z">${z.map(x => `<li>${zeile('streichen', x.p.zeile, `<b>${esc(name1(x.p))}</b><small>${x === ziel ? 'Ganz auslassen' : 'Spart mindestens ' + lang(dauerMin(x.p.dauer))}</small>${(buchungVon(x.p) || {}).status === 'gebucht' ? '<small class="warn">Ist gebucht</small>' : ''}`, '', `<time>${uhr(x.a)}</time>`)}</li>`).join('')}</ul><p class="mut">Weggelassenes könnt ihr im Plan zurückholen.</p>` : ''}`);
+  const t = D.tage[punktTag], nun = jetzt().min, l = lage(t), start = l.unterwegs ? l.letzter : l.naechster, spaet = start ? verzug(start, l, nun) : 0;
+  const v = start ? prognose(t, start, spaet) : [], bis = v.findIndex(x => x.p.zeile === +w), ziel = v[bis] || l.zeiten.find(x => x.p.zeile === +w), zuViel = ueber(ziel.p, ziel.a);
+  // Wie viel von der Ersparnis am Ziel ankommt: nach einer festen Lücke im Plan geht es nie früher weiter als geplant
+  const plan = start ? prognose(t, start, 0) : [], kommtAn = (k, spart) => { for (let j = k + 1; j <= bis; j++) if (plan[j].l - plan[j - 1].a - plan[j - 1].d > 15) spart = Math.min(spart, Math.max(0, v[j].l - plan[j].l)); return spart; };
+  const z = v.slice(0, bis + 1).map((x, k) => ({ ...x, k })).filter(x => x.l > nun && !fest(x.p) && x.d).map(x => ({ ...x, reicht: x.k === bis || kommtAn(x.k, x.d) >= zuViel, gebucht: (buchungVon(x.p) || {}).status === 'gebucht' }));
+  z.sort((a, b) => (a.k === bis) - (b.k === bis) || a.gebucht - b.gebucht || b.reicht - a.reicht || a.d - b.d);
+  const gut = z.find(x => x.reicht && !x.gebucht && x.k !== bis), vor = v.slice(0, bis + 1).filter(x => x.l > nun), frueh = vor[0] && vor[0].l - nun, auchDa = l.letzter && !l.unterwegs && frueh > 5;
+  blatt(`<h2>${esc(name1(ziel.p))} wird knapp</h2><p class="warn">${esc(warnung(ziel.p, ziel.a) || 'Passt jetzt wieder')}</p>${spaet ? '<p class="mut">Gerechnet ab eurem Standort.</p>' : ''}
+    ${auchDa ? `<button class="k voll" data-tu="losBlatt" data-w="${vor[0].p.zeile}">${zuViel && frueh >= zuViel && kommtAn(v.indexOf(vor[0]), zuViel) >= zuViel ? `Spätestens um ${uhr(vor[0].l - zuViel)} losgehen` : 'Früher losgehen'} (jetzt ${uhr(vor[0].l)})</button>` : ''}
+    ${z.length ? `<h3 class="mut">${auchDa ? 'Oder etwas weglassen' : 'Etwas weglassen'}</h3><ul class="z">${z.map(x => `<li>${zeile('streichen', x.p.zeile, `<b>${esc(name1(x.p))}</b><small>${x.k === bis ? 'Ganz auslassen' : 'Spart etwa ' + lang(x.d)}</small>${x.k === bis || !zuViel ? '' : x === gut ? '<small class="gut">Am besten: dann passt es wieder</small>' : x.reicht ? '<small class="gut">Dann passt es auch</small>' : '<small>Reicht allein nicht</small>'}${x.gebucht ? '<small class="warn">Ist gebucht</small>' : ''}`, '', `<time>${uhr(x.a)}</time>`)}</li>`).join('')}</ul><p class="mut">Weggelassenes könnt ihr im Plan zurückholen.</p>` : ''}`);
 }
 
 // ---- Dabei haben ----
@@ -560,8 +640,8 @@ function wetterText(w) {
 const zWetter = (name, klasse) => { const w = wetterAm(name); return w ? `<button class="wetter ${klasse || ''}" data-tu="wetter" data-w="${esc(name)}">${ic(w.regen >= 50 ? 'regen' : himmel(w.code)[0] === 'regen' ? 'wolke' : himmel(w.code)[0])}<span>${esc(wetterText(w))}</span></button>` : ''; };
 // Bei Regen: welche Punkte draußen sind und einen Ersatz haben
 function regenTipps(name, w) {
-  const t = D.tage[name], l = w.regen >= 50 && t ? t.punkte.filter(p => !aus(p) && !fest(p) && ersatzFuer(p).some(x => !imPlan(x))) : [];
-  return l.length ? `<h3 class="mut">Bei Regen lieber tauschen</h3><ul class="z">${l.map(p => `<li>${zeile('planB', name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>Zum Beispiel ${esc(ersatzFuer(p).find(x => !imPlan(x)).name)}</small>`, '', ic('regen'))}</li>`).join('')}</ul>` : '';
+  const t = D.tage[name], l = w.regen >= 50 && t ? t.punkte.filter(p => !aus(p) && !fest(p) && ersatzFuer(p).some(x => !imPlan(x) && !hatZu(x, name))) : [];
+  return l.length ? `<h3 class="mut">Bei Regen lieber tauschen</h3><ul class="z">${l.map(p => `<li>${zeile('planB', name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>Zum Beispiel ${esc(ersatzFuer(p).find(x => !imPlan(x) && !hatZu(x, name)).name)}</small>`, '', ic('regen'))}</li>`).join('')}</ul>` : '';
 }
 function wetterBlatt(name) {
   const i = D.reise.tage.findIndex(t => t.name === name), tage = D.reise.tage.slice(Math.max(0, i)).filter(t => wetterAm(t.name)).slice(0, 7), w = wetterAm(name);
@@ -1104,9 +1184,9 @@ const ESSEN = /^(Mittagessen|Frühstück|Abendessen|Snack|Kaffeepause)/;
 const istEssen = p => ESSEN.test(sauber(p.was)) || (IDEEN || []).some(x => x.art === 'Essen' && x.adresse === p.nach);
 const ersatzFuer = p => (IDEEN || []).filter(x => x.ersatz && x.ersatz.split(';').some(e => e.trim() && glatt(p.was + ' ' + p.nach).includes(glatt(e.trim()))));
 function planB(w) {
-  const p = punkt(waehle(w)), ort = info(punktTag).ort, hin = ortVon(p.nach), essen = istEssen(p), vorzug = ersatzFuer(p);
+  const p = punkt(waehle(w)), ort = info(punktTag).ort, hin = ortVon(p.nach), essen = istEssen(p), vorzug = ersatzFuer(p).filter(x => !hatZu(x, punktTag));
   ideenVon = { p, tag: punktTag };
-  const rest = (IDEEN || []).filter(x => !vorzug.includes(x) && x.adresse !== p.nach && (essen ? x.art === 'Essen' : x.art !== 'Essen' && x.drinnen) && !imPlan(x) && (hin && x.p ? meter(hin, x.p) < 12000 : x.ort === ort));
+  const rest = (IDEEN || []).filter(x => !vorzug.includes(x) && !hatZu(x, punktTag) && x.adresse !== p.nach && (essen ? x.art === 'Essen' : x.art !== 'Essen' && x.drinnen) && !imPlan(x) && (hin && x.p ? meter(hin, x.p) < 12000 : x.ort === ort));
   if (hin) rest.sort((a, b) => (a.p ? meter(a.p, hin) : 1e9) - (b.p ? meter(b.p, hin) : 1e9));
   const l = vorzug.filter(x => !imPlan(x)).concat(rest).slice(0, 7), b = buchungVon(p);
   blatt(`<h2>Statt ${esc(name1(p))}</h2><p class="mut">${essen ? 'Essen in der Nähe, falls es dort nicht klappt' : 'Drinnen und in der Nähe, zum Beispiel bei Regen'}</p>${b && b.status === 'gebucht' ? '<p class="warn">Dieser Punkt ist gebucht. Denkt ans Stornieren.</p>' : ''}
@@ -1185,6 +1265,7 @@ function geldMerken(x, text) { geldWarte = geldWarte.filter(w => w.kennung !== x
 
 Object.assign(TU, {
   kGeh: w => kWaehlen(Math.max(-1, Math.min(kPunkte(K.zeigt).length - 1, kAuswahl + +w))),
+  luecke, tippWeg: w => { tippWeg = tippWeg.concat(w).slice(-40); merken.setz('handy-tipp-weg', JSON.stringify(tippWeg)); zeichne(); },
   ortAn: ortSchalten, kAlles: () => { if (K && K.map) kWaehlen(-1); }, kOrt: () => ortStarten(true),
   neu: w => neuBlatt(w ? { tag: w } : null), neuSpeichern,
   neuDauer: w => { const n = Math.min(720, Math.max(5, N.dauer + +w)); N.dauer = n; $('dauerfeld').textContent = lang(n); neuFolgen(); },
