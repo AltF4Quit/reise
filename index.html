@@ -761,7 +761,7 @@ function zMehr() {
     <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
     <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${m('kosten', 'Kosten')}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
     <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an, bleibt auf diesem Handy' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} kopieren</b>`)}</li></ul>
-    <h2 class="titel">Konto</h2><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc(merken.lies('handy-konto'))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b><small>Ersetzt die gemeinsame PIN</small>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`;
+    <h2 class="titel">Konto</h2><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc('Angemeldet als ' + (D.ich || merken.lies('handy-konto')))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b><small>Ersetzt die gemeinsame PIN</small>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`;
 }
 function mehrBlatt(w) {
   const dl = z => `<dl>${z.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`, not = x => /^(110|119)$/.test(x[1]);
@@ -1200,8 +1200,8 @@ function planB(w) {
 // Jede Ausgabe bekommt am Handy eine Kennung und wartet hier, bis die Tabelle sie bestätigt hat.
 let GELD = null, geldWarte = [], geldLaeuft = false, A = null;
 try { GELD = JSON.parse(merken.lies('handy-geld')); geldWarte = JSON.parse(merken.lies('handy-geld-warte')) || []; } catch (e) {}
-// Wer das Handy benutzt: selbst gewählt, sonst nach dem Namen des Kontos
-const wer = () => { if (!GELD) return ''; const g = merken.lies('handy-wer'), n = (merken.lies('handy-konto') || '').toLowerCase().split(' ')[0]; return GELD.personen.includes(g) ? g : GELD.personen.find(p => p.toLowerCase() === n) || ''; };
+// Wer die Seite benutzt: die Person, der das Konto im Menü der Tabelle zugeordnet ist. Auf der Seite lässt sich das nicht wählen.
+const wer = () => GELD && D && GELD.personen.includes(D.ich) ? D.ich : '';
 const euro = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const geldListe = () => { const l = GELD.liste.filter(x => !geldWarte.some(w => w.kennung === x.kennung)); return l.concat(geldWarte.filter(w => !w.weg).map(w => ({ ...w, art: w.kategorie, euro: w.geld === '€' ? w.betrag : Math.round(w.betrag / w.kurs * 100) / 100, wartet: true }))).sort((a, b) => a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : 0); };
 // Plus: die zweite Person schuldet der ersten
@@ -1252,10 +1252,10 @@ function zGeld() {
     ${geldWarte.length ? `<p class="gtag"><span>${geldWarte.length === 1 ? 'Ein Eintrag wird' : geldWarte.length + ' Einträge werden'} gespeichert, sobald Internet da ist</span></p>` : ''}
     ${gruppen.map(y => `<h2 class="gtag"><span>${esc(name(y.k))}</span><span>${euro(y.l.filter(x => x.art !== 'Ausgleich').reduce((s, x) => s + x.euro, 0))}</span></h2><ul class="glist">${y.l.map(eintrag).join('')}</ul>`).join('') || '<p class="laden">Noch keine Ausgaben eingetragen.</p>'}
     ${new Set(l.map(x => x.art).filter(x => x !== 'Ausgleich')).size > 1 ? `<button class="gein" data-tu="geldArten"><span>Wofür ihr Geld ausgebt</span>${ic('rechts')}</button>` : ''}
-    <button class="gein" data-tu="geldWer"><span>Dieses Handy gehört</span><b>${ich ? esc(ich) : 'Auswählen'}</b>${ic('rechts')}</button>
+
     <div class="gneu"><button class="k voll" data-tu="geldNeu">${ic('plus')}Ausgabe hinzufügen</button></div>`;
 }
-const werBlatt = weiter => { blatt(`<h2>Wem gehört dieses Handy?</h2><p class="mut">Dann ist beim Eintragen gleich der richtige Name ausgewählt.</p><div class="gwahl">${GELD.personen.map(p => `<button data-tu="geldBin" data-w="${esc(p)}|${weiter || ''}" style="min-height:72px">${pers(p)}${esc(p)}</button>`).join('')}</div>`); };
+
 function geldDetail(x) {
   const aus = x.art === 'Ausgleich', s = schuldner(x), ok = s && beglichen(x);
   blatt(`<div class="gkopf">${gart(x.art)}<div><h2>${esc(x.was)}</h2><p>${esc(new Date(x.datum + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }))}</p></div></div>
@@ -1297,15 +1297,15 @@ Object.assign(TU, {
   ideeRein: w => { const x = IDEEN[+w], t = D.reise.tage.filter(r => r.ort === x.ort); blatt(`<h2>An welchem Tag?</h2><p class="mut">${esc(x.name)}</p><ul class="z">${t.map(r => `<li>${zeile('ideeTag', w + '|' + r.name, `<b>${esc(r.name)}.</b><small>${esc(r.programm || 'Noch nichts geplant')}</small>`)}</li>`).join('')}</ul>`); },
   ideeTag: w => { const [i, tag] = w.split('|'), x = IDEEN[+i]; neuBlatt({ tag, was: x.name, adresse: x.adresse, p: x.p, dauer: x.dauer, kosten: x.yen || '' }); },
   geld: () => { ansicht = 'geld'; $('blatt').close(); zeichne(); scrollTo(0, 0); geldSenden(); },
-  geldNeu: () => wer() ? geldBlatt() : werBlatt('neu'), geldWer: () => werBlatt(''),
-  geldBin: w => { const [p, weiter] = w.split('|'); merken.setz('handy-wer', p); if (weiter) geldBlatt(); else { $('blatt').close(); zeichne(); } },
+  geldNeu: () => geldBlatt(),
+
   geldWahl: w => { const [f, v] = w.split('|'); A[f] = v; document.querySelectorAll(`[data-feld=${f}] button`).forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)); geldTeil(); },
   geldZeigen: w => { if (!w) return toast('In der Tabelle eingetragen, bitte dort ändern'); geldDetail(geldListe().find(y => y.kennung === w)); },
   geldAendern: w => geldBlatt(geldListe().find(y => y.kennung === w)),
   anteilBezahlt: w => { const x = geldListe().find(y => y.kennung === w); geldMerken({ kennung: ANTEIL + w, datum: new Date().toLocaleDateString('sv'), was: ('Anteil ' + x.was).slice(0, 100), betrag: anteilCent(x), geld: '€', kurs: 0, von: schuldner(x), fuer: x.von, kategorie: 'Ausgleich' }, ''); toast('Als bezahlt eingetragen', 'Rückgängig', () => TU.anteilOffen(w)); },
   anteilOffen: w => geldMerken({ kennung: ANTEIL + w, weg: true }, 'Ist wieder offen'),
   geldArten: () => { const s = {}; let g = 0; geldListe().forEach(x => { if (x.art !== 'Ausgleich') { s[x.art] = (s[x.art] || 0) + x.euro; g += x.euro; } }); blatt(`<h2>Wofür ihr Geld ausgebt</h2><div class="gbalken">${Object.entries(s).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div>${gart(k)}<span>${esc(k)}</span><b>${euro(v)}</b><i style="--w:${Math.max(2, v / g * 100)}%"></i></div>`).join('')}</div>`); },
-  geldSpeichern: () => { const n = betragLesen(), was = $('g-was').value.trim() || A.kategorie; if (!n) { toast('Bitte einen Betrag eintippen.'); return $('g-betrag').focus(); } const neu = { kennung: A.kennung, datum: $('g-datum').value || A.datum, was, betrag: n, geld: A.geld, kurs: A.kurs || D.reise.kurs || 172, von: A.von, fuer: A.fuer, kategorie: A.kategorie }, alt = geldListe().find(y => y.kennung === A.kennung);
+  geldSpeichern: () => { const n = betragLesen(), was = $('g-was').value.trim() || A.kategorie; if (!n) { toast('Bitte einen Betrag eintippen.'); return $('g-betrag').focus(); } if (!A.von) return toast('Bitte antippen, wer bezahlt hat.'); const neu = { kennung: A.kennung, datum: $('g-datum').value || A.datum, was, betrag: n, geld: A.geld, kurs: A.kurs || D.reise.kurs || 172, von: A.von, fuer: A.fuer, kategorie: A.kategorie }, alt = geldListe().find(y => y.kennung === A.kennung);
     const auf = alt && anteilZeile(alt) && ['betrag', 'geld', 'von', 'fuer'].some(f => alt[f] !== neu[f]); geldMerken(auf ? [neu, { kennung: ANTEIL + A.kennung, weg: true }] : neu, auf ? 'Gespeichert. Der Anteil ist wieder offen, weil sich der Betrag geändert hat.' : 'Ausgabe gespeichert'); },
   geldWeg: w => { const x = geldListe().find(y => y.kennung === w), l = [x, anteilZeile(x)].filter(Boolean); geldMerken(l.map(y => ({ kennung: y.kennung, weg: true })), 'Gelöscht'); toast('Gelöscht', 'Rückgängig', () => geldMerken(l.map(y => ({ kennung: y.kennung, datum: y.datum, was: y.was, betrag: y.betrag, geld: y.geld, kurs: y.kurs || D.reise.kurs, von: y.von, fuer: y.fuer, kategorie: y.art })), 'Wieder da')); },
   geldAusgleich: () => { const st = geldStand(), [a, b] = GELD.personen, g = st.s >= 0 ? b : a, n = st.s >= 0 ? a : b; blatt(`<h2>Ausgleichen</h2><p>${esc(g)} hat ${esc(n)} diesen Betrag gegeben. Danach ist alles ausgeglichen.</p><div class="ggross">${euro(Math.abs(st.s))}</div><button class="k voll" data-tu="geldQuitt" data-w="${esc(g)}|${esc(n)}|${Math.abs(st.s)}">Als bezahlt eintragen</button>`); },
