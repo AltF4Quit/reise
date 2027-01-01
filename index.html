@@ -33,7 +33,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;touc
 a{color:var(--ct)}
 :focus-visible{outline:3px solid var(--ct);outline-offset:2px}
 h1,h2,h3,p{margin:0}b,h1,h2,h3{font-weight:700}
-svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg:not(.leaflet-zoom-animated){width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:600px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 nav{position:fixed;z-index:20;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1;max-width:150px;height:62px;display:grid;place-items:center;align-content:center;gap:3px;font-size:14px;color:var(--mut)}
@@ -126,6 +126,29 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
  nav{inset:0 auto 0 0;width:110px;flex-direction:column;border-top:0;border-right:1px solid var(--line)}nav button{flex:none;max-width:none;width:100%;height:88px}
  dialog{margin:auto;border-radius:18px}#toast{bottom:24px}
 }
+/* Karte in der Seite */
+#kartenplatz{position:relative;height:calc(100dvh - 296px - env(safe-area-inset-bottom,0px));min-height:330px;background:var(--soft);overflow:hidden}.reise #kartenplatz{height:calc(100dvh - 142px - env(safe-area-inset-bottom,0px))}
+.app #kartenplatz{height:calc(100dvh - 318px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.app .reise #kartenplatz{height:calc(100dvh - 164px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.mitkarte{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}.mitkarte .seg{margin-bottom:10px}.mitkarte .tk{padding:10px 20px 8px}.mitkarte .tk h1{font-size:24px}
+#kkasten,#kmap{position:absolute;inset:0;z-index:0}#kmap{background:light-dark(#e6e9e6,#1a1f21);font:inherit}
+@media(prefers-color-scheme:dark){#kmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7)}}
+#kmap .leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--mut)}#kmap .leaflet-control-attribution a{color:var(--mut)}
+.kpin{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:15px;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}.kpin svg{width:17px;height:17px}
+.kpin.hotel{background:#15191a}.kpin.dran{width:44px;height:44px;margin:-6px;font-size:20px;outline:4px solid var(--c)}.kpin.war{opacity:.62}
+.ich{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 5px rgba(0,0,0,.5)}
+.kknopf{position:absolute;z-index:3;right:12px;width:48px;height:48px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kknopf.an{color:#1a73e8}
+#kinfo{position:absolute;z-index:2;inset:auto 0 0;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.18);padding:12px 12px 12px;display:flex;align-items:center;gap:6px}
+#kinfo .mitte{flex:1;min-height:52px;display:grid;align-content:center;gap:1px}#kinfo b{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#kinfo small{font-size:15px;color:var(--mut)}#kinfo .rund{background:var(--soft)}#kinfo .rund[disabled]{opacity:.3}
+#kmeld{position:absolute;z-index:3;left:12px;top:12px;right:72px;justify-self:start;background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+/* Ausgaben und Ideen */
+.stand{background:var(--c);color:#fff;padding:20px}.stand p{font-size:17px}.stand .rest{font-size:54px;margin:4px 0 2px -2px}.stand .k{margin-top:16px;background:#fff;color:#15191a}
+.zurueck{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--ct);margin-left:-6px}.zurueck svg{width:20px;height:20px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 20px 12px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;min-height:44px;border-radius:22px;padding:0 16px;background:var(--card);font-size:16px}.chips [aria-pressed=true]{background:var(--c);color:#fff;font-weight:700}
+dialog .chips{padding:0;flex-wrap:wrap}dialog .chips button{background:var(--soft)}dialog .chips [aria-pressed=true]{background:var(--c)}
+.betrag{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:10px}.betrag input{height:72px;font-size:38px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}.betrag .wahl{grid-template-columns:1fr 1fr;gap:4px}.betrag .k{font-size:22px}
+.zwei{grid-template-columns:1fr 1fr}select{font:inherit;color:var(--ink);height:54px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;width:100%;font-size:17px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;color:var(--mut);padding:0 0 6px}
+@media(min-width:900px){#kartenplatz,.app #kartenplatz,.reise #kartenplatz{height:calc(100vh - 300px);border-radius:18px}.stand{border-radius:18px;margin-bottom:10px}}
 /* Vom Home-Bildschirm: iOS zeichnet den Rand unter der Statusleiste weich, darum bleibt dort eine ruhige Fläche */
 #rand{display:none}
 .app #rand{display:block;position:fixed;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 22px);background:var(--bg);z-index:25}
@@ -163,6 +186,13 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
 <symbol id="sprache" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></symbol>
 <symbol id="geld" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M12 12v8M7 13h10M7 16.500h10"/></symbol>
 <symbol id="sos" viewBox="0 0 24 24"><path d="M6 3h4l1.500 5L9 10a12 12 0 0 0 5 5l2-2.500 5 1.500v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="ziel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.500"/></symbol>
+<symbol id="alles" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="stern" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></symbol>
+<symbol id="haus" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6"/></symbol>
+<symbol id="essen" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-6 8.500H9A9 9 0 0 1 3 11zM9 7l10-4M10 9l10-3"/></symbol>
+<symbol id="muenze" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></symbol>
 <symbol id="kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="stadt-Tokyo" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M0 110V82h22V62h26v20h16V48h24v34h18V70h30v40zM300 110l14-46 3-26 2-26 2 26 3 26 14 46h-10l-6-20h-6l-6 20zM238 110V74h20V56h22v54zM352 110V66h18V52h30v58zM150 110V86h34V72h24v38z"/></symbol>
 <symbol id="stadt-Hakone" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M60 110C130 92 170 40 196 14h40c26 26 66 78 136 96zM20 52h74v8H84v50h-7V74H37v36h-7V60H20zM37 66v3h40v-3z"/></symbol>
@@ -327,17 +357,18 @@ function zeichne() {
   document.body.dataset.ort = t ? farbe(t.ort) : 'Tokyo';
   $('nav').hidden = false;
   $('nav').innerHTML = [['jetzt', 'Jetzt', 'heute'], ['plan', 'Plan', 'reise'], ['buchungen', 'Buchungen', 'ticket'], ['mehr', 'Mehr', 'punkte']]
-    .map(n => `<button id="nav-${n[0]}" data-tu="ansicht" data-w="${n[0]}"${ansicht === n[0] ? ' aria-current="page"' : ''}>${ic(n[2])}<span>${n[1]}</span></button>`).join('');
+    .map(n => `<button id="nav-${n[0]}" data-tu="ansicht" data-w="${n[0]}"${(ansicht === n[0] || n[0] === 'mehr' && /^(geld|ideen|reisekarte)$/.test(ansicht)) ? ' aria-current="page"' : ''}>${ic(n[2])}<span>${n[1]}</span></button>`).join('');
   const fokus = document.activeElement && document.activeElement.id, feld = $('neufeld') && $('neufeld').value, roll = $('tage') && $('tage').scrollLeft;
   const pc = ansicht === 'jetzt' && h;
-  $('inhalt').className = pc ? 'breit' : '';
+  $('inhalt').className = pc ? 'breit' : ansicht === 'reisekarte' ? 'mitkarte reise' : ansicht === 'plan' && teil === 'karte' ? 'mitkarte' : '';
   const j = ansicht === 'jetzt' && jetztBild();
-  $('inhalt').innerHTML = j ? `<div class="links" id="jetzt">${j.html}</div>${pc ? `<div class="nurpc">${ablauf(h.name)}</div>` : ''}` : { plan: zPlan, buchungen: zBuchungen, mehr: zMehr }[ansicht]();
+  $('inhalt').innerHTML = j ? `<div class="links" id="jetzt">${j.html}</div>${pc ? `<div class="nurpc">${ablauf(h.name)}</div>` : ''}` : { plan: zPlan, buchungen: zBuchungen, mehr: zMehr, geld: zGeld, ideen: zIdeen, reisekarte: zReisekarte }[ansicht]();
   jetztSchluessel = j ? j.html : '';
   if (j) live(j);
   if (feld && $('neufeld')) $('neufeld').value = feld;
   if ($('tage')) { if (roll != null && tageFuer === tagName) $('tage').scrollLeft = roll; else { const k = $('tage').querySelector('[aria-pressed=true]'); $('tage').scrollLeft = k.offsetLeft - $('tage').clientWidth / 2 + 27; } tageFuer = tagName; }
   if (fokus && $(fokus)) $(fokus).focus({ preventScroll: true });
+  karteEinsetzen();
 }
 
 // Der Startbildschirm. html ändert sich nur, wenn etwas Neues dran ist, der Rest läuft jede Sekunde mit.
@@ -477,9 +508,14 @@ function wetterText(w) {
   return nass ? (w.ab != null ? `Regen ab etwa ${w.ab} Uhr` : 'Regen möglich') + `, bis ${w.max}°` : `${h[1] === 'Regen' ? 'kaum Regen' : h[1]}, bis ${w.max}°`;
 }
 const zWetter = (name, klasse) => { const w = wetterAm(name); return w ? `<button class="wetter ${klasse || ''}" data-tu="wetter" data-w="${esc(name)}">${ic(w.regen >= 50 ? 'regen' : himmel(w.code)[0] === 'regen' ? 'wolke' : himmel(w.code)[0])}<span>${esc(wetterText(w))}</span></button>` : ''; };
+// Bei Regen: welche Punkte draußen sind und einen Ersatz haben
+function regenTipps(name, w) {
+  const t = D.tage[name], l = w.regen >= 50 && t ? t.punkte.filter(p => !aus(p) && !fest(p) && ersatzFuer(p).some(x => !imPlan(x))) : [];
+  return l.length ? `<h3 class="mut">Bei Regen lieber tauschen</h3><ul class="z">${l.map(p => `<li>${zeile('planB', name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>Zum Beispiel ${esc(ersatzFuer(p).find(x => !imPlan(x)).name)}</small>`, '', ic('regen'))}</li>`).join('')}</ul>` : '';
+}
 function wetterBlatt(name) {
   const i = D.reise.tage.findIndex(t => t.name === name), tage = D.reise.tage.slice(Math.max(0, i)).filter(t => wetterAm(t.name)).slice(0, 7), w = wetterAm(name);
-  blatt(`<h2>Wetter</h2><p class="mut">${esc(name)}., ${esc(info(name).ort)}${w.sonne ? ' · Sonnenuntergang ' + esc(w.sonne) : ''}</p><ul class="z">${tage.map(t => { const x = wetterAm(t.name), h = himmel(x.code); return `<li><p class="r">${ic(h[0])}<span><b>${esc(t.name)}. ${esc(t.ort)}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Vorhersage von Open-Meteo.com, höchstens 16 Tage im Voraus</p>`);
+  blatt(`<h2>Wetter</h2><p class="mut">${esc(name)}., ${esc(info(name).ort)}${w.sonne ? ' · Sonnenuntergang ' + esc(w.sonne) : ''}</p>${regenTipps(name, w)}<ul class="z">${tage.map(t => { const x = wetterAm(t.name), h = himmel(x.code); return `<li><p class="r">${ic(h[0])}<span><b>${esc(t.name)}. ${esc(t.ort)}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Vorhersage von Open-Meteo.com, höchstens 16 Tage im Voraus</p>`);
 }
 
 // ---- Auf Japanisch ----
@@ -532,9 +568,9 @@ function zPlan() {
   const r = info(tagName), t = D.tage[tagName], offen = t ? t.notizen.filter(n => n.haken === false).length : 0;
   return `<div class="oben"><div class="tage" id="tage">${D.reise.tage.map(x => `<button data-ort="${farbe(x.ort)}" class="${istHeute(x.name) ? 'h' : ''}" data-tu="tag" data-w="${esc(x.name)}" aria-pressed="${x.name === tagName}" aria-label="${esc(x.name)}"><span>${esc(x.name.slice(0, 2))}</span><b>${+x.name.slice(3, 5)}</b></button>`).join('')}</div></div>
     <div class="tk kopfzeile"><div><h1>${esc(r.ort)}</h1><p>${esc(tagName)}.${istHeute(tagName) ? ', heute' : ''}</p></div><button class="rund" data-tu="alleTage" aria-label="Alle Tage">${ic('liste')}</button><button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button></div>
-    <div class="tk" style="padding-top:0;margin-top:-8px">${r.programm ? `<p style="margin:0">${esc(r.programm)}</p>` : ''}${zWetter(tagName)}</div>
-    <div class="seg"><button data-tu="teil" data-w="ablauf" aria-pressed="${teil === 'ablauf'}">Ablauf</button><button data-tu="teil" data-w="notizen" aria-pressed="${teil === 'notizen'}">Notizen${offen ? ' (' + offen + ')' : ''}</button></div>
-    ${!t ? '<p class="laden">Dieser Tag wird geladen …</p>' : teil === 'notizen' ? zNotizen(t) : ablauf(tagName)}`;
+    <div class="tk" style="padding-top:0;margin-top:-8px">${teil === 'karte' ? '' : (r.programm ? `<p style="margin:0">${esc(r.programm)}</p>` : '') + zWetter(tagName)}</div>
+    <div class="seg"><button data-tu="teil" data-w="ablauf" aria-pressed="${teil === 'ablauf'}">Ablauf</button><button data-tu="teil" data-w="karte" aria-pressed="${teil === 'karte'}">Karte</button><button data-tu="teil" data-w="notizen" aria-pressed="${teil === 'notizen'}">Notizen${offen ? ' (' + offen + ')' : ''}</button></div>
+    ${!t ? '<p class="laden">Dieser Tag wird geladen …</p>' : teil === 'notizen' ? zNotizen(t) : teil === 'karte' ? kPlatz() : ablauf(tagName)}`;
 }
 
 function ablauf(name) {
@@ -549,7 +585,7 @@ function ablauf(name) {
     const spaet = z && !(heute && z.l <= jetzt().min) && warnung(p, z.a);
     return `<li class="${p === da ? 'hier' : heute && z && z.l <= jetzt().min ? 'vorbei' : ''}">${zeile('detail', w + p.zeile, `<b>${esc(n.gross)}</b>${spaet ? `<small class="warn">${esc(spaet)}</small>` : klein ? `<small>${klein}</small>` : ''}`, d ? lang(d).replace(' Std ', ':').replace(/^(\d+:)(\d) Min/, '$10$2').replace(/^(\d+:\d\d) Min/, '$1').replace(/^(\d+:\d\d)$/, '$1 Std') : '', `<time>${esc((p.an || p.los || '').slice(0, 5))}</time>`)}</li>`;
   }).join('')}${t.punkte.length ? '' : `<li><p class="laden" style="padding:36px 20px">Noch nichts geplant.</p></li><li>${zeileLink(D.tabelle + '#gid=' + t.gid, 'In der Tabelle planen')}</li>`}</ul>
-    <ul class="z">${u ? `<li>${zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</b><small>Hier schlaft ihr</small>`, '', ic('hotel'))}</li>` : ''}<li><a class="r" href="${esc(D.karte)}?tag=${encodeURIComponent(name)}" target="_blank" rel="noopener">${ic('karte')}<span><b>Karte des Tages</b></span>${ic('rechts')}</a></li></ul>`;
+    <ul class="z">${u ? `<li>${zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</b><small>Hier schlaft ihr</small>`, '', ic('hotel'))}</li>` : ''}<li>${zeile('neu', name, '<b>Neuen Punkt eintragen</b>', '', ic('plus'))}</li></ul>`;
 }
 
 const zHaken = (id, an, text, tu, w, klein) => `<button class="r lang" id="${id}" role="checkbox" aria-checked="${an}" data-tu="${tu}" data-w="${w}"><i class="hak">${ic('haken')}</i><span><b>${esc(text)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</span></button>`;
@@ -595,9 +631,9 @@ function zMehr() {
   const heim = heimweg(), kachel = (w, icon, text) => `<button class="kachel" data-tu="mehr" data-w="${w}">${ic(icon)}<b>${text}</b></button>`;
   return `<div class="tk kopfzeile"><div><h1>Mehr</h1></div><button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button></div>
     ${heim ? `<div class="heim"><a class="k voll" target="_blank" rel="noopener" href="${esc(heim.url)}">${ic('hotel')}Zurück zum Hotel</a></div>` : ''}
-    <div class="kacheln">${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen in Euro')}${kachel('notruf', 'sos', 'Notfall')}</div>
+    <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen in der Nähe</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen in Euro')}${kachel('notruf', 'sos', 'Notfall')}</div>
     <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
-    <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${m('kosten', 'Kosten')}${m('wissen', 'Gut zu wissen')}<li>${zeileLink(D.karte, 'Karte der ganzen Reise')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
+    <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${m('kosten', 'Kosten')}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
     <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', '<b>Link für deinen Kumpel kopieren</b>')}</li><li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`;
 }
 function mehrBlatt(w) {
@@ -625,7 +661,7 @@ const punkt = z => D.tage[punktTag].punkte.find(p => p.zeile === +z);
 
 function detail(w) {
   const z0 = waehle(w), t = D.tage[punktTag], p = punkt(z0), n = namen(p.was), b = buchungVon(p), z = D.ziele[p.ziel] || {}, tel = telefon(z.reservieren) || telefon(b && b.hinweis), i = t.punkte.indexOf(p), d = dauerMin(p.dauer);
-  if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Gestrichen. Der Punkt bleibt in der Tabelle stehen und zählt nicht mit.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>`);
+  if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Gestrichen. Der Punkt bleibt in der Tabelle stehen und zählt nicht mit.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>${p.eigen ? `<button class="k" data-tu="entfernen" data-w="${p.zeile}">Ganz entfernen</button>` : ''}`);
   const fakten = [['Geöffnet', z.offen], ['Preis', z.preis || p.kosten], ['Bezahlen', z.tickets ? '' : z.zahlen], ['Reservieren', b ? '' : z.reservieren], ['Adresse', p.nach], ['Telefon', tel]].filter(x => x[1] && !/^(–|0 ¥)$/.test(x[1]));
   const vorAus = !p.navi && i && aus(t.punkte[i - 1]) && p.von !== p.nach;
   blatt(`<h2>${esc(n.gross)}</h2><p class="mut">${esc([p.an ? p.an + (d ? ' bis ' + uhr(minuten(p.an) + d) : '') + ' Uhr' : '', z.darum || n.klein].filter(Boolean).join(' · '))}</p>
@@ -633,7 +669,7 @@ function detail(w) {
     <div>${p.los && p.weg ? `<p class="mut" style="margin-bottom:6px">Losgehen um ${esc(p.los)}${p.wirklich ? ' (von euch geändert)' : ''}</p>` : ''}${weg(p)}${vorAus ? '<p class="warn" style="margin-bottom:12px">Der Weg gilt noch ab dem gestrichenen Punkt. Bitte in Maps prüfen.</p>' : ''}${fahrtZeiten(p) && !vorAus ? `<div style="margin-bottom:10px;display:grid">${fahrtKnopf(p, 'voll')}</div>` : '<span id="fahrtstelle"></span>'}<div class="paar">${link(p.karte && p.karte.url, mittel(p.weg) === 'flug' ? 'Flugstatus' : fahrtZeiten(p) && !vorAus ? 'Google Maps' : 'Weg', fahrtZeiten(p) && !vorAus ? '' : 'voll', 'route')}${link(p.ort || z.karte, 'Ort', '', 'karte')}</div></div>
     <dl>${fakten.map(x => `<div><dt>${x[0]}</dt><dd>${x[0] === 'Telefon' ? `<a href="tel:${esc(x[1].replace(/[^\d+]/g, ''))}">${esc(x[1])}</a>` : esc(x[1])}</dd></div>`).join('')}</dl>
     ${z.infos || (!b && z.tickets) ? `<div class="paar">${link(z.infos, 'Mehr Infos')}${b ? '' : link(z.tickets, 'Tickets')}</div>` : ''}
-    <ul class="z"><li>${zeile('losBlatt', p.zeile, '<b>Später oder früher los</b>')}</li>${p.dauer ? `<li>${zeile('dauerBlatt', p.zeile, '<b>Länger oder kürzer bleiben</b>')}</li>` : ''}<li>${zeile('zeigen', p.zeile, '<b>Adresse groß zeigen</b>')}</li>${fest(p) ? '' : `<li>${zeile('streichen', p.zeile, '<b class="warn">Streichen</b>')}</li>`}</ul>`);
+    <ul class="z"><li>${zeile('losBlatt', p.zeile, '<b>Später oder früher los</b>')}</li>${p.dauer ? `<li>${zeile('dauerBlatt', p.zeile, '<b>Länger oder kürzer bleiben</b>')}</li>` : ''}${fest(p) || /^(Zurück|Check)/.test(p.was) || !(IDEEN || []).length ? '' : `<li>${zeile('planB', p.zeile, `<b>${istEssen(p) ? 'Anderes Essen in der Nähe' : 'Plan B, zum Beispiel bei Regen'}</b>`)}</li>`}<li>${zeile('zeigen', p.zeile, '<b>Adresse groß zeigen</b>')}</li>${p.eigen ? `<li>${zeile('entfernen', p.zeile, '<b class="warn">Entfernen</b>')}</li>` : fest(p) ? '' : `<li>${zeile('streichen', p.zeile, '<b class="warn">Streichen</b>')}</li>`}</ul>`);
   fahrtNachladen(p, punktTag);
 }
 function losBlatt(w) {
@@ -673,7 +709,7 @@ function toast(text, knopf, tu) {
 }
 
 // Zeigt die Änderung sofort, schreibt sie in die Tabelle und übernimmt dann deren Stand.
-function aendern(auftrag, sofort, text, rueck) {
+function aendern(auftrag, sofort, text, rueck, danach) {
   const tag = auftrag.tag;
   arbeit++;
   if (sofort) sofort();
@@ -683,13 +719,13 @@ function aendern(auftrag, sofort, text, rueck) {
     let nachher = false;
     if (a.tag) { D.tage[tag] = a.tag; }
     if (a.buchungen) { D.buchungen = a.buchungen; nachher = true; }
-    if (a.fehler) toast(a.fehler); else toast(text, rueck && 'Rückgängig', rueck);
+    if (a.fehler) toast(a.fehler); else { toast(text, rueck && 'Rückgängig', rueck); if (danach) danach(); else if (tag) setTimeout(() => kHolen(tag), 0); }
     if (a.tag && a.tag.punkte.some(p => /^(Loading|Wird geladen|Lädt)/i.test(p.weg))) setTimeout(() => tagLaden(tag), 4000);
     netz('');
     if (nachher) return ruf('handyTagLaden', schluessel, punktTag || tagName).then(x => { const t = JSON.parse(x); D.tage[t.name] = t; }).catch(() => {});
   }).catch(e => {
     if (abgemeldet(e)) return;
-    toast('Nicht gespeichert. Habt ihr Internet?', 'Nochmal', () => aendern(auftrag, sofort, text, rueck));
+    toast('Nicht gespeichert. Habt ihr Internet?', 'Nochmal', () => aendern(auftrag, sofort, text, rueck, danach));
     return frisch();
   }).then(() => { arbeit--; zeichne(); });
 }
@@ -697,7 +733,7 @@ const tagAuftrag = (art, zeile, was, wert) => ({ art, tag: punktTag, zeile, was,
 
 const TU = {
   ansicht: w => { ansicht = w; $('blatt').close(); if (w === 'plan') { teil = 'ablauf'; const h = heuteTag(); if (h) tagName = h.name; } zeichne(); scrollTo(0, 0); },
-  tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; teil = 'ablauf'; $('blatt').close(); zeichne(); scrollTo(0, 0); tagLaden(w); },
+  tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; if (teil !== 'karte') teil = 'ablauf'; $('blatt').close(); zeichne(); scrollTo(0, 0); tagLaden(w); },
   teil: w => { teil = w; zeichne(); }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
   notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
   neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
@@ -725,10 +761,10 @@ const TU = {
   flug: w => { const f = D.buchungen.fluege.find(x => x.zeile === +w); blatt(`<h2>Flug ${esc(f.was)}</h2><dl><div><dt>Strecke</dt><dd>${esc(f.strecke)}</dd></div><div><dt>Abflug</dt><dd><b>${esc(f.wann)}, ${esc(f.ab)} Uhr</b></dd></div><div><dt>Ankunft</dt><dd>${esc(f.an)} Uhr</dd></div>${f.code ? `<div><dt>Code</dt><dd>${esc(f.code)}</dd></div>` : ''}</dl><p>${esc(f.hinweis)}</p>`); },
   zeigen,
   linkKopieren: () => { const url = echt || window.PROBE ? D.karte + '?seite=plan' : location.origin + location.pathname + '#a=' + zugang; navigator.clipboard.writeText(url).then(() => toast('Link kopiert'), () => blatt(`<h2>Link für deinen Kumpel</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>`)); },
-  abmelden: () => { merken.setz('handy-schluessel', null); merken.setz('handy-daten', null); if (echt) google.script.history.replace(null, null, ''); pinZeigen(); }
+  abmelden: () => { merken.setz('handy-schluessel', null); ['handy-daten', 'handy-karten', 'handy-karten-am', 'handy-geld', 'handy-ideen'].forEach(k => merken.setz(k, null)); kartenDaten = {}; GELD = IDEEN = null; if (echt) google.script.history.replace(null, null, ''); pinZeigen(); }
 };
 document.addEventListener('click', e => { const k = e.target.closest('[data-tu]'); if (k && !k.disabled) TU[k.dataset.tu](k.dataset.w); else if (e.target === $('blatt')) $('blatt').close(); });
-document.addEventListener('input', e => { if (e.target.id === 'yen') rechneEuro(); if (e.target.id === 'suchfeld') sucheZeigen(); if (e.target.id === 'zeitfeld') folgenLos(); });
+document.addEventListener('input', e => { if (e.target.id === 'yen') rechneEuro(); if (e.target.id === 'suchfeld') sucheZeigen(); if (e.target.id === 'zeitfeld') folgenLos(); if (e.target.id === 'ortfeld') ortSuchen(); if (e.target.id === 'g-betrag') geldTeil(); if (e.target.id === 'n-nach') { neuLesen(); neuFolgen(); } });
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.dataset.form === 'notizNeu') {
@@ -742,12 +778,368 @@ document.addEventListener('submit', e => {
   }
   if (e.target.id === 'pin') anmelden();
 });
+// ---- Karte in der Seite ----
+// Leaflet kommt erst beim ersten Öffnen dazu. Der Kasten bleibt bestehen, auch wenn die Seite neu gezeichnet wird.
+let K = null, kartenDaten = {}, kAuswahl = -1, kTag = '', kAnsicht = '', hier = null, ortUhr = null, folgeMir = false, kLaedt = '', kartenGeholt = 0;
+try { kartenDaten = JSON.parse(merken.lies('handy-karten')) || {}; } catch (e) {}
+const KSTRICH = { schiff: '10 8', seil: '1 9', zahn: '14 5', flug: '4 10', fuss: '1 9', offen: '2 12' };
+const kSichern = () => merken.setz('handy-karten', JSON.stringify(kartenDaten));
+const meter = (a, b) => Math.hypot((a[0] - b[0]) * 111000, (a[1] - b[1]) * 111000 * Math.cos(a[0] * Math.PI / 180));
+const weit = m => m < 950 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: m < 9500 ? 1 : 0 }) + ' km';
+function dekodieren(s) {
+  const o = []; let i = 0, a = 0, b = 0;
+  const w = () => { let e = 0, h = 0, c; do { c = s.charCodeAt(i++) - 63; e |= (c & 31) << h; h += 5; } while (c >= 32); return e & 1 ? ~(e >> 1) : e >> 1; };
+  while (i < s.length) { a += w(); b += w(); o.push([a / 1e5, b / 1e5]); }
+  return o;
+}
+function kLinie(teil) {
+  const p = typeof teil[1] === 'string' ? dekodieren(teil[1]) : teil[1];
+  if (teil[0] !== 'flug' || p.length !== 2) return p;
+  const [a, b] = p, h = Math.hypot(b[0] - a[0], b[1] - a[1]) * .18;
+  return [...Array(41)].map((x, i) => { const t = i / 40; return [a[0] + (b[0] - a[0]) * t + h * 4 * t * (1 - t), a[1] + (b[1] - a[1]) * t]; });
+}
+// Koordinaten zu einer Adresse aus dem Plan, sonst null
+const ortVon = adresse => { for (const t of Object.values(kartenDaten)) { for (const p of t.punkte) { if (p.nach === adresse && p.z) return p.z; if (p.von === adresse && p.a) return p.a; } if (t.basis && t.basis.name === adresse && t.basis.ort) return t.basis.ort; } return null; };
+const leaflet = () => window.L ? Promise.resolve() : new Promise((gut, schlecht) => {
+  const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'leaflet.css'; document.head.appendChild(c);
+  const s = document.createElement('script'); s.src = 'leaflet.js'; s.onload = gut; s.onerror = () => { s.remove(); schlecht(new Error('Karte')); }; document.head.appendChild(s);
+});
+
+// wohin: 'tag' (im Plan) oder 'reise' (ganze Reise). Nach jedem Zeichnen der Seite aufgerufen.
+function karteEinsetzen() {
+  const platz = $('kartenplatz');
+  if (!platz) { if (ortUhr != null) { navigator.geolocation.clearWatch(ortUhr); ortUhr = null; } return; }
+  const art = ansicht === 'reisekarte' ? 'reise' : tagName;
+  if (!K) {
+    K = { kasten: document.createElement('div') }; K.kasten.id = 'kkasten';
+    K.kasten.innerHTML = '<div id="kmap"></div>';
+    leaflet().then(() => {
+      K.map = L.map(K.kasten.firstChild, { zoomControl: false, attributionControl: false, tapHold: true, zoomSnap: .5 }).setView([35.68, 139.76], 11);
+      // OpenStreetMap verlangt, dass die Anfrage die Seite nennt
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, crossOrigin: true, referrerPolicy: 'strict-origin-when-cross-origin' }).addTo(K.map);
+      L.control.attribution({ position: 'topleft', prefix: false }).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Wege: NAVITIME, <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS</a>').addTo(K.map);
+      K.ebene = L.layerGroup().addTo(K.map); K.ich = L.layerGroup().addTo(K.map);
+      K.map.on('contextmenu', e => { if (ansicht === 'plan') neuBlatt({ p: [e.latlng.lat, e.latlng.lng] }); });
+      K.map.on('dragstart', () => { folgeMir = false; kOrtKnopf(); });
+      K.zeigt = ''; karteEinsetzen();
+    }).catch(() => { K = null; kMeld('Die Karte braucht beim ersten Mal Internet.'); });
+  }
+  if (K.kasten.parentNode !== platz) platz.prepend(K.kasten);
+  // genau der Platz bis zur Leiste unten, auch wenn oben ein Hinweis steht
+  if (innerWidth < 900) platz.style.height = Math.max(330, innerHeight - platz.getBoundingClientRect().top - scrollY - $('nav').offsetHeight) + 'px';
+  if (!K.map) return;
+  K.map.invalidateSize({ pan: false });
+  const neu = K.zeigt !== art;
+  if (neu) { K.zeigt = art; kAuswahl = -1; K.bild = ''; if (art !== 'reise' && istHeute(art)) { const l = D.tage[art] && lage(D.tage[art]), z = l && (l.unterwegs ? l.letzter : l.naechster); if (z) kAuswahl = kPunkte(art).findIndex(x => x.was === z.p.was); } kHolen(art); }
+  kMalen(neu);
+  if (merken.lies('handy-standort') && ortUhr == null) ortStarten(false);
+}
+const kPunkte = tag => ((kartenDaten[tag] || {}).punkte || []);
+const kMeld = t => { const m = $('kmeld'); if (m) { m.textContent = t; m.hidden = !t; } };
+
+function kHolen(art) {
+  const tag = art === 'reise' ? '' : art;
+  if (kLaedt === art) return;
+  kLaedt = art;
+  if (tag ? !kartenDaten[tag] : Object.keys(kartenDaten).length < D.reise.tage.length) kMeld('Karte wird geladen …');
+  const nehmen = liste => { liste.forEach(t => kartenDaten[t.tag] = t); kSichern(); kMeld(''); if ($('kartenplatz') && K && K.map && K.zeigt === art) kMalen(false); };
+  ruf('handyKarte', schluessel, tag).then(r => {
+    const l = JSON.parse(r); nehmen(l); if (!tag) kartenGeholt = Date.now();
+    if (tag && l[0] && l[0].punkte.some(p => p.laden)) { if (K.zeigt === art) kMeld('Neue Wege werden geladen …'); return ruf('handyStrecken', schluessel, tag).then(x => nehmen(JSON.parse(x).tage)); }
+  }).catch(e => { if (!abgemeldet(e)) kMeld(kartenDaten[art] || !tag ? '' : 'Keine Verbindung. Die Karte fehlt noch.'); }).then(() => { if (kLaedt === art) kLaedt = ''; });
+}
+// Einmal am Tag alle Karten holen, damit Wege und Orte auch ohne Internet da sind
+function kVorladen() {
+  if (kartenGeholt || Date.now() - (+merken.lies('handy-karten-am') || 0) < 432e5) return;
+  kartenGeholt = Date.now();
+  ruf('handyKarte', schluessel, '').then(r => { JSON.parse(r).forEach(t => kartenDaten[t.tag] = t); kSichern(); merken.setz('handy-karten-am', Date.now()); }).catch(() => { kartenGeholt = 0; });
+}
+
+function kMalen(passend) {
+  const reise = K.zeigt === 'reise', bild = K.zeigt + kAuswahl + (reise ? Object.values(kartenDaten) : [kartenDaten[K.zeigt]]).map(t => t ? t.punkte.map(p => p.was + p.genau + (p.teile || []).length).join() : '').join('|') + (reise ? '' : jetzt().min);
+  kInfo();
+  if (bild === K.bild) return;
+  K.bild = bild; K.ebene.clearLayers();
+  const grenze = [], farbeVon = ort => ({ Tokyo: '#c8281a', Hakone: '#0b6f6a', Kyoto: '#76288a', Osaka: '#a94d00', Hiroshima: '#1c57b0' })[ort] || '#3a4650';
+  const weg = (p, farbe, stark, leise) => (p.teile || []).forEach(t => {
+    const l = kLinie(t); if (!l || l.length < 2) return;
+    const o = { dashArray: KSTRICH[t[0]] || (p.genau ? null : '12 8'), lineCap: 'round', lineJoin: 'round', interactive: false };
+    if (!leise) L.polyline(l, { ...o, dashArray: null, color: '#fff', weight: stark ? 11 : 8, opacity: .85 }).addTo(K.ebene);
+    L.polyline(l, { ...o, color: farbe, weight: (stark ? 7 : 5) + (t[0] === 'fuss' ? 1 : 0), opacity: leise ? .5 : 1 }).addTo(K.ebene);
+  });
+  const pin = (ort, html, klasse, tu, titel, hoch) => { const g = /dran/.test(klasse) ? 0 : 0; grenze.push(ort); return L.marker(ort, { title: titel, alt: titel, zIndexOffset: hoch || 0, icon: L.divIcon({ className: '', html: `<div class="kpin ${klasse}">${html}</div>`, iconSize: [32, 32], iconAnchor: [16 + g, 16 + g] }) }).on('click', tu).addTo(K.ebene); };
+  if (reise) {
+    D.reise.tage.forEach(r => (kartenDaten[r.name] || { punkte: [] }).punkte.forEach(p => { if (p.art !== 'flug' || !/Frankfurt/.test(p.von + p.nach)) weg(p, farbeVon(r.ort), false, false); }));
+    D.buchungen.unterkuenfte.forEach(u => { const o = ortVon(u.adresse); if (o) pin(o, ic('hotel'), 'hotel', () => TU.hotel(u.zeile), u.was); });
+  } else {
+    const t = kartenDaten[K.zeigt], farbe = farbeVon(info(K.zeigt).ort);
+    if (t) {
+      const gesehen = {}, h = istHeute(K.zeigt), l = D.tage[K.zeigt] && lage(D.tage[K.zeigt]);
+      t.punkte.forEach((p, i) => { if (i !== kAuswahl) weg(p, farbe, false, kAuswahl >= 0); });
+      if (t.punkte[kAuswahl]) weg(t.punkte[kAuswahl], farbe, true, false);
+      if (t.basis && t.basis.ort) { pin(t.basis.ort, ic(t.basis.hotel ? 'hotel' : 'punkte'), 'hotel', () => kWaehlen(-1), 'Start: ' + t.basis.name); gesehen[t.basis.name] = 1; }
+      t.punkte.forEach((p, i) => {
+        if (!p.z || (gesehen[p.nach] && i !== kAuswahl)) return;
+        gesehen[p.nach] = 1;
+        const war = h && l && l.zeiten.some(z => z.p.was === p.was && z.a + dauerMin(z.p.dauer) < jetzt().min);
+        pin(p.z, p.hotelZ ? ic('hotel') : String(i + 1), (p.hotelZ ? 'hotel ' : '') + (i === kAuswahl ? 'dran' : war ? 'war' : ''), () => kWaehlen(i), name1(p), i === kAuswahl ? 1000 : 0);
+      });
+    }
+  }
+  if (passend || K.passt) kPassend(grenze);
+  K.passt = false; K.grenze = grenze;
+}
+function kPassend(grenze) {
+  const p = !/reise/.test(K.zeigt) && kPunkte(K.zeigt)[kAuswahl], alle = p ? [p.a, p.z].filter(Boolean).concat((p.teile || []).flatMap(t => kLinie(t) || [])) : grenze;
+  if (alle && alle.length) K.map.fitBounds(L.latLngBounds(alle), { paddingTopLeft: [38, 50], paddingBottomRight: [38, 110], maxZoom: 17, animate: false });
+}
+function kWaehlen(i) { kAuswahl = i; folgeMir = false; kOrtKnopf(); K.passt = true; kMalen(true); }
+function kInfo() {
+  const k = $('kinfo'); if (!k || !K) return;
+  if (K.zeigt === 'reise') { k.hidden = true; return; }
+  const l = kPunkte(K.zeigt), p = l[kAuswahl], plan = p && (D.tage[K.zeigt] || { punkte: [] }).punkte.find(x => x.was === p.was && x.nach === p.nach);
+  const pf = (r, aus) => `<button class="rund" data-tu="kGeh" data-w="${r}"${aus ? ' disabled' : ''} aria-label="${r < 0 ? 'Vorheriger' : 'Nächster'} Punkt">${ic(r < 0 ? 'links' : 'rechts')}</button>`;
+  let mitte;
+  if (!l.length) mitte = `<span class="mitte"><b>Noch nichts geplant</b><small>Lange auf die Karte drücken, um einen Punkt einzutragen</small></span>`;
+  else if (!p) mitte = `<span class="mitte"><b>${l.length === 1 ? '1 Weg' : l.length + ' Wege'} an diesem Tag</b><small>Nummer antippen oder durchblättern</small></span>`;
+  else {
+    const m = (p.weg.match(/(\d+) Min/) || [])[1], fern = hier && p.z ? meter(hier, p.z) : null;
+    mitte = `<button class="mitte" data-tu="${plan ? 'detail' : ''}" data-w="${plan ? esc(K.zeigt + '|' + plan.zeile) : ''}"><b>${esc(name1(p))}</b><small>${esc([fern != null && fern < 80000 ? weit(fern) + ' von euch' : '', p.an ? 'an ' + p.an.slice(0, 5) : '', m && +m ? lang(+m) + (p.art === 'fuss' ? ' zu Fuß' : ' Weg') : ''].filter(Boolean).slice(0, 3).join(', '))}${p.genau || p.von === p.nach ? '' : ', Weg nur ungefähr'}</small></button>`;
+  }
+  k.hidden = false;
+  const h = pf(-1, kAuswahl < 0) + mitte + pf(1, kAuswahl >= l.length - 1);
+  if (k.innerHTML !== h) k.innerHTML = h;
+}
+// Standort: nur auf Wunsch, bleibt auf dem Handy
+function ortStarten(zeigen) {
+  if (!navigator.geolocation) return toast('Dieses Gerät gibt keinen Standort heraus.');
+  folgeMir = zeigen;
+  if (ortUhr != null) { if (hier) kZuMir(); return kOrtKnopf(); }
+  ortUhr = navigator.geolocation.watchPosition(o => {
+    hier = [o.coords.latitude, o.coords.longitude]; merken.setz('handy-standort', '1');
+    if (!K || !K.map || !$('kartenplatz')) return;
+    K.ich.clearLayers();
+    if (o.coords.accuracy > 25) L.circle(hier, { radius: o.coords.accuracy, weight: 1, color: '#1a73e8', fillOpacity: .1, interactive: false }).addTo(K.ich);
+    L.marker(hier, { interactive: false, zIndexOffset: 2000, icon: L.divIcon({ className: '', html: '<div class="ich"></div>', iconSize: [20, 20] }) }).addTo(K.ich);
+    if (folgeMir) kZuMir();
+    kInfo(); kOrtKnopf();
+  }, e => {
+    if (e.code === 1) { navigator.geolocation.clearWatch(ortUhr); ortUhr = null; merken.setz('handy-standort', null); if (zeigen) toast('Der Standort ist für diese Seite gesperrt. Am iPhone: Einstellungen, Datenschutz, Ortungsdienste, Safari.'); }
+    else if (zeigen) toast('Euer Standort ist gerade nicht zu finden.');
+    kOrtKnopf();
+  }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+  kOrtKnopf();
+}
+function kZuMir() {
+  const g = K.grenze && K.grenze.length && Math.min(...K.grenze.map(p => meter(p, hier)));
+  if (g > 80000) { folgeMir = false; kOrtKnopf(); return toast('Ihr seid gerade weit weg von diesem Plan.'); }
+  K.map.setView(hier, Math.max(15.5, K.map.getZoom()), { animate: true });
+}
+function kOrtKnopf() { const k = $('kort'); if (k) k.classList.toggle('an', ortUhr != null && folgeMir); }
+const einmalOrt = () => hier && ortUhr != null ? Promise.resolve(hier) : new Promise((g, s) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(o => { hier = [o.coords.latitude, o.coords.longitude]; merken.setz('handy-standort', '1'); g(hier); }, s, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }) : s());
+const kPlatz = () => `<div id="kartenplatz"><div id="kmeld" role="status" hidden></div><button class="kknopf" id="kort" style="top:12px" data-tu="kOrt" aria-label="Mein Standort">${ic('ziel')}</button><button class="kknopf" style="top:70px" data-tu="kAlles" aria-label="Alles zeigen">${ic('alles')}</button><div id="kinfo" hidden></div></div>`;
+const zurueckKnopf = (w, text) => `<button class="zurueck" data-tu="ansicht" data-w="${w}">${ic('links')}${text}</button>`;
+const zReisekarte = () => `<div class="tk kopfzeile"><div>${zurueckKnopf('mehr', 'Mehr')}<h1>Ganze Reise</h1></div></div>${kPlatz()}`;
+
+// ---- Neuer Punkt ----
+// N sammelt die Angaben, solange das Blatt offen ist. statt = Punkt, der dafür gestrichen wird
+let N = null, sucheUhr = 0, sucheNr = 0, suchErgebnis = [];
+const planPunkte = tag => D.tage[tag] ? D.tage[tag].punkte.filter(p => p.zeile >= 8 && p.zeile <= 19) : [];
+function neuBlatt(vor) {
+  const tag = (vor && vor.tag) || (ansicht === 'jetzt' && heuteTag() ? heuteTag().name : tagName);
+  N = Object.assign({ tag, was: '', adresse: '', p: null, dauer: 60, kosten: '', nach: null, statt: null }, vor);
+  if (N.nach == null) { const z = planPunkte(N.tag).filter(p => !aus(p)), l = istHeute(N.tag) && lage(D.tage[N.tag]), da = l && l.letzter && z.find(p => p === l.letzter.p); N.nach = da ? da.zeile : N.p ? naechsterPunkt(z, N.p) : z.length ? z[z.length - 1].zeile : 0; }
+  if (N.p && !N.adresse) { neuZeigen(); ruf('handyOrtSuchen', schluessel, N.p.map(x => x.toFixed(6)).join(',')).then(r => { const o = JSON.parse(r)[0]; if (o && N && !N.adresse) { N.adresse = o.adresse || N.p.map(x => x.toFixed(5)).join(', '); neuZeigen(); } }).catch(e => { if (N && !abgemeldet(e)) { N.adresse = N.p.map(x => x.toFixed(5)).join(', '); neuZeigen(); } }); }
+  else neuZeigen();
+}
+// Hinter welchem Punkt ist der Umweg am kleinsten?
+function naechsterPunkt(z, p) {
+  let best = z.length ? z[z.length - 1].zeile : 0, kurz = Infinity;
+  z.forEach((x, i) => { const a = ortVon(x.nach), b = z[i + 1] && ortVon(z[i + 1].nach); if (!a) return; const u = meter(a, p) + (b ? meter(p, b) - meter(a, b) : 0); if (u < kurz) { kurz = u; best = x.zeile; } });
+  return best;
+}
+const ortMitte = tag => { const t = kartenDaten[tag], p = t && (t.punkte.find(x => x.z && x.art !== 'flug') || {}).z; return p || (t && t.basis && t.basis.ort) || null; };
+function neuZeigen() {
+  if (!N) return;
+  const z = planPunkte(N.tag).filter(p => !aus(p) || p.zeile === N.nach);
+  if (!N.p) {
+    blatt(`<h2>Neuer Punkt</h2><p class="mut">${esc(N.tag)}., ${esc(info(N.tag).ort)}</p><label for="ortfeld">Was sucht ihr?<input id="ortfeld" type="search" enterkeyhint="search" autocomplete="off" placeholder="Name, Adresse oder Maps-Link"></label><div id="orte" aria-live="polite"></div>
+      <button class="k" data-tu="neuHier">${ic('ziel')}Hier, wo ich bin</button>${IDEEN && IDEEN.length ? `<button class="k" data-tu="ideen" data-w="${esc(info(N.tag).ort)}">${ic('stern')}Aus euren Ideen wählen</button>` : ''}
+      <p class="mut">Am genauesten: in Google Maps beim Ort auf „Teilen“ tippen, Link kopieren und oben einfügen. Oder auf der Karte des Tages lange auf eine Stelle drücken.</p>`);
+    $('ortfeld').focus(); return;
+  }
+  blatt(`<h2>${N.statt ? 'Tauschen' : 'Neuer Punkt'}</h2><p class="mut">${esc(N.tag)}., ${esc(info(N.tag).ort)}</p>
+    <label for="n-was">Name<input id="n-was" maxlength="100" autocomplete="off" value="${esc(N.was)}" placeholder="Zum Beispiel Kaffeepause"></label>
+    <dl><div><dt>Adresse</dt><dd>${esc(N.adresse || 'wird gesucht …')}</dd></div></dl>
+    ${N.statt ? `<p>Dafür wird <b>${esc(name1(N.statt))}</b> gestrichen. Ihr könnt das wieder zurückholen.</p>` : z.length ? `<label for="n-nach">Wann?<select id="n-nach">${z.map(p => `<option value="${p.zeile}"${p.zeile === N.nach ? ' selected' : ''}>nach ${esc(name1(p))}${p.an ? ' (' + esc(p.an.slice(0, 5)) + ')' : ''}</option>`).join('')}</select></label>` : ''}
+    <div><p class="mut" style="margin-bottom:6px">Wie lange?</p><output id="dauerfeld" class="zeit" style="font-size:34px;padding:4px 0 12px;display:block" data-min="${N.dauer}">${lang(N.dauer)}</output><div class="drei">${[-30, -15, 15, 30].map(n => `<button class="k" data-tu="neuDauer" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)}</button>`).join('')}</div></div>
+    <label for="n-kosten">Kosten pro Person in Yen (wenn bekannt)<input id="n-kosten" inputmode="numeric" autocomplete="off" value="${esc(N.kosten)}"></label>
+    <div class="folgen" id="neufolgen" aria-live="polite"></div>
+    <button class="k voll" data-tu="neuSpeichern">${N.statt ? 'Tauschen' : 'In den Plan eintragen'}</button>`);
+  neuFolgen(); if (!N.was) $('n-was').focus();
+}
+// Grobe Vorschau: Dauer und Umweg. Genau rechnet danach die Tabelle.
+function neuFolgen() {
+  const f = $('neufolgen'); if (!f) return;
+  const plan = lage(D.tage[N.tag]).zeiten, vorNr = N.statt ? plan.findIndex(x => x.p.zeile === N.statt.zeile) - 1 : plan.findIndex(x => x.p.zeile === N.nach), v = plan[vorNr], n = plan[vorNr + (N.statt ? 2 : 1)], a = v ? ortVon(v.p.nach) : null, b = n && ortVon(n.p.nach);
+  const reisezeit = m => m < 1500 ? m * 1.35 / 75 : 12 + m * 1.3 / 420, teile = [];
+  if (N.statt || !v || !a) { f.innerHTML = ''; return; }
+  const hin = reisezeit(meter(a, N.p)); teile.push(`Etwa ${weit(meter(a, N.p))} von ${esc(name1(v.p))}`);
+  f.innerHTML = `<p class="mut">${teile.join('')}</p>`;
+  if (!n) return;
+  const da = v.a + dauerMin(v.p.dauer) + hin + N.dauer, an = Math.round((da + (b ? reisezeit(meter(N.p, b)) : 20)) / 5) * 5, d = an - n.a, w = warnung(n.p, an);
+  if (d > 5) f.innerHTML += `<p class="${w ? 'warn' : ''}">${esc(name1(n.p))} dann erst gegen ${uhr(an)}${w ? '. ' + esc(w) : ''}</p>`; else f.innerHTML += '<p class="gut">Das passt in die freie Zeit davor.</p>';
+}
+function ortSuchen() {
+  const q = $('ortfeld').value.trim(), nr = ++sucheNr; clearTimeout(sucheUhr);
+  if (q.length < 3) { $('orte').innerHTML = ''; return; }
+  const ideen = (IDEEN || []).filter(x => x.ort === info(N.tag).ort && glatt(x.name).includes(glatt(q))).slice(0, 3);
+  sucheUhr = setTimeout(() => {
+    if (!$('orte')) return;
+    $('orte').innerHTML = '<p class="mut">Suche läuft …</p>';
+    ruf('handyOrtSuchen', schluessel, q, hier || ortMitte(N.tag)).then(r => {
+      if (nr !== sucheNr || !$('orte')) return;
+      suchErgebnis = ideen.map(x => ({ name: x.name, adresse: x.adresse, p: x.p, dauer: x.dauer, kosten: x.yen || '' })).concat(JSON.parse(r));
+      if (/^https:/.test(q) && suchErgebnis.length === 1) return TU.neuOrt(0);
+      const m = hier || ortMitte(N.tag);
+      $('orte').innerHTML = suchErgebnis.length ? `<ul class="z">${suchErgebnis.map((o, i) => `<li>${zeile('neuOrt', i, `<b>${esc(o.name || o.adresse)}</b><small>${esc(o.name ? o.adresse : '')}</small>`, m && meter(m, o.p) < 80000 ? weit(meter(m, o.p)) : '')}</li>`).join('')}</ul>` : '<p class="mut">Nichts gefunden. Mit einem Link aus Google Maps klappt es fast immer.</p>';
+    }).catch(e => { if (nr === sucheNr && $('orte') && !abgemeldet(e)) $('orte').innerHTML = `<p class="warn">${esc(/Link|Japan/.test(e.message) ? e.message : 'Die Suche braucht Internet.')}</p>`; });
+  }, 600);
+}
+const neuLesen = () => { if ($('n-was')) { N.was = $('n-was').value.replace(/\s+/g, ' ').trim(); N.kosten = $('n-kosten').value.replace(/\D/g, ''); if ($('n-nach')) N.nach = +$('n-nach').value; } };
+function neuSpeichern() {
+  neuLesen();
+  if (!N.was) { toast('Bitte gebt dem Punkt einen Namen.'); return $('n-was').focus(); }
+  if (!N.adresse) return toast('Die Adresse wird noch gesucht.');
+  const n = N, v = n.statt || D.tage[n.tag].punkte.find(p => p.zeile === n.nach);
+  const gleich = D.tage[n.tag].punkte.some(p => p.was === n.was); if (gleich) return toast('Diesen Namen gibt es an dem Tag schon.');
+  const auftrag = { art: n.statt ? 'tausch' : 'punktNeu', tag: n.tag, nach: v ? { zeile: v.zeile, was: v.was } : null, wert: { was: n.was, adresse: n.adresse, p: n.p, dauer: n.dauer, kosten: +n.kosten || 0 } };
+  N = null; $('blatt').close(); tagName = n.tag; if (ansicht !== 'jetzt') { ansicht = 'plan'; if (teil === 'notizen') teil = 'ablauf'; }
+  toast('Wird eingetragen …');
+  aendern(auftrag, null, n.statt ? 'Getauscht, auch in der Tabelle' : 'Eingetragen, auch in der Tabelle', () => {
+    const p = D.tage[n.tag].punkte.find(x => x.was === n.was && x.eigen); if (!p) return;
+    punktEntfernen(n.tag, p, v && n.statt ? { zeile: v.zeile, was: v.was } : null);
+  }, () => { if (K) { K.bild = ''; kLaedt = ''; } kHolen(n.tag); });
+}
+function punktEntfernen(tag, p, alt) { aendern({ art: alt ? 'tauschZurueck' : 'punktWeg', tag, zeile: p.zeile, was: p.was, alt }, null, alt ? 'Zurückgetauscht' : 'Entfernt', null, () => kHolen(tag)); }
+
+// ---- Ideen und Plan B ----
+let IDEEN = null, ideenOrt = '', ideenArt = 'alle', ideenVon = null;
+try { IDEEN = JSON.parse(merken.lies('handy-ideen')); } catch (e) {}
+const ideenLaden = () => ruf('handyIdeen', schluessel).then(r => { if (r !== JSON.stringify(IDEEN)) { IDEEN = JSON.parse(r); merken.setz('handy-ideen', r); if (ansicht === 'ideen') zeichne(); } }).catch(() => {});
+const imPlan = x => { for (const r of D.reise.tage) { const t = D.tage[r.name]; const p = t && t.punkte.find(q => !aus(q) && (q.nach === x.adresse || namen(q.was).gross === x.name)); if (p) return r.name; } return ''; };
+const ideeZeile = (x, von, mehr) => zeile('idee', IDEEN.indexOf(x), `<b>${esc(x.name)}</b><small>${esc(x.darum)}</small>${mehr || ''}${imPlan(x) ? `<small class="gut">Im Plan am ${esc(imPlan(x))}.</small>` : ''}`, von && x.p ? weit(meter(von, x.p)) : '', ic(x.art === 'Essen' ? 'essen' : x.drinnen ? 'haus' : 'stern'));
+function zIdeen() {
+  const orte = [...new Set((IDEEN || []).map(x => x.ort))], h = heuteTag();
+  if (!orte.includes(ideenOrt)) ideenOrt = h && orte.includes(h.ort) ? h.ort : orte[0] || '';
+  const u = D.buchungen.unterkuenfte.find(x => x.was.startsWith(ideenOrt)), hotel = u && ortVon(u.adresse), nah = hier && (IDEEN || []).some(x => x.ort === ideenOrt && x.p && meter(x.p, hier) < 40000), von = nah ? hier : hotel;
+  const l = (IDEEN || []).filter(x => x.ort === ideenOrt && (ideenArt === 'alle' || (ideenArt === 'essen' ? x.art === 'Essen' : ideenArt === 'drinnen' ? x.drinnen && x.art !== 'Essen' : x.art !== 'Essen')));
+  if (von) l.sort((a, b) => (a.p ? meter(a.p, von) : 1e9) - (b.p ? meter(b.p, von) : 1e9));
+  return `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ideen</h1><p>${nah ? 'Sortiert nach Nähe zu euch' : von ? 'Sortiert nach Nähe zum Hotel' : ''}</p></div>
+    <div class="chips">${orte.map(o => `<button data-tu="ideenOrt" data-w="${esc(o)}" aria-pressed="${o === ideenOrt}">${esc(o)}</button>`).join('')}</div>
+    <div class="seg">${[['alle', 'Alle'], ['sehen', 'Sehen'], ['essen', 'Essen'], ['drinnen', 'Bei Regen']].map(x => `<button data-tu="ideenArt" data-w="${x[0]}" aria-pressed="${ideenArt === x[0]}">${x[1]}</button>`).join('')}</div>
+    ${!nah && h && h.ort === ideenOrt ? `<div class="heim"><button class="k" style="width:100%;background:var(--card)" data-tu="ideenNah">${ic('ziel')}Nach Nähe zu mir sortieren</button></div>` : ''}
+    <ul class="z">${l.map(x => `<li>${ideeZeile(x, von)}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`;
+}
+function ideeBlatt(w) {
+  const x = IDEEN[+w], statt = ideenVon, da = imPlan(x), f = [['Geöffnet', x.offen], ['Preis', x.preis], ['Dauer', 'etwa ' + lang(x.dauer)], ['Adresse', x.adresse]].filter(y => y[1]);
+  blatt(`<h2>${esc(x.name)}</h2><p class="mut">${esc(x.darum)}</p>${da ? `<p class="gut">Steht am ${esc(da)}. im Plan</p>` : ''}<dl>${f.map(y => `<div><dt>${y[0]}</dt><dd>${esc(y[1])}</dd></div>`).join('')}</dl>
+    ${statt ? `<button class="k voll" data-tu="ideeTausch" data-w="${w}">Statt „${esc(name1(statt.p))}“ nehmen</button>` : `<button class="k voll" data-tu="ideeRein" data-w="${w}">In einen Tag eintragen</button>`}
+    <div class="paar">${link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.name + ', ' + x.adresse), 'Google Maps', '', 'karte')}${link(x.url, 'Mehr Infos')}</div>${x.stand ? `<p class="mut">Geprüft am ${esc(x.stand)}. Öffnungszeiten vorher noch einmal ansehen.</p>` : ''}`);
+}
+const ESSEN = /^(Mittagessen|Frühstück|Abendessen|Snack|Kaffeepause)/;
+const istEssen = p => ESSEN.test(sauber(p.was)) || (IDEEN || []).some(x => x.art === 'Essen' && x.adresse === p.nach);
+const ersatzFuer = p => (IDEEN || []).filter(x => x.ersatz && x.ersatz.split(';').some(e => e.trim() && glatt(p.was + ' ' + p.nach).includes(glatt(e.trim()))));
+function planB(w) {
+  const p = punkt(waehle(w)), ort = info(punktTag).ort, hin = ortVon(p.nach), essen = istEssen(p), vorzug = ersatzFuer(p);
+  ideenVon = { p, tag: punktTag };
+  const rest = (IDEEN || []).filter(x => !vorzug.includes(x) && x.adresse !== p.nach && (essen ? x.art === 'Essen' : x.art !== 'Essen' && x.drinnen) && !imPlan(x) && (hin && x.p ? meter(hin, x.p) < 12000 : x.ort === ort));
+  if (hin) rest.sort((a, b) => (a.p ? meter(a.p, hin) : 1e9) - (b.p ? meter(b.p, hin) : 1e9));
+  const l = vorzug.filter(x => !imPlan(x)).concat(rest).slice(0, 7), b = buchungVon(p);
+  blatt(`<h2>Statt ${esc(name1(p))}</h2><p class="mut">${essen ? 'Essen in der Nähe, falls es dort nicht klappt' : 'Drinnen und in der Nähe, zum Beispiel bei Regen'}</p>${b && b.status === 'gebucht' ? '<p class="warn">Dieser Punkt ist gebucht. Denkt ans Stornieren.</p>' : ''}
+    ${l.length ? `<ul class="z">${l.map(x => `<li>${ideeZeile(x, hin, vorzug.includes(x) ? '<small class="gut">Passt besonders gut</small>' : '')}</li>`).join('')}</ul>` : '<p>In der Nähe steht noch nichts in euren Ideen.</p>'}<button class="k" data-tu="planBSuche">${ic('lupe')}Selbst etwas suchen</button>`);
+}
+
+// ---- Ausgaben ----
+// Jede Ausgabe bekommt am Handy eine Kennung und wartet hier, bis die Tabelle sie bestätigt hat.
+let GELD = null, geldWarte = [], geldLaeuft = false, A = null;
+try { GELD = JSON.parse(merken.lies('handy-geld')); geldWarte = JSON.parse(merken.lies('handy-geld-warte')) || []; } catch (e) {}
+const wer = () => GELD && GELD.personen.includes(merken.lies('handy-wer')) ? merken.lies('handy-wer') : '';
+const euro = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+const geldListe = () => { const l = GELD.liste.filter(x => !geldWarte.some(w => w.kennung === x.kennung)); return l.concat(geldWarte.filter(w => !w.weg).map(w => ({ ...w, art: w.kategorie, euro: w.geld === '€' ? w.betrag : Math.round(w.betrag / w.kurs * 100) / 100, wartet: true }))).sort((a, b) => a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : 0); };
+// Plus: die zweite Person schuldet der ersten
+function geldStand() {
+  const [a, b] = GELD.personen; let s = 0, summe = 0;
+  geldListe().forEach(x => { const anteil = x.fuer === 'beide' ? .5 : x.fuer === x.von ? 0 : 1; s += (x.von === a ? 1 : x.von === b ? -1 : 0) * x.euro * anteil; if (x.art !== 'Ausgleich') summe += x.euro; });
+  return { s: Math.round(s * 100) / 100, summe };
+}
+function geldSenden() {
+  if (geldLaeuft) return Promise.resolve(); geldLaeuft = true;
+  const mit = geldWarte.slice(0, 50);
+  return ruf('handyGeld', schluessel, mit).then(r => {
+    const g = JSON.parse(r); geldWarte = geldWarte.filter(x => !(mit.includes(x) && g && (g.erledigt || []).includes(x.kennung)));
+    GELD = g && { personen: g.personen, liste: g.liste }; merken.setz('handy-geld', JSON.stringify(GELD)); merken.setz('handy-geld-warte', JSON.stringify(geldWarte));
+    if (g && g.fehler) toast(g.fehler); if (ansicht === 'geld') zeichne();
+  }).catch(abgemeldet).then(() => { geldLaeuft = false; });
+}
+function zGeld() {
+  if (!GELD) return `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ausgaben</h1></div><p class="laden">Wird geladen …</p>`;
+  const st = geldStand(), [a, b] = GELD.personen, ich = wer(), g = st.s >= 0 ? b : a, n = st.s >= 0 ? a : b, l = geldListe();
+  const satz = Math.abs(st.s) < .01 ? 'Ihr seid quitt' : ich === g ? `Du schuldest ${esc(n)}` : ich === n ? `${esc(g)} schuldet dir` : `${esc(g)} schuldet ${esc(n)}`;
+  let tag = '';
+  return `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ausgaben</h1></div><div class="stand"><p>${satz}</p><div class="rest">${Math.abs(st.s) < .01 ? '0 €' : euro(Math.abs(st.s)).replace(/\s?€/, '<small>€</small>')}</div><p>Zusammen ausgegeben: ${euro(st.summe)}</p><button class="k" style="width:100%" data-tu="geldNeu">Ausgabe eintragen</button></div>
+    ${geldWarte.length ? `<p class="titel">${geldWarte.length === 1 ? 'Ein Eintrag wartet' : geldWarte.length + ' Einträge warten'} auf Internet</p>` : ''}
+    ${l.map(x => { const k = x.datum !== tag ? `${tag ? '</ul>' : ''}<h2 class="titel">${esc(new Date(x.datum + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }))}</h2><ul class="z">` : ''; tag = x.datum; return k + `<li>${zeile('geldZeigen', x.kennung, `<b>${esc(x.was)}</b><small>${x.art === 'Ausgleich' ? `${esc(x.von)} an ${esc(x.fuer)}` : `${ich === x.von ? 'Du hast' : esc(x.von) + ' hat'} bezahlt${x.fuer === 'beide' ? '' : ', nur für ' + (x.fuer === ich ? 'dich' : esc(x.fuer))}`}${x.wartet ? ', wartet' : ''}</small>`, euro(x.euro))}</li>`; }).join('')}${tag ? '</ul>' : ''}
+    <ul class="z" style="margin-top:20px">${Math.abs(st.s) >= .01 ? `<li>${zeile('geldAusgleich', '', '<b>Schulden zurückgezahlt</b><small>Trägt ein, dass ihr quitt seid</small>')}</li>` : ''}<li>${zeile('geldWer', '', `<b>Auf diesem Handy: ${ich ? esc(ich) : 'noch nicht gewählt'}</b>`)}</li></ul>`;
+}
+const werBlatt = weiter => { blatt(`<h2>Wem gehört dieses Handy?</h2><p class="mut">Dann steht beim Eintragen gleich der richtige Name da.</p><div class="paar">${GELD.personen.map(p => `<button class="k" data-tu="geldBin" data-w="${esc(p)}|${weiter || ''}">${esc(p)}</button>`).join('')}</div>`); };
+function geldBlatt(x) {
+  const t = jetzt().tag, r = D.reise.tage;
+  A = x ? { ...x, kategorie: x.art } : { kennung: (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)), datum: t >= datum(r[0].name) ? t : new Date().toLocaleDateString('sv'), was: '', betrag: '', geld: heuteTag() ? '¥' : '€', von: wer(), fuer: 'beide', kategorie: 'Essen' };
+  const w = (feld, werte) => werte.map(v => `<button class="k" data-tu="geldWahl" data-w="${feld}|${esc(v[0])}" aria-pressed="${A[feld] === v[0]}">${esc(v[1])}</button>`).join(''), P = GELD.personen;
+  blatt(`<h2>${x ? 'Ausgabe ändern' : 'Neue Ausgabe'}</h2><div><p class="mut" style="margin-bottom:6px">Ganzer Betrag, nicht pro Person</p><div class="betrag"><input id="g-betrag" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Betrag" value="${esc(String(A.betrag).replace('.', ','))}"><div class="wahl" data-feld="geld">${w('geld', [['¥', '¥'], ['€', '€']])}</div></div></div><p id="g-teil" class="mut" aria-live="polite"></p>
+    <label for="g-was">Wofür?<input id="g-was" maxlength="100" autocomplete="off" value="${esc(A.was)}" placeholder="Zum Beispiel Ramen"></label><div class="chips" data-feld="kategorie">${w('kategorie', ['Essen', 'Bahn', 'Eintritt', 'Einkauf', 'Unterkunft', 'Sonstiges'].map(v => [v, v])).replace(/class="k"/g, '')}</div>
+    <fieldset><legend>Wer hat bezahlt?</legend><div class="wahl zwei" data-feld="von">${w('von', P.map(v => [v, v]))}</div></fieldset>
+    <fieldset><legend>Für wen?</legend><div class="wahl" data-feld="fuer">${w('fuer', [['beide', 'Beide'], ...P.map(v => [v, 'Nur ' + v])])}</div></fieldset>
+    <label for="g-datum">Tag<input id="g-datum" type="date" value="${esc(A.datum)}"></label><button class="k voll" data-tu="geldSpeichern">Speichern</button>${x ? `<button class="k warn" data-tu="geldWeg" data-w="${esc(A.kennung)}">Löschen</button>` : ''}`);
+  geldTeil(); if (!x) $('g-betrag').focus();
+}
+const betragLesen = () => { let t = $('g-betrag').value.replace(/[^\d.,]/g, ''); if (A.geld === '¥') return +t.replace(/[.,]/g, '') || 0; if (/[.,]\d{1,2}$/.test(t)) { const i = Math.max(t.lastIndexOf(','), t.lastIndexOf('.')); return +(t.slice(0, i).replace(/[.,]/g, '') + '.' + t.slice(i + 1)) || 0; } return +t.replace(/[.,]/g, '') || 0; };
+function geldTeil() { const n = betragLesen(), e = A.geld === '€' ? n : n / (A.kurs || D.reise.kurs || 172); $('g-teil').textContent = n ? (A.geld === '¥' ? euro(e) : '') + (A.fuer === 'beide' ? (A.geld === '¥' ? ', ' : '') + euro(e / 2) + ' pro Person' : '') : ' '; }
+function geldMerken(x, text) { geldWarte = geldWarte.filter(w => w.kennung !== x.kennung).concat(x); merken.setz('handy-geld-warte', JSON.stringify(geldWarte)); $('blatt').close(); ansicht = 'geld'; zeichne(); toast(text); geldSenden().then(() => { if (geldWarte.length && !geldLaeuft) geldSenden(); }); }
+
+Object.assign(TU, {
+  kGeh: w => kWaehlen(Math.max(-1, Math.min(kPunkte(K.zeigt).length - 1, kAuswahl + +w))),
+  kAlles: () => { if (K && K.map) kWaehlen(-1); }, kOrt: () => ortStarten(true),
+  neu: w => neuBlatt(w ? { tag: w } : null), neuSpeichern,
+  neuDauer: w => { const n = Math.min(720, Math.max(5, N.dauer + +w)); N.dauer = n; $('dauerfeld').textContent = lang(n); neuFolgen(); },
+  neuOrt: i => { const o = suchErgebnis[+i]; Object.assign(N, { was: o.name || '', adresse: o.name && o.adresse && !glatt(o.adresse).includes(glatt(o.name)) ? o.name.replace(/,/g, '') + ', ' + o.adresse : o.adresse || o.name, p: o.p }); if (o.dauer) { N.dauer = o.dauer; N.kosten = o.kosten; } if (!N.statt && !istHeute(N.tag)) N.nach = naechsterPunkt(planPunkte(N.tag).filter(p => !aus(p)), o.p); neuZeigen(); },
+  neuHier: () => { toast('Standort wird gesucht …'); einmalOrt().then(p => { $('toast').hidden = true; if (p[0] < 24 || p[0] > 46 || p[1] < 122 || p[1] > 146) return toast('Das geht erst, wenn ihr in Japan seid.'); neuBlatt({ tag: N.tag, statt: N.statt, p }); }, () => toast('Euer Standort ist gerade nicht zu finden.')); },
+  entfernen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); punktEntfernen(t, p, null); },
+  ideen: w => { ideenVon = null; if (w) ideenOrt = w; ansicht = 'ideen'; $('blatt').close(); zeichne(); scrollTo(0, 0); ideenLaden(); },
+  ideenOrt: w => { ideenOrt = w; zeichne(); }, ideenArt: w => { ideenArt = w; zeichne(); }, ideenNah: () => einmalOrt().then(zeichne, () => toast('Euer Standort ist gerade nicht zu finden.')),
+  idee: w => { if (ansicht === 'ideen') ideenVon = null; ideeBlatt(w); }, planB,
+  ideeTausch: w => { const x = IDEEN[+w], v = ideenVon; neuBlatt({ tag: v.tag, statt: v.p, nach: v.p.zeile, was: x.name, adresse: x.adresse, p: x.p, dauer: x.dauer, kosten: x.yen || '' }); },
+  planBSuche: () => neuBlatt({ tag: ideenVon.tag, statt: ideenVon.p, nach: ideenVon.p.zeile }),
+  ideeRein: w => { const x = IDEEN[+w], t = D.reise.tage.filter(r => r.ort === x.ort); blatt(`<h2>An welchem Tag?</h2><p class="mut">${esc(x.name)}</p><ul class="z">${t.map(r => `<li>${zeile('ideeTag', w + '|' + r.name, `<b>${esc(r.name)}.</b><small>${esc(r.programm || 'Noch nichts geplant')}</small>`)}</li>`).join('')}</ul>`); },
+  ideeTag: w => { const [i, tag] = w.split('|'), x = IDEEN[+i]; neuBlatt({ tag, was: x.name, adresse: x.adresse, p: x.p, dauer: x.dauer, kosten: x.yen || '' }); },
+  geld: () => { ansicht = 'geld'; $('blatt').close(); zeichne(); scrollTo(0, 0); geldSenden(); },
+  geldNeu: () => wer() ? geldBlatt() : werBlatt('neu'), geldWer: () => werBlatt(''),
+  geldBin: w => { const [p, weiter] = w.split('|'); merken.setz('handy-wer', p); if (weiter) geldBlatt(); else { $('blatt').close(); zeichne(); } },
+  geldWahl: w => { const [f, v] = w.split('|'); A[f] = v; document.querySelectorAll(`[data-feld=${f}] button`).forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)); geldTeil(); },
+  geldZeigen: w => { if (!w) return toast('In der Tabelle eingetragen, bitte dort ändern'); const x = geldListe().find(y => y.kennung === w); if (x.art === 'Ausgleich') blatt(`<h2>Zurückgezahlt</h2><p>${esc(x.von)} hat ${esc(x.fuer)} ${euro(x.euro)} gegeben.</p><button class="k warn" data-tu="geldWeg" data-w="${esc(w)}">Löschen</button>`); else geldBlatt(x); },
+  geldSpeichern: () => { const n = betragLesen(), was = $('g-was').value.trim() || A.kategorie; if (!n) { toast('Bitte einen Betrag eintippen.'); return $('g-betrag').focus(); } geldMerken({ kennung: A.kennung, datum: $('g-datum').value || A.datum, was, betrag: n, geld: A.geld, kurs: A.kurs || D.reise.kurs || 172, von: A.von, fuer: A.fuer, kategorie: A.kategorie }, 'Ausgabe gespeichert'); },
+  geldWeg: w => { const x = geldListe().find(y => y.kennung === w); geldMerken({ kennung: w, weg: true }, 'Gelöscht'); toast('Gelöscht', 'Rückgängig', () => geldMerken({ kennung: w, datum: x.datum, was: x.was, betrag: x.betrag, geld: x.geld, kurs: x.kurs || D.reise.kurs, von: x.von, fuer: x.fuer, kategorie: x.art }, 'Wieder da')); },
+  geldAusgleich: () => { const st = geldStand(), [a, b] = GELD.personen, g = st.s >= 0 ? b : a, n = st.s >= 0 ? a : b; blatt(`<h2>Schulden zurückgezahlt?</h2><p>${esc(g)} hat ${esc(n)} ${euro(Math.abs(st.s))} gegeben. Danach seid ihr quitt.</p><button class="k voll" data-tu="geldQuitt" data-w="${esc(g)}|${esc(n)}|${Math.abs(st.s)}">Ja, eintragen</button>`); },
+  geldQuitt: w => { const [g, n, s] = w.split('|'); geldMerken({ kennung: crypto.randomUUID ? crypto.randomUUID() : 'a' + Date.now(), datum: new Date().toLocaleDateString('sv'), was: 'Zurückgezahlt', betrag: +s, geld: '€', kurs: 0, von: g, fuer: n, kategorie: 'Ausgleich' }, 'Ihr seid quitt'); }
+});
+
 // Wischen zum nächsten Tag
 let wx = 0, wy = 0;
 document.addEventListener('touchstart', e => { wx = e.touches[0].clientX; wy = e.touches[0].clientY; }, { passive: true });
 document.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - wx, dy = e.changedTouches[0].clientY - wy;
-  if (ansicht !== 'plan' || e.target.closest('#tage') || $('blatt').open || wx < 30 || Math.abs(dx) < 90 || Math.abs(dy) > 50) return;
+  if (ansicht !== 'plan' || e.target.closest('#tage, #kartenplatz') || $('blatt').open || wx < 30 || Math.abs(dx) < 90 || Math.abs(dy) > 50) return;
   const n = D.reise.tage[D.reise.tage.findIndex(t => t.name === tagName) + (dx < 0 ? 1 : -1)]; if (n) TU.tag(n.name);
 }, { passive: true });
 
@@ -769,6 +1161,7 @@ function frisch() {
     D = neu;
     if (!tagName) tagName = Object.keys(JSON.parse(r).tage)[0];
     netz(''); sichern(); zeichne();
+    setTimeout(() => { kVorladen(); ideenLaden(); geldSenden(); }, 1500);
     if (erst || D.reise.tage.some(t => !D.tage[t.name])) ruf('handyAlleTage', schluessel).then(x => { if (arbeit) return; Object.assign(D.tage, JSON.parse(x)); sichern(); zeichne(); }).catch(() => {});
     return true;
   }).catch(e => {
