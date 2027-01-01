@@ -58,7 +58,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .jetzt .um{font-size:20px;font-weight:700;margin-top:12px}
 .karte{background:var(--card);padding:20px;margin-bottom:10px}
 .karte h2{font-size:25px;line-height:1.2;font-weight:900;margin:2px 0 8px;overflow-wrap:anywhere}
-.fahrt{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px}.fahrt b{display:block;font-size:18px}.fahrt small{display:block;font-size:15px;color:var(--mut)}
+.fahrt{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px}.fahrt b{display:block;font-size:18px}.fahrt .marken{margin:5px 0 6px}.fahrt small{display:block;font-size:15px;color:var(--mut)}
 .fahrt+.paar{margin-top:0}
 .titel{font-size:16px;font-weight:700;color:var(--mut);padding:16px 20px 6px}
 /* Zeilen: überall gleich, antippen öffnet die Details */
@@ -70,12 +70,12 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .r em{flex:none;font-style:normal;font-size:15px;color:var(--mut);text-align:right}.r>svg:last-child{width:18px;height:18px;color:var(--mut);margin-right:-4px}
 .ab{list-style:none;margin:0 0 10px;padding:8px 0;background:var(--card)}.ab li{position:relative}.ab button{display:grid;grid-template-columns:52px 22px minmax(0,1fr) 18px;width:100%;text-align:left;padding:0 20px;align-items:stretch;color:var(--ink);line-height:1.3}
 .ab button>time{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;padding-top:12px}.ab button>span:not(.schiene){padding:11px 8px 13px 12px;min-width:0}.ab b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.ab small{display:block;font-size:15px;color:var(--mut)}.ab small.warn{color:var(--warn)}.ab small.gut{color:var(--ok)}.ab button>svg{width:18px;height:18px;align-self:center;color:var(--mut)}.ab small.jz{color:var(--ct);font-weight:700}
-.pt button>i{position:relative}.pt button>i:before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border:6px solid var(--c);border-radius:50%;background:var(--card);z-index:1}.pt button>i:after{content:"";position:absolute;left:8px;top:24px;bottom:-14px;border-left:6px solid color-mix(in srgb,var(--c) 26%,var(--card))}.pt.ende button>i:after{display:none}
+.pt button>i{position:relative}.pt button>i:before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border:6px solid var(--c);border-radius:50%;background:var(--card);z-index:1}.pt button>i:after{content:"";position:absolute;left:8px;top:24px;bottom:0;border-left:6px solid color-mix(in srgb,var(--c) 26%,var(--card))}.pt:has(+.pt) button>i:after{bottom:-14px}.bein:not(.auf) .schiene{margin-bottom:-14px}.pt.ende button>i:after{display:none}.bein time small{font-size:12.5px;white-space:nowrap}
 .bein button>time{font-weight:500;color:var(--mut);font-size:16px}.schiene{display:flex;flex-direction:column;position:relative;z-index:1}.schiene i{display:block;margin-left:8px;border-left:6px solid var(--l);min-height:8px}.schiene i.geh{border-left:5px dotted var(--l);margin-left:9px;opacity:.75}
 .marken{display:flex;flex-wrap:wrap;align-items:center;gap:5px 3px}.marken>svg{width:13px;height:13px;color:var(--mut)}.marken em,.geh{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:700}.marken em{background:var(--l);color:var(--s);border-radius:6px;padding:3px 8px 3px 6px}.marken em svg,.geh svg{width:17px;height:17px;flex:none}.geh{color:var(--mut);gap:2px}.schiene .geh{display:block}
 .bein>button>svg{transform:rotate(90deg)}.bein.auf>button>svg{transform:rotate(-90deg)}.bein .innen{padding:2px 20px 16px;display:grid;gap:12px;position:relative}.bein .innen>p:not(.fjetzt),.bein .innen>.k{margin-left:86px}.bein .innen>p.fjetzt{margin:0;border-radius:10px;padding:10px 12px;position:relative;z-index:2;background:color-mix(in srgb,var(--c) 15%,var(--card))}.bein .innen>.k{min-height:48px;font-size:16px;padding-inline:10px;background:var(--soft)}
-.bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:0;border-left:5px dotted var(--line)}.innen.neu{animation:auf .22s ease-out}@keyframes auf{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.innen.neu{animation:none}}.schritte .mit{display:flex;align-items:center;gap:8px;font-size:18px}.schritte .mit svg{flex:none;width:20px;height:20px;color:var(--l)}.bein .schritte{position:relative;background:var(--card)}.bein .schritte time{font-size:16px}.bein .schritte>li>div{padding-left:34px}.faehrt>button{background:color-mix(in srgb,var(--c) 13%,var(--card))}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
-.ab .vorbei .marken,.ab .vorbei .schiene,.ab .vorbei>button>i{opacity:.5}.ab .vorbei small{color:var(--mut)}.unter{display:grid;gap:10px}.oben0{margin-top:-8px!important}
+.bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:-14px;border-left:4px dotted var(--line)}.innen.neu{animation:auf .22s ease-out}@keyframes auf{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.innen.neu{animation:none}}.schritte .mit{display:flex;align-items:center;gap:8px;font-size:18px}.schritte .mit svg{flex:none;width:20px;height:20px;color:var(--l)}.bein .schritte{position:relative;background:var(--card)}.bein .schritte time{font-size:16px}.bein .schritte>li>div{padding-left:34px}.ab .pt.hier{background:none}.faehrt>button,.ab .pt.hier>button{background:linear-gradient(color-mix(in srgb,var(--c) 13%,var(--card)) 0 0) 98px 0/calc(100% - 98px) 100% no-repeat}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
+.ab .vorbei .marken{opacity:.5}.ab.lauf{position:relative}.ab .war{position:absolute;left:72px;top:0;width:22px;z-index:2;background:color-mix(in srgb,var(--card) 62%,transparent)}.ab .lp{position:absolute;left:71px;top:-12px;width:24px;height:24px;z-index:3;pointer-events:none}.lp:before,.lp:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c)}.lp:after{border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45)}.lp:before{animation:puls 2.4s ease-out infinite}@keyframes puls{from{transform:scale(1);opacity:.5}to{transform:scale(2.1);opacity:0}}@media(prefers-reduced-motion:reduce){.lp:before{display:none}}.ab .vorbei small{color:var(--mut)}.unter{display:grid;gap:10px}.oben0{margin-top:-8px!important}
 .vorbei b,.vorbei time{color:var(--mut);font-weight:500}
 .hier{background:color-mix(in srgb,var(--c) 13%,var(--card))}.hier time{color:var(--ct)}
 .weg-da b{text-decoration:line-through;color:var(--mut);font-weight:500}
@@ -311,13 +311,12 @@ const telefon = text => { const m = String(text || '').match(/\+81[\d\s-]{8,}\d/
 const zeile = (tu, w, kern, rechts, vorn, klasse) => `<button class="r ${klasse || ''}" data-tu="${tu}" data-w="${esc(w)}">${vorn || ''}<span>${kern}</span>${rechts ? `<em>${rechts}</em>` : ''}${ic('rechts')}</button>`;
 const zeileLink = (url, text, klein) => `<a class="r" href="${esc(url)}" target="_blank" rel="noopener"><span><b>${esc(text)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</span>${ic('rechts')}</a>`;
 
-// Der Weg in zwei Zeilen: das Wichtigste (wann fährt was), darunter die Linien
-function weg(p) {
+// Der Weg kurz: wann es losgeht und womit
+function weg(p, nun) {
   if (!p.weg) return '';
-  const m = wegMin(p.weg), bahn = p.weg.match(/^Bahn ab (\d\d:\d\d) · an (\d\d:\d\d) · (.*?)(?: · \d+ Min.*)?$/);
-  const gross = bahn ? `Bahn fährt um ${bahn[1]}` : /^(an \d\d:\d\d · )?zu Fuß · \d+ Min$/.test(p.weg) ? `${m} Min zu Fuß` : m && +m ? lang(+m) + ' unterwegs' : p.weg;
-  const klein = bahn ? `${bahn[3]}, ${lang(+m)} insgesamt` : gross === p.weg || /^\d+ Min zu Fuß$/.test(gross) ? '' : p.weg.replace(/ · /g, ', ');
-  return `<div class="fahrt">${ic(mittel(p.weg))}<div><b>${esc(gross)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</div></div>`;
+  const min = wegMin(p.weg), ab = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], m = mittel(p.weg);
+  if (m === 'fuss') return `<div class="fahrt">${ic(m)}<div><b>${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</b></div></div>`;
+  return `<div class="fahrt"><div>${ab && !(nun >= minuten(ab)) ? `<b>Bahn fährt um ${ab}</b>` : ''}<span class="marken">${wegMarken(p).marken}</span><small>${ab ? (min ? lang(+min) + ' insgesamt' : '') : esc(p.weg.replace(/ · /g, ', '))}</small></div></div>`;
 }
 
 // ---- Bahnfahrt Schritt für Schritt ----
@@ -402,6 +401,7 @@ function zeichne() {
   if ($('tage')) { if (roll != null && tageFuer === tagName) $('tage').scrollLeft = roll; else { const k = $('tage').querySelector('[aria-pressed=true]'); $('tage').scrollLeft = k.offsetLeft - $('tage').clientWidth / 2 + 27; } tageFuer = tagName; }
   if (fokus && $(fokus)) $(fokus).focus({ preventScroll: true });
   karteEinsetzen();
+  laufpunkt();
 }
 
 // ---- Gezeichnete Szene je Ort auf „Jetzt“, selbst gezeichnet, 390 x 480, der Himmel kommt aus dem CSS ----
@@ -560,7 +560,7 @@ function jetztBild() {
       <h1 class="${name1(l.unterwegs || !hier ? p : l.letzter.p).length > (l.unterwegs ? 14 : 26) && !/^Zurück/.test(p.was) ? 'eng' : ''}">${l.unterwegs ? (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : 'Guten Morgen'}</h1>
       <p class="sagt">${l.unterwegs ? 'Ankunft in' : hier ? 'Ihr habt hier noch' : 'Ihr habt noch'}</p><div class="rest" id="l-rest"></div>
       <div class="balken"><i id="l-balken"></i></div><p class="um">${l.unterwegs ? 'Ankunft um ' + uhr(ziel.a) : 'Losgehen um ' + uhr(ziel.l)}</p></div>${rot}
-    <div class="karte"><p class="mut">${l.unterwegs ? 'So kommt ihr hin' : 'Als Nächstes'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${l.unterwegs && fahrtSatz(p) ? `<div class="fahrt">${ic('bahn')}<div><b>${esc(fahrtSatz(p))}</b></div></div>` : weg(p)}${woZeile(p)}${ticket}
+    <div class="karte"><p class="mut">${l.unterwegs ? 'So kommt ihr hin' : 'Als Nächstes'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${l.unterwegs && fahrtSatz(p) ? `<div class="fahrt">${ic('bahn')}<div><b>${esc(fahrtSatz(p))}</b></div></div>` : weg(p, n.min)}${woZeile(p)}${ticket}
       ${mittel(p.weg) === 'flug' ? link(p.karte && p.karte.url, 'Flugstatus', 'voll', 'flug') : p.von !== p.nach ? fahrtKnopf(p, 'voll') || link(abHier(p), 'Weg in Google Maps öffnen', 'voll', 'route') : ''}
       <div class="paar" style="margin-top:10px"><button class="k" data-tu="losBlatt" data-w="${p.zeile}">Später losgehen</button>${b && b.status === 'gebucht' ? `<button class="k" data-tu="ticket" data-w="${b.zeile}">${ic('ticket')}Ticket</button>` : `<button class="k" data-tu="detail" data-w="${p.zeile}">Alle Infos</button>`}</div></div>
     ${danach('Später heute', l.zeiten.slice(i + 1, i + 4))}${!hier && !l.unterwegs ? zDabei(t, 'Heute dabei haben') : ''}${zettel}`,
@@ -680,7 +680,10 @@ function live(j) {
   if (j.anteil != null) $('l-balken').style.width = j.anteil + '%';
 }
 function takt() {
-  if (!D || document.hidden || ansicht !== 'jetzt') return;
+  if (!D || document.hidden) return;
+  const ab = document.querySelector('.ab.lauf');
+  if (ansicht === 'plan' && ab && D.tage[ab.dataset.tag] && !$('blatt').open && (!istHeute(ab.dataset.tag) || ab.dataset.stand !== standVon(lage(D.tage[ab.dataset.tag])))) zeichne(); else if (ab) laufpunkt();
+  if (ansicht !== 'jetzt') return;
   const j = jetztBild();
   if (j.html !== jetztSchluessel) zeichne(); else live(j);
 }
@@ -858,14 +861,54 @@ function textSchritte(p) {
   }
   return `<ol class="schritte">${o}${mittel(p.weg) === 'fuss' && !bahn ? '' : ende}</ol>`;
 }
-function bein(p, w, heute, auf, vorbei, faehrt, vorAus) {
-  if (!p.weg || p.von === p.nach) return '';
+// Linien als farbige Schilder, im Plan, unter „Jetzt“ und im Blatt gleich
+function wegMarken(p, vorAus) {
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
   const marke = t => t.linie ? `<em style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieKurz(t.linie))}</em>` : `<span class="geh">${ic('fuss')}${t.an - t.ab}</span>`;
   const namen1 = f.length ? [] : ausText(p), marken = f.length || namen1.length ? (f.length ? f : namen1).map(marke).join(ic('rechts')) : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<em style="--l:var(--c);--s:#fff">${ic(m)}${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em>`;
+  return { f, namen1, marken };
+}
+function bein(p, w, heute, auf, vorbei, faehrt, vorAus, zeit) {
+  if (!p.weg || p.von === p.nach) return '';
+  const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
+  const { namen1, marken } = wegMarken(p, vorAus);
   const schiene = f.length ? f.map(t => `<i class="${t.linie ? '' : 'geh'}" style="flex:${Math.max(t.an - t.ab, 3)};--l:${t.linie ? t.farbe || 'var(--c)' : 'var(--mut)'}"></i>`).join('') : `<i class="${m === 'fuss' ? 'geh' : ''}" style="flex:1;--l:${m === 'fuss' ? 'var(--mut)' : (namen1[0] || {}).farbe || 'var(--c)'}"></i>`;
-  const j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
-  return `<li class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${esc((p.los || '').slice(0, 5))}</time><span class="schiene">${schiene}</span><span>${faehrt ? '<small class="jz">Ihr seid unterwegs</small>' : ''}<span class="marken">${marken}</span>${min && !(m === 'fuss' && !f.length) ? `<small>${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' neu' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
+  const bahnAb = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
+  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene">${schiene}</span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}<span class="marken">${marken}</span>${min && !(m === 'fuss' && !f.length) ? `<small>${bahnAb && !vorAus ? `Bahn um ${bahnAb}, ` : ''}${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' neu' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
+}
+// Zeit zwischen „fertig“ und „losgehen“, aus den Zeiten der Tabelle gerechnet
+const puffer = (z, folgt, d) => { const n = z && folgt && minuten(z.p.an) != null ? folgt.l - z.a - d : 0; return n > 0 ? `<small>Danach ${lang(n)} ${n > 30 ? 'frei' : 'Puffer'}</small>` : ''; };
+const standVon = l => (l.letzter ? l.letzter.p.zeile : 0) + (l.unterwegs ? 'u' : '');
+// Der Punkt, der mit der Uhr durch den Tag wandert. Er zeigt den Plan, nicht den Standort.
+function laufpunkt() {
+  const ab = [...document.querySelectorAll('.ab.lauf')].find(x => x.offsetParent);
+  if (!ab || !D.tage[ab.dataset.tag] || !istHeute(ab.dataset.tag)) return null;
+  const n = jetzt(), nun = n.min + n.sek / 60, oben = ab.getBoundingClientRect().top, y = e => e.getBoundingClientRect().top - oben, orte = [];
+  const dazu = (t, h) => { const v = orte[orte.length - 1]; if (!v || t >= v.t && h >= v.h) orte.push({ t, h }); };
+  for (const li of ab.children) {
+    if (!li.dataset.l) continue;
+    const l = +li.dataset.l, a = +li.dataset.a;
+    if (li.classList.contains('bein')) {
+      const s = [...li.querySelectorAll('.schritte>li,.schritte details[open] li')].map(x => { let t = minuten((x.querySelector('time,span') || {}).textContent); if (t != null && t < l - 60) t += 1440; return { x, t }; }).filter(x => x.t != null && x.t >= l && x.t <= a);
+      if (!s.length) dazu(l, y(li));
+      s.forEach(q => dazu(q.t, y(q.x) + (q.x.closest('details') ? 16 : 14)));
+    } else { dazu(a, y(li) + 24); if (+li.dataset.e > a) dazu(+li.dataset.e, y(li) + li.offsetHeight); }
+  }
+  if (!orte.length) return null;
+  const i = orte.findLastIndex(o => o.t <= nun), v = orte[Math.max(i, 0)], k = orte[i + 1];
+  const h = i >= 0 && k ? v.h + (k.h - v.h) * (nun - v.t) / (k.t - v.t) : v.h;
+  let p = ab.querySelector('.lp');
+  if (!p) { ab.insertAdjacentHTML('beforeend', '<li class="war" aria-hidden="true"></li><li class="lp" aria-hidden="true"></li>'); p = ab.querySelector('.lp'); }
+  p.style.transform = `translateY(${h.toFixed(1)}px)`; ab.querySelector('.war').style.height = h.toFixed(1) + 'px';
+  for (const s of ab.querySelectorAll('.jz')) {
+    const bis = s.dataset.bis === 'an' ? +s.closest('li').dataset.a : +s.dataset.bis, rest = bis ? Math.ceil(bis - nun) : 0, text = s.textContent.replace(/, noch .*/, '') + (rest > 0 ? ', noch ' + lang(rest) : '');
+    if (s.textContent !== text) s.textContent = text;
+  }
+  return p;
+}
+function zumPunkt() {
+  const p = ansicht === 'plan' && teil === 'ablauf' && laufpunkt(), y = p ? p.getBoundingClientRect().top + scrollY : 0;
+  scrollTo(0, y > innerHeight * .6 ? y - innerHeight * .4 : 0);
 }
 function ablauf(name) {
   const t = D.tage[name], u = unterkunft(name);
@@ -873,12 +916,13 @@ function ablauf(name) {
   const l = lage(t), heute = istHeute(name), da = heute && l.letzter && l.letzter.p;
   const w = name + '|', dran = heute ? (l.unterwegs ? l.letzter : l.naechster) : null, nun = jetzt().min;
   const offen = p => beinAuf[w + p.zeile] ?? !!(dran && dran.p === p);
-  return `<ul class="ab">${t.punkte.map((p, nr) => {
+  return `<ul class="ab${heute ? ' lauf' : ''}"${heute ? ` data-tag="${esc(name)}" data-stand="${standVon(l)}"` : ''}>${t.punkte.map((p, nr) => {
     if (aus(p)) return `<li class="pt weg-da"><button data-tu="detail" data-w="${w + p.zeile}"><time></time><i></i><span><b>${esc(name1(p))}</b><small>Weggelassen</small></span>${ic('rechts')}</button></li>`;
     const b = buchungVon(p), z = l.zeiten.find(x => x.p === p), d = dauerMin(p.dauer), n = namen(p.was), da_ = p === da && !l.unterwegs, war = heute && z && z.a + d <= nun && !da_ && !(l.unterwegs && p === da), vorAus = !p.navi && nr && aus(t.punkte[nr - 1]);
     const spaet = z && !(heute && z.l <= nun) && warnung(p, z.a);
     const klein = spaet ? `<small class="warn">${esc(spaet)}</small>` : b && b.status === 'gebucht' ? `<small class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}</small>` : b && b.status === 'offen' ? '<small class="warn">Noch nicht gebucht</small>' : /⚠/.test(p.weiter) ? '<small class="warn">Zeit ist zu knapp</small>' : n.klein ? `<small>${esc(n.klein)}</small>` : '';
-    return bein(p, w, heute, offen(p), heute && z && z.a <= nun, dran && dran.p === p && l.unterwegs, vorAus) + `<li class="pt${da_ ? ' hier' : war ? ' vorbei' : ''}${nr === t.punkte.length - 1 ? ' ende' : ''}"><button data-tu="detail" data-w="${w + p.zeile}"><time>${esc((p.an || p.los || '').slice(0, 5))}</time><i></i><span>${da_ ? '<small class="jz">Ihr seid hier</small>' : ''}<b>${esc(n.gross)}</b>${klein}${d ? `<small>${lang(d)} dort</small>` : ''}</span>${ic('rechts')}</button></li>`;
+    const folgt = z && l.zeiten[l.zeiten.indexOf(z) + 1], zeit = heute && z ? ` data-l="${z.l}" data-a="${z.a}" data-e="${folgt ? folgt.l : z.a + d}"` : '';
+    return bein(p, w, heute, offen(p), heute && z && z.a <= nun, dran && dran.p === p && l.unterwegs, vorAus, zeit) + `<li${zeit} class="pt${da_ ? ' hier' : war ? ' vorbei' : ''}${nr === t.punkte.length - 1 ? ' ende' : ''}"><button data-tu="detail" data-w="${w + p.zeile}"><time>${esc((p.an || p.los || '').slice(0, 5))}</time><i></i><span>${da_ ? `<small class="jz" data-bis="${folgt ? folgt.l : ''}">Laut Plan seid ihr hier</small>` : ''}<b>${esc(n.gross)}</b>${klein}${d ? `<small>${lang(d)} dort${z && minuten(p.an) != null ? ', bis ' + uhr(z.a + d) : ''}</small>${puffer(z, folgt, d)}` : ''}</span>${ic('rechts')}</button></li>`;
   }).join('')}${t.punkte.length ? '' : `<li><p class="laden" style="padding:36px 20px">Noch nichts geplant.</p></li><li>${zeileLink(D.tabelle + '#gid=' + t.gid, 'In der Tabelle planen')}</li>`}</ul>
     <ul class="z">${u ? `<li>${zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</b><small>Hier schlaft ihr</small>`, '', ic('hotel'))}</li>` : ''}<li>${zeile('neu', name, '<b>Neuen Punkt eintragen</b>', '', ic('plus'))}</li></ul>`;
 }
@@ -904,9 +948,9 @@ function unterkunft(name) {
 function bisTag(t) { const m = String(t || '').match(/(\d\d)\.(\d\d)\.(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : '9999'; }
 const offeneTickets = () => D.buchungen.tickets.filter(t => t.status === 'offen').sort((a, b) => bisTag(a.bis) < bisTag(b.bis) ? -1 : bisTag(a.bis) > bisTag(b.bis) ? 1 : a.zeile - b.zeile);
 function zTicket(t) {
-  const n = t.status === 'offen' ? Math.round((Date.parse(bisTag(t.bis)) - Date.now()) / 864e5) : 99;
+  const n = t.status === 'offen' ? Math.round((Date.parse(bisTag(t.bis)) - jetztMs()) / 864e5) : 99;
   return zeile('ticket', t.zeile, `<b>${esc(t.was)}</b><small>${t.status === 'offen' ? esc(t.schritt.replace(/^🛒\s*/, '').replace(/ bis .*/, '').replace('Start unbekannt, prüfen', 'Immer wieder nachsehen')) : 'Für ' + esc(t.wann)}</small>`,
-    t.status === 'gebucht' ? `<span class="gut">${esc(t.uhr || 'gebucht')}</span>` : t.status === 'offen' ? `<span class="${n <= 7 ? 'warn' : ''}">bis ${esc(t.bis.slice(0, 6))}</span>` : '');
+    t.status === 'gebucht' ? `<span class="gut">${esc(t.uhr || 'gebucht')}</span>` : t.status === 'offen' ? `<span class="${n <= 7 ? 'warn' : ''}">${n < 0 ? 'war bis' : 'bis'} ${esc(t.bis.slice(0, 6))}</span>` : '');
 }
 function zBuchungen() {
   const b = D.buchungen, off = offeneTickets(), da = b.tickets.filter(t => t.status !== 'offen');
@@ -1040,9 +1084,9 @@ function aendern(auftrag, sofort, text, rueck, danach) {
 const tagAuftrag = (art, zeile, was, wert) => ({ art, tag: punktTag, zeile, was, wert });
 
 const TU = {
-  ansicht: w => { ansicht = w; $('blatt').close(); if (w === 'plan') { teil = 'ablauf'; const h = heuteTag(); if (h) tagName = h.name; } zeichne(); scrollTo(0, 0); },
+  ansicht: w => { ansicht = w; $('blatt').close(); if (w === 'plan') { teil = 'ablauf'; const h = heuteTag(); if (h) tagName = h.name; } zeichne(); zumPunkt(); },
   foto: (w, k) => { const f = document.querySelector('#blatt .foto'); if (f) f.classList.toggle('ganz'); },
-  tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; if (teil !== 'karte') teil = 'ablauf'; $('blatt').close(); zeichne(); scrollTo(0, 0); tagLaden(w); },
+  tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; if (teil !== 'karte') teil = 'ablauf'; $('blatt').close(); zeichne(); zumPunkt(); tagLaden(w); },
   teil: w => { teil = w; zeichne(); }, bein: w => { const [tag, z, auf] = w.split('|'), p = D.tage[tag].punkte.find(x => x.zeile === +z); beinAuf[tag + '|' + z] = auf === '1'; beinNeu = auf === '1' ? tag + '|' + z : ''; zeichne(); beinNeu = ''; if (auf === '1' && p) { punktTag = tag; fahrtNachladen(p, tag); } }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
   notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
   neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
