@@ -42,7 +42,12 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .k.voll{background:var(--c);color:#fff}.paar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
 .mut{color:var(--mut)}.warn{color:var(--warn)!important;font-weight:700}.gut{color:var(--ok)!important;font-weight:700}
 /* Jetzt */
-.jetzt{background:var(--c);color:#fff;padding:16px 20px 26px}
+.jetzt{background:linear-gradient(var(--himmel));color:#fff;padding:16px 20px max(32%,126px);min-height:clamp(460px,118vw,560px);text-shadow:0 1px 8px rgb(0 0 0/.3)}
+.jetzt .balken{max-width:52%}.jetzt h1.eng{font-size:21px;margin-top:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.jetzt h1.eng+.sagt{margin-top:12px}
+.jetzt .bild{position:absolute;inset:auto 0 0;width:100%;height:auto;stroke:none}
+.Tokyo{--himmel:#0b1034,#2a1f5e 46%,#7c336b 74%,#e8785c 92%}.Hakone{--himmel:#07424a,#156263 66%,#e9a983 88%,#fbdcb4 94%}.Kyoto{--himmel:#341250,#702b78 56%,#cf5a86 82%,#ffbf98 92%}
+.Osaka{--himmel:#43130f,#8c2d1c 58%,#e57f38 86%,#ffcf88 93%}.Hiroshima{--himmel:#0d2654,#285798 64%,#ec9b7a 86%,#ffd9b0 93%}.Haneda{--himmel:#0b1930,#214a73 56%,#c58579 82%,#f2b48c 93%}
+.Flug{--himmel:#0d2242,#24558a 62%,#7fa3c9 84%,#c6d9ea}.Reise{--himmel:#232d64,#654587 52%,#e07f83 78%,#ffc9a0 90%}
 .jetzt .kopf{display:flex;justify-content:space-between;gap:12px;font-size:16px}
 .jetzt .kopf b{font-variant-numeric:tabular-nums}
 .jetzt h1{font-size:25px;line-height:1.2;font-weight:900;margin-top:26px;overflow-wrap:anywhere}
@@ -63,6 +68,14 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .r>span{flex:1}.r b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.r small{display:block;font-size:15px;color:var(--mut);line-height:1.35}
 .r time{flex:none;width:50px;font-weight:700;font-variant-numeric:tabular-nums;font-size:18px}
 .r em{flex:none;font-style:normal;font-size:15px;color:var(--mut);text-align:right}.r>svg:last-child{width:18px;height:18px;color:var(--mut);margin-right:-4px}
+.ab{list-style:none;margin:0 0 10px;padding:8px 0;background:var(--card)}.ab li{position:relative}.ab button{display:grid;grid-template-columns:52px 22px minmax(0,1fr) 18px;width:100%;text-align:left;padding:0 20px;align-items:stretch;color:var(--ink);line-height:1.3}
+.ab button>time{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;padding-top:12px}.ab button>span:not(.schiene){padding:11px 8px 13px 12px;min-width:0}.ab b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.ab small{display:block;font-size:15px;color:var(--mut)}.ab small.warn{color:var(--warn)}.ab small.gut{color:var(--ok)}.ab button>svg{width:18px;height:18px;align-self:center;color:var(--mut)}.ab small.jz{color:var(--ct);font-weight:700}
+.pt button>i{position:relative}.pt button>i:before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border:6px solid var(--c);border-radius:50%;background:var(--card);z-index:1}.pt button>i:after{content:"";position:absolute;left:8px;top:24px;bottom:-14px;border-left:6px solid color-mix(in srgb,var(--c) 26%,var(--card))}.pt.ende button>i:after{display:none}
+.bein button>time{font-weight:500;color:var(--mut);font-size:16px}.schiene{display:flex;flex-direction:column;position:relative;z-index:1}.schiene i{display:block;margin-left:8px;border-left:6px solid var(--l);min-height:8px}.schiene i.geh{border-left:5px dotted var(--l);margin-left:9px;opacity:.75}
+.marken{display:flex;flex-wrap:wrap;align-items:center;gap:5px 3px}.marken>svg{width:13px;height:13px;color:var(--mut)}.marken em,.geh{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:700}.marken em{background:var(--l);color:var(--s);border-radius:6px;padding:3px 8px 3px 6px}.marken em svg,.geh svg{width:17px;height:17px;flex:none}.geh{color:var(--mut);gap:2px}.schiene .geh{display:block}
+.bein>button>svg{transform:rotate(90deg)}.bein.auf>button>svg{transform:rotate(-90deg)}.bein .innen{padding:2px 20px 16px;display:grid;gap:12px;position:relative}.bein .innen>p:not(.fjetzt),.bein .innen>.k{margin-left:86px}.bein .innen>p.fjetzt{margin:0;border-radius:10px;padding:10px 12px;position:relative;z-index:2;background:color-mix(in srgb,var(--c) 15%,var(--card))}.bein .innen>.k{min-height:48px;font-size:16px;padding-inline:10px;background:var(--soft)}
+.bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:0;border-left:5px dotted var(--line)}.bein .schritte{position:relative;background:var(--card)}.bein .schritte time{font-size:16px}.bein .schritte>li>div{padding-left:34px}.faehrt>button{background:color-mix(in srgb,var(--c) 13%,var(--card))}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
+.ab .vorbei .marken,.ab .vorbei .schiene,.ab .vorbei>button>i{opacity:.5}.ab .vorbei small{color:var(--mut)}.unter{display:grid;gap:10px}.oben0{margin-top:-8px!important}
 .vorbei b,.vorbei time{color:var(--mut);font-weight:500}
 .hier{background:color-mix(in srgb,var(--c) 13%,var(--card))}.hier time{color:var(--ct)}
 .weg-da b{text-decoration:line-through;color:var(--mut);font-weight:500}
@@ -70,7 +83,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 [aria-checked=true] .hak{background:var(--c);border-color:var(--c);color:#fff}[aria-checked=true] b{color:var(--mut);text-decoration:line-through}
 .r.lang b{font-size:17px;font-weight:500}
 /* Neu in Entwurf 3 */
-.jetzt{position:relative;overflow:hidden}.jetzt>*{position:relative}.jetzt .stadt{position:absolute;inset:auto 0 0;width:100%;height:110px;fill:#000;stroke:none;opacity:.17}
+.jetzt{position:relative;overflow:hidden}.jetzt>*{position:relative}
 .wetter{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;color:var(--mut)}.wetter svg{width:22px;height:22px}.jetzt .wetter{color:#fff;margin:2px 0 -18px}
 .wo{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-weight:700;font-size:16px;line-height:1.35;color:inherit;text-decoration:none}.wo[hidden]{display:none}.wo.eng{color:var(--warn)}.wo svg{flex:none}button.wo{background:none;border:0;padding:6px 0;text-align:left;font-family:inherit;width:100%}
 .tipp{display:flex;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line)}.tipp>.r{flex:1}.tipp .weg{flex:none;width:52px;border:0;background:none;color:var(--mut);display:grid;place-items:center}.tipp .weg svg{width:18px;height:18px}
@@ -218,12 +231,6 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;
 <symbol id="tasche" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM9 10.500V7a3 3 0 0 1 6 0v3.500"/></symbol>
 <symbol id="tausch" viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></symbol>
 <symbol id="kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-<symbol id="stadt-Tokyo" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M0 110V82h22V62h26v20h16V48h24v34h18V70h30v40zM300 110l14-46 3-26 2-26 2 26 3 26 14 46h-10l-6-20h-6l-6 20zM238 110V74h20V56h22v54zM352 110V66h18V52h30v58zM150 110V86h34V72h24v38z"/></symbol>
-<symbol id="stadt-Hakone" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M60 110C130 92 170 40 196 14h40c26 26 66 78 136 96zM20 52h74v8H84v50h-7V74H37v36h-7V60H20zM37 66v3h40v-3z"/></symbol>
-<symbol id="stadt-Kyoto" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M316 4h3v18c8 7 18 10 28 11v5h-12v11c8 4 16 6 24 7v5h-14v12c9 4 18 6 27 7v5h-16v25h-77V85h-16v-5c9-1 18-3 27-7V61h-14v-5c8-1 16-3 24-7V38h-12v-5c10-1 20-4 28-11zM0 110V92c40-14 70-22 110-16s60 20 120 34z"/></symbol>
-<symbol id="stadt-Osaka" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M290 110l8-22h-10v-5l16-9V62h-10v-5l18-10V37h-8v-4l24-13 24 13v4h-8v10l18 10v5h-10v12l16 9v5h-10l8 22zM0 110V74h30V58h24v30h22V66h30v44zM130 110V84h40V70h20v40z"/></symbol>
-<symbol id="stadt-Hiroshima" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M262 30c36 8 78 8 116 0v9l-10 1v12h12v7h-12v51h-10V59h-76v51h-10V59h-12v-7h12V40l-10-1zm20 11v11h33V42zm43 1v10h33V41zM0 110V98c50-26 100-30 150-10s60 18 90 22z"/></symbol>
-<symbol id="stadt-Flug" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M262 78l44-12-26-44 10-3 42 38 34-9c10-3 18 0 19 5s-6 9-15 12l-98 26zM0 110c60-20 120-22 200-12s140 8 200-6v18z"/></symbol>
 </svg>
 <div id="rand"></div>
 <div id="netz" role="status" hidden></div>
@@ -337,10 +344,8 @@ function fahrtSatz(p) {
   const rest = (t.halte || []).filter(h => h[2] > m).length + 1;
   return `Jetzt in ${t.linie}. Aussteigen in ${t.nach.n} um etwa ${z.um(t.an)}, ${rest === 1 ? 'das ist der nächste Halt' : 'noch ' + rest + ' Halte'}`;
 }
-function fahrtBlatt(w) {
-  const p = punkt(waehle(w)), z = fahrtZeiten(p);
-  if (!z) return detail(String(p.zeile));
-  const j = istHeute(punktTag) ? fahrtJetzt(p) : null, letzte = z.f.length - 1;
+function fahrtSchritte(z, j) {
+  const letzte = z.f.length - 1;
   const schritt = (t, i) => {
     const hier = j && j.i === i ? ' dran' : '', umst = i && t.linie && z.f.slice(0, i).some(x => x.linie), dauer = t.an - t.ab;
     if (!t.linie) return dauer < 1 ? '' : `<li class="fuss${hier}"><time>${z.um(t.ab)}</time><div><b>${dauer} Min zu Fuß</b><small>${i === letzte ? (t.von.tor ? 'Nehmt Ausgang ' + esc(tor(t.von.tor)) + ', dann zum Ziel' : 'Zum Ziel') : i ? 'Umsteigen' : 'Zum Bahnhof' + (t.nach.tor ? ', Eingang ' + esc(tor(t.nach.tor)) : '')}</small></div></li>`;
@@ -350,8 +355,14 @@ function fahrtBlatt(w) {
       ${t.halte && t.halte.length ? `<details><summary>${n === 1 ? '1 Halt' : n + ' Halte'}, ${dauer} Min</summary><ul>${t.halte.map(h => `<li><span>${z.um(h[2])}</span><span>${esc(h[0])} <small lang="ja">${esc(h[1])}</small></span></li>`).join('')}</ul></details>` : `<p class="mut">${n === 1 && t.halte ? 'Nächster Halt' : ''}${n === 1 && t.halte ? ', ' : ''}${dauer} Min</p>`}</div></li>
       <li class="raus"><time>${z.um(t.an)}</time><div><p class="mut">Aussteigen</p><b>${ortName(t.nach, 'Haltestelle')}</b></div></li>`;
   };
-  blatt(`<h2>Zu: ${esc(name1(p))}</h2>${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z.passt ? '' : `<p class="mut">Diese Zeiten gelten laut Plan: ${esc(p.weg)}</p>`}<ol class="schritte">${z.f.map(schritt).join('')}</ol>
-    ${link(abHier(p), 'Echte Abfahrten und Gleis', 'voll', 'route')}<p class="mut">${z.passt ? 'Die Uhrzeiten hier sind ungefähr. ' : ''}Gleis, Verspätung und die nächste Bahn zeigt Google Maps. Schritte von NAVITIME.</p>`);
+  return `<ol class="schritte">${z.f.map(schritt).join('')}</ol>`;
+}
+function fahrtBlatt(w) {
+  const p = punkt(waehle(w)), z = fahrtZeiten(p);
+  if (!z) return detail(String(p.zeile));
+  const j = istHeute(punktTag) ? fahrtJetzt(p) : null;
+  blatt(`<h2>Zu: ${esc(name1(p))}</h2>${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z.passt ? '' : `<p class="mut">Diese Zeiten gelten laut Plan: ${esc(p.weg)}</p>`}${fahrtSchritte(z, j)}
+    ${link(abHier(p), 'Weg in Google Maps öffnen', 'voll', 'route')}<p class="mut">${z.passt ? 'Die Uhrzeiten hier sind ungefähr. ' : ''}Gleis, Verspätung und die nächste Bahn zeigt Google Maps. Schritte von NAVITIME.</p>`);
 }
 function fahrtNachladen(p, tag) {
   if (!p.fahrtFehlt || versucht[tag + p.zeile + p.von]) return;
@@ -391,35 +402,151 @@ function zeichne() {
   karteEinsetzen();
 }
 
+// ---- Gezeichnete Szene je Ort auf „Jetzt“, selbst gezeichnet, 390 x 480, der Himmel kommt aus dem CSS ----
+const SZENE = (() => {
+  const zufall = s => () => (s = (s * 16807) % 2147483647) / 2147483647, r0 = n => n.toFixed(0), r1 = n => n.toFixed(1);
+  const P = (f, d, o) => `<path fill="${f}"${o ? ` opacity="${o}"` : ''} d="${d}"/>`, L = (f, b, d, o) => `<path stroke="${f}" stroke-width="${b}" stroke-linecap="round"${o ? ` opacity="${o}"` : ''} d="${d}"/>`;
+  const K = (f, x, y, r, o) => `<circle fill="${f}"${o ? ` opacity="${o}"` : ''} cx="${x}" cy="${y}" r="${r}"/>`, G = (t, x) => `<g transform="${t}">${x}</g>`;
+  const sonne = (f, x, y, r) => K(f, x, y, r * 2.3, .1) + K(f, x, y, r * 1.6, .16) + K(f, x, y, r);
+  // Häuser mit Schattenseite, Dachaufbau und Fenstern in Reihen
+  function stadt(r, y, hmin, hmax, bmin, bmax, f, fs, fen, x0 = -8, x1 = 400) {
+    let o = '', s = '', w = '', a = '';
+    for (let x = x0; x < x1;) {
+      const b = Math.round(bmin + r() * (bmax - bmin)), h = Math.round(hmin + r() * (hmax - hmin)), t = y - h, art = r(), k = Math.round(b * .66);
+      o += `M${r0(x)} 490V${t}h${b}V490z`; s += `M${r0(x + k)} 490V${t}h${b - k}V490z`;
+      if (art < .25) { o += `M${r0(x + b * .25)} ${t}v-6h${r0(b * .5)}v6z`; s += `M${r0(x + b * .55)} ${t}v-6h${r0(b * .2)}v6z`; }
+      else if (art < .42) { o += `M${r0(x + b / 2)} ${t}v-${r0(10 + r() * 10)}h1.3v20z`; }
+      else if (art < .55) { o += `M${r0(x)} ${t}l${r0(b * .5)} -7 ${r0(b * .5)} 7z`; }
+      if (fen) { const band = r() < .3; for (let yy = t + 6; yy < 472; yy += 7) { if (band) { if (r() > .35) w += `M${r0(x + 3)} ${yy}h${r0(k - 6)}v2.4h-${r0(k - 6)}z`; } else for (let xx = x + 3; xx < x + k - 3; xx += 5) if (r() > .5) (r() > .25 ? (w += `M${r0(xx)} ${yy}h2.4v3.2h-2.4z`) : (a += `M${r0(xx)} ${yy}h2.4v3.2h-2.4z`)); } }
+      x += b + (r() > .75 ? 3 : 0);
+    }
+    return P(f, o) + P(fs, s) + (fen ? P(fen, w) + P(fen, a, .45) : '');
+  }
+  const sterne = (r, n) => { let s = ''; for (let i = 0; i < n; i++) { const x = r0(r() * 390), y = r0(r() * 270), g = .5 + r() * .8; s += K('#fff', x, y, r1(g), (.3 + r() * .5).toFixed(2)); } return s; };
+  const schleier = (f, o, ...l) => l.map(([x, y, b]) => P(f, `M${x} ${y}q${b * .25} -7 ${b * .5} -5t${b * .5} 3q-${b * .2} 5-${b * .45} 4t-${b * .55} -2z`, o)).join('');
+  const glanz = (r, y, n, f, o = .5, x0 = 0, x1 = 390) => { let w = ''; for (let i = 0; i < n; i++) { const t = r(), yy = y + t * (478 - y), l = 6 + t * 26 + r() * 20, x = x0 + r() * (x1 - x0) - l / 2; w += `M${r0(x)} ${r0(yy)}h${r0(l)}`; } return L(f, 1.3, w, o); };
+  const spiegel = (r, x, b, y, n, f, o) => { let w = ''; for (let i = 0; i < n; i++) { const l = b * (.35 + r() * .75) * (1 - i / n * .35); w += `M${r0(x - l / 2 + (r() - .5) * 8)} ${r0(y + i * (476 - y) / n)}h${r0(l)}`; } return L(f, 2, w, o); };
+  const voegel = (f, ...l) => L(f, 1.4, l.map(([x, y, s]) => `M${x} ${y}q${3 * s} -${4 * s} ${6 * s} 0q${3 * s} -${4 * s} ${6 * s} 0`).join(''), .75);
+  const baum = (r, x, y, g, f, fh) => { let a = '', b = ''; for (let i = 0; i < 9; i++) { const w = r() * 6.28, d = Math.sqrt(r()) * g * .62, q = g * (.34 + r() * .22), cx = x + Math.cos(w) * d * 1.25, cy = y + Math.sin(w) * d * .7; a += `M${r1(cx - q)} ${r1(cy)}a${r1(q)} ${r1(q)} 0 1 0 ${r1(2 * q)} 0a${r1(q)} ${r1(q)} 0 1 0 ${r1(-2 * q)} 0`; if (i % 2) b += `M${r1(cx - q * .9)} ${r1(cy - q * .25)}a${r1(q * .62)} ${r1(q * .62)} 0 1 0 ${r1(1.24 * q)} 0a${r1(q * .62)} ${r1(q * .62)} 0 1 0 ${r1(-1.24 * q)} 0`; } return P(f, a) + P(fh, b); };
+  const fuji = (x, y, s, f, fs, sn, ss) => G(`translate(${x} ${y}) scale(${s})`, P(f, 'M10 420C112 380 172 320 212 264q6-9 13-9 10 4 20 0 8 1 13 9c40 56 98 118 196 156z') + P(fs, 'M245 255q8 1 13 9c40 56 98 118 196 156H322c-4-22-26-40-34-64-6-20-22-32-26-54-4-18-14-28-17-47z')
+    + P(fs, 'M168 322c-10 20-28 30-38 50 22-14 34-26 46-36-4 18-18 34-22 56 18-24 30-42 34-62 6 22-2 40 2 62 10-26 14-46 12-66z', .45) + P(sn, 'M212 264q6-9 13-9 10 4 20 0 8 1 13 9 18 25 37 48l-10-3-5 12-12-13-3 24-12-20-9 28-10-27-10 15-9-17-12 13-2-15-15 10q18-22 26-55z')
+    + P(ss, 'M245 255q8 1 13 9 18 25 37 48l-10-3-5 12-12-13-3 24-12-20-2 8c-3-20 4-44-6-65z'));
+  // Kirschzweig: kleine Blüten aus einer Vorlage
+  const bluete = (id, m) => `<g id="${id}">${[0, 72, 144, 216, 288].map(w => `<path d="M0 0C-4-4-4.5-9-1-11L0-9.5 1-11C4.5-9 4-4 0 0z" transform="rotate(${w})"/>`).join('')}<circle r="1.7" fill="${m}"/></g>`;
+  const blueten = (r, ast, n, st, farben) => { let b = ''; for (let i = 0; i < n; i++) { const k = Math.floor(r() * (ast.length - 1)), t = r(), x = ast[k][0] + (ast[k + 1][0] - ast[k][0]) * t + (r() - .5) * st, y = ast[k][1] + (ast[k + 1][1] - ast[k][1]) * t + (r() - .5) * st * .8; b += `<use href="#bluete" fill="${farben[Math.floor(r() * farben.length)]}" transform="translate(${r0(x)} ${r0(y)}) scale(${(.55 + r() * .6).toFixed(2)}) rotate(${r0(r() * 72)})"/>`; } return b; };
+  const blaetter = (r, n, f, x0, y0) => { let b = ''; for (let i = 0; i < n; i++) b += `<path fill="${f}" opacity="${(.5 + r() * .5).toFixed(1)}" d="M0 0c3-3 7-2 8 1-3 2-6 2-8-1z" transform="translate(${r0(x0 + r() * (385 - x0))} ${r0(y0 + r() * (440 - y0))}) rotate(${r0(r() * 360)})"/>`; return b; };
+  const flieger = (x, y, s, w) => G(`translate(${x} ${y}) rotate(${w}) scale(${s})`, P('#9fb0c4', 'M8-7L-16-30h8L34-7zM-50-4l-18-10h7l24 9z') + P('#fff', 'M-70-3C-66-9-50-11-34-11H44c15 0 27 5 32 11-5 6-17 9-32 9H-30C-46 9-60 4-70-3z') + P('#cdd8e5', 'M-69-2c10 4 24 6 40 6h73c13 0 24-2 31-5-5 7-17 10-31 10H-30C-46 9-60 4-70-3z') + P('#e2492c', 'M-70-3l-14-31h14l27 24c-12 1-22 3-27 7z') + P('#b5331c', 'M-76-34h6l27 24-9 1z') + P('#27476e', 'M58-7h7l7 5H56zM-34-5h3v3.500h-3zM-27-5h3v3.500h-3zM-20-5h3v3.500h-3zM-13-5h3v3.500h-3zM-6-5h3v3.500h-3zM1-5h3v3.500H1zM8-5h3v3.500H8zM15-5h3v3.500h-3zM22-5h3v3.500h-3zM29-5h3v3.500h-3zM36-5h3v3.500h-3zM43-5h3v3.500h-3z') + P('#dbe4ee', 'M16 3L-26 38h10L44 4z') + P('#aebccd', 'M16 3L-26 38h4L30 4zM-50 1l-20 12h8l26-10z') + P('#8496ab', 'M6 14h16c4 0 5 7 0 7H6c-3-1-3-6 0-7z') + P('#54677f', 'M20 14h2c4 0 5 7 0 7h-2z'));
+  const wolken = (r, y, g, f, fh) => { let o = '', h = ''; for (let x = -20; x < 430;) { const q = g * (.5 + r() * .8); o += `M${r0(x - q)} ${y}a${r0(q)} ${r0(q)} 0 0 1 ${r0(2 * q)} 0z`; h += `M${r0(x - q * .85)} ${r0(y - q * .2)}a${r0(q * .85)} ${r0(q * .85)} 0 0 1 ${r0(q * 1.5)} -${r0(q * .35)}a${r0(q)} ${r0(q)} 0 0 0 -${r0(q * 1.5)} ${r0(q * .35)}z`; x += q * 1.2; } return P(f, o + `M-10 ${y - 1}h410v${490 - y}H-10z`) + P(fh, h); };
+  const A = {
+    Tokyo() {
+      const r = zufall(77); let g = '';
+      for (let i = 0; i < 11; i++) { const y = 236 + i * 15, f = k => 5.5 + Math.pow(k / 11, 1.8) * 29, b = r1(f(i)), c = r1(f(i + 1)); g += `M-${b} ${y}L${c} ${y + 15}M${b} ${y}L-${c} ${y + 15}M-${c} ${y + 15}H${c}`; }
+      const turm = P('#ffe9d2', 'M-1 112h2l1.5 46h-5z') + K('#ff5a3c', 0, 111, 2.2) + P('#f04a24', 'M-3 158h6l2.500 60h-11z') + P('#ffe9d2', 'M-3.600 172h7.200v8h-7.200zM-4.500 196h9v8h-9z') + P('#f04a24', 'M-6 225h12c3 62 12 124 36 184H27C21 390 14 376 0 376s-21 14-27 33h-15C-18 349-9 287-6 225z') + P('#b92d17', 'M1 225h5c3 62 12 124 36 184H27C21 390 14 376 1 376z')
+        + L('#ffd0a0', .8, g, .75) + P('#fff3e0', 'M-9 214h18v4H-9zM-8 218H8v7H-8zM-21 300h42v4h-42zM-19 304h38v10h-38zM-16 314h32v3h-32z') + P('#e0aa80', 'M2 218h6v7H2zM5 304h14v10H5z') + P('#5b2a3c', 'M-16 306h4v5h-4zM-9 306h4v5h-4zM-2 306h4v5h-4zM5 306h4v5H5zM12 306h4v5h-4z');
+      const skytree = P('#4a2a66', 'M62 420l4-96h-3v-6h3v-18h-2v-5h2.500V262h1V295H70v5h-2v18h3v6h-3l4 96z') + P('#ffb48a', 'M63 318h8v2h-8zM64 296h6v1.500h-6z', .8);
+      return `<defs><radialGradient id="glut"><stop offset="0" stop-color="#ff8a4c" stop-opacity=".62"/><stop offset="1" stop-color="#ff8a4c" stop-opacity="0"/></radialGradient></defs>${sterne(r, 36)}${sonne('#fdeccb', 238, 196, 17)}${K('#e9d2a8', 233, 191, 3)}${K('#e9d2a8', 244, 200, 4)}${K('#e9d2a8', 242, 188, 2)}
+        ${schleier('#c0628a', .45, [196, 250, 120], [-20, 372, 150], [180, 318, 130])}${G('translate(118 6)', P('#57305f', 'M-130 420v-36h120c40-8 62-26 82-44 6-5 14-5 20 0 24 22 50 38 96 44v36h120v-36z', .55) + P('#e9b9b4', 'M58 352c6-5 10-9 14-12 6-5 14-5 20 0l16 13-8-2-6 5-8-7-6 6-8-6-6 5z', .6))}${G('translate(182 0)', skytree)}<circle cx="314" cy="350" r="130" fill="url(#glut)"/>
+        ${stadt(r, 410, 8, 44, 12, 26, '#633066', '#54285c')}${G('translate(314 86) scale(.815)', turm)}${stadt(r, 430, 8, 54, 16, 34, '#35205a', '#291849', '#ffc98a')}${stadt(r, 452, 6, 36, 20, 42, '#1c1338', '#140d2b', '#ffe0a4')}
+        ${P('#0b0a22', 'M-10 462h420v28H-10z')}${P('#3b3560', 'M-10 456h410v3H-10zM-10 462h410v1.500H-10z')}${L('#ffb36b', 1.6, 'M6 468h10M34 473h16M70 469h12M104 474h18M140 469h10M176 473h16M214 469h12M246 474h20M288 469h10M320 473h18M356 469h14', .75)}${P('#d8f0e0', 'M150 449h26v8h-26zM178 449h26v8h-26zM206 449h20c5 0 8 4 9 8h-29z')}${P('#3aa35c', 'M150 454h83l2 2h-85z')}${P('#22304e', 'M153 451h4v2.500h-4zM160 451h4v2.500h-4zM167 451h4v2.500h-4zM181 451h4v2.500h-4zM188 451h4v2.500h-4zM195 451h4v2.500h-4zM209 451h4v2.500h-4zM216 451h4v2.500h-4zM224 451h5l2 2.500h-7z')}`;
+    },
+    Hakone() {
+      const r = zufall(9); let z = '';
+      for (let i = 0; i < 46; i++) { const x = -6 + i * 9 + r() * 5, h = 10 + r() * 13, y = 405 - (x < 120 ? 8 : 0); z += `M${r0(x)} ${r0(y - h)}l${r1(3 + h * .12)} ${r1(h)}h-${r1(6 + h * .24)}z`; }
+      const schiff = P('#f6efe0', 'M0 14h62l-5 11H7z') + P('#8d2f22', 'M3 19h56l-2.500 6H7z') + P('#e8b64c', 'M0 14h62v2H0zM-6 9h10v5H0z') + P('#fff8ea', 'M10 6h40v8H10z') + P('#35606b', 'M13 8h4v4h-4zM20 8h4v4h-4zM27 8h4v4h-4zM34 8h4v4h-4zM41 8h4v4h-4z') + L('#5b3a2c', 1.5, 'M18 6V-22M42 6V-16') + P('#fff4dc', 'M19-20c10 4 12 12 11 20H19zM43-14c8 3 10 9 9 14h-9z') + P('#e0c8a0', 'M17-16c-6 4-8 10-8 16h8zM41-11c-5 3-7 7-7 11h7z') + P('#d9311c', 'M18-22l9 2.500-9 2.500z');
+      const torii = P('#b5301b', 'M285 386h5l-2 60h-6zM351 386h5l5 60h-6z') + P('#e8442a', 'M279 372h9l-4 74h-11zM347 372h9l5 74h-11zM268 382h99v8h-99zM312 371h11v12h-11zM258 361c38 8 82 8 120 0l3 9c-40 7-86 7-126 0z') + P('#ff7a58', 'M279 372h3l-4 74h-5zM347 372h3l4 74h-4zM268 382h99v2h-99z') + P('#231b22', 'M254 354c40 9 88 9 128 0l2 8c-42 8-90 8-132 0zM269 444h20v7h-20zM347 444h20v7h-20z') + P('#4a3a42', 'M254 354c40 9 88 9 128 0l.500 2c-42 9-87 9-129 0z') + P('#f2c45c', 'M314 373h7v8h-7z');
+      const ast = (x, y, s, w) => G(`translate(${x} ${y}) rotate(${w}) scale(${s})`, L('#0a2b2c', 4, 'M-20 4C10 2 40-2 92 6') + P('#0b3a38', 'M0 2c6-16 22-20 34-12 10-12 28-10 34 0 12-6 26 2 28 12-12-4-20 0-30 4-10-5-20-4-30 0-10-5-24-6-36-4z') + P('#16564f', 'M8-4c6-9 16-11 24-5-8-1-16 1-24 5zM42-8c6-8 16-7 22-1-8-2-15-2-22 1zM72-2c6-4 14-2 18 4-6-4-12-5-18-4z'));
+      return `<defs><linearGradient id="dunst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3c3" stop-opacity="0"/><stop offset="1" stop-color="#fbe3c3" stop-opacity=".95"/></linearGradient></defs>${sonne('#fff3d6', 74, 382, 17)}${schleier('#fff1da', .4, [196, 322, 120], [250, 300, 170])}${fuji(44, 66, .84, '#5f8499', '#3f617d', '#fffaf0', '#cddbe2')}${voegel('#124a50', [176, 366, 1], [192, 358, .8], [164, 356, .7])}
+        <path fill="url(#dunst)" d="M0 358h390v44H0z"/>${P('#3d8b85', 'M-10 412V392c40-24 84-32 128-14s70 10 104 12 110-30 170-12v34z')}${P('#2b746f', 'M-10 392c40-24 84-32 128-14 20 8 38 11 56 12-40 2-74-2-104 2s-54 4-80 8zM300 384c30-8 60-12 92-6v18c-30-10-58-12-92-12z')}${P('#195e5c', 'M-10 414v-12c34-10 76-16 116-8s86 6 126 8 108-12 168-8v20z')}${P('#0f4a49', z)}
+        ${P('#0e5a60', 'M-5 404h400v86H-5z')}${P('#f6c9a0', 'M20 404h100l-20 10H34zM150 404h210l-40 12H200z', .28)}${P('#0a4850', 'M-5 436c120-8 260-4 400 4v50H-5z', .7)}${spiegel(r, 66, 46, 408, 13, '#ffe7c2', .6)}${glanz(r, 408, 46, '#a9d8cf', .38)}${G('translate(142 388) scale(.88)', schiff)}${L('#eafaf4', 1.5, 'M138 412h66M148 415h40', .7)}
+        ${spiegel(r, 282, 20, 454, 6, '#e8442a', .55)}${spiegel(r, 356, 20, 454, 6, '#e8442a', .55)}${torii}${P('#093334', 'M-10 490v-34c26-8 52 0 64 12 16 2 26 10 30 22z')}${P('#0f4543', 'M-10 456c26-8 52 0 64 12-20-4-44-6-64 0z')}${L('#0a2b2c', 7, 'M6 480C2 450 10 426 2 396')}${ast(-16, 408, .95, -8)}${ast(-14, 430, 1.15, 2)}${ast(-20, 452, .9, 8)}`;
+    },
+    Kyoto() {
+      const r = zufall(31);
+      const stock = (y, b, h) => { const q = b * .58; let s = '', g = ''; for (let i = -5; i <= 5; i++) s += `M${r1(i * b * .075)} ${y - h + 1}L${r1(i * b * .17)} ${y + 1}`; for (let x = -q; x <= q; x += 5) g += `M${r1(x)} ${y + 19}v4`;
+        return P('#7a2236', `M${-q} ${y + 5}h${2 * q}v19h${-2 * q}z`) + P('#561529', `M${q * .25} ${y + 5}h${q * .75}v19h${-q * .75}z`) + P('#ffcf86', [-.66, -.14, .4].map(a => `M${r1(q * a)} ${y + 9}h${r1(q * .28)}v9h${r1(-q * .28)}z`).join('')) + L('#7a2236', .8, [-.52, 0, .54].map(a => `M${r1(q * a)} ${y + 9}v9`).join('')) + L('#d9784a', 1, `M${-q - 2} ${y + 19}H${q + 2}${g}`) + P('#170a26', `M${-b} ${y + 4}h${2 * b}l-6 4H${-b + 6}z`) + P('#3a2152', `M${-b - 10} ${y + 1}C${-b + 6} ${y - 1} ${r1(-b * .55)} ${y - h * .5} ${r1(-b * .42)} ${y - h}H${r1(b * .42)}C${r1(b * .55)} ${y - h * .5} ${b - 6} ${y - 1} ${b + 10} ${y + 1}l-4 4H${-b - 6}z`) + P('#25123a', `M${r1(b * .12)} ${y - h}H${r1(b * .42)}C${r1(b * .55)} ${y - h * .5} ${b - 6} ${y - 1} ${b + 10} ${y + 1}l-4 4H${r1(b * .3)}z`) + L('#5a3a78', .9, s, .8) + L('#e9a06a', 1, `M${-b - 8} ${y + 2}C${-b + 6} ${y} ${r1(-b * .6)} ${y - h * .4} ${r1(-b * .5)} ${y - h * .6}`, .8); };
+      const haus = (x, y, b, h) => P('#241033', `M${x + 5} ${y}h${b - 10}v60h${-b + 10}z`) + P('#3c1e50', `M${x - 4} ${y + 2}l12-${h}h${b - 16}l12 ${h}z`) + L('#5b3673', .8, Array.from({ length: Math.floor(b / 7) }, (_, i) => `M${x + 8 + i * 7} ${y - h + 2}l${r1((i - b / 14) * .9)} ${h - 2}`).join(''), .7) + P('#170a26', `M${x - 5} ${y + 1}h${b + 10}v3h${-b - 10}z`) + P('#ffc77d', Array.from({ length: Math.floor((b - 16) / 15) }, (_, i) => `M${x + 11 + i * 15} ${y + 9}h10v13h-10z`).join('')) + L('#241033', 1, Array.from({ length: Math.floor((b - 16) / 15) }, (_, i) => `M${x + 14.3 + i * 15} ${y + 9}v13M${x + 17.700 + i * 15} ${y + 9}v13`).join(''));
+      const laterne = (x, y) => K('#ff8a4a', x, y + 5, 10, .22) + P('#e8432a', `M${x - 4} ${y}h8q3 5 0 10h-8q-3-5 0-10z`) + P('#ffb070', `M${x - 2} ${y + 1}h2v8h-2z`) + P('#1a0b28', `M${x - 3} ${y - 2}h6v2h-6zM${x - 3} ${y + 10}h6v1.500h-6z`);
+      const ast = [[-6, 300], [22, 318], [52, 326], [84, 342], [112, 346]];
+      return `<defs>${bluete('bluete', '#c2417a')}</defs>${sonne('#ffe3b5', 206, 366, 27)}${schleier('#ffd3c4', .35, [196, 330, 130], [-30, 372, 140], [210, 300, 110])}${voegel('#4b1b52', [214, 306, 1], [232, 298, .8], [224, 290, .7])}
+        ${P('#b0558c', 'M-10 490v-92c50-36 96-34 150-14s90-26 140-30 80 14 120 24v112z')}${P('#994479', 'M280 354c40-4 80 14 120 24v40c-40-20-80-44-120-64zM100 372c14 3 27 7 40 12 30 10 50 2 74-8-30 26-80 30-114-4z', .7)}${P('#7c336c', 'M-10 490v-66c40-22 90-30 150-14s150-26 260-8v88z')}${baum(r, 196, 414, 15, '#6a2a5f', '#8a3c74')}${baum(r, 228, 416, 13, '#6a2a5f', '#8a3c74')}${baum(r, 262, 410, 14, '#c96a95', '#eb9bb8')}${baum(r, 374, 408, 18, '#c96a95', '#eb9bb8')}
+        ${G('translate(314 30) scale(.94)', P('#e9a06a', 'M-1 168h2v56h-2z') + P('#25123a', 'M-2 170h4v2h-4zM-5 180h10v2H-5zM-6 187h12v2H-6zM-6 194h12v2H-6zM-6 201h12v2H-6zM-5 208h10v2H-5zM-4 215h8v8h-8z') + K('#ffcf86', 0, 167, 2.5) + [[396, 58, 19], [354, 51, 18], [314, 44, 17], [276, 38, 16], [239, 32, 15]].map(a => stock(...a)).join('') + P('#25123a', 'M-44 420h88v20h-88z'))}
+        ${P('#1b0c2b', 'M-10 446h420v44H-10z')}${haus(206, 440, 70, 17)}${haus(338, 438, 70, 18)}${haus(-14, 444, 92, 20)}${haus(76, 448, 78, 17)}${haus(150, 450, 66, 16)}${P('#12071e', 'M-10 474h420v16H-10z')}${laterne(146, 454)}${laterne(214, 456)}${laterne(74, 456)}${laterne(334, 455)}
+        ${G('translate(0 58)', P('#2b1029', 'M-10 294c30 4 50 26 78 32 18 4 32 12 54 18-24 2-42-4-60-12-26-8-44-12-72-22z') + L('#2b1029', 2, 'M40 320c10 8 14 20 26 26M74 332c8-8 16-8 26-10') + blueten(r, ast, 64, 34, ['#ffd9e6', '#ffc2d8', '#fff0f5', '#f7a8c6']))}${blaetter(r, 15, '#ffd1e0', 130, 280)}`;
+    },
+    Osaka() {
+      const r = zufall(21);
+      const stock = (y, b, h, g) => { const q = b * .74; let s = ''; for (let i = -6; i <= 6; i++) s += `M${r1(i * b * .092)} ${y - 14}L${r1(i * b * .155)} ${y + 1}`;
+        return P('#fff3df', `M${-q} ${y}h${2 * q}v${h}h${-2 * q}z`) + P('#e2bf96', `M${q * .3} ${y}h${q * .7}v${h}h${-q * .7}z`) + P('#43281f', [-.82, -.48, -.14, .2, .56].map(a => `M${r1(q * a)} ${y + 8}h${r1(q * .18)}v7h${r1(-q * .18)}z`).join('')) + P('#c79a63', `M${-q} ${y + h - 4}h${2 * q}v2h${-2 * q}z`) + P('#123f3b', `M${-b - 2} ${y + 3}h${2 * b + 4}l-5 4H${-b + 3}z`)
+          + P('#2f7268', `M${-b - 8} ${y + 1}C${-b + 6} ${y - 2} ${r1(-b * .7)} ${y - 8} ${r1(-b * .6)} ${y - 15}H${r1(b * .6)}C${r1(b * .7)} ${y - 8} ${b - 6} ${y - 2} ${b + 8} ${y + 1}l-4 4H${-b - 4}z`) + P('#1d5049', `M${r1(b * .2)} ${y - 15}H${r1(b * .6)}C${r1(b * .7)} ${y - 8} ${b - 6} ${y - 2} ${b + 8} ${y + 1}l-4 4H${r1(b * .32)}z`) + L('#4c9385', .8, s, .7) + P('#f2b53c', `M${-b - 9} ${y}l4-3 2 4zM${b + 9} ${y}l-4-3-2 4z`)
+          + (g ? P('#1d5049', `M0 ${y - 25}C${g * .3} ${y - 14} ${g * .7} ${y - 4} ${g + 3} ${y + 1}H${-g - 3}C${-g * .7} ${y - 4} ${-g * .3} ${y - 14} 0 ${y - 25}z`) + P('#fff3df', `M0 ${y - 17}L${r1(g * .6)} ${y - 1}H${r1(-g * .6)}z`) + P('#f2b53c', `M-3.500 ${y - 9}h7v5h-7zM-2 ${y - 27}h4v4h-4z`) : ''); };
+      let st = ''; for (let z = 0; z < 6; z++) for (let i = 0; i < 9; i++) { const b = 54 + z * 2.6, x = -b + i * b * 2 / 9 + (z % 2 ? 5 : 0); st += `M${r1(x)} ${392 + z * 9.2}h${r1(b * 2 / 9 - 2)}v7.400h${r1(-b * 2 / 9 + 2)}z`; }
+      const turm2 = P('#7a2c22', 'M84 420l7-62h-3v-5h4l1-30h-3v-5h9v5h-3l1 30h4v5h-3l7 62h-6l-4-34h-3l-4 34z') + P('#ffcf88', 'M89 353h12v2H89zM91 318h9v1.500h-9z');
+      const burg = P('#7d5f54', 'M-70 448c8-16 15-36 17-58H53c2 22 9 42 17 58z') + P('#94756a', st, .75) + P('#4f3731', 'M18 390h35c2 22 9 42 17 58H30c-5-18-9-38-12-58z', .55) + stock(364, 60, 27, 25) + stock(328, 50, 24, 0) + stock(294, 41, 22, 18) + stock(263, 32, 19, 0) + P('#2f7268', 'M-24 250C-16 246-12 238-10 230H10c2 8 6 16 14 20z') + P('#1d5049', 'M4 230h6c2 8 6 16 14 20H9z') + P('#f2b53c', 'M-12 231c-5-3-5-9-1-12-1 5 2 7 6 8H7c4-1 7-3 6-8 4 3 4 9-1 12z');
+      return `<defs>${bluete('bluete', '#c2506a')}</defs>${sonne('#ffe2a6', 212, 358, 24)}${schleier('#ffd9a0', .4, [196, 318, 130], [-30, 376, 150], [230, 232, 150])}${voegel('#5a1d16', [196, 296, 1], [214, 288, .8], [182, 286, .7])}
+        ${P('#b9583a', 'M-10 420v-30c50-18 90-22 140-10s100-20 150-14 80 6 120 14v40z', .7)}${stadt(r, 414, 10, 46, 13, 28, '#9a3b28', '#86301f')}${G('translate(4 44)', turm2)}${stadt(r, 426, 6, 32, 15, 30, '#6d2720', '#5a1e19', '#ffc27a', -8, 236)}
+        ${P('#4a2420', 'M-10 490v-58c60-10 130-8 190 0 60-6 150-8 220 0v58z')}${G('translate(302 0)', burg)}${[[20, 430, 17], [58, 434, 14], [96, 430, 18], [140, 434, 15], [178, 430, 18], [216, 432, 15], [380, 432, 18]].map(([x, y, g], i) => P('#3a1614', `M${x - 2} ${y}h4v22h-4z`) + (i % 3 === 1 ? baum(r, x, y, g, '#47542c', '#67763a') : baum(r, x, y, g, '#e48a96', '#ffc0c4'))).join('')}
+        ${P('#6b4a42', 'M-10 448h420v8H-10z')}${L('#8a665a', 1, 'M-10 452h420')}${P('#3d1a22', 'M-10 456h420v34H-10z')}${P('#ffb46c', 'M170 456h74l-16 24h-44z', .3)}${spiegel(r, 300, 92, 459, 5, '#f5dcc0', .35)}${glanz(r, 459, 20, '#ffbf7a', .5)}${blaetter(r, 12, '#ffd0d4', 30, 330)}`;
+    },
+    Hiroshima() {
+      const r = zufall(5); let t = ''; for (let i = 0; i < 44; i++) { const x = 236 + r() * 160, y = 388 + r() * 14; t += `M${r0(x - 5)} ${r0(y)}a5 5 0 0 1 10 0z`; }
+      const torii = P('#a92a18', 'M-74 388h6l1 60h-7zM68 388h6l1 60h-7z') + P('#c93a22', 'M-32 388h9v58h-9zM23 388h9v58h-9zM-80 394h62v7h-62zM18 394h62v7H18z') + P('#ef4f2e', 'M-54 314h18l-4 134h-22zM36 314h18l8 134H40zM-76 340H76v12H-76zM-9 312H9v29H-9zM-90 299c58 15 122 15 180 0l4 13c-60 13-128 13-188 0z') + P('#ff8360', 'M-54 314h5l-7 134h-6zM36 314h5l2 134h-3zM-76 340H76v3H-76z') + P('#a92a18', 'M-41 352h3l-3 96h-5zM50 352h4l8 96h-8zM-76 349H76v3H-76z') + P('#2b1f2b', 'M-95 288c60 17 130 17 190 0l3 11c-62 15-134 15-196 0zM-82 381h19v6h-19zM-37 381h19v6h-19zM18 381h19v6H18zM63 381h19v6H63z') + P('#54414f', 'M-95 288c60 17 130 17 190 0l.500 2.500c-62 17-129 17-191 0z') + P('#2b1f2b', 'M-10 313H10v22h-20z') + P('#f2c45c', 'M-7 316H7v16H-7z') + P('#2b4b46', 'M-66 444h28v8h-28zM38 444h28v8H38z');
+      const reh = P('#7a4a33', 'M0 0c-2-6 2-10 8-10h18c4-2 5-10 6-16l-4-3 5-1 2-6 2 6c5 0 9 3 11 6l-7 3c-2 8-3 16-7 20l-1 24h-3l-1-18-12-1-5 19H9l2-20C7 10 2 7 0 0z') + P('#a56a48', 'M4-4c0-4 4-5 8-5h14c4-1 6-6 7-12 2 6 0 14-4 18-8 3-18 2-25-1z') + P('#fff0dc', 'M10-5h2v2h-2zM16-7h2v2h-2zM21-4h2v2h-2zM-1-2c-2 1-2 5 1 7z') + L('#5a3626', 1.4, 'M36-35c-1-6-5-8-6-13M36-41l5-5M38-35c3-5 7-5 9-10');
+      const faehre = P('#fff', 'M0 10h70l-6 11H6z') + P('#d23b24', 'M2 14h66l-1.500 3H3.500z') + P('#eef3f8', 'M8 1h50v9H8zM16-6h30v7H16z') + P('#2b568f', 'M11 3h5v4h-5zM19 3h5v4h-5zM27 3h5v4h-5zM35 3h5v4h-5zM43 3h5v4h-5zM20-4h22v3H20z') + P('#d23b24', 'M30-14h7v8h-7z');
+      return `${sonne('#fff0cf', 104, 376, 19)}${schleier('#fff0dc', .38, [-20, 372, 150], [176, 296, 130], [60, 384, 140])}${voegel('#1d3f78', [58, 372, 1], [76, 364, .8], [48, 362, .7])}
+        ${P('#7f97bd', 'M-10 414v-30c30-16 60-30 90-20s50 14 80 0 70-22 110-10 90 20 130 8v52z')}${P('#6781ad', 'M80 364c30 10 50 14 80 0 20 20 50 30 90 34H40c20-8 34-20 40-34z', .6)}${P('#3c639c', 'M-10 414v-16c40-12 76-10 116 0s70-4 100-16 50-34 84-30 70 20 110 24v38z')}${P('#2f5288', 'M290 352c34-2 70 20 110 24v24c-40-6-90-18-110-48z', .8)}${P('#27497c', t)}
+        ${G('translate(184 352) scale(.5)', P('#c93a22', 'M-12 20h24v40h-24z') + [[0, 26], [22, 30], [44, 34]].map(([y, b]) => P('#2b1f2b', `M${-b} ${y + 8}c12-2 18-8 20-14h${2 * b - 40}c2 6 8 12 20 14z`)).join('') + P('#f2c45c', 'M-1-26h2v22h-2z'))}
+        ${P('#1f4785', 'M-5 406h400v84H-5z')}${P('#ffd3aa', 'M70 406h94l-14 14H86z', .35)}${P('#163767', 'M-5 440c130-8 270-4 400 2v48H-5z', .75)}${spiegel(r, 116, 52, 410, 13, '#ffe3c0', .6)}${glanz(r, 410, 48, '#9fc0e6', .4)}${G('translate(150 392) scale(.72)', faehre)}${L('#e9f3ff', 1.5, 'M146 409h62M158 412h36', .7)}
+        ${spiegel(r, 232, 26, 452, 7, '#ef4f2e', .6)}${spiegel(r, 338, 26, 452, 7, '#ef4f2e', .6)}${G('translate(292 40) scale(.92)', torii)}${P('#16294a', 'M-10 490v-30c30-8 66-6 92 6 18 8 32 14 40 24z')}${P('#24406c', 'M-10 460c30-8 66-6 92 6-28-4-62-6-92 0z')}${G('translate(24 444) scale(.8)', reh)}`;
+    },
+    Haneda() {
+      const r = zufall(44); let l = '', f = ''; for (let i = 0; i < 14; i++) l += `M${4 + i * 29} 462h4v2.500h-4zM${18 + i * 31} 473h5v3h-5z`; for (let i = 0; i < 26; i++) f += `M${-4 + i * 9} ${r0(414 - Math.sin((i + 2) / 26 * 3) * 12)}h6.500v${i % 5 ? 16 : 22}h-6.500z`;
+      const turm = P('#dfe6ee', 'M-9 322H9l5 130h-28z') + P('#aab9c9', 'M2 322h7l5 130H4z') + L('#b9c6d4', 1, 'M-10 344H10M-11 368H11M-12 392H12M-13 416H13') + P('#f4f7fa', 'M-16 304h32v6l-5 12h-22l-5-12zM-27 276h54v8h-54zM-11 266h22v10h-22z') + P('#aab9c9', 'M4 304h12v6l-5 12H5zM7 276h20v8H8zM3 266h8v10H3z') + P('#123050', 'M-25 284h50l-8 20h-34z') + P('#3f78a8', 'M-22 286h12l2 16h-7zM-6 286H6v16H-6z') + L('#f4f7fa', 1.2, 'M-9 284l2 20M9 284l-2 20') + L('#dfe6ee', 1.6, 'M0 266v-26M-6 266v-12M6 266v-9') + K('#ff5a3c', 0, 239, 2.6) + K('#ff5a3c', 0, 239, 7, .25);
+      const steht = G('translate(96 448) scale(.82)', P('#fff', 'M-70-3C-66-10-50-12-34-12H44c15 0 27 5 32 11-5 6-17 8-32 8H-30C-46 7-60 3-70-3z') + P('#cdd8e5', 'M-69-2c10 4 24 5 40 5h73c13 0 24-1 31-4-5 6-17 8-31 8H-30C-46 7-60 3-70-3z') + P('#1f63b5', 'M-70-3l-16-33h15l28 25c-12 1-22 3-27 8z') + P('#27476e', 'M58-8h7l7 5H56z' + Array.from({ length: 12 }, (_, i) => `M${-34 + i * 7}-6h3v3.500h-3z`).join('')) + P('#aebccd', 'M14 2L-20 12h12L40 3z') + P('#54677f', 'M2 8h16v6H2z') + P('#1a2434', 'M46 7h2v6h-2zM-6 7h2v6h-2z') + K('#1a2434', 47, 14, 3) + K('#1a2434', -5, 14, 3));
+      return `${sterne(r, 22)}${schleier('#e7a894', .35, [-20, 372, 160], [150, 346, 150], [220, 300, 130])}${G('translate(112 184) scale(.5)', fuji(0, 0, 1, '#4a5f86', '#3c4f75', '#f4d9cf', '#cbb7bd'))}${stadt(r, 412, 6, 28, 12, 28, '#3d5d80', '#324e6f', '#ffd9a0')}
+        ${P('#16304d', 'M-10 454v-40c50-26 120-30 190-10 24 6 42 10 60 12v38z')}${P('#27486b', 'M-10 414c50-26 120-30 190-10 24 6 42 10 60 12v5c-80-6-160-24-250-2z')}${P('#ffd99a', f)}${G('translate(322 0)', turm)}${P('#16304d', 'M246 430h160v24H246z')}${P('#ffd99a', Array.from({ length: 11 }, (_, i) => `M${252 + i * 13} 435h8v6h-8z`).join(''), .85)}
+        ${P('#0d1d33', 'M-10 450h420v40H-10z')}${P('#16294a', 'M-10 450h420v8H-10z')}${steht}${P('#8fe0ff', l)}${L('#e8eef5', 1.4, 'M150 468h30M200 468h30M250 468h30M300 468h30M350 468h30', .5)}${L('#fff', 1.6, 'M196 216L242 197', .25)}${L('#fff', 1, 'M190 228L238 206', .18)}${flieger(284, 176, .6, -18)}`;
+    },
+    Flug(reise) {
+      const r = zufall(reise ? 8 : 15);
+      return reise
+        ? `${sterne(r, 16)}${sonne('#fff1cf', 92, 362, 25)}${schleier('#ffd9c8', .4, [-20, 330, 150], [150, 300, 130], [250, 332, 160])}${fuji(60, 96, .84, '#737aa8', '#535a8a', '#fffaf2', '#d3cde0')}${wolken(r, 398, 20, '#e2998f', '#f0b3a4')}${wolken(r, 416, 24, '#f0b6a2', '#f9cdb8')}${wolken(r, 438, 28, '#f8d3bd', '#fee6d4')}${wolken(r, 464, 30, '#fdebdc', '#fff8f0')}${L('#fff', 1.5, 'M200 231L236 222', .3)}${flieger(298, 206, .72, -13)}`
+        : `${sterne(r, 30)}${sonne('#fff3d3', 84, 358, 17)}${schleier('#a9c3df', .4, [-20, 336, 150], [140, 352, 150], [230, 220, 150])}${wolken(r, 396, 20, '#5f7fa8', '#7594ba')}${wolken(r, 416, 24, '#86a2c4', '#a0b8d4')}${wolken(r, 440, 28, '#b3c8de', '#cbdaea')}${wolken(r, 466, 30, '#dce7f2', '#f2f7fb')}${L('#fff', 2, 'M20 346L190 306', .3)}${flieger(276, 284, 1.15, -12)}`;
+    }
+  };
+  const fertig = {};
+  return name => fertig[name] || (fertig[name] = `<svg class="bild" viewBox="0 0 390 480" aria-hidden="true">${name === 'Reise' ? A.Flug(true) : A[name]()}</svg>`);
+})();
+const szene = h => !h ? 'Reise' : /Haneda/.test(h.ort + Object.values(unterkunft(h.name) || {}).join()) ? 'Haneda' : farbe(h.ort);
+
 // Der Startbildschirm. html ändert sich nur, wenn etwas Neues dran ist, der Rest läuft jede Sekunde mit.
 function jetztBild() {
   const n = jetzt(), sek = n.min * 60 + n.sek, h = heuteTag();
-  const stadt = `<svg class="stadt" aria-hidden="true"><use href="#stadt-${h ? farbe(h.ort) : 'Tokyo'}"/></svg>`;
-  const kopf = (links, uhrText) => `${stadt}<div class="kopf"><span>${esc(links)}</span><span><b id="l-uhr"></b> ${uhrText}</span></div>${h ? zWetter(h.name) : ''}`;
+  const bei = szene(h && jetztMs() >= abflug() ? h : null), feld = `<div class="jetzt ${bei}">`;
+  const kopf = (links, uhrText) => `${SZENE(bei)}<div class="kopf"><span>${esc(links)}</span><span><b id="l-uhr"></b> ${uhrText}</span></div>${h ? zWetter(h.name) : ''}`;
   const danach = (titel, zz) => zz.length ? `<div id="spaeter"><h2 class="titel">${titel}</h2><ul class="z">${zz.map(z => `<li>${zeile('detail', z.p.zeile, `<b>${esc(name1(z.p))}</b>`, '', `<time>${uhr(z.a)}</time>`)}</li>`).join('')}</ul></div>` : '';
   // Bis zum Abflug in dem Startflughafen zählt die deutsche Abflugzeit, auch wenn in Japan schon der nächste Tag ist
   if (!h || jetztMs() < abflug()) {
     const s = Math.round((abflug() - jetztMs()) / 1000);
-    if (s <= 0) return { html: `<div class="jetzt">${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Die Reise ist vorbei</h1></div>`, uhr: uhr(n.min) };
+    if (s <= 0) return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Die Reise ist vorbei</h1></div>`, uhr: uhr(n.min) };
     const t = offeneTickets().slice(0, 3);
-    return { html: `<div class="jetzt">${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Bis zum Abflug</h1><div class="rest" id="l-rest"></div><p class="um" id="l-um"></p></div>
+    return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Bis zum Abflug</h1><div class="rest" id="l-rest"></div><p class="um" id="l-um"></p></div>
       ${t.length ? `<h2 class="titel">Als Nächstes buchen</h2><ul class="z">${t.map(x => `<li>${zTicket(x)}</li>`).join('')}</ul>` : ''}`,
       uhr: uhr(n.min), tage: s >= 86400 ? Math.floor(s / 86400) : null, rest: s < 86400 ? s : null, um: s < 86400 ? D.reise.abflugText : `und ${Math.floor(s % 86400 / 3600)} Std ${Math.floor(s % 3600 / 60)} Min` };
   }
   const t = D.tage[h.name], datumText = h.name + '., ' + h.ort;
-  if (!t) return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}<h1>Wird geladen …</h1></div>`, uhr: uhr(n.min) };
+  if (!t) return { html: `${feld}${kopf(datumText, 'Uhr')}<h1>Wird geladen …</h1></div>`, uhr: uhr(n.min) };
   const l = lage(t), i = l.zeiten.findIndex(z => z === (l.unterwegs ? l.letzter : l.naechster)), ziel = l.zeiten[i];
   const offen = t.notizen.filter(x => x.haken === false).length;
   const zettel = offen ? `<ul class="z"><li>${zeile('notizen', h.name, `<b>${offen} ${offen === 1 ? 'Aufgabe' : 'Aufgaben'} für heute</b>`, '', ic('liste'))}</li></ul>` : '';
   const flug = D.buchungen.fluege.find(f => f.wann.includes(h.name.slice(3)));
   if (!ziel && flug) {
     const ab = minuten(flug.ab);
-    return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}<h1>${n.min < ab ? 'Bis zum Abflug' : 'Guten Heimflug'}</h1>${n.min < ab ? '<div class="rest" id="l-rest"></div>' : ''}<p class="um">${esc(flug.was)}, ${n.min < ab ? 'Abflug um ' + esc(flug.ab) : 'Landung um ' + esc(flug.an) + ' Ortszeit'}</p></div>
+    return { html: `${feld}${kopf(datumText, 'Uhr')}<h1>${n.min < ab ? 'Bis zum Abflug' : 'Guten Heimflug'}</h1>${n.min < ab ? '<div class="rest" id="l-rest"></div>' : ''}<p class="um">${esc(flug.was)}, ${n.min < ab ? 'Abflug um ' + esc(flug.ab) : 'Landung um ' + esc(flug.an) + ' Ortszeit'}</p></div>
       <div class="karte"><p>${esc(flug.hinweis)}</p><button class="k" style="margin-top:14px" data-tu="flug" data-w="${flug.zeile}">${ic('flug')}Flugdaten</button></div>${zettel}`, uhr: uhr(n.min), rest: n.min < ab ? ab * 60 - sek : null };
   }
   if (!ziel) {
     const m = D.reise.tage[D.reise.tage.indexOf(h) + 1], mt = m && D.tage[m.name], erster = mt && lage(mt).zeiten[0];
-    return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}<h1>${l.zeiten.length ? 'Für heute ist alles geschafft' : 'Heute ist noch nichts geplant'}</h1>${erster ? `<p class="sagt">Morgen geht es los in</p><div class="rest" id="l-rest"></div><p class="um">um ${uhr(erster.l)} Uhr</p>` : ''}</div>
+    return { html: `${feld}${kopf(datumText, 'Uhr')}<h1>${l.zeiten.length ? 'Für heute ist alles geschafft' : 'Heute ist noch nichts geplant'}</h1>${erster ? `<p class="sagt">Morgen geht es los in</p><div class="rest" id="l-rest"></div><p class="um">um ${uhr(erster.l)} Uhr</p>` : ''}</div>
       ${erster ? `<div class="karte"><p class="mut">Morgen zuerst</p><h2>${esc(name1(erster.p))}</h2>${weg(erster.p)}<button class="k" data-tu="tag" data-w="${esc(m.name)}">Plan für morgen</button></div>${zDabei(mt, 'Morgen dabei haben')}` : ''}${!l.zeiten.length && (IDEEN || []).some(x => x.ort === h.ort) ? `<ul class="z"><li>${zeile('ideen', '', `<b>Ideen für ${esc(h.ort)}</b><small>Sehen und Essen</small>`, '', ic('stern'))}</li></ul>` : ''}${zettel}`,
       uhr: uhr(n.min), rest: erster ? (erster.l + 1440) * 60 - sek : null };
   }
@@ -427,13 +554,13 @@ function jetztBild() {
   const spaet = verzug(ziel, l, n.min), fehlt = prognose(t, ziel, spaet).map(z => [z, warnung(z.p, z.a)]).find(x => x[1]), zahl = zahlHinweis(p), t0 = b && b.status === 'gebucht' && minuten(b.uhr), frueh = t0 ? t0 - ziel.a : -1;
   const hinweis = [b && b.status === 'gebucht' ? `<p class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}${frueh >= 5 ? ', ihr seid ' + lang(frueh) + ' vorher da' : ''}</p>` : b && b.status === 'offen' ? '<p class="warn">Noch nicht gebucht</p>' : '', zahl === 'bar' ? '<p>Bargeld mitnehmen</p>' : zahl === 'karte' ? '<p>Dort geht nur Zahlen ohne Bargeld</p>' : '', rueckfahrt(ziel, l, n.min)].join('');
   const ticket = hinweis && `<div class="hinweis">${hinweis}</div>`, rot = fehlt ? `<button class="knapp" data-tu="kuerzen" data-w="${fehlt[0].p.zeile}">${ic('heute')}<span><b>${esc(name1(fehlt[0].p))}</b>${esc(fehlt[1])}. Antippen für Hilfe.</span></button>` : zTipp(t, l, ziel, n.min, spaet);
-  return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}
-      <h1>${l.unterwegs ? (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : 'Guten Morgen'}</h1>
+  return { html: `${feld}${kopf(datumText, 'Uhr')}
+      <h1 class="${name1(l.unterwegs || !hier ? p : l.letzter.p).length > (l.unterwegs ? 14 : 26) && !/^Zurück/.test(p.was) ? 'eng' : ''}">${l.unterwegs ? (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : 'Guten Morgen'}</h1>
       <p class="sagt">${l.unterwegs ? 'Ankunft in' : hier ? 'Ihr habt hier noch' : 'Ihr habt noch'}</p><div class="rest" id="l-rest"></div>
       <div class="balken"><i id="l-balken"></i></div><p class="um">${l.unterwegs ? 'Ankunft um ' + uhr(ziel.a) : 'Losgehen um ' + uhr(ziel.l)}</p></div>${rot}
-    <div class="karte"><p class="mut">${l.unterwegs ? 'Euer Weg' : 'Danach'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${l.unterwegs && fahrtSatz(p) ? `<div class="fahrt">${ic('bahn')}<div><b>${esc(fahrtSatz(p))}</b></div></div>` : weg(p)}${woZeile(p)}${ticket}
-      ${mittel(p.weg) === 'flug' ? link(p.karte && p.karte.url, 'Flugstatus', 'voll', 'flug') : p.von !== p.nach ? fahrtKnopf(p, 'voll') || link(abHier(p), 'Route ab hier', 'voll', 'route') : ''}
-      <div class="paar" style="margin-top:10px"><button class="k" data-tu="losBlatt" data-w="${p.zeile}">${l.unterwegs ? 'Wir sind noch da' : 'Zeit ändern'}</button>${b && b.status === 'gebucht' ? `<button class="k" data-tu="ticket" data-w="${b.zeile}">${ic('ticket')}Ticket</button>` : `<button class="k" data-tu="detail" data-w="${p.zeile}">Details</button>`}</div></div>
+    <div class="karte"><p class="mut">${l.unterwegs ? 'So kommt ihr hin' : 'Als Nächstes'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${l.unterwegs && fahrtSatz(p) ? `<div class="fahrt">${ic('bahn')}<div><b>${esc(fahrtSatz(p))}</b></div></div>` : weg(p)}${woZeile(p)}${ticket}
+      ${mittel(p.weg) === 'flug' ? link(p.karte && p.karte.url, 'Flugstatus', 'voll', 'flug') : p.von !== p.nach ? fahrtKnopf(p, 'voll') || link(abHier(p), 'Weg in Google Maps öffnen', 'voll', 'route') : ''}
+      <div class="paar" style="margin-top:10px"><button class="k" data-tu="losBlatt" data-w="${p.zeile}">Später losgehen</button>${b && b.status === 'gebucht' ? `<button class="k" data-tu="ticket" data-w="${b.zeile}">${ic('ticket')}Ticket</button>` : `<button class="k" data-tu="detail" data-w="${p.zeile}">Alle Infos</button>`}</div></div>
     ${danach('Später heute', l.zeiten.slice(i + 1, i + 4))}${!hier && !l.unterwegs ? zDabei(t, 'Heute dabei haben') : ''}${zettel}`,
     uhr: uhr(n.min), wo: woText(ziel, l, sek), rest: ende - sek, anteil: Math.min(100, Math.max(0, (sek - start) / (ende - start) * 100)) };
 }
@@ -444,7 +571,7 @@ const gehMin = m => Math.ceil(m * 1.3 / 75);
 const reiseMin = m => gehMin(m) > 40 ? 15 + Math.ceil(m / 250) : gehMin(m);
 function woZeile(p) {
   if (p.von === p.nach || mittel(p.weg) === 'flug' || !navigator.geolocation) return '';
-  if (!ortAn()) return merken.lies('handy-standort-nein') ? '' : `<button class="wo" data-tu="ortAn">${ic('ziel')}<span>Zeigen, wie weit es von euch ist</span></button>`;
+  if (!ortAn()) return merken.lies('handy-standort-nein') ? '' : `<button class="wo" data-tu="ortAn">${ic('ziel')}<span>Wie weit ist es noch?</span></button>`;
   const kern = `${ic('ziel')}<span id="l-wotext"></span>`;
   return fahrtZeiten(p) ? `<a class="wo" id="l-wo" hidden target="_blank" rel="noopener" href="${esc(abHier(p))}">${kern}</a>` : `<div class="wo" id="l-wo" hidden>${kern}</div>`;
 }
@@ -455,10 +582,10 @@ function woText(ziel, l, sek) {
   const m = meter(hier, z), fuss = mittel(p.weg) === 'fuss', g = gehMin(m), bisAn = Math.floor(ziel.a - sek / 60);
   if (m > 80000) return null;
   if (m < Math.max(120, ortGenau)) return [l.unterwegs ? 'Ihr seid da' : 'Das ist gleich bei euch', false];
-  if (fuss && g > 40) return [`Ihr seid ${weit(m)} entfernt, nehmt besser die Route ab hier`, true];
+  if (fuss && g > 40) return [`Ihr seid ${weit(m)} entfernt, nehmt besser Bahn oder Taxi`, true];
   if (fuss && g > bisAn + (l.unterwegs ? 5 : 2)) return [l.unterwegs ? `Noch etwa ${g} Min zu Fuß, an gegen ${uhr(Math.ceil(sek / 60) + g)}` : `Etwa ${g} Min zu Fuß, geht am besten jetzt los`, true];
   const a = !fuss && !l.unterwegs && ortVon(p.von), vom = a ? meter(hier, a) : 0;
-  if (vom > 500 && gehMin(vom) > ziel.l - sek / 60) return [`Ihr seid ${weit(vom)} vom Startpunkt weg, ${fahrtZeiten(p) ? 'hier antippen für die Route ab euch' : 'nehmt die Route ab hier'}`, true];
+  if (vom > 500 && gehMin(vom) > ziel.l - sek / 60) return [`Ihr seid ${weit(vom)} vom Startpunkt weg, ${fahrtZeiten(p) ? 'hier antippen für den Weg ab euch' : 'öffnet den Weg in Google Maps'}`, true];
   return [`Noch ${weit(m)}${fuss || m < 1500 ? `, etwa ${g} Min zu Fuß` : ' entfernt'}`, false];
 }
 function ortSchalten() {
@@ -653,7 +780,7 @@ const SAETZE = [['Im Restaurant', [['Wir haben reserviert', '予約していま�
 const grossBlatt = (titel, ja, sprich, mehr) => blatt(`<h2>${esc(titel)}</h2><p class="gross" lang="ja">${esc(ja).replace(/[\d-]{4,}/g, '<span style="white-space:nowrap">$&</span>')}</p>${sprich ? `<p>Gesprochen: ${esc(sprich)}</p>` : ''}${mehr || ''}`);
 function zeigen(w) {
   const p = punkt(w), ja = japanisch(p.nach);
-  blatt(`<h2>${esc(name1(p))}</h2>${ja ? `<p class="gross" lang="ja">${esc(ja)}<br>までお願いします</p><p class="mut">Das heißt: Bitte zu ${esc(name1(p))}</p>` : '<p class="gross" lang="ja">ここまでお願いします</p><p class="mut">Das heißt: Bitte hierhin</p>'}<p class="${ja ? '' : 'gross'}">${esc(p.nach)}</p>${link(p.ort || (D.ziele[p.ziel] || {}).karte, 'Ort in Google Maps', '', 'karte')}`);
+  blatt(`<h2>${esc(name1(p))}</h2>${ja ? `<p class="gross" lang="ja">${esc(ja)}<br>までお願いします</p><p class="mut">Das heißt: Bitte zu ${esc(name1(p))}</p>` : '<p class="gross" lang="ja">ここまでお願いします</p><p class="mut">Das heißt: Bitte hierhin</p>'}<p class="${ja ? '' : 'gross'}">${esc(p.nach)}</p>${link(p.ort || (D.ziele[p.ziel] || {}).karte, 'Ort ansehen', '', 'karte')}`);
 }
 
 // ---- Suche und alle Tage ----
@@ -662,7 +789,7 @@ function treffer(frage) {
   const woerter = glatt(frage).split(/\s+/).filter(Boolean), passt = t => { const g = glatt(t); return woerter.every(w => g.includes(w)); }, o = [];
   if (!woerter.length) return o;
   D.reise.tage.forEach(r => { const t = D.tage[r.name]; if (!t) return;
-    t.punkte.forEach(p => { if (!/^Zurück/.test(p.was) && passt([p.was, p.nach, (D.ziele[p.ziel] || {}).name, r.ort, r.name].join(' '))) o.push(zeile('detail', r.name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>${esc(r.name)}., ${esc(r.ort)}${aus(p) ? ', gestrichen' : p.an ? ', ' + esc(p.an.slice(0, 5)) + ' Uhr' : ''}</small>`)); });
+    t.punkte.forEach(p => { if (!/^Zurück/.test(p.was) && passt([p.was, p.nach, (D.ziele[p.ziel] || {}).name, r.ort, r.name].join(' '))) o.push(zeile('detail', r.name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>${esc(r.name)}., ${esc(r.ort)}${aus(p) ? ', weggelassen' : p.an ? ', ' + esc(p.an.slice(0, 5)) + ' Uhr' : ''}</small>`)); });
     t.notizen.forEach(n => { if (passt(n.text)) o.push(zeile('notizen', r.name, `<b>${esc(n.text.length > 70 ? n.text.slice(0, 68) + ' …' : n.text)}</b><small>Notiz, ${esc(r.name)}.</small>`)); }); });
   const b = D.buchungen;
   const extra = [...b.unterkuenfte.filter(u => passt('hotel unterkunft ' + u.was + ' ' + u.adresse)).map(u => zeile('hotel', u.zeile, `<b>${esc(u.was)}</b><small>Unterkunft</small>`)), ...b.fluege.filter(f => passt('flug ' + f.was + ' ' + f.strecke)).map(f => zeile('flug', f.zeile, `<b>Flug ${esc(f.was)}</b><small>${esc(f.wann)}</small>`)),
@@ -700,17 +827,34 @@ function zPlan() {
     ${!t ? '<p class="laden">Dieser Tag wird geladen …</p>' : teil === 'notizen' ? zNotizen(t) : teil === 'karte' ? kPlatz() : ablauf(tagName)}`;
 }
 
+// Der Weg zwischen zwei Punkten wie in einer Zug-App: links die Linie in ihrer Farbe, daneben die Verkehrsmittel, antippen klappt die Halte auf
+const beinAuf = {};
+const hell = f => { const n = parseInt(f.slice(1), 16); return (n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114 > 150; };
+// Farben der Linien, solange die Schritte einer Fahrt noch nicht geladen sind
+const LINIEN = { Ginza: '#ff9500', Marunouchi: '#f62e36', Hibiya: '#b5b5ac', Tozai: '#009bbf', Chiyoda: '#00bb85', Yurakucho: '#c1a470', Hanzomon: '#8f76d6', Namboku: '#00ac9b', Fukutoshin: '#9c5e31', Asakusa: '#e85298', Mita: '#0079c2', Shinjuku: '#6cbb5a', Oedo: '#b6007a', Yamanote: '#9acd32', 'Keihin-Tohoku': '#00a7d8', Chuo: '#f15a22' };
+const ausText = p => { const m = p.weg.match(/^Bahn ab \d\d:\d\d · an \d\d:\d\d · (.*?)(?: · \d+ Min.*)?$/); return m ? m[1].split(/\s*(?:→|›|,|\+| und | dann )\s*/).filter(Boolean).slice(0, 4).map(linie => ({ linie, farbe: LINIEN[(Object.keys(LINIEN).find(k => new RegExp('(Metro|Toei|JR|^)\\b.*' + k + ' Line').test(linie)))] || '' })) : []; };
+const linieKurz = s => s.replace(/\s*\(.*$/, '').replace(/\/.*$/, '').replace(/^(Tokyo Metro|Toei Subway|Toei|Osaka Metro|Kyoto City Subway|Kyoto Municipal Subway)\s+(?=\S)/, '');
+function bein(p, w, heute, auf, vorbei, faehrt, vorAus) {
+  if (!p.weg || p.von === p.nach) return '';
+  const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = (p.weg.match(/(\d+) Min/) || [])[1], f = z ? z.f.filter(t => t.an > t.ab) : [];
+  const marke = t => t.linie ? `<em style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieKurz(t.linie))}</em>` : `<span class="geh">${ic('fuss')}${t.an - t.ab}</span>`;
+  const namen1 = f.length ? [] : ausText(p), marken = f.length || namen1.length ? (f.length ? f : namen1).map(marke).join(ic('rechts')) : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<em style="--l:var(--c);--s:#fff">${ic(m)}${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em>`;
+  const schiene = f.length ? f.map(t => `<i class="${t.linie ? '' : 'geh'}" style="flex:${Math.max(t.an - t.ab, 3)};--l:${t.linie ? t.farbe || 'var(--c)' : 'var(--mut)'}"></i>`).join('') : `<i class="${m === 'fuss' ? 'geh' : ''}" style="flex:1;--l:${m === 'fuss' ? 'var(--mut)' : (namen1[0] || {}).farbe || 'var(--c)'}"></i>`;
+  const j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
+  return `<li class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${esc((p.los || '').slice(0, 5))}</time><span class="schiene">${schiene}</span><span>${faehrt ? '<small class="jz">Ihr seid unterwegs</small>' : ''}<span class="marken">${marken}</span>${min && !(m === 'fuss' && !f.length) ? `<small>${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : m === 'fuss' ? '' : `<p>${esc(p.weg.replace(/ · /g, ', '))}</p>`}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
+}
 function ablauf(name) {
   const t = D.tage[name], u = unterkunft(name);
   if (!t) return '';
   const l = lage(t), heute = istHeute(name), da = heute && l.letzter && l.letzter.p;
-  const w = name + '|';
-  return `<ul class="z">${t.punkte.map(p => {
-    if (aus(p)) return `<li class="weg-da">${zeile('detail', w + p.zeile, `<b>${esc(name1(p))}</b><small>Gestrichen</small>`, '', '<time></time>')}</li>`;
-    const b = buchungVon(p), z = l.zeiten.find(x => x.p === p), d = dauerMin(p.dauer), n = namen(p.was);
-    const klein = p === da ? (l.unterwegs ? 'Ihr seid auf dem Weg' : 'Ihr seid hier') : b && b.status === 'gebucht' ? `<span class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) : ''}</span>` : b && b.status === 'offen' ? '<span class="warn">Noch buchen</span>' : /⚠/.test(p.weiter) ? '<span class="warn">Zeit ist zu knapp</span>' : esc(n.klein);
-    const spaet = z && !(heute && z.l <= jetzt().min) && warnung(p, z.a);
-    return `<li class="${p === da ? 'hier' : heute && z && z.l <= jetzt().min ? 'vorbei' : ''}">${zeile('detail', w + p.zeile, `<b>${esc(n.gross)}</b>${spaet ? `<small class="warn">${esc(spaet)}</small>` : klein ? `<small>${klein}</small>` : ''}`, d ? lang(d).replace(' Std ', ':').replace(/^(\d+:)(\d) Min/, '$10$2').replace(/^(\d+:\d\d) Min/, '$1').replace(/^(\d+:\d\d)$/, '$1 Std') : '', `<time>${esc((p.an || p.los || '').slice(0, 5))}</time>`)}</li>`;
+  const w = name + '|', dran = heute ? (l.unterwegs ? l.letzter : l.naechster) : null, nun = jetzt().min;
+  const offen = p => beinAuf[w + p.zeile] ?? !!(dran && dran.p === p);
+  return `<ul class="ab">${t.punkte.map((p, nr) => {
+    if (aus(p)) return `<li class="pt weg-da"><button data-tu="detail" data-w="${w + p.zeile}"><time></time><i></i><span><b>${esc(name1(p))}</b><small>Weggelassen</small></span>${ic('rechts')}</button></li>`;
+    const b = buchungVon(p), z = l.zeiten.find(x => x.p === p), d = dauerMin(p.dauer), n = namen(p.was), da_ = p === da && !l.unterwegs, war = heute && z && z.a + d <= nun && !da_ && !(l.unterwegs && p === da), vorAus = !p.navi && nr && aus(t.punkte[nr - 1]);
+    const spaet = z && !(heute && z.l <= nun) && warnung(p, z.a);
+    const klein = spaet ? `<small class="warn">${esc(spaet)}</small>` : b && b.status === 'gebucht' ? `<small class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}</small>` : b && b.status === 'offen' ? '<small class="warn">Noch nicht gebucht</small>' : /⚠/.test(p.weiter) ? '<small class="warn">Zeit ist zu knapp</small>' : n.klein ? `<small>${esc(n.klein)}</small>` : '';
+    return bein(p, w, heute, offen(p), heute && z && z.a <= nun, dran && dran.p === p && l.unterwegs, vorAus) + `<li class="pt${da_ ? ' hier' : war ? ' vorbei' : ''}${nr === t.punkte.length - 1 ? ' ende' : ''}"><button data-tu="detail" data-w="${w + p.zeile}"><time>${esc((p.an || p.los || '').slice(0, 5))}</time><i></i><span>${da_ ? '<small class="jz">Ihr seid hier</small>' : ''}<b>${esc(n.gross)}</b>${klein}${d ? `<small>${lang(d)} dort</small>` : ''}</span>${ic('rechts')}</button></li>`;
   }).join('')}${t.punkte.length ? '' : `<li><p class="laden" style="padding:36px 20px">Noch nichts geplant.</p></li><li>${zeileLink(D.tabelle + '#gid=' + t.gid, 'In der Tabelle planen')}</li>`}</ul>
     <ul class="z">${u ? `<li>${zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</b><small>Hier schlaft ihr</small>`, '', ic('hotel'))}</li>` : ''}<li>${zeile('neu', name, '<b>Neuen Punkt eintragen</b>', '', ic('plus'))}</li></ul>`;
 }
@@ -749,7 +893,7 @@ function zBuchungen() {
     <ul class="z">${liste.map(x => `<li>${x}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`;
 }
 const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(u.code)}</p></div>` : '<p class="warn">In der Tabelle steht noch kein Buchungscode.</p>'}
-  <a class="k voll" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=${encodeURIComponent(zielText(u.adresse))}">${ic('route')}Route ab hier</a>
+  <a class="k voll" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=${encodeURIComponent(zielText(u.adresse))}">${ic('route')}Weg zum Hotel in Google Maps</a>
   <dl><div><dt>Adresse</dt><dd>${esc(u.adresse)}</dd></div><div><dt>Check-in</dt><dd>${esc(u.checkin)}</dd></div><div><dt>Check-out</dt><dd>${esc(u.checkout)}</dd></div><div><dt>Zugang</dt><dd>${esc(u.zugang)}</dd></div>${u.storno ? `<div><dt>Stornierbar</dt><dd>bis ${esc(u.storno)} Uhr</dd></div>` : ''}</dl>`;
 
 function zMehr() {
@@ -789,21 +933,22 @@ const punkt = z => D.tage[punktTag].punkte.find(p => p.zeile === +z);
 
 function detail(w) {
   const z0 = waehle(w), t = D.tage[punktTag], p = punkt(z0), n = namen(p.was), b = buchungVon(p), z = D.ziele[p.ziel] || {}, tel = telefon(z.reservieren) || telefon(b && b.hinweis), i = t.punkte.indexOf(p), d = dauerMin(p.dauer);
-  if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Gestrichen. Der Punkt bleibt in der Tabelle stehen und zählt nicht mit.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>${p.eigen ? `<button class="k" data-tu="entfernen" data-w="${p.zeile}">Ganz entfernen</button>` : ''}`);
+  if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Weggelassen. Der Punkt bleibt in der Tabelle stehen und zählt nicht mit.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>${p.eigen ? `<button class="k" data-tu="entfernen" data-w="${p.zeile}">Ganz entfernen</button>` : ''}`);
   const fakten = [['Geöffnet', z.offen], ['Preis', z.preis || p.kosten], ['Bezahlen', z.tickets ? '' : z.zahlen], ['Reservieren', b ? '' : z.reservieren], ['Adresse', p.nach], ['Telefon', tel]].filter(x => x[1] && !/^(–|0 ¥)$/.test(x[1]));
   const vorAus = !p.navi && i && aus(t.punkte[i - 1]) && p.von !== p.nach;
-  blatt(`<h2>${esc(n.gross)}</h2><p class="mut">${esc([p.an ? p.an + (d ? ' bis ' + uhr(minuten(p.an) + d) : '') + ' Uhr' : '', z.darum || n.klein].filter(Boolean).join(' · '))}</p>
+  const mapsUrl = p.karte && p.karte.url, flug = mittel(p.weg) === 'flug', steps = fahrtZeiten(p) && !vorAus, was = z.darum || n.klein;
+  blatt(`<h2>${esc(n.gross)}</h2><p>${p.an ? `<b>${esc(p.an)}${d ? ' bis ' + uhr(minuten(p.an) + d) : ''} Uhr</b>` : ''}${was ? `<span class="mut" style="display:block">${esc(was)}</span>` : ''}</p>
     ${b ? `<ul class="z"><li>${zeile('ticket', b.zeile, `<b>${b.status === 'gebucht' ? 'Ticket' : 'Buchung'}</b><small class="${b.status === 'gebucht' ? 'gut' : 'warn'}">${b.status === 'gebucht' ? 'Gebucht' + (b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : '') : b.status === 'offen' ? 'Noch nicht gebucht' : 'Nicht nötig'}</small>`, '', ic('ticket'))}</li></ul>` : ''}
-    <div>${p.los && p.weg ? `<p class="mut" style="margin-bottom:6px">Losgehen um ${esc(p.los)}${p.wirklich ? ' (von euch geändert)' : ''}</p>` : ''}${weg(p)}${vorAus ? '<p class="warn" style="margin-bottom:12px">Der Weg gilt noch ab dem gestrichenen Punkt. Bitte in Maps prüfen.</p>' : ''}${fahrtZeiten(p) && !vorAus ? `<div style="margin-bottom:10px;display:grid">${fahrtKnopf(p, 'voll')}</div>` : '<span id="fahrtstelle"></span>'}<div class="paar">${link(p.karte && p.karte.url, mittel(p.weg) === 'flug' ? 'Flugstatus' : fahrtZeiten(p) && !vorAus ? 'Google Maps' : 'Weg', fahrtZeiten(p) && !vorAus ? '' : 'voll', 'route')}${link(p.ort || z.karte, 'Ort', '', 'karte')}</div></div>
+    ${p.weg && p.von !== p.nach ? `<div><p class="mut" style="margin-bottom:6px">So kommt ihr hin</p>${weg(p)}${p.los ? `<p style="margin:-6px 0 14px">Losgehen um <b>${esc(p.los)}</b>${p.wirklich ? ' (von euch geändert)' : ''}</p>` : ''}${vorAus ? '<p class="warn" style="margin-bottom:12px">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}<div class="unter">${steps ? fahrtKnopf(p, 'voll') : '<span id="fahrtstelle"></span>'}${link(mapsUrl, flug ? 'Flugstatus' : 'Weg in Google Maps öffnen', steps ? '' : 'voll', flug ? 'flug' : 'route')}</div></div>` : ''}
     <dl>${fakten.map(x => `<div><dt>${x[0]}</dt><dd>${x[0] === 'Telefon' ? `<a href="tel:${esc(x[1].replace(/[^\d+]/g, ''))}">${esc(x[1])}</a>` : esc(x[1])}</dd></div>`).join('')}</dl>
-    ${z.infos || (!b && z.tickets) ? `<div class="paar">${link(z.infos, 'Mehr Infos')}${b ? '' : link(z.tickets, 'Tickets')}</div>` : ''}
-    <ul class="z"><li>${zeile('losBlatt', p.zeile, '<b>Später oder früher los</b>')}</li>${p.dauer ? `<li>${zeile('dauerBlatt', p.zeile, '<b>Länger oder kürzer bleiben</b>')}</li>` : ''}${fest(p) || /^(Zurück|Check)/.test(p.was) || !(IDEEN || []).length ? '' : `<li>${zeile('planB', p.zeile, `<b>${istEssen(p) ? 'Anderes Essen in der Nähe' : 'Plan B, zum Beispiel bei Regen'}</b>`)}</li>`}<li>${zeile('zeigen', p.zeile, '<b>Adresse groß zeigen</b>')}</li>${p.eigen ? `<li>${zeile('entfernen', p.zeile, '<b class="warn">Entfernen</b>')}</li>` : fest(p) ? '' : `<li>${zeile('streichen', p.zeile, '<b class="warn">Streichen</b>')}</li>`}</ul>`);
+    <div class="paar">${link(p.ort || z.karte, 'Ort ansehen', '', 'karte')}${link(z.infos, 'Webseite')}${b ? '' : link(z.tickets, 'Tickets')}</div>
+    <h3 class="mut">Etwas ändern</h3><ul class="z oben0"><li>${zeile('losBlatt', p.zeile, '<b>Später losgehen</b>')}</li>${p.dauer ? `<li>${zeile('dauerBlatt', p.zeile, '<b>Länger bleiben</b>')}</li>` : ''}${fest(p) || /^(Zurück|Check)/.test(p.was) || !(IDEEN || []).length ? '' : `<li>${zeile('planB', p.zeile, `<b>${istEssen(p) ? 'Woanders essen' : 'Etwas anderes machen'}</b><small>${istEssen(p) ? 'Lokale in der Nähe' : 'Zum Beispiel bei Regen'}</small>`)}</li>`}${p.eigen ? `<li>${zeile('entfernen', p.zeile, '<b class="warn">Entfernen</b>')}</li>` : fest(p) ? '' : `<li>${zeile('streichen', p.zeile, '<b class="warn">Weglassen</b>')}</li>`}<li>${zeile('zeigen', p.zeile, '<b>Adresse fürs Taxi zeigen</b>')}</li></ul>`);
   fahrtNachladen(p, punktTag);
 }
 function losBlatt(w) {
   const p = punkt(waehle(w)), ab = istHeute(punktTag) ? uhr(jetzt().min) : '';
   blatt(`<h2>Wann geht ihr los?</h2><p class="mut">Zu: ${esc(name1(p))}</p><input id="zeitfeld" class="zeit" type="time" value="${esc((p.los.match(/\d\d:\d\d/) || [''])[0])}" aria-label="Uhrzeit">
-    <div class="drei">${[-10, 10, 20, 30].map(n => `<button class="k" data-tu="schieb" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)}</button>`).join('')}</div>${ab ? `<button class="k" data-tu="jetztLos" data-w="${ab}">Wir gehen jetzt los (${ab})</button>` : ''}<div class="folgen" id="folgen" data-z="${p.zeile}" aria-live="polite"></div>
+    <div class="drei">${[-10, 10, 20, 30].map(n => `<button class="k" data-tu="schieb" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)} Min</button>`).join('')}</div>${ab ? `<button class="k" data-tu="jetztLos" data-w="${ab}">Wir gehen jetzt los (${ab})</button>` : ''}<div class="folgen" id="folgen" data-z="${p.zeile}" aria-live="polite"></div>
     <button class="k voll" data-tu="losSpeichern" data-w="${p.zeile}">Speichern</button>${p.wirklich ? `<button class="k" data-tu="losPlan" data-w="${p.zeile}">Zurück zur Zeit laut Plan</button>` : ''}`);
   folgenLos();
 }
@@ -811,7 +956,7 @@ const folgenLos = () => { const m = minuten($('zeitfeld').value); if (m == null)
 function dauerBlatt(w) {
   const p = punkt(waehle(w)), d = dauerMin(p.dauer);
   blatt(`<h2>Wie lange bleibt ihr?</h2><p class="mut">${esc(name1(p))}</p><output id="dauerfeld" class="zeit" style="font-size:40px" data-min="${d}">${lang(d)}</output>
-    <div class="drei">${[-30, -15, 15, 30].map(n => `<button class="k" data-tu="strecken" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)}</button>`).join('')}</div><div class="folgen" id="folgen" data-z="${p.zeile}" aria-live="polite"></div><button class="k voll" data-tu="dauerSpeichern" data-w="${p.zeile}">Speichern</button>`);
+    <div class="drei">${[-30, -15, 15, 30].map(n => `<button class="k" data-tu="strecken" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)} Min</button>`).join('')}</div><div class="folgen" id="folgen" data-z="${p.zeile}" aria-live="polite"></div><button class="k voll" data-tu="dauerSpeichern" data-w="${p.zeile}">Speichern</button>`);
   folgen({ dauer: d });
 }
 function ticketBlatt(w) {
@@ -862,11 +1007,11 @@ const tagAuftrag = (art, zeile, was, wert) => ({ art, tag: punktTag, zeile, was,
 const TU = {
   ansicht: w => { ansicht = w; $('blatt').close(); if (w === 'plan') { teil = 'ablauf'; const h = heuteTag(); if (h) tagName = h.name; } zeichne(); scrollTo(0, 0); },
   tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; if (teil !== 'karte') teil = 'ablauf'; $('blatt').close(); zeichne(); scrollTo(0, 0); tagLaden(w); },
-  teil: w => { teil = w; zeichne(); }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
+  teil: w => { teil = w; zeichne(); }, bein: w => { const [tag, z, auf] = w.split('|'), p = D.tage[tag].punkte.find(x => x.zeile === +z); beinAuf[tag + '|' + z] = auf === '1'; zeichne(); if (auf === '1' && p) { punktTag = tag; fahrtNachladen(p, tag); } }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
   notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
   neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
   zu: () => $('blatt').close(),
-  streichen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, false), () => p.mit = 'FALSE', 'Gestrichen, auch in der Tabelle', () => { punktTag = t; TU.zurueck(w); }); },
+  streichen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, false), () => p.mit = 'FALSE', 'Weggelassen, auch in der Tabelle', () => { punktTag = t; TU.zurueck(w); }); },
   zurueck: w => { const p = punkt(w); $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, true), () => p.mit = 'TRUE', 'Wieder im Plan'); },
   detail, fahrt: fahrtBlatt, losBlatt, dauerBlatt, buchBlatt, ticket: ticketBlatt,
   schieb: w => { $('zeitfeld').value = uhr((minuten($('zeitfeld').value) || 0) + +w); folgenLos(); },
@@ -1108,8 +1253,8 @@ function neuZeigen() {
   blatt(`<h2>${N.statt ? 'Tauschen' : 'Neuer Punkt'}</h2><p class="mut">${esc(N.tag)}., ${esc(info(N.tag).ort)}</p>
     <label for="n-was">Name<input id="n-was" maxlength="100" autocomplete="off" value="${esc(N.was)}" placeholder="Zum Beispiel Kaffeepause"></label>
     <dl><div><dt>Adresse</dt><dd>${esc(N.adresse || 'wird gesucht …')}</dd></div></dl>
-    ${N.statt ? `<p>Dafür wird <b>${esc(name1(N.statt))}</b> gestrichen. Ihr könnt das wieder zurückholen.</p>` : z.length ? `<label for="n-nach">Wann?<select id="n-nach">${z.map(p => `<option value="${p.zeile}"${p.zeile === N.nach ? ' selected' : ''}>nach ${esc(name1(p))}${p.an ? ' (' + esc(p.an.slice(0, 5)) + ')' : ''}</option>`).join('')}</select></label>` : ''}
-    <div><p class="mut" style="margin-bottom:6px">Wie lange?</p><output id="dauerfeld" class="zeit" style="font-size:34px;padding:4px 0 12px;display:block" data-min="${N.dauer}">${lang(N.dauer)}</output><div class="drei">${[-30, -15, 15, 30].map(n => `<button class="k" data-tu="neuDauer" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)}</button>`).join('')}</div></div>
+    ${N.statt ? `<p>Dafür wird <b>${esc(name1(N.statt))}</b> weggelassen. Ihr könnt das wieder zurückholen.</p>` : z.length ? `<label for="n-nach">Wann?<select id="n-nach">${z.map(p => `<option value="${p.zeile}"${p.zeile === N.nach ? ' selected' : ''}>nach ${esc(name1(p))}${p.an ? ' (' + esc(p.an.slice(0, 5)) + ')' : ''}</option>`).join('')}</select></label>` : ''}
+    <div><p class="mut" style="margin-bottom:6px">Wie lange?</p><output id="dauerfeld" class="zeit" style="font-size:34px;padding:4px 0 12px;display:block" data-min="${N.dauer}">${lang(N.dauer)}</output><div class="drei">${[-30, -15, 15, 30].map(n => `<button class="k" data-tu="neuDauer" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)} Min</button>`).join('')}</div></div>
     <label for="n-kosten">Kosten pro Person in Yen (wenn bekannt)<input id="n-kosten" inputmode="numeric" autocomplete="off" value="${esc(N.kosten)}"></label>
     <div class="folgen" id="neufolgen" aria-live="polite"></div>
     <button class="k voll" data-tu="neuSpeichern">${N.statt ? 'Tauschen' : 'In den Plan eintragen'}</button>`);
@@ -1183,7 +1328,7 @@ function ideeBlatt(w) {
   const x = IDEEN[+w], statt = ideenVon, da = imPlan(x), f = [['Geöffnet', x.offen], ['Preis', x.preis], ['Dauer', 'etwa ' + lang(x.dauer)], ['Adresse', x.adresse]].filter(y => y[1]);
   blatt(`<h2>${esc(x.name)}</h2><p class="mut">${esc(x.darum)}</p>${statt && statt.weg ? `<div class="wegz">${(statt.weg(x) || {}).html || ''}</div>` : ''}${da ? `<p class="gut">Steht am ${esc(da)}. im Plan</p>` : ''}<dl>${f.map(y => `<div><dt>${y[0]}</dt><dd>${esc(y[1])}</dd></div>`).join('')}</dl>
     ${statt ? `<button class="k voll" data-tu="ideeTausch" data-w="${w}">Statt „${esc(name1(statt.p))}“ nehmen</button>` : `<button class="k voll" data-tu="ideeRein" data-w="${w}">In einen Tag eintragen</button>`}
-    <div class="paar">${heuteTag() && (!statt || istHeute(statt.tag)) ? link('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(x.name + ', ' + x.adresse) + (statt && statt.weg && / zu Fuß/.test((statt.weg(x) || {}).text) ? '&travelmode=walking' : '&travelmode=transit'), 'Route ab hier', '', 'karte') : link(sucheMaps(x.name + ', ' + x.adresse), 'Google Maps', '', 'karte')}${link(x.url, 'Mehr Infos')}</div>${x.stand ? `<p class="mut">Geprüft am ${esc(x.stand)}. Öffnungszeiten vorher noch einmal ansehen.</p>` : ''}`);
+    <div class="paar">${heuteTag() && (!statt || istHeute(statt.tag)) ? link('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(x.name + ', ' + x.adresse) + (statt && statt.weg && / zu Fuß/.test((statt.weg(x) || {}).text) ? '&travelmode=walking' : '&travelmode=transit'), 'Weg dorthin', '', 'karte') : link(sucheMaps(x.name + ', ' + x.adresse), 'Google Maps', '', 'karte')}${link(x.url, 'Webseite')}</div>${x.stand ? `<p class="mut">Geprüft am ${esc(x.stand)}. Öffnungszeiten vorher noch einmal ansehen.</p>` : ''}`);
 }
 const ESSEN = /^(Mittagessen|Frühstück|Abendessen|Snack|Kaffeepause)/;
 const istEssen = p => ESSEN.test(sauber(p.was)) || (IDEEN || []).some(x => x.art === 'Essen' && x.adresse === p.nach);
