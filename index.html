@@ -433,7 +433,7 @@ function lage(t) {
 function zeichne() {
   if (!D) return;
   const h = heuteTag(), t = ansicht === 'plan' ? info(tagName) : h;
-  document.body.dataset.ort = t ? farbe(t.ort) : 'Tokyo';
+  document.body.dataset.ort = ansicht !== 'plan' && jetztMs() < abflug() ? farbe(ersteStadt() || 'Tokyo') : t ? farbe(t.ort) : 'Tokyo';
   $('nav').hidden = false;
   $('nav').innerHTML = [['jetzt', 'Jetzt', 'heute'], ['plan', 'Plan', 'reise'], ['buchungen', 'Buchungen', 'ticket'], ['mehr', 'Mehr', 'punkte']]
     .map(n => `<button id="nav-${n[0]}" data-tu="ansicht" data-w="${n[0]}"${(ansicht === n[0] || n[0] === 'mehr' && /^(geld|ideen|reisekarte)$/.test(ansicht)) ? ' aria-current="page"' : ''}>${ic(n[2])}<span>${n[1]}</span></button>`).join('');
@@ -723,8 +723,8 @@ const szene = h => !h ? 'Reise' : /Haneda/.test(h.ort + Object.values(unterkunft
 // Der Startbildschirm. html ändert sich nur, wenn etwas Neues dran ist, der Rest läuft jede Sekunde mit.
 function jetztBild() {
   const n = jetzt(), sek = n.min * 60 + n.sek, h = heuteTag();
-  const bei = szene(h && jetztMs() >= abflug() ? h : null), feld = `<div class="jetzt ${bei}">`;
-  const kopf = (links, uhrText) => `${SZENE(bei)}<div class="kopf"><span>${esc(links)}</span><span><b id="l-uhr"></b> ${uhrText}</span></div>${h ? zWetter(h.name) : ''}`;
+  const bei = szeneJetzt(h), feld = `<div class="jetzt ${bei}">`;
+  const kopf = (links, uhrText) => `${SZENE(bei)}<div class="kopf"><span>${esc(links)}</span><span><b id="l-uhr"></b> ${uhrText}</span></div>${h && jetztMs() >= abflug() ? zWetter(h.name) : zWetterVor()}`;
   const danach = (titel, zz) => zz.length ? `<div id="spaeter"><h2 class="titel">${titel}</h2><ul class="z">${zz.map(z => `<li>${zeile('detail', z.p.zeile, `<b>${esc(name1(z.p))}</b>`, '', `<time>${uhr(z.a)}</time>`)}</li>`).join('')}</ul></div>` : '';
   // Bis zum Abflug in dem Startflughafen zählt die deutsche Abflugzeit, auch wenn in Japan schon der nächste Tag ist
   if (!h || jetztMs() < abflug()) {
@@ -882,7 +882,7 @@ function live(j) {
 }
 // Wetter für das Bild: Regen erst ab der Stunde, ab der er vorhergesagt ist
 function bildLicht() {
-  const h = heuteTag(), w = h && jetztMs() >= abflug() ? wetterAm(h.name) : null;
+  const h = heuteTag(), w = jetztMs() < abflug() ? wetterIn(ersteStadt(), jetzt().tag) : h ? wetterAm(h.name) : null;
   let c = w ? +w.code || 0 : 0;
   if (himmel(c)[0] === 'regen') { if (w.regen < 50) c = 2; else if (w.ab == null || jetzt().min < w.ab * 60) c = 3; }
   SZENE.licht(jetztMs(), c);
@@ -980,6 +980,21 @@ const zWetter = (name, klasse) => { const w = wetterAm(name); return w ? `<butto
 function regenTipps(name, w) {
   const t = D.tage[name], l = w.regen >= 50 && t ? t.punkte.filter(p => !aus(p) && !fest(p) && ersatzFuer(p).some(x => !imPlan(x) && !hatZu(x, name))) : [];
   return l.length ? `<h3 class="mut">Bei Regen lieber tauschen</h3><ul class="z">${l.map(p => `<li>${zeile('planB', name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>Zum Beispiel ${esc(ersatzFuer(p).find(x => !imPlan(x) && !hatZu(x, name)).name)}</small>`, '', ic('regen'))}</li>`).join('')}</ul>` : '';
+}
+// Vor der Reise: echtes Wetter von heute in der ersten Stadt, beim Antippen auch in den anderen
+const wetterIn = (ort, tag) => ((D.wetter || {})[ort] || {})[tag];
+const staedte = () => [...new Set(D.reise.tage.map(t => t.ort))].filter(o => (D.wetter || {})[o]);
+let vorOrt = '';
+const ersteStadt = () => staedte().includes(vorOrt) ? vorOrt : staedte()[0];
+// Vor dem Abflug zeigt das Bild die gewählte Stadt mit ihrer Uhrzeit und ihrem Wetter
+const szeneJetzt = h => jetztMs() < abflug() ? szene(ersteStadt() ? { ort: ersteStadt(), name: '' } : null) : szene(h);
+const wetterBild = w => w.regen >= 50 ? 'regen' : himmel(w.code)[0] === 'regen' ? 'wolke' : himmel(w.code)[0];
+const zWetterVor = () => { const o = jetztMs() < abflug() && ersteStadt(), w = o && wetterIn(o, jetzt().tag); return w ? `<button class="wetter" data-tu="wetterVor" data-w="${esc(o)}">${ic(wetterBild(w))}<span>${esc(o)} heute: ${esc(wetterText(w))}</span></button>` : ''; };
+function wetterVorBlatt(ort) {
+  if (ort !== ersteStadt()) { vorOrt = ort; zeichne(); }
+  const heute = jetzt().tag, tage = Object.keys(D.wetter[ort]).filter(t => t >= heute).sort().slice(0, 10);
+  const name = (t, i) => (i === 0 ? 'Heute, ' : i === 1 ? 'Morgen, ' : '') + new Date(t + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.,', '');
+  blatt(`<h2>Wetter in ${esc(ort)}</h2><p class="mut">Tippt auf eine Stadt, dann zeigt auch das Bild oben diese Stadt.</p><div class="chips">${staedte().map(o => `<button data-tu="wetterVor" data-w="${esc(o)}" aria-pressed="${o === ort}">${esc(o)}</button>`).join('')}</div><ul class="z">${tage.map((t, i) => { const x = wetterIn(ort, t); return `<li><p class="r">${ic(wetterBild(x))}<span><b>${esc(name(t, i))}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Tage nach japanischer Zeit. Das Wetter für eure Reise kommt etwa zwei Wochen vorher. Vorhersage von Open-Meteo.com</p>`);
 }
 function wetterBlatt(name) {
   const i = D.reise.tage.findIndex(t => t.name === name), tage = D.reise.tage.slice(Math.max(0, i)).filter(t => wetterAm(t.name)).slice(0, 7), w = wetterAm(name);
@@ -1160,7 +1175,7 @@ const offeneTickets = () => D.buchungen.tickets.filter(t => t.status === 'offen'
 const bildZu = t => { for (const x of Object.values(D.tage)) for (const p of x.punkte) if (p.buchung && p.buchung === t.schluessel) return (D.ziele[p.ziel] || {}).bild; return null; };
 const klein = (b, icon) => b && /^(https:|bilder\/)/.test(b.u) ? `<span class="mini">${ic(icon)}<img src="${esc(b.u.replace('/960px-', '/250px-'))}" alt="" loading="lazy" ${/^https:/.test(b.u) ? 'crossorigin="anonymous" ' : ''}onerror="(this.closest('.vorschau')||this).remove()"></span>` : `<span class="mini">${ic(icon)}</span>`;
 // Schmales Bild der Stadt oben auf jeder Seite
-const band = (titel, unten, rechts, vorn) => { const t = heuteTag(), s = szene(t && jetztMs() >= abflug() ? t : null); return `<div class="kopfbild"><div class="jetzt kb ${s}" aria-hidden="true">${SZENE(s)}</div><div>${vorn || ''}<h1>${titel}</h1>${unten ? `<p>${unten}</p>` : ''}</div>${rechts || ''}</div>`; };
+const band = (titel, unten, rechts, vorn) => { const s = szeneJetzt(heuteTag()); return `<div class="kopfbild"><div class="jetzt kb ${s}" aria-hidden="true">${SZENE(s)}</div><div>${vorn || ''}<h1>${titel}</h1>${unten ? `<p>${unten}</p>` : ''}</div>${rechts || ''}</div>`; };
 const reiseTag = t => { const m = String(t.wann || '').match(/(\d\d)\.(\d\d)\./); return m ? `${D.reise.jahr}-${m[2]}-${m[1]}` : '9999'; };
 // „Ab 01.02.“ heißt nach diesem Tag „Jetzt buchen“, und Anfang gleich Ende steht nur einmal da
 function schritt(t, frist) {
@@ -1323,7 +1338,7 @@ const TU = {
   detail, fahrt: fahrtBlatt, losBlatt, dauerBlatt, buchBlatt, ticket: ticketBlatt,
   schieb: w => { $('zeitfeld').value = uhr((minuten($('zeitfeld').value) || 0) + +w); folgenLos(); },
   jetztLos: w => { $('zeitfeld').value = w; TU.losSpeichern($('folgen').dataset.z); },
-  kuerzen, wetter: wetterBlatt, suche: sucheBlatt, alleTage: alleTageBlatt,
+  kuerzen, wetter: wetterBlatt, wetterVor: wetterVorBlatt, suche: sucheBlatt, alleTage: alleTageBlatt,
   satz: w => { const k = w.split('|'), x = SAETZE[k[0]][1][k[1]]; grossBlatt(x[0], x[1], x[2], k[0] === '0' || k[1] !== '3' ? '<button class="k" data-tu="mehr" data-w="zeigen">Andere Sätze</button>' : ''); },
   losSpeichern: w => { const p = punkt(w), alt = p.wirklich, neu = $('zeitfeld').value, t = punktTag; if (!neu) return; $('blatt').close();
     aendern(tagAuftrag('los', +w, p.was, neu), null, 'Ihr geht um ' + neu + ' los', () => aendern({ art: 'los', tag: t, zeile: +w, was: p.was, wert: (alt.match(/\d\d:\d\d/) || [''])[0] }, null, 'Zeit zurückgesetzt')); },
