@@ -985,11 +985,11 @@ function regenTipps(name, w) {
 const wetterIn = (ort, tag) => ((D.wetter || {})[ort] || {})[tag];
 const staedte = () => [...new Set(D.reise.tage.map(t => t.ort))].filter(o => (D.wetter || {})[o]);
 let vorOrt = '';
-const ersteStadt = () => staedte().includes(vorOrt) ? vorOrt : staedte()[0];
+const ersteStadt = () => vorOrt || staedte()[0] || (D.reise.tage.find(t => t.ort !== 'Flug') || {}).ort;
 // Vor dem Abflug zeigt das Bild die gewählte Stadt mit ihrer Uhrzeit und ihrem Wetter
 const szeneJetzt = h => jetztMs() < abflug() ? szene(ersteStadt() ? { ort: ersteStadt(), name: '' } : null) : szene(h);
 const wetterBild = w => w.regen >= 50 ? 'regen' : himmel(w.code)[0] === 'regen' ? 'wolke' : himmel(w.code)[0];
-const zWetterVor = () => { const o = jetztMs() < abflug() && ersteStadt(), w = o && wetterIn(o, jetzt().tag); return w ? `<button class="wetter" data-tu="wetterVor" data-w="${esc(o)}">${ic(wetterBild(w))}<span>${esc(o)} heute: ${esc(wetterText(w))}</span></button>` : ''; };
+const zWetterVor = () => { const o = jetztMs() < abflug() && ersteStadt(), w = o && wetterIn(o, jetzt().tag); return w ? `<button class="wetter" data-tu="wetterVor" data-w="${esc(o)}">${ic(wetterBild(w))}<span>${esc(o)} heute: ${esc(wetterText(w))}</span></button>` : jetztMs() < abflug() ? `<p class="wetter">${ic('wolke')}<span>Wetter in ${esc(o || 'Japan')} ist gerade nicht abrufbar</span></p>` : ''; };
 function wetterVorBlatt(ort) {
   if (ort !== ersteStadt()) { vorOrt = ort; zeichne(); }
   const heute = jetzt().tag, tage = Object.keys(D.wetter[ort]).filter(t => t >= heute).sort().slice(0, 10);
@@ -1942,7 +1942,7 @@ function los(spaeter) {
   if (D) { const h = D.reise.tage.find(t => istHeute(t.name)); tagName = (h || D.reise.tage[0]).name; zeichne(); }
   frisch();
 }
-window.HANDY = { zeichne, takt, tag: n => TU.tag(n) };
+window.HANDY = { ruhig: () => !arbeit && !$('blatt').open && $('pin').hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName), zeichne, takt, tag: n => TU.tag(n) };
 {
   zugang = (location.hash.match(/a=([\w-]{40,120})/) || [])[1] || merken.lies('handy-zugang') || '';
   if (zugang) merken.setz('handy-zugang', zugang);
@@ -1956,6 +1956,16 @@ setInterval(takt, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && D && !window.PROBE && !arbeit) frisch(); });
 }
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+// Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
+{const S='514c2f31e31e';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
+ const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
+ if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
+  if(a.ok&&(await a.text()).includes("S='"+n+"'")){if(self.caches)await(await caches.open('reise-1')).put(location.pathname,b);
+   if(window.HANDY&&HANDY.ruhig()){sessionStorage.setItem('neu',n);location.reload()}}}
+}catch(e){}lauf=false};
+addEventListener('load',()=>setTimeout(pruef,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)pruef()});
+setInterval(()=>{if(Date.now()-tipp>60000)pruef()},120000)}</script>
 </body>
 </html>
