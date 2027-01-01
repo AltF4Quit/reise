@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reise</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reise">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eceeed" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#101314" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="symbol.png">
+<link rel="icon" href="symbol.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceeed,#101314);--card:light-dark(#fff,#1b2022);--ink:light-dark(#15191a,#f1f4f3);
+--mut:light-dark(#566062,#a3aeb0);--line:light-dark(#d5dad9,#333b3e);--soft:light-dark(#f3f5f4,#252c2f);--ok:light-dark(#17693c,#7fd4a0);
+--warn:light-dark(#a33a00,#ffb27a);--c:#c8281a;--ct:light-dark(#c8281a,#ff9a8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-ort=Hakone]{--c:#0b6f6a;--ct:light-dark(#0b6f6a,#6fd0c9)}[data-ort=Kyoto]{--c:#76288a;--ct:light-dark(#76288a,#dfa2ef)}
+[data-ort=Osaka]{--c:#a94d00;--ct:light-dark(#a94d00,#ffb069)}[data-ort=Hiroshima]{--c:#1c57b0;--ct:light-dark(#1c57b0,#98c0ff)}
+[data-ort=Tokyo]{--c:#c8281a;--ct:light-dark(#c8281a,#ff9a8c)}[data-ort=Flug]{--c:#3a4650;--ct:light-dark(#3a4650,#bccad6)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.4 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;touch-action:manipulation}
+a{color:var(--ct)}
+:focus-visible{outline:3px solid var(--ct);outline-offset:2px}
+h1,h2,h3,p{margin:0}b,h1,h2,h3{font-weight:700}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:600px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;z-index:20;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;max-width:150px;height:62px;display:grid;place-items:center;align-content:center;gap:3px;font-size:14px;color:var(--mut)}
+nav button[aria-current=page]{color:var(--ct);font-weight:700}
+.k{min-height:54px;border-radius:12px;background:var(--soft);padding:8px 16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink);line-height:1.2}
+.k.voll{background:var(--c);color:#fff}.paar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.mut{color:var(--mut)}.warn{color:var(--warn)!important;font-weight:700}.gut{color:var(--ok)!important;font-weight:700}
+/* Jetzt */
+.jetzt{background:var(--c);color:#fff;padding:16px 20px 26px}
+.jetzt .kopf{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.jetzt .kopf b{font-variant-numeric:tabular-nums}
+.jetzt h1{font-size:25px;line-height:1.2;font-weight:900;margin-top:26px;overflow-wrap:anywhere}
+.jetzt .sagt{font-size:17px;margin-top:22px}
+.rest{font-size:76px;line-height:1;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0 14px -3px;white-space:nowrap}
+.rest small{font-size:34px;letter-spacing:0;margin-left:8px}.rest.lang{font-size:54px}.rest.lang small{font-size:28px}
+.balken{height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}.balken i{display:block;height:100%;background:#fff;border-radius:4px}
+.jetzt .um{font-size:20px;font-weight:700;margin-top:12px}
+.karte{background:var(--card);padding:20px;margin-bottom:10px}
+.karte h2{font-size:25px;line-height:1.2;font-weight:900;margin:2px 0 8px;overflow-wrap:anywhere}
+.fahrt{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px}.fahrt b{display:block;font-size:18px}.fahrt small{display:block;font-size:15px;color:var(--mut)}
+.fahrt+.paar{margin-top:0}
+.titel{font-size:16px;font-weight:700;color:var(--mut);padding:16px 20px 6px}
+/* Zeilen: überall gleich, antippen öffnet die Details */
+.z{list-style:none;margin:0 0 10px;padding:0;background:var(--card)}
+.z li+li{border-top:1px solid var(--line)}
+.r{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 20px;color:var(--ink);text-decoration:none}
+.r>span{flex:1}.r b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.r small{display:block;font-size:15px;color:var(--mut);line-height:1.35}
+.r time{flex:none;width:50px;font-weight:700;font-variant-numeric:tabular-nums;font-size:18px}
+.r em{flex:none;font-style:normal;font-size:15px;color:var(--mut);text-align:right}.r>svg:last-child{width:18px;height:18px;color:var(--mut);margin-right:-4px}
+.vorbei b,.vorbei time{color:var(--mut);font-weight:500}
+.hier{background:color-mix(in srgb,var(--c) 13%,var(--card))}.hier time{color:var(--ct)}
+.weg-da b{text-decoration:line-through;color:var(--mut);font-weight:500}
+.r .hak{flex:none;width:28px;height:28px;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center;color:transparent}.hak svg{width:20px;height:20px;stroke-width:3.5}
+[aria-checked=true] .hak{background:var(--c);border-color:var(--c);color:#fff}[aria-checked=true] b{color:var(--mut);text-decoration:line-through}
+.r.lang b{font-size:17px;font-weight:500}
+/* Neu in Entwurf 3 */
+.jetzt{position:relative;overflow:hidden}.jetzt>*{position:relative}.jetzt .stadt{position:absolute;inset:auto 0 0;width:100%;height:110px;fill:#000;stroke:none;opacity:.17}
+.wetter{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;color:var(--mut)}.wetter svg{width:22px;height:22px}.jetzt .wetter{color:#fff;margin:2px 0 -18px}
+.hinweis{display:grid;gap:4px;margin:0 0 14px;font-weight:700;font-size:16px}
+.knapp{display:flex;gap:12px;align-items:center;width:100%;padding:14px 20px;background:var(--warn);color:var(--bg);font-size:16px;line-height:1.35}.knapp b{display:block;font-size:18px}
+.kopfzeile{display:flex;gap:10px;align-items:flex-start}.kopfzeile>div{flex:1}.rund{flex:none;width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.heim{padding:0 20px 10px}.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 6px}.kachel{background:var(--card);border-radius:14px;padding:16px;min-height:92px;display:grid;gap:10px;align-content:space-between;font-size:17px;line-height:1.2}.kachel svg{color:var(--ct)}
+.naehe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 20px 6px}.naehe .k{background:var(--card);padding:6px 4px;font-size:15px;min-height:50px}
+.folgen{display:grid;gap:8px;font-size:16px}.ortkopf{color:var(--ct);font-size:19px;font-weight:900;margin:0 0 -8px}.leer{color:var(--mut);font-weight:500!important}.r time.breit2{width:74px;font-size:16px;color:var(--mut)}
+#treffer{min-height:40vh}#treffer .z{margin-top:0}dialog .r{text-align:left}
+/* Bahnfahrt */
+.schritte{list-style:none;margin:0;padding:0}.schritte>li{display:grid;grid-template-columns:52px minmax(0,1fr);position:relative;padding-bottom:16px}.schritte>li>div{padding-left:26px;position:relative;display:grid;gap:4px}
+.schritte time{font-weight:700;font-variant-numeric:tabular-nums;font-size:16px;padding-top:1px}.schritte b{display:block;font-size:19px;line-height:1.25}.schritte small{display:block;font-size:15px;color:var(--mut);font-weight:500}.schritte p{font-size:14px;line-height:1.3}
+.schritte>li>div:before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;border:4px solid var(--l,var(--mut));background:var(--card);z-index:1}
+.schritte>li>div:after{content:"";position:absolute;left:8px;top:10px;bottom:-20px;border-left:6px solid var(--l)}.schritte .bahn>div:after{left:8px}.schritte .fuss>div:before,.schritte .raus>div:after{display:none}.schritte .fuss>div:after{border-left:4px dotted var(--line);left:9px;top:0;bottom:-4px}.schritte>li:last-child>div:after{bottom:16px}
+.schritte .linie{display:grid;gap:2px;border-left:0;font-size:16px;margin:6px 0 2px}.linie b{font-size:17px}.nr{font-style:normal;font-size:13px;border:2px solid var(--mut);border-radius:6px;padding:0 5px;vertical-align:2px;white-space:nowrap}
+.schritte .dran b{color:var(--ct)}.schritte details{font-size:16px}.schritte summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ct);font-weight:700}.schritte summary:after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 10px}.schritte details ul{list-style:none;margin:0;padding:0 0 8px}.schritte details li{display:flex;gap:10px;padding:4px 0}.schritte details li>span:first-child{flex:none;min-width:48px;color:var(--mut);font-variant-numeric:tabular-nums}.schritte details li>span:first-child:empty{display:none}.schritte details small{display:inline}
+.fjetzt{background:color-mix(in srgb,var(--c) 13%,var(--card));margin:0 -20px;padding:12px 20px;font-weight:700}
+/* Plan */
+.oben{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.tage{display:flex;overflow-x:auto;scrollbar-width:none;padding:8px 14px;gap:4px}.tage::-webkit-scrollbar{display:none}
+.tage button{flex:none;width:54px;height:60px;border-radius:12px;display:grid;place-content:center;text-align:center;font-size:14px;color:var(--mut);line-height:1.2}
+.tage b{font-size:20px;color:var(--ink);display:block}.tage [aria-pressed=true]{background:var(--c);color:#fff}.tage [aria-pressed=true] b{color:#fff}
+.tage .h:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--c)}
+.tk{padding:18px 20px 12px}.tk h1{font-size:28px;line-height:1.15;font-weight:900}.tk p{color:var(--mut);margin-top:4px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--soft);border-radius:12px;padding:4px;margin:0 20px 14px;background:light-dark(#dfe3e2,#252c2f)}
+.seg button{min-height:44px;border-radius:9px;text-align:center;font-size:16px;color:var(--mut);padding:4px}.seg [aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700}
+.neu{display:flex;gap:10px;padding:12px 20px;background:var(--card);margin-bottom:10px}.neu input{flex:1}
+input{height:54px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 14px;font-size:17px;width:100%;color:var(--ink)}
+/* Blatt */
+dialog{border:0;padding:0;width:100%;max-width:600px;max-height:90dvh;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(8,12,14,.55)}
+dialog .in{padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
+dialog h2{font-size:25px;font-weight:900;line-height:1.2;padding-right:52px;overflow-wrap:anywhere}
+dialog .in>p.mut{margin-top:-10px}
+.zu{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+dialog .z{margin:0 -20px;border-block:1px solid var(--line)}
+dl{margin:0;display:grid;gap:10px;font-size:16px}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.code{font-size:26px;font-weight:900;overflow-wrap:anywhere}.gross{font-size:34px;font-weight:900;line-height:1.35}
+.zeit{font-size:56px;font-weight:900;text-align:center;line-height:1;height:auto;padding:16px 0;font-variant-numeric:tabular-nums}
+input[type=time]{-webkit-appearance:none;appearance:none}input.zeit::-webkit-date-and-time-value{text-align:center}
+.drei{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.drei .k,.wahl .k{padding-inline:4px}
+.wahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wahl button[aria-pressed=true]{background:var(--c);color:#fff}
+label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
+#toast{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));margin:auto;max-width:520px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#toast button{min-height:44px;padding:0 12px;font-weight:700;text-decoration:underline}
+#netz{background:var(--warn);color:var(--bg);font-size:15px;text-align:center;padding:8px 14px;font-weight:700}
+#pin{min-height:100dvh;display:grid;place-content:center;gap:16px;padding:24px;max-width:380px;margin:auto;text-align:center}
+#pin h1{font-size:40px;font-weight:900;line-height:1.05}#pin input{text-align:center;font-size:30px;height:64px;letter-spacing:.3em;font-weight:700}
+.laden{padding:60px 20px;text-align:center;color:var(--mut)}.nurpc{display:none}
+@media(min-width:900px){
+ main{padding:28px 28px 28px 138px;max-width:760px;margin:0}
+ main.breit{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.breit>.links{position:sticky;top:28px}
+ .nurpc{display:block}.jetzt{border-radius:18px 18px 0 0}.karte{border-radius:0 0 18px 18px}.z,.neu{border-radius:18px;overflow:hidden}.breit #spaeter{display:none}dialog .z{border-radius:0}.oben{border-radius:18px;position:static;border:0}
+ nav{inset:0 auto 0 0;width:110px;flex-direction:column;border-top:0;border-right:1px solid var(--line)}nav button{flex:none;max-width:none;width:100%;height:88px}
+ dialog{margin:auto;border-radius:18px}#toast{bottom:24px}
+}
+/* Vom Home-Bildschirm: iOS zeichnet den Rand unter der Statusleiste weich, darum bleibt dort eine ruhige Fläche */
+#rand{display:none}
+.app #rand{display:block;position:fixed;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 22px);background:var(--bg);z-index:25}
+.app body{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.app .oben{top:calc(env(safe-area-inset-top,0px) + 22px)}
+.app #pin{min-height:80dvh}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+<symbol id="fuss" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.6"/><path d="M12 8l-2 6 3 3 1 5M10 14l-3 7M12 8l3 3 3 1M12 8L8 10l-1 3"/></symbol>
+<symbol id="bahn" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3v8M8 21l2-4M16 21l-2-4M8.5 14h.01M15.5 14h.01"/></symbol>
+<symbol id="bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M4 12h16M7 18v2M17 18v2M8 15h.01M16 15h.01"/></symbol>
+<symbol id="schiff" viewBox="0 0 24 24"><path d="M4 15l2 4h12l2-4-8-3zM7 13V8h10v5M12 8V4M3 21c2 0 2-1 4-1s3 1 5 1 3-1 5-1 2 1 4 1"/></symbol>
+<symbol id="seil" viewBox="0 0 24 24"><path d="M3 6l18-3M12 5v5"/><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M6 15h12"/></symbol>
+<symbol id="taxi" viewBox="0 0 24 24"><path d="M4 17v-4l2-6h12l2 6v4zM4 13h16M6 17v2M18 17v2M10 7V4h4v3"/></symbol>
+<symbol id="flug" viewBox="0 0 24 24"><path d="M21 4c-1-1-3-.6-4 .5L13.500 8 5 6 3.500 7.500 10 11l-3 3-3-.5L3 15l4 2 2 4 1.500-1-.5-3 3-3 3.500 6.500L18 19l-2-8.500L19.500 7C20.600 6 22 5 21 4z"/></symbol>
+<symbol id="hotel" viewBox="0 0 24 24"><path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="12" r="1.8"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10"/></symbol>
+<symbol id="haken" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
+<symbol id="liste" viewBox="0 0 24 24"><path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1L8 19M12 6h8M12 13h8M12 20h8"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></symbol>
+<symbol id="heute" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="reise" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="punkte" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></symbol>
+<symbol id="pfeil" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="links" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="rechts" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="karte" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="neu" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></symbol>
+<symbol id="sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol>
+<symbol id="wolke" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 10.500 3.800 3.800 0 0 0 7 18z"/></symbol>
+<symbol id="regen" viewBox="0 0 24 24"><path d="M7 14h10a3.800 3.800 0 0 0 .5-7.500A6 6 0 0 0 6 7 3.600 3.600 0 0 0 7 14zM8 18l-1 3M12.500 18l-1 3M17 18l-1 3"/></symbol>
+<symbol id="lupe" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></symbol>
+<symbol id="sprache" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></symbol>
+<symbol id="geld" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M12 12v8M7 13h10M7 16.500h10"/></symbol>
+<symbol id="sos" viewBox="0 0 24 24"><path d="M6 3h4l1.500 5L9 10a12 12 0 0 0 5 5l2-2.500 5 1.500v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="stadt-Tokyo" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M0 110V82h22V62h26v20h16V48h24v34h18V70h30v40zM300 110l14-46 3-26 2-26 2 26 3 26 14 46h-10l-6-20h-6l-6 20zM238 110V74h20V56h22v54zM352 110V66h18V52h30v58zM150 110V86h34V72h24v38z"/></symbol>
+<symbol id="stadt-Hakone" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M60 110C130 92 170 40 196 14h40c26 26 66 78 136 96zM20 52h74v8H84v50h-7V74H37v36h-7V60H20zM37 66v3h40v-3z"/></symbol>
+<symbol id="stadt-Kyoto" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M316 4h3v18c8 7 18 10 28 11v5h-12v11c8 4 16 6 24 7v5h-14v12c9 4 18 6 27 7v5h-16v25h-77V85h-16v-5c9-1 18-3 27-7V61h-14v-5c8-1 16-3 24-7V38h-12v-5c10-1 20-4 28-11zM0 110V92c40-14 70-22 110-16s60 20 120 34z"/></symbol>
+<symbol id="stadt-Osaka" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M290 110l8-22h-10v-5l16-9V62h-10v-5l18-10V37h-8v-4l24-13 24 13v4h-8v10l18 10v5h-10v12l16 9v5h-10l8 22zM0 110V74h30V58h24v30h22V66h30v44zM130 110V84h40V70h20v40z"/></symbol>
+<symbol id="stadt-Hiroshima" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M262 30c36 8 78 8 116 0v9l-10 1v12h12v7h-12v51h-10V59h-76v51h-10V59h-12v-7h12V40l-10-1zm20 11v11h33V42zm43 1v10h33V41zM0 110V98c50-26 100-30 150-10s60 18 90 22z"/></symbol>
+<symbol id="stadt-Flug" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M262 78l44-12-26-44 10-3 42 38 34-9c10-3 18 0 19 5s-6 9-15 12l-98 26zM0 110c60-20 120-22 200-12s140 8 200-6v18z"/></symbol>
+</svg>
+<div id="rand"></div>
+<div id="netz" role="status" hidden></div>
+<form id="pin" hidden>
+  <h1>Reise</h1>
+  <label for="pinfeld">Bitte einmal eure PIN eingeben
+  <input id="pinfeld" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
+  <button class="k voll" type="submit">Öffnen</button>
+  <p id="pinfehler" class="warn" role="alert"></p>
+</form>
+<main id="inhalt"><p class="laden">Reiseplan wird geladen …</p></main>
+<nav id="nav" aria-label="Bereiche" hidden></nav>
+<div id="toast" role="status" hidden></div>
+<dialog id="blatt"></dialog>
+<script>
+{
+'use strict';
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('app');
+const $ = id => document.getElementById(id);
+const esc = t => String(t == null ? '' : t).replace(/ ([¥€])/g, '\u00a0$1').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ic = n => `<svg aria-hidden="true"><use href="#${n}"/></svg>`;
+const echt = typeof google !== 'undefined' && google.script;
+// Auf der eigenen Seite steht die Kennung des Zugangs nur im Link (#a=...), nie im Code
+let zugang = '';
+const merken = { lies: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  setz: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+
+// ---- Verbindung zur Tabelle ----
+// Im Entwurf gibt es window.PROBE, das dieselben Funktionen an einer Kopie ausführt.
+const ruf = (name, ...werte) => new Promise((gut, schlecht) => {
+  if (window.PROBE) return window.PROBE(name, werte).then(gut, schlecht);
+  if (!echt) return fetch('https://script.google.com/macros/s/' + zugang + '/exec', { method: 'POST', body: JSON.stringify({ f: name, w: werte }) })
+    .then(a => a.json()).then(a => a.fehler ? schlecht(new Error(a.fehler)) : gut(a.wert)).catch(schlecht);
+  google.script.run.withSuccessHandler(gut).withFailureHandler(schlecht)[name](...werte);
+});
+
+let D = null, schluessel = '', ansicht = 'jetzt', tagName = '', punktTag = '', teil = 'ablauf', fach = 'offen', tageFuer = '', jetztSchluessel = '', blattAuf = null, arbeit = 0, kette = Promise.resolve(), toastUhr = 0;
+
+// ---- Zeit in Japan ----
+function jetzt() {
+  if (window.PROBEZEIT) return window.PROBEZEIT;
+  const t = {};
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    .formatToParts(new Date()).forEach(x => t[x.type] = x.value);
+  return { tag: `${t.year}-${t.month}-${t.day}`, min: t.hour * 60 + +t.minute, sek: +t.second };
+}
+const jetztMs = () => { const n = jetzt(); return Date.parse(n.tag + 'T00:00:00+09:00') + (n.min * 60 + n.sek) * 1000; };
+const datum = name => D.reise.jahr + '-' + name.slice(6, 8) + '-' + name.slice(3, 5);
+const istHeute = name => datum(name) === jetzt().tag;
+const minuten = t => { const m = String(t || '').match(/(\d\d):(\d\d)/); return m ? m[1] * 60 + +m[2] - (/\(−1\)/.test(t) ? 1440 : 0) : null; };
+const uhr = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const lang = m => m < 60 ? m + ' Min' : Math.floor(m / 60) + ' Std' + (m % 60 ? ' ' + m % 60 + ' Min' : '');
+const dauerMin = t => { const m = String(t || '').match(/(\d+):(\d\d)/); return m ? m[1] * 60 + +m[2] : 0; };
+
+// ---- Hilfen für den Plan ----
+const ORTE = ['Tokyo', 'Hakone', 'Kyoto', 'Osaka', 'Hiroshima'];
+const farbe = ort => ORTE.includes(ort) ? ort : 'Flug';
+const info = name => D.reise.tage.find(t => t.name === name);
+const heuteTag = () => D.reise.tage.find(t => istHeute(t.name));
+const abflug = () => Date.parse(D.reise.abflug);
+const aus = p => /^(FALSE|FALSCH)$/.test(p.mit);
+const fest = p => !/^(TRUE|FALSE|WAHR|FALSCH)$/.test(p.mit);
+const buchungVon = p => p.buchung && D.buchungen.tickets.find(t => t.schluessel === p.buchung);
+const sauber = t => t.replace(/^(🔒|⭐)\s*/, '').replace(/\s*\((\d\d:\d\d gebucht|[^)]*reservieren|Ticket[^)]*|Platzkarte[^)]*|vorher[^)]*)\)\s*$/, '');
+// Kurzer Name groß, der Rest klein darunter: "Mittagessen: Ramen bei RAGE (nur bargeldlos)" -> "Ramen bei RAGE" + "Mittagessen, nur bargeldlos"
+function namen(was) {
+  let t = sauber(was), klein = [], m = t.match(/^([^:(]{2,40}):\s+(.+)$/);
+  const k = t.match(/^(.*\S)\s*\(([^()]+)\)$/);
+  if (k) { t = k[1]; m = t.match(/^([^:(]{2,40}):\s+(.+)$/); }
+  if (m) { if (/^(Mittagessen|Frühstück|Abendessen|Snack|Kaffeepause|BESONDERER)/.test(m[1])) { t = m[2]; klein.push(m[1].replace('BESONDERER ABEND', 'Besonderer Abend')); } else { t = m[1]; klein.push(m[2]); } }
+  if (k) klein.push(k[2]);
+  return { gross: t, klein: klein.join(', ') };
+}
+const name1 = p => namen(p.was).gross;
+const mittel = t => /zu Fuß/.test(t) && !/Bahn|bahn|Bus|Zug|ropeway|Seil/i.test(t) ? 'fuss' : /^Taxi/.test(t) ? 'taxi' : /Flug|flug\b/.test(t) ? 'flug' : /schiff/i.test(t) ? 'schiff' :
+  /Ropeway/.test(t) ? 'seil' : /^im Hotel/.test(t) ? 'hotel' : /Bahn|bahn|Zug|Line|Hikari/.test(t) ? 'bahn' : /Bus/.test(t) ? 'bus' : 'route';
+const abHier = p => 'https://www.google.com/maps/dir/?api=1&travelmode=' + (mittel(p.weg) === 'fuss' ? 'walking' : 'transit') + '&destination=' + encodeURIComponent(p.nach);
+const link = (url, text, klasse, icon) => /^https:/.test(url || '') ? `<a class="k ${klasse || ''}" href="${esc(url)}" target="_blank" rel="noopener">${icon ? ic(icon) : ''}${esc(text)}</a>` : '';
+const telefon = text => { const m = String(text || '').match(/\+81[\d\s-]{8,}\d/); return m ? m[0] : ''; };
+const zeile = (tu, w, kern, rechts, vorn, klasse) => `<button class="r ${klasse || ''}" data-tu="${tu}" data-w="${esc(w)}">${vorn || ''}<span>${kern}</span>${rechts ? `<em>${rechts}</em>` : ''}${ic('rechts')}</button>`;
+const zeileLink = (url, text, klein) => `<a class="r" href="${esc(url)}" target="_blank" rel="noopener"><span><b>${esc(text)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</span>${ic('rechts')}</a>`;
+
+// Der Weg in zwei Zeilen: das Wichtigste (wann fährt was), darunter die Linien
+function weg(p) {
+  if (!p.weg) return '';
+  const m = (p.weg.match(/(\d+) Min/) || [])[1], bahn = p.weg.match(/^Bahn ab (\d\d:\d\d) · an (\d\d:\d\d) · (.*?)(?: · \d+ Min.*)?$/);
+  const gross = bahn ? `Bahn fährt um ${bahn[1]}` : /^(an \d\d:\d\d · )?zu Fuß · \d+ Min$/.test(p.weg) ? `${m} Min zu Fuß` : m && +m ? lang(+m) + ' unterwegs' : p.weg;
+  const klein = bahn ? `${bahn[3]}, ${lang(+m)} insgesamt` : gross === p.weg || /^\d+ Min zu Fuß$/.test(gross) ? '' : p.weg.replace(/ · /g, ', ');
+  return `<div class="fahrt">${ic(mittel(p.weg))}<div><b>${esc(gross)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</div></div>`;
+}
+
+// ---- Bahnfahrt Schritt für Schritt ----
+// Zeiten der Schritte: an die Abfahrt im Plan angelegt. Passt die Ankunft nicht zum Plan, bleiben die Uhrzeiten weg.
+function fahrtZeiten(p) {
+  const f = p.fahrt && p.fahrt.teile.length ? p.fahrt.teile : null, los = minuten(p.los);
+  if (!f || los == null) return null;
+  const erste = f.find(t => t.linie), ab = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1];
+  const null0 = ab ? minuten(ab) - erste.ab : los, ende = null0 + f[f.length - 1].an, an = minuten(p.an), passt = an == null || Math.abs(((ende - an + 2160) % 1440) - 720) <= 10;
+  return { f, null0, passt, um: m => passt ? uhr(null0 + m) : '' };
+}
+const ortName = (h, sonst) => h.ja ? `${esc(h.n || h.ja)}${h.nr ? ` <i class="nr">${esc(h.nr)}</i>` : ''}<small lang="ja">${esc(h.ja)}</small>` : esc(sonst);
+const tor = t => t.replace(/番?出?入?口$/, '');
+const wagen = v => { const o = [/前/.test(v) && 'vorn', /中/.test(v) && 'in der Mitte', /後/.test(v) && 'hinten'].filter(Boolean); return o.length && o.length < 3 ? o.join(' oder ') : ''; };
+// Was ist laut Zeitplan gerade dran? Nur für den heutigen Tag, mit Uhrzeiten und solange ihr unterwegs seid
+function fahrtJetzt(p) {
+  const z = fahrtZeiten(p); if (!z || !z.passt) return null;
+  const m = jetzt().min + (jetzt().min < z.null0 - 720 ? 1440 : 0) - z.null0, i = z.f.findIndex(t => m < t.an);
+  return m < 0 || i < 0 ? null : { z, i, m, t: z.f[i] };
+}
+function fahrtSatz(p) {
+  const j = fahrtJetzt(p); if (!j) return '';
+  const { t, i, m, z } = j, naechste = z.f.slice(i + 1).find(x => x.linie);
+  if (!t.linie) return t.ab === t.an ? '' : naechste ? `Jetzt zu ${naechste.von.n}, dort ${naechste.linie} um ${z.um(naechste.ab)}` : 'Jetzt das letzte Stück zu Fuß';
+  if (m < t.ab) return `Jetzt auf ${t.linie} warten, Abfahrt etwa ${z.um(t.ab)}`;
+  const rest = (t.halte || []).filter(h => h[2] > m).length + 1;
+  return `Jetzt in ${t.linie}. Aussteigen in ${t.nach.n} um etwa ${z.um(t.an)}, ${rest === 1 ? 'das ist der nächste Halt' : 'noch ' + rest + ' Halte'}`;
+}
+function fahrtBlatt(w) {
+  const p = punkt(waehle(w)), z = fahrtZeiten(p);
+  if (!z) return detail(String(p.zeile));
+  const j = istHeute(punktTag) ? fahrtJetzt(p) : null, letzte = z.f.length - 1;
+  const schritt = (t, i) => {
+    const hier = j && j.i === i ? ' dran' : '', umst = i && t.linie && z.f.slice(0, i).some(x => x.linie), dauer = t.an - t.ab;
+    if (!t.linie) return dauer < 1 ? '' : `<li class="fuss${hier}"><time>${z.um(t.ab)}</time><div><b>${dauer} Min zu Fuß</b><small>${i === letzte ? (t.von.tor ? 'Nehmt Ausgang ' + esc(tor(t.von.tor)) + ', dann zum Ziel' : 'Zum Ziel') : i ? 'Umsteigen' : 'Zum Bahnhof' + (t.nach.tor ? ', Eingang ' + esc(tor(t.nach.tor)) : '')}</small></div></li>`;
+    const n = (t.halte || []).length + 1, vorn = wagen(t.vorn);
+    return `<li class="bahn${hier}" style="--l:${t.farbe || 'var(--c)'}"><time>${z.um(t.ab)}</time><div><p class="mut">${umst ? 'Umsteigen' : 'Einsteigen'}</p><b>${ortName(t.von, 'Haltestelle')}</b>
+      <div class="linie"><b>${esc(t.linie)}</b><span>Richtung ${esc(t.hin || t.hinJa)} <span lang="ja">${esc(t.hinJa)}</span></span>${vorn ? `<span>Am besten ${vorn} einsteigen</span>` : ''}</div>
+      ${t.halte && t.halte.length ? `<details><summary>${n === 1 ? '1 Halt' : n + ' Halte'}, ${dauer} Min</summary><ul>${t.halte.map(h => `<li><span>${z.um(h[2])}</span><span>${esc(h[0])} <small lang="ja">${esc(h[1])}</small></span></li>`).join('')}</ul></details>` : `<p class="mut">${n === 1 && t.halte ? 'Nächster Halt' : ''}${n === 1 && t.halte ? ', ' : ''}${dauer} Min</p>`}</div></li>
+      <li class="raus"><time>${z.um(t.an)}</time><div><p class="mut">Aussteigen</p><b>${ortName(t.nach, 'Haltestelle')}</b></div></li>`;
+  };
+  blatt(`<h2>Zu: ${esc(name1(p))}</h2>${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z.passt ? '' : `<p class="mut">Diese Zeiten gelten laut Plan: ${esc(p.weg)}</p>`}<ol class="schritte">${z.f.map(schritt).join('')}</ol>
+    ${link(abHier(p), 'Echte Abfahrten und Gleis', 'voll', 'route')}<p class="mut">${z.passt ? 'Die Uhrzeiten hier sind ungefähr. ' : ''}Gleis, Verspätung und die nächste Bahn zeigt Google Maps. Schritte von NAVITIME.</p>`);
+}
+function fahrtNachladen(p, tag) {
+  if (!p.fahrtFehlt || versucht[tag + p.zeile + p.von]) return;
+  versucht[tag + p.zeile + p.von] = 1;
+  ruf('handyFahrtLaden', schluessel, tag, p.zeile).then(r => { if (arbeit) return; D.tage[tag] = JSON.parse(r); sichern(); zeichne(); const q = D.tage[tag].punkte.find(x => x.zeile === p.zeile); if (q && q.fahrt && $('blatt').open && $('fahrtstelle') && punktTag === tag) detail(String(p.zeile)); }).catch(() => {});
+}
+const versucht = {};
+const fahrtKnopf = (p, klasse) => fahrtZeiten(p) ? `<button class="k ${klasse || ''}" data-tu="fahrt" data-w="${p.zeile}">${ic('bahn')}Weg Schritt für Schritt</button>` : '';
+
+// Wo seid ihr gerade laut Plan?
+function lage(t) {
+  const nun = jetzt().min, plan = t.punkte.filter(p => !aus(p) && p.los);
+  let vorher = -2000;
+  const zeiten = plan.map(p => { let l = minuten(p.los), a = minuten(p.an); if (l < vorher) l += 1440; if (a != null && a < l) a += 1440; vorher = l; return { p, l, a: a == null ? l : a }; });
+  const letzter = [...zeiten].reverse().find(z => z.l <= nun), naechster = zeiten.find(z => z.l > nun);
+  return { zeiten, letzter, naechster, unterwegs: !!letzter && nun < letzter.a };
+}
+
+// ---- Anzeigen ----
+function zeichne() {
+  if (!D) return;
+  const h = heuteTag(), t = ansicht === 'plan' ? info(tagName) : h;
+  document.body.dataset.ort = t ? farbe(t.ort) : 'Tokyo';
+  $('nav').hidden = false;
+  $('nav').innerHTML = [['jetzt', 'Jetzt', 'heute'], ['plan', 'Plan', 'reise'], ['buchungen', 'Buchungen', 'ticket'], ['mehr', 'Mehr', 'punkte']]
+    .map(n => `<button id="nav-${n[0]}" data-tu="ansicht" data-w="${n[0]}"${ansicht === n[0] ? ' aria-current="page"' : ''}>${ic(n[2])}<span>${n[1]}</span></button>`).join('');
+  const fokus = document.activeElement && document.activeElement.id, feld = $('neufeld') && $('neufeld').value, roll = $('tage') && $('tage').scrollLeft;
+  const pc = ansicht === 'jetzt' && h;
+  $('inhalt').className = pc ? 'breit' : '';
+  const j = ansicht === 'jetzt' && jetztBild();
+  $('inhalt').innerHTML = j ? `<div class="links" id="jetzt">${j.html}</div>${pc ? `<div class="nurpc">${ablauf(h.name)}</div>` : ''}` : { plan: zPlan, buchungen: zBuchungen, mehr: zMehr }[ansicht]();
+  jetztSchluessel = j ? j.html : '';
+  if (j) live(j);
+  if (feld && $('neufeld')) $('neufeld').value = feld;
+  if ($('tage')) { if (roll != null && tageFuer === tagName) $('tage').scrollLeft = roll; else { const k = $('tage').querySelector('[aria-pressed=true]'); $('tage').scrollLeft = k.offsetLeft - $('tage').clientWidth / 2 + 27; } tageFuer = tagName; }
+  if (fokus && $(fokus)) $(fokus).focus({ preventScroll: true });
+}
+
+// Der Startbildschirm. html ändert sich nur, wenn etwas Neues dran ist, der Rest läuft jede Sekunde mit.
+function jetztBild() {
+  const n = jetzt(), sek = n.min * 60 + n.sek, h = heuteTag();
+  const stadt = `<svg class="stadt" aria-hidden="true"><use href="#stadt-${h ? farbe(h.ort) : 'Tokyo'}"/></svg>`;
+  const kopf = (links, uhrText) => `${stadt}<div class="kopf"><span>${esc(links)}</span><span><b id="l-uhr"></b> ${uhrText}</span></div>${h ? zWetter(h.name) : ''}`;
+  const danach = (titel, zz) => zz.length ? `<div id="spaeter"><h2 class="titel">${titel}</h2><ul class="z">${zz.map(z => `<li>${zeile('detail', z.p.zeile, `<b>${esc(name1(z.p))}</b>`, '', `<time>${uhr(z.a)}</time>`)}</li>`).join('')}</ul></div>` : '';
+  // Bis zum Abflug in dem Startflughafen zählt die deutsche Abflugzeit, auch wenn in Japan schon der nächste Tag ist
+  if (!h || jetztMs() < abflug()) {
+    const s = Math.round((abflug() - jetztMs()) / 1000);
+    if (s <= 0) return { html: `<div class="jetzt">${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Die Reise ist vorbei</h1></div>`, uhr: uhr(n.min) };
+    const t = offeneTickets().slice(0, 3);
+    return { html: `<div class="jetzt">${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Bis zum Abflug</h1><div class="rest" id="l-rest"></div><p class="um" id="l-um"></p></div>
+      ${t.length ? `<h2 class="titel">Als Nächstes buchen</h2><ul class="z">${t.map(x => `<li>${zTicket(x)}</li>`).join('')}</ul>` : ''}`,
+      uhr: uhr(n.min), tage: s >= 86400 ? Math.floor(s / 86400) : null, rest: s < 86400 ? s : null, um: s < 86400 ? D.reise.abflugText : `und ${Math.floor(s % 86400 / 3600)} Std ${Math.floor(s % 3600 / 60)} Min` };
+  }
+  const t = D.tage[h.name], datumText = h.name + '., ' + h.ort;
+  if (!t) return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}<h1>Wird geladen …</h1></div>`, uhr: uhr(n.min) };
+  const l = lage(t), i = l.zeiten.findIndex(z => z === (l.unterwegs ? l.letzter : l.naechster)), ziel = l.zeiten[i];
+  const offen = t.notizen.filter(x => x.haken === false).length;
+  const zettel = offen ? `<ul class="z"><li>${zeile('notizen', h.name, `<b>${offen} ${offen === 1 ? 'Aufgabe' : 'Aufgaben'} für heute</b>`, '', ic('liste'))}</li></ul>` : '';
+  const flug = D.buchungen.fluege.find(f => f.wann.includes(h.name.slice(3)));
+  if (!ziel && flug) {
+    const ab = minuten(flug.ab);
+    return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}<h1>${n.min < ab ? 'Bis zum Abflug' : 'Guten Heimflug'}</h1>${n.min < ab ? '<div class="rest" id="l-rest"></div>' : ''}<p class="um">${esc(flug.was)}, ${n.min < ab ? 'Abflug um ' + esc(flug.ab) : 'Landung um ' + esc(flug.an) + ' Ortszeit'}</p></div>
+      <div class="karte"><p>${esc(flug.hinweis)}</p><button class="k" style="margin-top:14px" data-tu="flug" data-w="${flug.zeile}">${ic('flug')}Flugdaten</button></div>${zettel}`, uhr: uhr(n.min), rest: n.min < ab ? ab * 60 - sek : null };
+  }
+  if (!ziel) {
+    const m = D.reise.tage[D.reise.tage.indexOf(h) + 1], mt = m && D.tage[m.name], erster = mt && lage(mt).zeiten[0];
+    return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}<h1>${l.zeiten.length ? 'Für heute ist alles geschafft' : 'Heute ist noch nichts geplant'}</h1>${erster ? `<p class="sagt">Morgen geht es los in</p><div class="rest" id="l-rest"></div><p class="um">um ${uhr(erster.l)} Uhr</p>` : ''}</div>
+      ${erster ? `<div class="karte"><p class="mut">Morgen zuerst</p><h2>${esc(name1(erster.p))}</h2>${weg(erster.p)}<button class="k" data-tu="tag" data-w="${esc(m.name)}">Plan für morgen</button></div>${zDabei(mt, 'Morgen dabei haben')}` : ''}${zettel}`,
+      uhr: uhr(n.min), rest: erster ? (erster.l + 1440) * 60 - sek : null };
+  }
+  const p = ziel.p, hier = !l.unterwegs && l.letzter, b = buchungVon(p), ende = (l.unterwegs ? ziel.a : ziel.l) * 60, start = (l.unterwegs ? ziel.l : hier ? l.letzter.a : ziel.l - 60) * 60;
+  const fehlt = l.zeiten.slice(i).map(z => [z, warnung(z.p, z.a)]).find(x => x[1]), zahl = zahlHinweis(p), t0 = b && b.status === 'gebucht' && minuten(b.uhr), frueh = t0 ? t0 - ziel.a : -1;
+  const hinweis = [b && b.status === 'gebucht' ? `<p class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}${frueh >= 5 ? ', ihr seid ' + lang(frueh) + ' vorher da' : ''}</p>` : b && b.status === 'offen' ? '<p class="warn">Noch nicht gebucht</p>' : '', zahl === 'bar' ? '<p>Bargeld mitnehmen</p>' : zahl === 'karte' ? '<p>Dort geht nur Zahlen ohne Bargeld</p>' : '', /^Zurück/.test(p.was) && ziel.l >= 1320 ? '<p class="warn">Die letzten Bahnen fahren oft gegen Mitternacht</p>' : ''].join('');
+  const ticket = hinweis && `<div class="hinweis">${hinweis}</div>`, rot = fehlt ? `<button class="knapp" data-tu="kuerzen" data-w="${fehlt[0].p.zeile}">${ic('heute')}<span><b>${esc(name1(fehlt[0].p))}</b>${esc(fehlt[1])}. Antippen für Hilfe.</span></button>` : '';
+  return { html: `<div class="jetzt">${kopf(datumText, 'Uhr')}
+      <h1>${l.unterwegs ? (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : 'Guten Morgen'}</h1>
+      <p class="sagt">${l.unterwegs ? 'Ankunft in' : hier ? 'Ihr habt hier noch' : 'Ihr habt noch'}</p><div class="rest" id="l-rest"></div>
+      <div class="balken"><i id="l-balken"></i></div><p class="um">${l.unterwegs ? 'Ankunft um ' + uhr(ziel.a) : 'Losgehen um ' + uhr(ziel.l)}</p></div>${rot}
+    <div class="karte"><p class="mut">${l.unterwegs ? 'Euer Weg' : 'Danach'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${l.unterwegs && fahrtSatz(p) ? `<div class="fahrt">${ic('bahn')}<div><b>${esc(fahrtSatz(p))}</b></div></div>` : weg(p)}${ticket}
+      ${mittel(p.weg) === 'flug' ? link(p.karte && p.karte.url, 'Flugstatus', 'voll', 'flug') : p.von !== p.nach ? fahrtKnopf(p, 'voll') || link(abHier(p), 'Route ab hier', 'voll', 'route') : ''}
+      <div class="paar" style="margin-top:10px"><button class="k" data-tu="losBlatt" data-w="${p.zeile}">${l.unterwegs ? 'Wir sind noch da' : 'Zeit ändern'}</button>${b && b.status === 'gebucht' ? `<button class="k" data-tu="ticket" data-w="${b.zeile}">${ic('ticket')}Ticket</button>` : `<button class="k" data-tu="detail" data-w="${p.zeile}">Details</button>`}</div></div>
+    ${danach('Später heute', l.zeiten.slice(i + 1, i + 4))}${!hier && !l.unterwegs ? zDabei(t, 'Heute dabei haben') : ''}${zettel}`,
+    uhr: uhr(n.min), rest: ende - sek, anteil: Math.min(100, Math.max(0, (sek - start) / (ende - start) * 100)) };
+}
+function restText(s) {
+  s = Math.max(0, s);
+  if (s < 300) return [`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}<small>Min</small>`, ''];
+  const m = Math.ceil(s / 60);
+  return m < 60 ? [`${m}<small>Min</small>`, ''] : [`${Math.floor(m / 60)}<small>Std</small> ${m % 60}<small>Min</small>`, 'lang'];
+}
+function live(j) {
+  const setz = (id, h) => { if ($(id) && $(id).innerHTML !== h) $(id).innerHTML = h; };
+  setz('l-uhr', j.uhr);
+  if (j.um) setz('l-um', j.um);
+  if (j.tage != null) setz('l-rest', `${j.tage}<small>${j.tage === 1 ? 'Tag' : 'Tage'}</small>`);
+  if (j.rest != null && $('l-rest')) { const r = restText(j.rest); setz('l-rest', r[0]); $('l-rest').className = 'rest ' + r[1]; }
+  if (j.anteil != null) $('l-balken').style.width = j.anteil + '%';
+}
+function takt() {
+  if (!D || document.hidden || ansicht !== 'jetzt') return;
+  const j = jetztBild();
+  if (j.html !== jetztSchluessel) zeichne(); else live(j);
+}
+
+// ---- Passt die Zeit? ----
+// Bis wann man spätestens da sein muss, aus dem Text der Öffnungszeit. Unklare Texte geben null, dann warnt die Seite nicht.
+function spaetestens(offen) {
+  const t = String(offen || '');
+  if (!t || /immer|jederzeit|rund um|siehe|Viertel|Läden|Filial/i.test(t)) return null;
+  const e = t.match(/(?:Einlass|letzte Bestellung|Annahme) bis (\d{1,2})(?::(\d\d))?|(?:letzte Bestellung) (\d{1,2})(?::(\d\d))?/);
+  if (e) return { min: (e[1] || e[3]) * 60 + +(e[2] || e[4] || 0), text: /Einlass/.test(e[0]) ? 'Einlass' : 'Bestellen' };
+  const enden = [...t.matchAll(/\d{1,2}(?::\d\d)?–(\d{1,2})(?::(\d\d))?/g)].map(m => m[1] * 60 + +(m[2] || 0));
+  return enden.length ? { min: Math.max(...enden), text: 'Geöffnet' } : null;
+}
+// Ein Satz, wenn eine Ankunft nicht passt, sonst ''
+function warnung(p, an) {
+  const b = buchungVon(p), termin = b && b.status !== 'nicht nötig' ? minuten(b.uhr || (/^\d\d:\d\d$/.test(b.wunsch) && !/Flug|Zug|Shinkansen|Koffer/.test(b.was) ? b.wunsch : '')) : null;
+  if (termin != null && an > termin) return `${an - termin} Min zu spät für ${uhr(termin)} Uhr`;
+  const s = spaetestens((D.ziele[p.ziel] || {}).offen);
+  return s && an > s.min ? `${s.text} nur bis ${uhr(s.min)} Uhr` : '';
+}
+// Was eine Änderung für den Rest des Tages heißt. Feste Lücken im Plan fangen eine Verspätung auf.
+function vorschau(t, zeileNr, neu) {
+  const z = lage(t).zeiten, i = z.findIndex(x => x.p.zeile === zeileNr), aus = [];
+  if (i < 0) return aus;
+  let vor = null;
+  z.forEach((x, k) => {
+    const alt = z[k - 1], dauer = y => dauerMin(y.p.dauer);
+    let l = x.l, d = dauer(x);
+    if (k === i && neu.los != null) l = neu.los;
+    else if (k > i && vor) { const frueh = alt.a + dauer(alt), luecke = x.l - frueh, kann = vor.a + vor.d; l = luecke > 15 ? Math.max(x.l, kann) : Math.max(kann, x.l + (kann - frueh)); }
+    if (k === i && neu.dauer != null) d = neu.dauer;
+    vor = { p: x.p, l, a: l + (x.a - x.l), d, alt: x.a };
+    if (k >= i) aus.push(vor);
+  });
+  return aus;
+}
+function folgen(neu) {
+  const feld = $('folgen');
+  if (!feld) return;
+  const v = vorschau(D.tage[punktTag], +feld.dataset.z, neu), rest = v.slice(neu.dauer != null ? 1 : 0), schlecht = rest.map(x => [x, warnung(x.p, x.a)]).filter(x => x[1]);
+  const ende = v[v.length - 1], anders = ende && ende.a - ende.alt;
+  feld.innerHTML = `${schlecht.length ? schlecht.map(x => `<p class="warn">${esc(name1(x[0].p))}: ${esc(x[1])}</p>`).join('') + '<p>Nach dem Speichern könnt ihr auf dem Startbild etwas weglassen.</p>' : `<p class="gut">Das passt, auch alle Termine danach.</p>`}
+    ${rest.length ? `<p class="mut">${esc(name1(rest[0].p))} ab etwa ${uhr(rest[0].a)}${ende !== rest[0] ? `, ${/^Zurück/.test(ende.p.was) ? 'im Hotel' : 'Tagesende'} gegen ${uhr(ende.a)}${anders ? ` (${lang(Math.abs(anders))} ${anders > 0 ? 'später' : 'früher'})` : ''}` : ''}</p>` : ''}`;
+}
+// Hilfe, wenn ein Punkt nicht mehr zu schaffen ist: früher los oder etwas davor weglassen
+function kuerzen(w) {
+  punktTag = heuteTag().name;
+  const nun = jetzt().min, l = lage(D.tage[punktTag]), bis = l.zeiten.findIndex(x => x.p.zeile === +w), vor = l.zeiten.slice(0, bis + 1).filter(x => x.l > nun), z = vor.filter(x => !fest(x.p) && dauerMin(x.p.dauer)), ziel = l.zeiten[bis];
+  blatt(`<h2>${esc(name1(ziel.p))} wird knapp</h2><p class="warn">${esc(warnung(ziel.p, ziel.a) || 'Passt jetzt wieder')}</p>
+    ${vor.length && vor[0].l > nun + 5 ? `<button class="k voll" data-tu="losBlatt" data-w="${vor[0].p.zeile}">Früher losgehen (jetzt ${uhr(vor[0].l)})</button>` : ''}
+    ${z.length ? `<h3 class="mut">Oder etwas weglassen</h3><ul class="z">${z.map(x => `<li>${zeile('streichen', x.p.zeile, `<b>${esc(name1(x.p))}</b><small>${x === ziel ? 'Ganz auslassen' : 'Spart mindestens ' + lang(dauerMin(x.p.dauer))}</small>${(buchungVon(x.p) || {}).status === 'gebucht' ? '<small class="warn">Ist gebucht</small>' : ''}`, '', `<time>${uhr(x.a)}</time>`)}</li>`).join('')}</ul><p class="mut">Weggelassenes könnt ihr im Plan zurückholen.</p>` : ''}`);
+}
+
+// ---- Dabei haben ----
+const zahlHinweis = p => { const z = (D.ziele[p.ziel] || {}).zahlen || '', t = z + ' ' + p.was; return /nur bar(?!geldlos)|nur Bargeld(?!los)|Bargeld mitnehmen/i.test(t) ? 'bar' : /nur bargeldlos/i.test(t) ? 'karte' : ''; };
+function dabei(t) {
+  const p = t.punkte.filter(x => !aus(x)), wo = a => p.filter(x => zahlHinweis(x) === a).map(name1), w = wetterAm(t.name), liste = [];
+  if (wo('bar').length) liste.push(['Bargeld', 'für ' + wo('bar').join(', ')]);
+  if (wo('karte').length) liste.push(['Kreditkarte', 'nur bargeldlos bei ' + wo('karte').join(', ')]);
+  const tk = p.map(buchungVon).filter(b => b && b.status === 'gebucht');
+  if (tk.length) liste.push(['Tickets', tk.map(b => b.was).join(', ')]);
+  if (w && w.regen >= 50) liste.push(['Regenschirm', w.regen + ' % Regen']);
+  return liste;
+}
+const zDabei = (t, titel) => { const l = dabei(t); return l.length ? `<h2 class="titel">${titel}</h2><ul class="z">${l.map(x => `<li><p class="r"><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></p></li>`).join('')}</ul>` : ''; };
+
+// ---- Wetter ----
+const wetterAm = name => { const r = info(name), w = (D.wetter || {})[r.ort]; return w && w[datum(name)]; };
+const himmel = c => c < 2 ? ['sonne', 'sonnig'] : c < 4 ? ['wolke', c === 2 ? 'wolkig' : 'bedeckt'] : c < 50 ? ['wolke', 'neblig'] : (c > 70 && c < 78) || c === 85 || c === 86 ? ['regen', 'Schnee'] : c > 94 ? ['regen', 'Gewitter'] : ['regen', 'Regen'];
+function wetterText(w) {
+  const h = himmel(w.code), nass = w.regen >= 50;
+  return nass ? (w.ab != null ? `Regen ab etwa ${w.ab} Uhr` : 'Regen möglich') + `, bis ${w.max}°` : `${h[1] === 'Regen' ? 'kaum Regen' : h[1]}, bis ${w.max}°`;
+}
+const zWetter = (name, klasse) => { const w = wetterAm(name); return w ? `<button class="wetter ${klasse || ''}" data-tu="wetter" data-w="${esc(name)}">${ic(w.regen >= 50 ? 'regen' : himmel(w.code)[0] === 'regen' ? 'wolke' : himmel(w.code)[0])}<span>${esc(wetterText(w))}</span></button>` : ''; };
+function wetterBlatt(name) {
+  const i = D.reise.tage.findIndex(t => t.name === name), tage = D.reise.tage.slice(Math.max(0, i)).filter(t => wetterAm(t.name)).slice(0, 7), w = wetterAm(name);
+  blatt(`<h2>Wetter</h2><p class="mut">${esc(name)}., ${esc(info(name).ort)}${w.sonne ? ' · Sonnenuntergang ' + esc(w.sonne) : ''}</p><ul class="z">${tage.map(t => { const x = wetterAm(t.name), h = himmel(x.code); return `<li><p class="r">${ic(h[0])}<span><b>${esc(t.name)}. ${esc(t.ort)}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Vorhersage von Open-Meteo.com, höchstens 16 Tage im Voraus</p>`);
+}
+
+// ---- Auf Japanisch ----
+// Hotels und Orte auf Japanisch kommen mit den Reisedaten, gesucht über einen Teil der Adresse
+const japanisch = ort => ((D.reise.japanisch || []).find(x => ort.includes(x[0])) || [])[1] || '';
+const SAETZE = [['Im Restaurant', [['Wir haben reserviert', '予約しています', 'Yoyaku shite imasu'], ['Zwei Personen, bitte', '二人です', 'Futari desu'], ['Gibt es eine englische Karte?', '英語のメニューはありますか？', 'Eigo no menyū wa arimasu ka?'], ['Das hier, bitte', 'これをお願いします', 'Kore o onegai shimasu'], ['Ohne Pilze, bitte', 'きのこ抜きでお願いします', 'Kinoko nuki de onegai shimasu'], ['Sind da Pilze drin?', 'きのこは入っていますか？', 'Kinoko wa haitte imasu ka?'], ['Zahlen, bitte', 'お会計をお願いします', 'O-kaikei o onegai shimasu'], ['Geht Kartenzahlung?', 'カードは使えますか？', 'Kādo wa tsukaemasu ka?']]],
+  ['Unterwegs', [['Wo ist die Toilette?', 'トイレはどこですか？', 'Toire wa doko desu ka?'], ['Könnt ihr das Gepäck aufbewahren?', '荷物を預かってもらえますか？', 'Nimotsu o azukatte moraemasu ka?'], ['Darf ich ein Foto machen?', '写真を撮ってもいいですか？', 'Shashin o totte mo ii desu ka?'], ['Bitte helfen Sie mir', '助けてください', 'Tasukete kudasai']]]];
+const grossBlatt = (titel, ja, sprich, mehr) => blatt(`<h2>${esc(titel)}</h2><p class="gross" lang="ja">${esc(ja).replace(/[\d-]{4,}/g, '<span style="white-space:nowrap">$&</span>')}</p>${sprich ? `<p>Gesprochen: ${esc(sprich)}</p>` : ''}${mehr || ''}`);
+function zeigen(w) {
+  const p = punkt(w), ja = japanisch(p.nach);
+  blatt(`<h2>${esc(name1(p))}</h2>${ja ? `<p class="gross" lang="ja">${esc(ja)}<br>までお願いします</p><p class="mut">Das heißt: Bitte zu ${esc(name1(p))}</p>` : '<p class="gross" lang="ja">ここまでお願いします</p><p class="mut">Das heißt: Bitte hierhin</p>'}<p class="${ja ? '' : 'gross'}">${esc(p.nach)}</p>${link(p.ort || (D.ziele[p.ziel] || {}).karte, 'Ort in Google Maps', '', 'karte')}`);
+}
+
+// ---- Suche und alle Tage ----
+const glatt = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+function treffer(frage) {
+  const woerter = glatt(frage).split(/\s+/).filter(Boolean), passt = t => { const g = glatt(t); return woerter.every(w => g.includes(w)); }, o = [];
+  if (!woerter.length) return o;
+  D.reise.tage.forEach(r => { const t = D.tage[r.name]; if (!t) return;
+    t.punkte.forEach(p => { if (!/^Zurück/.test(p.was) && passt([p.was, p.nach, (D.ziele[p.ziel] || {}).name, r.ort, r.name].join(' '))) o.push(zeile('detail', r.name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>${esc(r.name)}., ${esc(r.ort)}${aus(p) ? ', gestrichen' : p.an ? ', ' + esc(p.an.slice(0, 5)) + ' Uhr' : ''}</small>`)); });
+    t.notizen.forEach(n => { if (passt(n.text)) o.push(zeile('notizen', r.name, `<b>${esc(n.text.length > 70 ? n.text.slice(0, 68) + ' …' : n.text)}</b><small>Notiz, ${esc(r.name)}.</small>`)); }); });
+  const b = D.buchungen;
+  const extra = [...b.unterkuenfte.filter(u => passt('hotel unterkunft ' + u.was + ' ' + u.adresse)).map(u => zeile('hotel', u.zeile, `<b>${esc(u.was)}</b><small>Unterkunft</small>`)), ...b.fluege.filter(f => passt('flug ' + f.was + ' ' + f.strecke)).map(f => zeile('flug', f.zeile, `<b>Flug ${esc(f.was)}</b><small>${esc(f.wann)}</small>`)),
+    ...b.tickets.filter(x => passt('ticket buchung ' + x.was)).map(x => zeile('ticket', x.zeile, `<b>${esc(x.was)}</b><small class="${x.status === 'gebucht' ? 'gut' : ''}">Buchung, ${esc(x.status)}</small>`))];
+  return extra.concat(o);
+}
+function sucheBlatt() {
+  blatt(`<h2>Suchen</h2><input id="suchfeld" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ort, Essen, Hotel, Ticket …" aria-label="Im ganzen Plan suchen" value="${esc(letzteSuche)}"><div id="treffer"></div>`);
+  sucheZeigen(); $('suchfeld').focus();
+}
+let letzteSuche = '';
+function sucheZeigen() {
+  letzteSuche = $('suchfeld').value;
+  const o = treffer(letzteSuche);
+  $('treffer').innerHTML = o.length ? `<ul class="z">${o.slice(0, 40).map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="mut">${letzteSuche.trim() ? 'Nichts gefunden.' : 'Zum Beispiel „Ramen“, „Kyoto“ oder „Hotel“.'}</p>`;
+}
+function alleTageBlatt() {
+  let ort = '';
+  blatt(`<h2>Alle Tage</h2>${D.reise.tage.map(r => { const k = r.ort !== ort ? `${ort ? '</ul>' : ''}<h3 class="ortkopf" data-ort="${farbe(r.ort)}">${esc(r.ort)}</h3><ul class="z">` : ''; ort = r.ort;
+    return k + `<li class="${istHeute(r.name) ? 'hier' : ''}">${zeile('tag', r.name, `<b class="${r.programm ? '' : 'leer'}">${esc(r.programm || 'Noch nichts geplant')}</b>`, '', `<time class="breit2">${esc(r.name)}.</time>`)}</li>`; }).join('')}</ul>`);
+  const h = $('blatt').querySelector('.hier'); if (h) h.scrollIntoView({ block: 'center' });
+}
+
+// ---- Hilfe unterwegs ----
+const sucheMaps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const NAEHE = [['Konbini', 'convenience store'], ['Geldautomat', '7-Eleven ATM'], ['Toilette', 'public toilet'], ['Schließfach', 'coin locker'], ['Apotheke', 'drugstore'], ['Café', 'cafe']];
+const heimweg = () => { const h = heuteTag(), u = h && unterkunft(h.name); return u && { u, url: 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + encodeURIComponent(u.adresse) }; };
+
+function zPlan() {
+  const r = info(tagName), t = D.tage[tagName], offen = t ? t.notizen.filter(n => n.haken === false).length : 0;
+  return `<div class="oben"><div class="tage" id="tage">${D.reise.tage.map(x => `<button data-ort="${farbe(x.ort)}" class="${istHeute(x.name) ? 'h' : ''}" data-tu="tag" data-w="${esc(x.name)}" aria-pressed="${x.name === tagName}" aria-label="${esc(x.name)}"><span>${esc(x.name.slice(0, 2))}</span><b>${+x.name.slice(3, 5)}</b></button>`).join('')}</div></div>
+    <div class="tk kopfzeile"><div><h1>${esc(r.ort)}</h1><p>${esc(tagName)}.${istHeute(tagName) ? ', heute' : ''}</p></div><button class="rund" data-tu="alleTage" aria-label="Alle Tage">${ic('liste')}</button><button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button></div>
+    <div class="tk" style="padding-top:0;margin-top:-8px">${r.programm ? `<p style="margin:0">${esc(r.programm)}</p>` : ''}${zWetter(tagName)}</div>
+    <div class="seg"><button data-tu="teil" data-w="ablauf" aria-pressed="${teil === 'ablauf'}">Ablauf</button><button data-tu="teil" data-w="notizen" aria-pressed="${teil === 'notizen'}">Notizen${offen ? ' (' + offen + ')' : ''}</button></div>
+    ${!t ? '<p class="laden">Dieser Tag wird geladen …</p>' : teil === 'notizen' ? zNotizen(t) : ablauf(tagName)}`;
+}
+
+function ablauf(name) {
+  const t = D.tage[name], u = unterkunft(name);
+  if (!t) return '';
+  const l = lage(t), heute = istHeute(name), da = heute && l.letzter && l.letzter.p;
+  const w = name + '|';
+  return `<ul class="z">${t.punkte.map(p => {
+    if (aus(p)) return `<li class="weg-da">${zeile('detail', w + p.zeile, `<b>${esc(name1(p))}</b><small>Gestrichen</small>`, '', '<time></time>')}</li>`;
+    const b = buchungVon(p), z = l.zeiten.find(x => x.p === p), d = dauerMin(p.dauer), n = namen(p.was);
+    const klein = p === da ? (l.unterwegs ? 'Ihr seid auf dem Weg' : 'Ihr seid hier') : b && b.status === 'gebucht' ? `<span class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) : ''}</span>` : b && b.status === 'offen' ? '<span class="warn">Noch buchen</span>' : /⚠/.test(p.weiter) ? '<span class="warn">Zeit ist zu knapp</span>' : esc(n.klein);
+    const spaet = z && !(heute && z.l <= jetzt().min) && warnung(p, z.a);
+    return `<li class="${p === da ? 'hier' : heute && z && z.l <= jetzt().min ? 'vorbei' : ''}">${zeile('detail', w + p.zeile, `<b>${esc(n.gross)}</b>${spaet ? `<small class="warn">${esc(spaet)}</small>` : klein ? `<small>${klein}</small>` : ''}`, d ? lang(d).replace(' Std ', ':').replace(/^(\d+:)(\d) Min/, '$10$2').replace(/^(\d+:\d\d) Min/, '$1').replace(/^(\d+:\d\d)$/, '$1 Std') : '', `<time>${esc((p.an || p.los || '').slice(0, 5))}</time>`)}</li>`;
+  }).join('')}${t.punkte.length ? '' : `<li><p class="laden" style="padding:36px 20px">Noch nichts geplant.</p></li><li>${zeileLink(D.tabelle + '#gid=' + t.gid, 'In der Tabelle planen')}</li>`}</ul>
+    <ul class="z">${u ? `<li>${zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</b><small>Hier schlaft ihr</small>`, '', ic('hotel'))}</li>` : ''}<li><a class="r" href="${esc(D.karte)}?tag=${encodeURIComponent(name)}" target="_blank" rel="noopener">${ic('karte')}<span><b>Karte des Tages</b></span>${ic('rechts')}</a></li></ul>`;
+}
+
+const zHaken = (id, an, text, tu, w, klein) => `<button class="r lang" id="${id}" role="checkbox" aria-checked="${an}" data-tu="${tu}" data-w="${w}"><i class="hak">${ic('haken')}</i><span><b>${esc(text)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</span></button>`;
+
+function zNotizen(t) {
+  const h = t.notizen.filter(n => n.haken !== null), rest = t.notizen.filter(n => n.haken === null);
+  const links = n => n.links.map(x => {
+    const g = x.url.match(/^#gid=(\d+)/), ziel = g && D.reise.tage.find(r => D.tage[r.name] && String(D.tage[r.name].gid) === g[1]);
+    const knopf = ziel ? `<button class="k" data-tu="tag" data-w="${esc(ziel.name)}">Zum ${esc(ziel.name)}.</button>` : g ? (g[1] === '204' ? '<button class="k" data-tu="ansicht" data-w="buchungen">Zu den Buchungen</button>' : '') : link(x.url, /gebucht|Ticket/i.test(n.text) ? 'Tickets öffnen' : 'Seite öffnen');
+    return knopf && `<div style="padding:0 20px 14px">${knopf}</div>`;
+  }).join('');
+  return `${h.length ? `<ul class="z">${h.map(n => `<li>${zHaken('n' + n.zeile, n.haken, n.text, 'notiz', n.zeile)}${links(n)}</li>`).join('')}</ul>` : ''}
+    <form class="neu" data-form="notizNeu"><input id="neufeld" maxlength="300" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe für diesen Tag" enterkeyhint="done"><button class="k">Eintragen</button></form>
+    ${rest.length ? `<h2 class="titel">Gut zu wissen</h2><ul class="z">${rest.map(n => `<li><p class="r lang"><span>${esc(n.text.replace(' (hier antippen)', '').replace(/^ℹ️\s*/, ''))}</span></p>${links(n)}</li>`).join('')}</ul>` : ''}`;
+}
+
+function unterkunft(name) {
+  const d = datum(name), dt = x => { const m = x.match(/(\d\d)\.(\d\d)/); return m ? D.reise.jahr + '-' + m[2] + '-' + m[1] : ''; };
+  return D.buchungen.unterkuenfte.find(u => dt(u.von) <= d && d < dt(u.bis));
+}
+function bisTag(t) { const m = String(t || '').match(/(\d\d)\.(\d\d)\.(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : '9999'; }
+const offeneTickets = () => D.buchungen.tickets.filter(t => t.status === 'offen').sort((a, b) => bisTag(a.bis) < bisTag(b.bis) ? -1 : bisTag(a.bis) > bisTag(b.bis) ? 1 : a.zeile - b.zeile);
+function zTicket(t) {
+  const n = t.status === 'offen' ? Math.round((Date.parse(bisTag(t.bis)) - Date.now()) / 864e5) : 99;
+  return zeile('ticket', t.zeile, `<b>${esc(t.was)}</b><small>${t.status === 'offen' ? esc(t.schritt.replace(/^🛒\s*/, '').replace(/ bis .*/, '').replace('Start unbekannt, prüfen', 'Immer wieder nachsehen')) : 'Für ' + esc(t.wann)}</small>`,
+    t.status === 'gebucht' ? `<span class="gut">${esc(t.uhr || 'gebucht')}</span>` : t.status === 'offen' ? `<span class="${n <= 7 ? 'warn' : ''}">bis ${esc(t.bis.slice(0, 6))}</span>` : '');
+}
+function zBuchungen() {
+  const b = D.buchungen, off = offeneTickets(), da = b.tickets.filter(t => t.status !== 'offen');
+  const liste = { offen: off.map(zTicket), gebucht: da.map(zTicket),
+    wohnen: [...b.unterkuenfte.map(u => zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^([^:]+):\s*(.*)$/, '$1'))}</b><small>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</small>`, esc(u.von.slice(4)) + ' bis ' + esc(u.bis.slice(4)))),
+      ...b.fluege.map(f => zeile('flug', f.zeile, `<b>Flug ${esc(f.was)}</b><small>${esc(f.strecke)}</small>`, esc(f.wann.slice(4))))] }[fach];
+  return `<div class="tk"><h1>Buchungen</h1></div><div class="seg">${[['offen', 'Offen (' + off.length + ')'], ['gebucht', 'Gebucht (' + da.length + ')'], ['wohnen', 'Hotel, Flug']].map(x => `<button data-tu="fach" data-w="${x[0]}" aria-pressed="${fach === x[0]}">${x[1]}</button>`).join('')}</div>
+    <ul class="z">${liste.map(x => `<li>${x}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`;
+}
+const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(u.code)}</p></div>` : '<p class="warn">In der Tabelle steht noch kein Buchungscode.</p>'}
+  <a class="k voll" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=${encodeURIComponent(u.adresse)}">${ic('route')}Route ab hier</a>
+  <dl><div><dt>Adresse</dt><dd>${esc(u.adresse)}</dd></div><div><dt>Check-in</dt><dd>${esc(u.checkin)}</dd></div><div><dt>Check-out</dt><dd>${esc(u.checkout)}</dd></div><div><dt>Zugang</dt><dd>${esc(u.zugang)}</dd></div>${u.storno ? `<div><dt>Stornierbar</dt><dd>bis ${esc(u.storno)} Uhr</dd></div>` : ''}</dl>`;
+
+function zMehr() {
+  const offen = D.buchungen.aufgaben.filter(a => !a.haken).length;
+  const m = (w, text, klein) => `<li>${zeile('mehr', w, `<b>${text}</b>${klein ? `<small>${klein}</small>` : ''}`)}</li>`;
+  const heim = heimweg(), kachel = (w, icon, text) => `<button class="kachel" data-tu="mehr" data-w="${w}">${ic(icon)}<b>${text}</b></button>`;
+  return `<div class="tk kopfzeile"><div><h1>Mehr</h1></div><button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button></div>
+    ${heim ? `<div class="heim"><a class="k voll" target="_blank" rel="noopener" href="${esc(heim.url)}">${ic('hotel')}Zurück zum Hotel</a></div>` : ''}
+    <div class="kacheln">${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen in Euro')}${kachel('notruf', 'sos', 'Notfall')}</div>
+    <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
+    <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${m('kosten', 'Kosten')}${m('wissen', 'Gut zu wissen')}<li>${zeileLink(D.karte, 'Karte der ganzen Reise')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
+    <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', '<b>Link für deinen Kumpel kopieren</b>')}</li><li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`;
+}
+function mehrBlatt(w) {
+  const dl = z => `<dl>${z.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`, not = x => /^(110|119)$/.test(x[1]);
+  blattAuf = () => mehrBlatt(w);
+  if (w === 'yen') { blatt(`<h2>Yen in Euro</h2><label for="yen">Betrag in Yen<input id="yen" inputmode="numeric" value="1000"></label><p class="rest" id="euro" style="font-size:52px"></p><p class="mut">1 € = ${esc(String(D.reise.kurs).replace('.', ','))} ¥, Kurs aus der Tabelle</p>`); rechneEuro(); }
+  if (w === 'taxi') {
+    const h = heuteTag(), us = D.buchungen.unterkuenfte, u = h && unterkunft(h.name), ja = u && japanisch(u.adresse);
+    if (ja) grossBlatt('Taxi zum Hotel', ja + ' までお願いします', '', `<p class="mut">Das heißt: Bitte zu dieser Adresse. Dem Fahrer zeigen.</p><p>${esc(u.adresse)}</p>`);
+    else blatt(`<h2>Taxi zum Hotel</h2><p class="mut">Auf der Reise steht hier gleich euer Hotel auf Japanisch.</p><dl>${us.map(x => `<div><dt>${esc(x.was.split(':')[0])}</dt><dd lang="ja">${esc(japanisch(x.adresse) || x.adresse)}</dd></div>`).join('')}</dl>`);
+  }
+  if (w === 'zeigen') blatt(`<h2>Japanisch zeigen</h2><p class="mut">Antippen und das Handy hinhalten</p>${SAETZE.map((g, i) => `<h3 class="mut">${g[0]}</h3><ul class="z">${g[1].map((x, k) => `<li>${zeile('satz', i + '|' + k, `<b>${esc(x[0])}</b>`)}</li>`).join('')}</ul>`).join('')}`);
+  if (w === 'notruf') blatt(`<h2>Notfall</h2>${D.reise.wissen.filter(not).map(x => `<a class="k voll" href="tel:${esc(x[1])}">${esc(x[0])}: ${esc(x[1])}</a>`).join('')}<a class="k" href="tel:05038162787">Hilfe auf Englisch: 050-3816-2787</a><p class="mut">Die Hotline der Tourismuszentrale hilft rund um die Uhr bei Unfall, Krankheit und Erdbeben.</p><ul class="z"><li>${zeile('satz', '1|3', '<b>„Bitte helfen Sie mir“ zeigen</b>')}</li></ul>`);
+  if (w === 'wissen') blatt(`<h2>Gut zu wissen</h2>${dl(D.reise.wissen.filter(x => !not(x)))}`);
+  if (w === 'kosten') blatt(`<h2>Kosten pro Person</h2>${dl(D.reise.kosten.map(x => [x[0], x[2] + ', ' + x[1]]))}`);
+  if (w === 'aufgaben') blatt(`<h2>Vor der Reise erledigen</h2><ul class="z">${D.buchungen.aufgaben.map(a => `<li>${zHaken('a' + a.zeile, a.haken, a.was, 'aufgabe', a.zeile, a.bis.replace(/\.$/, '') + ': ' + a.wie.replace('Name links antippen, um das Formular zu öffnen.', 'Formular ausfüllen.'))}${a.url ? `<div style="padding:0 20px 14px">${link(a.url, 'Seite öffnen')}</div>` : ''}</li>`).join('')}</ul>`);
+}
+function rechneEuro() { const f = $('yen'); if (f) $('euro').textContent = (Number(f.value.replace(/\D/g, '')) / (D.reise.kurs || 172)).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' }); }
+
+// ---- Blätter von unten ----
+function blatt(html) { const neu = !$('blatt').open, y = $('blatt').scrollTop; $('blatt').innerHTML = `<div class="in">${html}<button class="zu" data-tu="zu" aria-label="Schließen">${ic('kreuz')}</button></div>`; if (neu) $('blatt').showModal(); $('blatt').scrollTop = neu ? 0 : y; }
+// w ist "So 28.03|12" oder nur die Zeile, dann gilt der heutige Tag
+const waehle = w => { const t = String(w).split('|'); if (t[1]) punktTag = t[0]; else if (ansicht === 'jetzt' && heuteTag() && !$('blatt').open) punktTag = heuteTag().name; return +t[t.length - 1]; };
+const punkt = z => D.tage[punktTag].punkte.find(p => p.zeile === +z);
+
+function detail(w) {
+  const z0 = waehle(w), t = D.tage[punktTag], p = punkt(z0), n = namen(p.was), b = buchungVon(p), z = D.ziele[p.ziel] || {}, tel = telefon(z.reservieren) || telefon(b && b.hinweis), i = t.punkte.indexOf(p), d = dauerMin(p.dauer);
+  if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Gestrichen. Der Punkt bleibt in der Tabelle stehen und zählt nicht mit.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>`);
+  const fakten = [['Geöffnet', z.offen], ['Preis', z.preis || p.kosten], ['Bezahlen', z.tickets ? '' : z.zahlen], ['Reservieren', b ? '' : z.reservieren], ['Adresse', p.nach], ['Telefon', tel]].filter(x => x[1] && !/^(–|0 ¥)$/.test(x[1]));
+  const vorAus = !p.navi && i && aus(t.punkte[i - 1]) && p.von !== p.nach;
+  blatt(`<h2>${esc(n.gross)}</h2><p class="mut">${esc([p.an ? p.an + (d ? ' bis ' + uhr(minuten(p.an) + d) : '') + ' Uhr' : '', z.darum || n.klein].filter(Boolean).join(' · '))}</p>
+    ${b ? `<ul class="z"><li>${zeile('ticket', b.zeile, `<b>${b.status === 'gebucht' ? 'Ticket' : 'Buchung'}</b><small class="${b.status === 'gebucht' ? 'gut' : 'warn'}">${b.status === 'gebucht' ? 'Gebucht' + (b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : '') : b.status === 'offen' ? 'Noch nicht gebucht' : 'Nicht nötig'}</small>`, '', ic('ticket'))}</li></ul>` : ''}
+    <div>${p.los && p.weg ? `<p class="mut" style="margin-bottom:6px">Losgehen um ${esc(p.los)}${p.wirklich ? ' (von euch geändert)' : ''}</p>` : ''}${weg(p)}${vorAus ? '<p class="warn" style="margin-bottom:12px">Der Weg gilt noch ab dem gestrichenen Punkt. Bitte in Maps prüfen.</p>' : ''}${fahrtZeiten(p) && !vorAus ? `<div style="margin-bottom:10px;display:grid">${fahrtKnopf(p, 'voll')}</div>` : '<span id="fahrtstelle"></span>'}<div class="paar">${link(p.karte && p.karte.url, mittel(p.weg) === 'flug' ? 'Flugstatus' : fahrtZeiten(p) && !vorAus ? 'Google Maps' : 'Weg', fahrtZeiten(p) && !vorAus ? '' : 'voll', 'route')}${link(p.ort || z.karte, 'Ort', '', 'karte')}</div></div>
+    <dl>${fakten.map(x => `<div><dt>${x[0]}</dt><dd>${x[0] === 'Telefon' ? `<a href="tel:${esc(x[1].replace(/[^\d+]/g, ''))}">${esc(x[1])}</a>` : esc(x[1])}</dd></div>`).join('')}</dl>
+    ${z.infos || (!b && z.tickets) ? `<div class="paar">${link(z.infos, 'Mehr Infos')}${b ? '' : link(z.tickets, 'Tickets')}</div>` : ''}
+    <ul class="z"><li>${zeile('losBlatt', p.zeile, '<b>Später oder früher los</b>')}</li>${p.dauer ? `<li>${zeile('dauerBlatt', p.zeile, '<b>Länger oder kürzer bleiben</b>')}</li>` : ''}<li>${zeile('zeigen', p.zeile, '<b>Adresse groß zeigen</b>')}</li>${fest(p) ? '' : `<li>${zeile('streichen', p.zeile, '<b class="warn">Streichen</b>')}</li>`}</ul>`);
+  fahrtNachladen(p, punktTag);
+}
+function losBlatt(w) {
+  const p = punkt(waehle(w)), ab = istHeute(punktTag) ? uhr(jetzt().min) : '';
+  blatt(`<h2>Wann geht ihr los?</h2><p class="mut">Zu: ${esc(name1(p))}</p><input id="zeitfeld" class="zeit" type="time" value="${esc((p.los.match(/\d\d:\d\d/) || [''])[0])}" aria-label="Uhrzeit">
+    <div class="drei">${[-10, 10, 20, 30].map(n => `<button class="k" data-tu="schieb" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)}</button>`).join('')}</div>${ab ? `<button class="k" data-tu="jetztLos" data-w="${ab}">Wir gehen jetzt los (${ab})</button>` : ''}<div class="folgen" id="folgen" data-z="${p.zeile}" aria-live="polite"></div>
+    <button class="k voll" data-tu="losSpeichern" data-w="${p.zeile}">Speichern</button>${p.wirklich ? `<button class="k" data-tu="losPlan" data-w="${p.zeile}">Zurück zur Zeit laut Plan</button>` : ''}`);
+  folgenLos();
+}
+const folgenLos = () => { const m = minuten($('zeitfeld').value); if (m == null) return; const z = lage(D.tage[punktTag]).zeiten.find(x => x.p.zeile === +$('folgen').dataset.z); folgen({ los: z && z.l >= 1440 && m < 720 ? m + 1440 : m }); };
+function dauerBlatt(w) {
+  const p = punkt(waehle(w)), d = dauerMin(p.dauer);
+  blatt(`<h2>Wie lange bleibt ihr?</h2><p class="mut">${esc(name1(p))}</p><output id="dauerfeld" class="zeit" style="font-size:40px" data-min="${d}">${lang(d)}</output>
+    <div class="drei">${[-30, -15, 15, 30].map(n => `<button class="k" data-tu="strecken" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)}</button>`).join('')}</div><div class="folgen" id="folgen" data-z="${p.zeile}" aria-live="polite"></div><button class="k voll" data-tu="dauerSpeichern" data-w="${p.zeile}">Speichern</button>`);
+  folgen({ dauer: d });
+}
+function ticketBlatt(w) {
+  const t = D.buchungen.tickets.find(x => x.zeile === +w), da = t.status === 'gebucht';
+  blatt(`<h2>${esc(t.was)}</h2><p class="mut">${esc(t.wann)}${t.uhr ? ', ' + esc(t.uhr) + ' Uhr' : t.wunsch ? ', am besten ' + esc(t.wunsch) + ' Uhr' : ''}</p>${t.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(t.code)}</p></div>` : ''}
+    ${link(t.url, da ? 'Ticket öffnen' : 'Zur Buchungsseite', 'voll', 'ticket')}<button class="k" data-tu="buchBlatt" data-w="${t.zeile}">${da ? 'Ändern' : 'Ist gebucht? Hier eintragen'}</button>
+    ${t.status === 'offen' ? `<dl><div><dt>Wann buchen</dt><dd><b>${esc(t.schritt.replace(/^🛒\s*/, ''))}</b></dd></div>${t.schnell ? '<div><dt>Andrang</dt><dd class="warn">Schnell ausgebucht</dd></div>' : ''}</dl>` : ''}<p>${esc(t.hinweis.replace(/^🎫 Tickets öffnen\s*/, ''))}</p>`);
+}
+function buchBlatt(w) {
+  const t = D.buchungen.tickets.find(x => x.zeile === +w), wahl = t.status === 'offen' ? 'gebucht' : t.status;
+  blatt(`<h2>${esc(t.was)}</h2><div class="wahl" id="status">${['offen', 'gebucht', 'nicht nötig'].map(s => `<button class="k" data-tu="status" data-w="${s}" aria-pressed="${s === wahl}">${s}</button>`).join('')}</div>
+    <label for="b-uhr">Uhrzeit<input id="b-uhr" type="time" value="${esc(t.uhr || (t.wunsch.match(/^\d\d:\d\d$/) || [''])[0])}"></label><label for="b-code">Buchungscode<input id="b-code" maxlength="80" autocomplete="off" autocapitalize="characters" value="${esc(t.code)}"></label>
+    <button class="k voll" data-tu="ticketSpeichern" data-w="${t.zeile}">Speichern</button>`);
+}
+
+// ---- Ändern ----
+function toast(text, knopf, tu) {
+  clearTimeout(toastUhr);
+  $('toast').innerHTML = `<span>${esc(text)}</span>${knopf ? `<button id="toastknopf">${esc(knopf)}</button>` : ''}`;
+  if (knopf) $('toastknopf').onclick = () => { $('toast').hidden = true; tu(); };
+  $('toast').hidden = false;
+  toastUhr = setTimeout(() => $('toast').hidden = true, knopf ? 9000 : 5000);
+}
+
+// Zeigt die Änderung sofort, schreibt sie in die Tabelle und übernimmt dann deren Stand.
+function aendern(auftrag, sofort, text, rueck) {
+  const tag = auftrag.tag;
+  arbeit++;
+  if (sofort) sofort();
+  zeichne();
+  kette = kette.then(() => ruf('handyAendern', schluessel, auftrag)).then(roh => {
+    const a = JSON.parse(roh);
+    let nachher = false;
+    if (a.tag) { D.tage[tag] = a.tag; }
+    if (a.buchungen) { D.buchungen = a.buchungen; nachher = true; }
+    if (a.fehler) toast(a.fehler); else toast(text, rueck && 'Rückgängig', rueck);
+    if (a.tag && a.tag.punkte.some(p => /^(Loading|Wird geladen|Lädt)/i.test(p.weg))) setTimeout(() => tagLaden(tag), 4000);
+    netz('');
+    if (nachher) return ruf('handyTagLaden', schluessel, punktTag || tagName).then(x => { const t = JSON.parse(x); D.tage[t.name] = t; }).catch(() => {});
+  }).catch(e => {
+    if (abgemeldet(e)) return;
+    toast('Nicht gespeichert. Habt ihr Internet?', 'Nochmal', () => aendern(auftrag, sofort, text, rueck));
+    return frisch();
+  }).then(() => { arbeit--; zeichne(); });
+}
+const tagAuftrag = (art, zeile, was, wert) => ({ art, tag: punktTag, zeile, was, wert });
+
+const TU = {
+  ansicht: w => { ansicht = w; $('blatt').close(); if (w === 'plan') { teil = 'ablauf'; const h = heuteTag(); if (h) tagName = h.name; } zeichne(); scrollTo(0, 0); },
+  tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; teil = 'ablauf'; $('blatt').close(); zeichne(); scrollTo(0, 0); tagLaden(w); },
+  teil: w => { teil = w; zeichne(); }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
+  notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
+  neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
+  zu: () => $('blatt').close(),
+  streichen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, false), () => p.mit = 'FALSE', 'Gestrichen, auch in der Tabelle', () => { punktTag = t; TU.zurueck(w); }); },
+  zurueck: w => { const p = punkt(w); $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, true), () => p.mit = 'TRUE', 'Wieder im Plan'); },
+  detail, fahrt: fahrtBlatt, losBlatt, dauerBlatt, buchBlatt, ticket: ticketBlatt,
+  schieb: w => { $('zeitfeld').value = uhr((minuten($('zeitfeld').value) || 0) + +w); folgenLos(); },
+  jetztLos: w => { $('zeitfeld').value = w; TU.losSpeichern($('folgen').dataset.z); },
+  kuerzen, wetter: wetterBlatt, suche: sucheBlatt, alleTage: alleTageBlatt,
+  satz: w => { const k = w.split('|'), x = SAETZE[k[0]][1][k[1]]; grossBlatt(x[0], x[1], x[2], k[0] === '0' || k[1] !== '3' ? '<button class="k" data-tu="mehr" data-w="zeigen">Andere Sätze</button>' : ''); },
+  losSpeichern: w => { const p = punkt(w), alt = p.wirklich, neu = $('zeitfeld').value, t = punktTag; if (!neu) return; $('blatt').close();
+    aendern(tagAuftrag('los', +w, p.was, neu), null, 'Ihr geht um ' + neu + ' los', () => aendern({ art: 'los', tag: t, zeile: +w, was: p.was, wert: (alt.match(/\d\d:\d\d/) || [''])[0] }, null, 'Zeit zurückgesetzt')); },
+  losPlan: w => { const p = punkt(w); $('blatt').close(); aendern(tagAuftrag('los', +w, p.was, ''), null, 'Wieder die Zeit laut Plan'); },
+  strecken: w => { const f = $('dauerfeld'), n = Math.min(720, Math.max(5, +f.dataset.min + +w)); f.dataset.min = n; f.textContent = lang(n); folgen({ dauer: n }); },
+  dauerSpeichern: w => { const p = punkt(w), alt = dauerMin(p.dauer), n = +$('dauerfeld').dataset.min, t = punktTag; $('blatt').close();
+    aendern(tagAuftrag('dauer', +w, p.was, n), null, 'Ihr bleibt jetzt ' + lang(n), () => aendern({ art: 'dauer', tag: t, zeile: +w, was: p.was, wert: alt }, null, 'Wieder ' + lang(alt))); },
+  notiz: w => { punktTag = tagName; const n = D.tage[tagName].notizen.find(x => x.zeile === +w), an = !n.haken; aendern(tagAuftrag('notiz', +w, n.text, an), () => n.haken = an, an ? 'Abgehakt' : 'Wieder offen'); },
+  aufgabe: w => { const a = D.buchungen.aufgaben.find(x => x.zeile === +w), an = !a.haken; aendern({ art: 'aufgabe', zeile: +w, was: a.was, wert: an }, () => { a.haken = an; if ($('blatt').open) mehrBlatt('aufgaben'); }, an ? 'Abgehakt' : 'Wieder offen'); },
+  status: w => [...$('status').children].forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)),
+  ticketSpeichern: w => { const t = D.buchungen.tickets.find(x => x.zeile === +w), alt = { status: t.status, uhr: t.uhr, code: t.code };
+    const wert = { status: $('status').querySelector('[aria-pressed=true]').dataset.w, uhr: $('b-uhr').value, code: $('b-code').value.trim() }; $('blatt').close();
+    aendern({ art: 'buchung', zeile: +w, was: t.was, wert }, null, 'In der Tabelle eingetragen', () => aendern({ art: 'buchung', zeile: +w, was: t.was, wert: alt }, null, 'Zurückgesetzt')); },
+  hotel: w => { const u = D.buchungen.unterkuenfte.find(x => x.zeile === +w); blatt(`<h2>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</h2>${zHotel(u)}`); },
+  flug: w => { const f = D.buchungen.fluege.find(x => x.zeile === +w); blatt(`<h2>Flug ${esc(f.was)}</h2><dl><div><dt>Strecke</dt><dd>${esc(f.strecke)}</dd></div><div><dt>Abflug</dt><dd><b>${esc(f.wann)}, ${esc(f.ab)} Uhr</b></dd></div><div><dt>Ankunft</dt><dd>${esc(f.an)} Uhr</dd></div>${f.code ? `<div><dt>Code</dt><dd>${esc(f.code)}</dd></div>` : ''}</dl><p>${esc(f.hinweis)}</p>`); },
+  zeigen,
+  linkKopieren: () => { const url = echt || window.PROBE ? D.karte + '?seite=plan' : location.origin + location.pathname + '#a=' + zugang; navigator.clipboard.writeText(url).then(() => toast('Link kopiert'), () => blatt(`<h2>Link für deinen Kumpel</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>`)); },
+  abmelden: () => { merken.setz('handy-schluessel', null); merken.setz('handy-daten', null); if (echt) google.script.history.replace(null, null, ''); pinZeigen(); }
+};
+document.addEventListener('click', e => { const k = e.target.closest('[data-tu]'); if (k && !k.disabled) TU[k.dataset.tu](k.dataset.w); else if (e.target === $('blatt')) $('blatt').close(); });
+document.addEventListener('input', e => { if (e.target.id === 'yen') rechneEuro(); if (e.target.id === 'suchfeld') sucheZeigen(); if (e.target.id === 'zeitfeld') folgenLos(); });
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.dataset.form === 'notizNeu') {
+    const text = $('neufeld').value.replace(/\s+/g, ' ').trim(), t = tagName;
+    if (!text) return;
+    $('neufeld').value = '';
+    aendern({ art: 'notizNeu', tag: t, wert: text }, null, 'In den Notizen eingetragen', () => {
+      const n = [...D.tage[t].notizen].reverse().find(x => x.text === text && x.haken !== null);
+      if (n) aendern({ art: 'notizWeg', tag: t, zeile: n.zeile, was: text }, null, 'Wieder entfernt');
+    });
+  }
+  if (e.target.id === 'pin') anmelden();
+});
+// Wischen zum nächsten Tag
+let wx = 0, wy = 0;
+document.addEventListener('touchstart', e => { wx = e.touches[0].clientX; wy = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - wx, dy = e.changedTouches[0].clientY - wy;
+  if (ansicht !== 'plan' || e.target.closest('#tage') || $('blatt').open || wx < 30 || Math.abs(dx) < 90 || Math.abs(dy) > 50) return;
+  const n = D.reise.tage[D.reise.tage.findIndex(t => t.name === tagName) + (dx < 0 ? 1 : -1)]; if (n) TU.tag(n.name);
+}, { passive: true });
+
+// ---- Laden ----
+const ohneNetz = () => 'Keine Verbindung. Plan von ' + new Date(D.stand).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+function netz(text) { $('netz').textContent = text; $('netz').hidden = !text; }
+function abgemeldet(e) { if (!/ANMELDEN/.test(e && e.message)) return false; TU.abmelden(); return true; }
+function sichern() { merken.setz('handy-daten', JSON.stringify(D)); }
+
+// Mehrere Anfragen gleichzeitig: es zählt nur, was nicht älter ist als die letzte Änderung
+function tagLaden(name) {
+  return ruf('handyTagLaden', schluessel, name).then(r => { if (arbeit && name === tagName) return; D.tage[name] = JSON.parse(r); D.stand = Date.now(); netz(''); sichern(); if (name === tagName || ansicht === 'jetzt') zeichne(); })
+    .catch(e => { if (!abgemeldet(e)) netz(ohneNetz()); });
+}
+function frisch() {
+  return ruf('handyLaden', schluessel, tagName).then(r => {
+    const neu = JSON.parse(r), erst = !D;
+    neu.tage = Object.assign({}, D && D.tage, neu.tage);
+    D = neu;
+    if (!tagName) tagName = Object.keys(JSON.parse(r).tage)[0];
+    netz(''); sichern(); zeichne();
+    if (erst || D.reise.tage.some(t => !D.tage[t.name])) ruf('handyAlleTage', schluessel).then(x => { if (arbeit) return; Object.assign(D.tage, JSON.parse(x)); sichern(); zeichne(); }).catch(() => {});
+    return true;
+  }).catch(e => {
+    if (abgemeldet(e)) return false;
+    netz(D ? ohneNetz() : '');
+    if (!D) $('inhalt').innerHTML = `<p class="laden">Der Plan konnte nicht geladen werden.<br><br><button class="k voll" data-tu="neuladen">Nochmal versuchen</button></p>`;
+    return false;
+  });
+}
+function pinZeigen() { D = null; $('inhalt').innerHTML = ''; $('nav').hidden = true; $('pin').hidden = false; $('pinfeld').value = ''; $('pinfeld').focus(); }
+function anmelden() {
+  $('pinfehler').textContent = '';
+  ruf('handyAnmelden', $('pinfeld').value).then(a => {
+    if (a.fehler) { $('pinfehler').textContent = a.fehler; $('pinfeld').value = ''; return; }
+    schluessel = a.schluessel;
+    merken.setz('handy-schluessel', schluessel);
+    // Am iPhone geht der Speicher im Home-Bildschirm-Fenster verloren, darum steht der Schlüssel auch in der Adresse
+    if (echt) google.script.history.replace(null, null, 'k=' + schluessel);
+    $('pin').hidden = true;
+    $('inhalt').innerHTML = '<p class="laden">Reiseplan wird geladen …</p>';
+    frisch();
+  }, () => $('pinfehler').textContent = 'Keine Verbindung. Bitte noch einmal versuchen.');
+}
+function los(ausAdresse) {
+  schluessel = ausAdresse || merken.lies('handy-schluessel') || (window.PROBE ? 'probe' : '');
+  if (!schluessel) return pinZeigen();
+  if (!window.PROBE) try { D = JSON.parse(merken.lies('handy-daten')); } catch (e) { D = null; }
+  if (D) { const h = D.reise.tage.find(t => istHeute(t.name)); tagName = (h || D.reise.tage[0]).name; zeichne(); }
+  frisch();
+}
+window.HANDY = { zeichne, takt, tag: n => TU.tag(n) };
+if (echt && !window.PROBE) google.script.url.getLocation(o => los((o.hash.match(/k=([0-9a-f]{64})/) || [])[1])); else {
+  zugang = (location.hash.match(/a=([\w-]{40,120})/) || [])[1] || merken.lies('handy-zugang') || '';
+  if (zugang) merken.setz('handy-zugang', zugang);
+  if (zugang || window.PROBE) los();
+  else $('inhalt').innerHTML = '<p class="laden">Bitte einmal den ganzen Link öffnen, den ihr bekommen habt.</p>';
+}
+
+// Jede Sekunde die Uhr, alle 60 Sekunden auch den Stand der Tabelle (nur wenn die Seite zu sehen ist)
+setInterval(() => { if (!D || document.hidden || $('blatt').open) return; if (!window.PROBE && !arbeit) tagLaden(ansicht === 'jetzt' && heuteTag() ? heuteTag().name : tagName); }, 60000);
+setInterval(takt, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && D && !window.PROBE && !arbeit) frisch(); });
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
