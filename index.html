@@ -221,13 +221,13 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;
 @media(min-width:900px){#kartenplatz,.app #kartenplatz,.reise #kartenplatz{height:calc(100vh - 300px);border-radius:18px}.gkarte,.glist{margin-inline:0}.gneu{bottom:24px;margin-inline:0}}
 /* Vom Home-Bildschirm: iOS zeichnet den Rand unter der Statusleiste weich, darum bleibt dort eine ruhige Fläche */
 #rand{display:none}
-.app #rand{display:block;position:fixed;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 22px);background:var(--bg);z-index:25}
+.app #rand{display:block;position:fixed;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 22px);background-color:var(--rand,var(--bg));z-index:25}.app #rand.weich:after{content:"";position:absolute;inset:100% 0 auto;height:18px;background:linear-gradient(var(--rand,var(--bg)),transparent);pointer-events:none}@media(prefers-color-scheme:light){.app #rand.himmel0{background-image:linear-gradient(color-mix(in srgb,var(--rand) 22%,#fff) calc(100% - 26px),transparent)}}.app .kopfbild:after{content:"";position:absolute;inset:0 0 auto;height:80px;background:linear-gradient(var(--rand,transparent),transparent);z-index:1}
 .app body{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 .app .oben{top:calc(env(safe-area-inset-top,0px) + 22px)}
 .app #pin{min-height:80dvh}
 
 .kopfbild .rund{color:var(--ink);margin-bottom:-4px}.kopfbild .zurueck{color:#fff;min-height:36px}.kopfbild+.gkarte{position:relative;z-index:3;margin-top:-20px}.kopfbild~.heim,.kopfbild~.kacheln{padding-inline:12px}.kopfbild~.naehe{padding-inline:12px}
-.kopfbild{position:relative;height:calc(150px + env(safe-area-inset-top,0px));overflow:hidden;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 34px;}.jetzt.kb{position:absolute;inset:auto 0 -70px;padding:0;min-height:0;aspect-ratio:390/480;border-radius:0;z-index:0}.kopfbild:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,40,.72),rgba(12,10,40,.1) 75%);z-index:1}.kopfbild>div:not(.kb),.kopfbild>.rund{position:relative;z-index:2}.kopfbild h1{font-size:32px;font-weight:900;line-height:1.1}.kopfbild p{font-size:16px;font-weight:600;margin-top:2px}.kopfbild+.seg{position:relative;z-index:3;margin:-22px 12px 8px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.14)}.kopfbild+.seg [aria-pressed=true]{background:var(--c);color:#fff}.kopfbild+.heim,.kopfbild+.kacheln{position:relative;z-index:3;margin-top:-18px}
+.kopfbild{position:relative;height:calc(150px + env(safe-area-inset-top,0px));overflow:hidden;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 34px;}.wbild{position:relative;height:260px;border-radius:16px;overflow:hidden;color:#fff}.wbild span{position:absolute;left:14px;top:12px;font-weight:700;font-size:16px;text-shadow:0 1px 6px rgb(0 0 0/.6)}.wbild .jetzt.kb{bottom:0}.jetzt.kb{position:absolute;inset:auto 0 -70px;padding:0;min-height:0;aspect-ratio:390/480;border-radius:0;z-index:0}.kopfbild:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,40,.72),rgba(12,10,40,.1) 75%);z-index:1}.kopfbild>div:not(.kb),.kopfbild>.rund{position:relative;z-index:2}.kopfbild h1{font-size:32px;font-weight:900;line-height:1.1}.kopfbild p{font-size:16px;font-weight:600;margin-top:2px}.kopfbild+.seg{position:relative;z-index:3;margin:-22px 12px 8px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.14)}.kopfbild+.seg [aria-pressed=true]{background:var(--c);color:#fff}.kopfbild+.heim,.kopfbild+.kacheln{position:relative;z-index:3;margin-top:-18px}
 #inhalt .z{margin-inline:12px;border-radius:16px;overflow:hidden}#inhalt .neu{margin-inline:12px;border-radius:16px}#inhalt .ab{margin-inline:12px;border-radius:16px}#inhalt .ab button{padding-right:14px}@media(min-width:900px){.kopfbild{border-radius:18px}.jetzt.kb{aspect-ratio:auto;height:530px}.kb .bild{left:auto;right:0;width:430px;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}}
 .r>.mini,.vorschau .mini{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft);color:var(--mut)}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r:has(>.mini){padding-left:14px}.r small .nb{white-space:nowrap}.r small .warn{color:var(--warn);font-weight:700}.mini svg{width:24px;height:24px}.vorschau{float:right;margin:0 0 6px 14px}.vorschau .mini{width:84px;height:84px;border-radius:14px}
 </style>
@@ -433,7 +433,7 @@ function lage(t) {
 function zeichne() {
   if (!D) return;
   const h = heuteTag(), t = ansicht === 'plan' ? info(tagName) : h;
-  document.body.dataset.ort = ansicht !== 'plan' && jetztMs() < abflug() ? farbe(ersteStadt() || 'Tokyo') : t ? farbe(t.ort) : 'Tokyo';
+  document.body.dataset.ort = t ? farbe(t.ort) : 'Tokyo';
   $('nav').hidden = false;
   $('nav').innerHTML = [['jetzt', 'Jetzt', 'heute'], ['plan', 'Plan', 'reise'], ['buchungen', 'Buchungen', 'ticket'], ['mehr', 'Mehr', 'punkte']]
     .map(n => `<button id="nav-${n[0]}" data-tu="ansicht" data-w="${n[0]}"${(ansicht === n[0] || n[0] === 'mehr' && /^(geld|ideen|reisekarte)$/.test(ansicht)) ? ' aria-current="page"' : ''}>${ic(n[2])}<span>${n[1]}</span></button>`).join('');
@@ -449,6 +449,7 @@ function zeichne() {
   if ($('tage')) { if (roll != null && tageFuer === tagName) $('tage').scrollLeft = roll; else { const k = $('tage').querySelector('[aria-pressed=true]'); $('tage').scrollLeft = k.offsetLeft - $('tage').clientWidth / 2 + 27; } tageFuer = tagName; }
   if (fokus && $(fokus)) $(fokus).focus({ preventScroll: true });
   karteEinsetzen();
+  randFarbe();
   laufpunkt();
 }
 
@@ -664,7 +665,7 @@ const SZENE = (() => {
   }
   const mondPfad = f => { const r = 17, k = Math.cos(2 * Math.PI * f), b = Math.min(.72, Math.abs(k)) * r, zu = f < .5 ? 1 : -1; return [`M0 -${r}A${r} ${r} 0 0 1 0 ${r}A${r1(k > 0 ? b : Math.abs(k) * r)} ${r} 0 0 ${k > 0 ? 0 : 1} 0 -${r}z`, zu]; };
   function licht(ms, code = 0) {
-    const el = document.querySelector('.jetzt .bild'); if (!el) return;
+    const el = document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (!el) return;
     const name = el.dataset.szene, key = Math.floor(ms / 6e4) + '|' + code, tagNr = Math.floor((ms + 324e5) / 864e5); if (el.stand === key) return; el.stand = key;
     const s = sonnenstand(ms, LAGE[name]), h = s.hoehe, schnee = (code > 70 && code < 78) || code === 85 || code === 86, nebel0 = code > 44 && code < 50, grau = code < 2 ? 0 : code === 2 ? .2 : code < 4 ? .6 : nebel0 ? .7 : .85, nass = code > 50 && !schnee, trocken = code < 45, sturm = code > 94;
     const morgen = s.min < (s.auf + s.unter) / 2, tag = morgen ? stufe(-6, 7, h) : stufe(0, 16, h), nacht = stufe(-3, -12, h), an = Math.max(stufe(5, -3, h), sturm ? .95 : nass ? .45 : 0), frueh = morgen;
@@ -715,7 +716,7 @@ const SZENE = (() => {
   // Regentropfen machen Ringe auf Wasser und nassem Boden
   const ringe = y => { const r = zufall(y); return `<div class="ringe">${Array.from({ length: 9 }, (_, i) => M('ring', r0(20 + r() * 340), r0(y + r() * (470 - y)), 20, 6, '<ellipse cx="10" cy="3" rx="9" ry="2.500" stroke="#dbe9f5" vector-effect="non-scaling-stroke"/>'.replace('<ellipse', `<ellipse transform="translate(X Y)"`), `--v:${r1(i * .37)}s`)).join('').replace(/viewBox="(\S+) (\S+) 20 6"([^>]*)>(<ellipse transform="translate\()X Y/g, 'viewBox="$1 $2 20 6"$3>$4$1 $2')}</div>`; };
   const bild = name => `<div class="himmel"></div><div class="bild" data-szene="${name}" aria-hidden="true">${fertig[name] || (fertig[name] = name === 'Reise' ? A.Flug(true) : A[name]())}<div class="truebe">${[[-34, 210, 420, 30], [6, 150, 310, 250], [-20, 180, 360, 130], [44, 120, 270, 90], [26, 170, 390, 330]].map(([y, b, d, v]) => `<svg class="m zieh" viewBox="0 0 86 29" style="left:-20%;top:${r1(y / 4.8)}%;width:${r1(b / 3.9)}%;--d:${d}s;--v:${v}s">${WOLKE.replace('#fdf6f2', '#5f7087').replace('#eadbe0', '#536379')}</svg>`).join('')}</div><div class="heute"></div>${NASS[name] ? ringe(NASS[name]) : ''}</div><div class="dunst"></div><div class="regen"></div><div class="schnee"></div><div class="blitz"></div>`;
-  bild.licht = (ms, code) => { licht(ms, code); const el = document.querySelector('.jetzt .bild'); if (blick && el && el !== gesehen) { if (gesehen) blick.unobserve(gesehen); blick.observe(gesehen = el); } };
+  bild.licht = (ms, code) => { licht(ms, code); const el = document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (blick && el && el !== gesehen) { if (gesehen) blick.unobserve(gesehen); blick.observe(gesehen = el); } };
   return bild;
 })();
 const szene = h => !h ? 'Reise' : /Haneda/.test(h.ort + Object.values(unterkunft(h.name) || {}).join()) ? 'Haneda' : farbe(h.ort);
@@ -882,11 +883,29 @@ function live(j) {
 }
 // Wetter für das Bild: Regen erst ab der Stunde, ab der er vorhergesagt ist
 function bildLicht() {
-  const h = heuteTag(), w = jetztMs() < abflug() ? wetterIn(ersteStadt(), jetzt().tag) : h ? wetterAm(h.name) : null;
+  const wb = document.querySelector('dialog[open] [data-wetter]'), h = heuteTag(), w = wb ? wetterIn(wb.dataset.wetter, jetzt().tag) : h && jetztMs() >= abflug() ? wetterAm(h.name) : null;
   let c = w ? +w.code || 0 : 0;
   if (himmel(c)[0] === 'regen') { if (w.regen < 50) c = 2; else if (w.ab == null || jetzt().min < w.ab * 60) c = 3; }
   SZENE.licht(jetztMs(), c);
+  randFarbe();
 }
+// Der Streifen unter Uhrzeit und Akku nimmt die Farbe von dem an, was darunter liegt. Er muss deckend bleiben, sonst zeichnet iOS dort weich.
+function randFarbe() {
+  const wurzel = document.documentElement, rand = $('rand'); if (!wurzel.classList.contains('app') || !rand) return;
+  const kante = rand.offsetHeight, bild = document.querySelector('#inhalt .kopfbild,#inhalt .jetzt'), himmel = bild && bild.querySelector('.himmel'), plan = document.querySelector('#inhalt .oben');
+  let f = plan ? 'var(--card)' : '', oben = false;
+  if (himmel && bild.getBoundingClientRect().bottom > kante + 30) {
+    const s = [...himmel.style.background.matchAll(/rgba?\((\d+), (\d+), (\d+)[^)]*\) ([\d.]+)%/g)].map(x => [+x[4], +x[1], +x[2], +x[3]]), q = himmel.getBoundingClientRect(), y = Math.max(0, Math.min(100, (kante - q.top) / q.height * 100));
+    if (s.length) {
+      const k = Math.max(1, s.findIndex(x => x[0] >= y)) , b = s[k] || s[s.length - 1], a = s[k - 1] || b, t = b[0] > a[0] ? Math.max(0, Math.min(1, (y - a[0]) / (b[0] - a[0]))) : 0, dunkel = bild.matches('.kopfbild') ? .6 : 1;
+      f = `rgb(${[1, 2, 3].map(i => Math.round((a[i] + (b[i] - a[i]) * t) * dunkel)).join()})`; oben = true;
+    }
+  }
+  if (rand.stand === f) return; rand.stand = f;
+  if (f) wurzel.style.setProperty('--rand', f); else wurzel.style.removeProperty('--rand');
+  rand.className = (oben ? 'himmel0 ' : '') + (plan ? '' : 'weich');
+}
+addEventListener('scroll', () => requestAnimationFrame(randFarbe), { passive: true });
 function takt() {
   if (D && !document.hidden && document.querySelector('.jetzt .bild')) bildLicht();
   if (!D || document.hidden) return;
@@ -984,17 +1003,17 @@ function regenTipps(name, w) {
 // Vor der Reise: echtes Wetter von heute in der ersten Stadt, beim Antippen auch in den anderen
 const wetterIn = (ort, tag) => ((D.wetter || {})[ort] || {})[tag];
 const staedte = () => [...new Set(D.reise.tage.map(t => t.ort))].filter(o => (D.wetter || {})[o]);
-let vorOrt = '';
-const ersteStadt = () => vorOrt || staedte()[0] || (D.reise.tage.find(t => t.ort !== 'Flug') || {}).ort;
-// Vor dem Abflug zeigt das Bild die gewählte Stadt mit ihrer Uhrzeit und ihrem Wetter
-const szeneJetzt = h => jetztMs() < abflug() ? szene(ersteStadt() ? { ort: ersteStadt(), name: '' } : null) : szene(h);
+const ersteStadt = () => staedte()[0] || (D.reise.tage.find(t => t.ort !== 'Flug') || {}).ort;
+// Vor dem Abflug bleibt das Flugzeug, die Städte erscheinen nur im Wetter-Blatt
+const szeneJetzt = h => szene(jetztMs() < abflug() ? null : h);
 const wetterBild = w => w.regen >= 50 ? 'regen' : himmel(w.code)[0] === 'regen' ? 'wolke' : himmel(w.code)[0];
 const zWetterVor = () => { const o = jetztMs() < abflug() && ersteStadt(), w = o && wetterIn(o, jetzt().tag); return w ? `<button class="wetter" data-tu="wetterVor" data-w="${esc(o)}">${ic(wetterBild(w))}<span>${esc(o)} heute: ${esc(wetterText(w))}</span></button>` : jetztMs() < abflug() ? `<p class="wetter">${ic('wolke')}<span>Wetter in ${esc(o || 'Japan')} ist gerade nicht abrufbar</span></p>` : ''; };
 function wetterVorBlatt(ort) {
-  if (ort !== ersteStadt()) { vorOrt = ort; zeichne(); }
+  const bild = szene({ ort, name: '' });
   const heute = jetzt().tag, tage = Object.keys(D.wetter[ort]).filter(t => t >= heute).sort().slice(0, 10);
   const name = (t, i) => (i === 0 ? 'Heute, ' : i === 1 ? 'Morgen, ' : '') + new Date(t + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.,', '');
-  blatt(`<h2>Wetter in ${esc(ort)}</h2><p class="mut">Tippt auf eine Stadt, dann zeigt auch das Bild oben diese Stadt.</p><div class="chips">${staedte().map(o => `<button data-tu="wetterVor" data-w="${esc(o)}" aria-pressed="${o === ort}">${esc(o)}</button>`).join('')}</div><ul class="z">${tage.map((t, i) => { const x = wetterIn(ort, t); return `<li><p class="r">${ic(wetterBild(x))}<span><b>${esc(name(t, i))}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Tage nach japanischer Zeit. Das Wetter für eure Reise kommt etwa zwei Wochen vorher. Vorhersage von Open-Meteo.com</p>`);
+  blatt(`<h2>Wetter in ${esc(ort)}</h2><div class="wbild"><div class="jetzt kb ${bild}" data-wetter="${esc(ort)}" aria-hidden="true">${SZENE(bild)}</div><span>Jetzt dort, ${uhr(jetzt().min)} Uhr</span></div><div class="chips">${staedte().map(o => `<button data-tu="wetterVor" data-w="${esc(o)}" aria-pressed="${o === ort}">${esc(o)}</button>`).join('')}</div><ul class="z">${tage.map((t, i) => { const x = wetterIn(ort, t); return `<li><p class="r">${ic(wetterBild(x))}<span><b>${esc(name(t, i))}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Tage nach japanischer Zeit. Das Wetter für eure Reise kommt etwa zwei Wochen vorher. Vorhersage von Open-Meteo.com</p>`);
+  bildLicht();
 }
 function wetterBlatt(name) {
   const i = D.reise.tage.findIndex(t => t.name === name), tage = D.reise.tage.slice(Math.max(0, i)).filter(t => wetterAm(t.name)).slice(0, 7), w = wetterAm(name);
@@ -1958,7 +1977,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='514c2f31e31e';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='7047c2b8423d';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
