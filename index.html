@@ -33,7 +33,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;touc
 a{color:var(--ct)}
 :focus-visible{outline:3px solid var(--ct);outline-offset:2px}
 h1,h2,h3,p{margin:0}b,h1,h2,h3{font-weight:700}
-svg:not(.leaflet-zoom-animated){width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:600px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 nav{position:fixed;z-index:20;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1;max-width:150px;height:62px;display:grid;place-items:center;align-content:center;gap:3px;font-size:14px;color:var(--mut)}
@@ -183,16 +183,25 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
 #kartenplatz{position:relative;height:calc(100dvh - 296px - env(safe-area-inset-bottom,0px));min-height:330px;background:var(--soft);overflow:hidden}.reise #kartenplatz{height:calc(100dvh - 142px - env(safe-area-inset-bottom,0px))}
 .app #kartenplatz{height:calc(100dvh - 318px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.app .reise #kartenplatz{height:calc(100dvh - 164px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .mitkarte{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}.mitkarte .seg{margin-bottom:10px}.mitkarte .tk{padding:10px 20px 8px}.mitkarte .tk h1{font-size:24px}
-#kkasten,#kmap{position:absolute;inset:0;z-index:0}#kmap{background:light-dark(#e6e9e6,#1a1f21);font:inherit}
-@media(prefers-color-scheme:dark){#kmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7)}}
-#kmap .leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--mut)}#kmap .leaflet-control-attribution a{color:var(--mut)}
-.kpin{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:15px;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}.kpin svg{width:17px;height:17px}
-.kpin.hotel{background:#15191a}.kpin.dran{width:44px;height:44px;margin:-6px;font-size:20px;outline:4px solid var(--c)}.kpin.war{opacity:.62}
+#kkasten,#kmap{position:absolute;inset:0;z-index:0}#kmap{background:light-dark(#b2d6e6,#15303d);font:inherit}
+.kpin{--d:var(--kl);width:0;height:0;position:relative}.kpin i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--d)}.kpin u{position:absolute;left:0;top:0;height:2px;background:var(--d);transform-origin:0 50%;opacity:.9}
+.kpin b{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:28px;min-width:28px;justify-content:center;border-radius:14px;background:var(--d);color:light-dark(#fff,#101314);font-weight:800;font-size:15px;line-height:1;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4);padding:0 9px;cursor:pointer}.kpin b span{font-weight:600;font-size:14px}.kpin b svg{width:16px;height:16px}.kpin b:after{content:"";position:absolute;inset:-9px}
+.kpin.war{--d:light-dark(#737d81,#8b979c)}.kpin.leise{--d:light-dark(#5d686d,#a3afb4)}.kpin.hotel b{background:light-dark(#15191a,#e7ecee);color:light-dark(#fff,#15191a)}.kpin.hotel{--d:light-dark(#15191a,#e7ecee)}.kpin.dran i{width:20px;height:20px;left:-10px;top:-10px;border-width:6px}.kpin.dran b{height:34px;border-radius:17px;font-size:17px;padding:0 12px}.kpin.zu b,.kpin.zu u{display:none}.kpin.zu i:after{content:"";position:absolute;inset:-16px}
 .ich{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 5px rgba(0,0,0,.5)}
-.kknopf{position:absolute;z-index:3;right:12px;width:48px;height:48px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kknopf.an{color:#1a73e8}
-#kinfo{position:absolute;z-index:2;inset:auto 0 0;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.18);padding:12px 12px 12px;display:flex;align-items:center;gap:6px}
-#kinfo .mitte{flex:1;min-height:52px;display:grid;align-content:center;gap:1px}#kinfo b{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#kinfo small{font-size:15px;color:var(--mut)}#kinfo .rund{background:var(--soft)}#kinfo .rund[disabled]{opacity:.3}
+.kknopf{position:absolute;z-index:3;right:12px;width:50px;height:50px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kknopf.an{color:light-dark(#1a73e8,#8ab8ff)}
+.kwahl{position:absolute;z-index:3;left:12px;top:12px;display:flex;background:var(--card);border-radius:25px;padding:4px;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kwahl button{min-height:42px;padding:0 15px;border-radius:21px;font-size:16px;font-weight:700;color:var(--mut)}.kwahl [aria-pressed=true]{background:var(--c);color:#fff}
+.kquelle{position:absolute;z-index:1;left:0;font-size:11px;line-height:1;padding:4px 8px;color:light-dark(#4b565a,#a5b0b4);background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:0 8px 0 0}.kquelle a{color:inherit}
+#kinfo{position:absolute;z-index:2;inset:auto 0 0;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -2px 12px rgba(0,0,0,.22);padding:12px 12px 14px;display:grid;gap:12px}#kinfo[hidden]{display:none}#kinfo .kopf{display:flex;align-items:center;gap:8px}
+#kinfo .mitte{flex:1;min-width:0;min-height:52px;display:grid;align-content:center;gap:2px;text-align:center}#kinfo b{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#kinfo small{font-size:15px;color:var(--mut)}#kinfo small s{margin-right:4px}#kinfo .rund{background:var(--soft)}#kinfo .rund[disabled]{opacity:.3}#kinfo .weg{display:flex;align-items:center;gap:12px;justify-content:space-between}#kinfo .weg>.marken{min-width:0;flex:1}#kinfo .weg .k{width:auto;min-height:46px;padding:0 18px;font-size:16px;flex:none;margin:0}#kinfo .nr{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--c);color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
 #kmeld{position:absolute;z-index:3;left:12px;top:12px;right:72px;justify-self:start;background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+.ab time s,.stand s,time.zneu s{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.3}time.zneu s{display:inline;margin-right:4px}
+.stand{margin:0 12px 12px;background:var(--card);border-radius:16px;overflow:hidden}.stand>div{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px}.stand i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,#1f8a4c 16%,transparent);color:light-dark(#176b3a,#7bd6a0)}.stand span{flex:1;min-width:0}.stand b{display:block;font-size:17px;line-height:1.25}.stand small{display:block;font-size:15px;color:var(--mut);line-height:1.3;margin-top:1px}.stand .k{width:auto;min-height:44px;padding:0 16px;font-size:16px;margin:0}.stand.spaet i{background:color-mix(in srgb,#d98200 20%,transparent);color:light-dark(#8a4b00,#ffc470)}.stand.not i{background:color-mix(in srgb,#d3341f 20%,transparent);color:light-dark(#b02513,#ff9d8d)}
+.hilf{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;min-height:60px;background:color-mix(in srgb,#d3341f 12%,transparent);font-size:16px;line-height:1.3}.hilf em{font-style:normal;font-weight:700;background:#c8281a;color:#fff;border-radius:22px;padding:10px 16px}
+.folgen .wirkt{list-style:none;margin:0;padding:0;display:grid;gap:8px}.folgen .wirkt li{display:flex;min-height:0;padding:0;border:0;align-items:baseline;justify-content:space-between;gap:12px;font-size:16px}.wirkt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wirkt time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.folgen{display:grid;gap:10px}
+.loes{display:grid;gap:10px}.loes button{display:flex;gap:14px;text-align:left;padding:14px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);align-items:flex-start;line-height:1.3}.loes b{display:block;font-size:17px;color:var(--ink)!important;text-decoration:none!important}.loes small{display:block;font-size:15px;color:var(--mut);margin-top:2px}.loes em{display:inline-block;font-style:normal;font-size:14px;font-weight:700;color:light-dark(#176b3a,#7bd6a0);margin-top:4px}.loes i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--mut);margin-top:1px}.loes [aria-checked=true]{box-shadow:inset 0 0 0 2px var(--c)}.loes [aria-checked=true] i{border:7px solid var(--c)}
+.vier{grid-template-columns:repeat(5,1fr)!important}.vier [aria-pressed=true]{background:var(--c);color:#fff}
+.welche{display:grid;gap:8px}.welche button{display:flex;gap:12px;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);text-align:left;font-size:16px}.welche time{font-weight:700;font-variant-numeric:tabular-nums}.welche [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c);font-weight:700}.vier .k{flex-direction:column;gap:0;line-height:1.15}.vier small{font-size:13px;font-weight:500}.regel summary{min-height:44px;display:flex;align-items:center;font-weight:700}.regel p{color:var(--mut)}
+.ruf{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:18px}.ruf li{position:relative;padding-left:44px;counter-increment:n}.ruf li:before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700}.ruf b{display:block;font-size:18px}.ruf small{display:block;color:var(--mut);font-size:15px;margin:2px 0 10px}
 /* Ausgaben und Ideen */
 .gkarte{margin:0 16px 10px;background:var(--card);border-radius:20px;padding:20px;display:grid;gap:18px}
 .gstand{display:flex;align-items:center;gap:14px}.gstand>div:first-child{flex:1}.gstand p{color:var(--mut);font-size:16px}.gstand strong{display:block;font-size:42px;line-height:1.1;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.gstand strong small{font-size:25px;letter-spacing:0;margin-left:5px}
@@ -258,7 +267,7 @@ dialog .in>h3{font-size:17px;font-weight:800;margin:6px 0 -6px}.wstd{list-style:
 <symbol id="karte" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
 <symbol id="neu" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></symbol>
 <symbol id="sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol>
-<symbol id="schnee" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6.500 3.800 3.800 0 0 0 7 14zM8 18h.01M12 20h.01M16 18h.01"/></symbol><symbol id="gewitter" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6.500 3.800 3.800 0 0 0 7 14zM13 12l-3 5h4l-3 5"/></symbol><symbol id="nebel" viewBox="0 0 24 24"><path d="M5 8h14M3 12h12M18 12h3M6 16h13"/></symbol><symbol id="mond" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol><symbol id="heiter" viewBox="0 0 24 24"><path d="M9 19h8a3.500 3.500 0 0 0 .4-7A5 5 0 0 0 8 12.500 3.300 3.300 0 0 0 9 19zM5.500 11A4 4 0 0 1 12 6.500M9 2v1.500M3.300 4.300l1 1M2 10h1.500"/></symbol><symbol id="wolke" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 10.500 3.800 3.800 0 0 0 7 18z"/></symbol>
+<symbol id="schnee" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6.500 3.800 3.800 0 0 0 7 14zM8 18h.01M12 20h.01M16 18h.01"/></symbol><symbol id="gewitter" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6.500 3.800 3.800 0 0 0 7 14zM13 12l-3 5h4l-3 5"/></symbol><symbol id="nebel" viewBox="0 0 24 24"><path d="M5 8h14M3 12h12M18 12h3M6 16h13"/></symbol><symbol id="mond" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol><symbol id="heiter" viewBox="0 0 24 24"><path d="M9 19h8a3.500 3.500 0 0 0 .4-7A5 5 0 0 0 8 12.500 3.300 3.300 0 0 0 9 19zM5.500 11A4 4 0 0 1 12 6.500M9 2v1.500M3.300 4.300l1 1M2 10h1.500"/></symbol><symbol id="uhrq" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.800c-.7.3-1 .8-1 1.700M12 17v.100M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></symbol><symbol id="telefon" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></symbol><symbol id="zurueck_" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></symbol><symbol id="wolke" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 10.500 3.800 3.800 0 0 0 7 18z"/></symbol>
 <symbol id="regen" viewBox="0 0 24 24"><path d="M7 14h10a3.800 3.800 0 0 0 .5-7.500A6 6 0 0 0 6 7 3.600 3.600 0 0 0 7 14zM8 18l-1 3M12.500 18l-1 3M17 18l-1 3"/></symbol>
 <symbol id="lupe" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></symbol>
 <symbol id="sprache" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></symbol>
@@ -424,10 +433,30 @@ const versucht = {};
 const fahrtKnopf = (p, klasse) => fahrtZeiten(p) ? `<button class="k ${klasse || ''}" data-tu="fahrt" data-w="${p.zeile}">${ic('bahn')}Weg Schritt für Schritt</button>` : '';
 
 // Wo seid ihr gerade laut Plan?
+// ---- Der Tag in Zahlen ----
+// Rechnet wie die Tabelle: feste Startzeiten bleiben, sonst Ankunft + Aufenthalt + Pause. Zusätzlich wartet ein fester Punkt, wenn man davor noch nicht fertig ist.
+// neu: { los: {zeile: min}, dauer: {zeile: min}, weg: [zeile], soll: true } , soll = ohne „Wirklich los“, also der ursprüngliche Plan
+let urDauer = {}; try { urDauer = JSON.parse(merken.lies('handy-dauer')) || {}; } catch (e) {}
+function rechne(t, neu = {}) {
+  const P = D.reise.puffer == null ? 10 : D.reise.puffer, aus_ = [], weg = neu.weg || [];
+  let v = null, v0 = null, luecke = false;
+  for (const p of t.punkte) {
+    if (aus(p) || !p.los) continue;
+    let l0 = minuten(p.los), a0 = minuten(p.an); if (v0 && l0 < v0.l - 720) l0 += 1440; if (a0 == null) a0 = l0; else if (a0 < l0) a0 += 1440;
+    const d0 = dauerMin(p.dauer), nach = x => x.a + x.d + (x.d ? P : p.zeile === 20 ? 60 : 0);
+    const kette = p.fix === null || p.fix === undefined && (!!p.wirklich || v0 && Math.abs(nach(v0) - l0) < 2), fix = p.fix != null ? p.fix + (v0 && p.fix < v0.l - 720 ? 1440 : 0) : l0;
+    v0 = { l: l0, a: a0, d: d0 };
+    if (weg.includes(p.zeile)) { luecke = true; continue; }
+    const ur = neu.soll && (urDauer[t.name + p.was]), d = neu.dauer && neu.dauer[p.zeile] != null ? neu.dauer[p.zeile] : ur != null && ur !== undefined ? ur : d0;
+    let weglang = a0 - l0; if (luecke && v) { const a = ortVon(v.p.nach), b = ortVon(p.nach); if (a && b) weglang = reiseMin(meter(a, b)); } luecke = false;
+    const l = neu.los && neu.los[p.zeile] != null ? neu.los[p.zeile] : p.wirklich && !neu.soll ? l0 : !v ? fix : kette ? nach(v) : neu.soll ? fix : Math.max(fix, v.a + v.d);
+    v = { p, l, a: l + weglang, d }; aus_.push(v);
+  }
+  return aus_;
+}
 function lage(t) {
-  const nun = jetzt().min, plan = t.punkte.filter(p => !aus(p) && p.los);
-  let vorher = -2000;
-  const zeiten = plan.map(p => { let l = minuten(p.los), a = minuten(p.an); if (l < vorher) l += 1440; if (a != null && a < l) a += 1440; vorher = l; return { p, l, a: a == null ? l : a }; });
+  const nun = jetzt().min, soll = new Map(rechne(t, { soll: true }).map(x => [x.p, x])), zeiten = rechne(t);
+  zeiten.forEach(z => { const s = soll.get(z.p) || z; z.sl = s.l; z.sa = s.a; });
   const letzter = [...zeiten].reverse().find(z => z.l <= nun), naechster = zeiten.find(z => z.l > nun);
   return { zeiten, letzter, naechster, unterwegs: !!letzter && nun < letzter.a };
 }
@@ -730,7 +759,7 @@ function jetztBild() {
   const n = jetzt(), sek = n.min * 60 + n.sek, h = heuteTag();
   const bei = szeneJetzt(h), feld = `<div class="jetzt ${bei}">`;
   const kopf = (links, uhrText) => `${SZENE(bei)}<div class="kopf"><span>${esc(links)}</span><span><b id="l-uhr"></b> ${uhrText}</span></div>${h && jetztMs() >= abflug() ? zWetter(h.name) : zWetterVor()}`;
-  const danach = (titel, zz) => zz.length ? `<div id="spaeter"><h2 class="titel">${titel}</h2><ul class="z">${zz.map(z => `<li>${zeile('detail', z.p.zeile, `<b>${esc(name1(z.p))}</b>`, '', `<time>${uhr(z.a)}</time>`)}</li>`).join('')}</ul></div>` : '';
+  const danach = (titel, zz) => zz.length ? `<div id="spaeter"><h2 class="titel">${titel}</h2><ul class="z">${zz.map(z => `<li>${zeile('detail', z.p.zeile, `<b>${esc(name1(z.p))}</b>`, '', zeitNeu(z.a, z.sa))}</li>`).join('')}</ul></div>` : '';
   // Bis zum Abflug in dem Startflughafen zählt die deutsche Abflugzeit, auch wenn in Japan schon der nächste Tag ist
   if (!h || jetztMs() < abflug()) {
     const s = Math.round((abflug() - jetztMs()) / 1000);
@@ -761,11 +790,11 @@ function jetztBild() {
   const ende = (l.unterwegs ? ziel.a : da ? fertig : ziel.l) * 60, start = (l.unterwegs ? ziel.l : puf ? fertig : hier ? l.letzter.a : ziel.l - 60) * 60;
   const spaet = verzug(ziel, l, n.min), fehlt = prognose(t, ziel, spaet).map(z => [z, warnung(z.p, z.a)]).find(x => x[1]), zahl = zahlHinweis(p), t0 = b && b.status === 'gebucht' && minuten(b.uhr), frueh = t0 ? t0 - ziel.a : -1;
   const hinweis = [b && b.status === 'gebucht' ? `<p class="gut">${ic('ticket')}<span>Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}${frueh >= 5 ? ', ihr seid ' + lang(frueh) + ' vorher da' : ''}</span></p>` : b && b.status === 'offen' ? `<p class="warn">${ic('ticket')}<span>Noch nicht gebucht</span></p>` : '', zahl === 'bar' ? `<p>${ic('geld')}<span>Bargeld mitnehmen</span></p>` : zahl === 'karte' ? `<p>${ic('geld')}<span>Dort geht nur Zahlen ohne Bargeld</span></p>` : '', rueckfahrt(ziel, l, n.min)].join('');
-  const ticket = hinweis && `<div class="hinweis">${hinweis}</div>`, rot = fehlt ? `<button class="knapp" data-tu="kuerzen" data-w="${fehlt[0].p.zeile}">${ic('heute')}<span><b>${esc(name1(fehlt[0].p))}</b>${esc(fehlt[1])}. Antippen für Hilfe.</span></button>` : zTipp(t, l, ziel, n.min, spaet);
+  const ticket = hinweis && `<div class="hinweis">${hinweis}</div>`, rot = fehlt ? `<button class="knapp" data-tu="loesung" data-w="${fehlt[0].p.zeile}">${ic('heute')}<span><b>${esc(name1(fehlt[0].p))}</b>${esc(fehlt[1])}. Antippen für Hilfe.</span></button>` : zTipp(t, l, ziel, n.min, spaet);
   return { html: `${feld}${kopf(datumText, 'Uhr')}
       <h1 class="${name1(l.unterwegs || !hier ? p : l.letzter.p).length > (l.unterwegs ? 14 : 26) && !/^Zurück/.test(p.was) ? 'eng' : ''}">${l.unterwegs ? (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : 'Guten Morgen'}</h1>
       <p class="sagt">${l.unterwegs ? 'Ankunft in' : puf ? (ziel.l - fertig > 30 ? 'Freie Zeit, noch' : 'Puffer läuft, noch') : hier ? 'Ihr habt hier noch' : 'Ihr habt noch'}</p><div class="rest" id="l-rest"></div>
-      <div class="balken"><i id="l-balken"></i></div><p class="um">${l.unterwegs ? 'Ankunft um ' + uhr(ziel.a) : (da ? `Fertig um ${uhr(fertig)}<small>Losgehen um ${uhr(ziel.l)}</small>` : (puf ? 'Spätestens los um ' : 'Losgehen um ') + uhr(ziel.l))}</p></div>${rot}
+      <div class="balken"><i id="l-balken"></i></div><p class="um">${l.unterwegs ? 'Ankunft um ' + uhr(ziel.a) : (da ? `Fertig um ${uhr(fertig)}<small>Losgehen um ${uhr(ziel.l)}${ziel.l - ziel.sl >= 3 ? ', ' + lang(ziel.l - ziel.sl) + ' später' : ''}</small>` : (puf ? 'Spätestens los um ' : 'Losgehen um ') + uhr(ziel.l))}${!(da && !l.unterwegs) && ziel.l - ziel.sl >= 3 ? `<small>${lang(ziel.l - ziel.sl)} später als geplant</small>` : ''}</p></div>${rot}
     <div class="karte">${!l.unterwegs && (D.ziele[p.ziel] || {}).bild && /^(https:|bilder\/)/.test(D.ziele[p.ziel].bild.u) ? `<button class="vorschau" data-tu="detail" data-w="${p.zeile}" aria-label="Foto von ${esc(name1(p))} und alle Infos">${klein(D.ziele[p.ziel].bild, 'karte')}</button>` : ''}<p class="mut">${l.unterwegs ? 'So kommt ihr hin' : 'Als Nächstes'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${(l.unterwegs && fahrtBlock(p)) || weg(p, n.min)}${woZeile(p)}${ticket}
       ${mittel(p.weg) === 'flug' ? link(p.karte && p.karte.url, 'Flugstatus', 'voll', 'flug') : p.von !== p.nach ? fahrtKnopf(p, 'voll') || link(abHier(p), 'Weg in Google Maps öffnen', 'voll', 'route') : ''}
       <div class="paar" style="margin-top:10px"><button class="k" data-tu="losBlatt" data-w="${p.zeile}">Später losgehen</button>${b && b.status === 'gebucht' ? `<button class="k" data-tu="ticket" data-w="${b.zeile}">Ticket zeigen</button>` : `<button class="k" data-tu="detail" data-w="${p.zeile}">Alle Infos</button>`}</div></div>
@@ -813,7 +842,7 @@ function verzug(ziel, l, nun) {
   return mittel(ziel.p.weg) === 'fuss' ? Math.max(0, nun + reiseMin(m) - ziel.a - 5) : 0;
 }
 // Der Rest des Tages ab diesem Ziel, mit der Verspätung durchgerechnet
-const prognose = (t, ziel, spaet) => { if (spaet) return vorschau(t, ziel.p.zeile, { los: ziel.l + spaet }); const z = lage(t).zeiten; return z.slice(z.findIndex(x => x.p.zeile === ziel.p.zeile)).map(x => ({ ...x, d: dauerMin(x.p.dauer) })); };
+const prognose = (t, ziel, spaet) => vorschau(t, ziel.p.zeile, spaet ? { los: ziel.l + spaet } : {});
 // Die letzte Bahn kennt die Seite nicht, darum eine vorsichtige Schätzung: eine halbe Stunde vor Mitternacht im Hotel
 const spaetestensZurueck = z => Math.floor((1410 - (z.a - z.l)) / 15) * 15;
 function rueckfahrt(z, l, nun) {
@@ -931,51 +960,150 @@ function spaetestens(offen) {
   return enden.length ? { min: Math.max(...enden), text: 'Geöffnet' } : null;
 }
 // Minuten, um die eine Ankunft zu spät ist, sonst 0
-function ueber(p, an) { const m = warnung(p, an).match(/^(\d+) Min zu spät/), s = spaetestens((D.ziele[p.ziel] || {}).offen); return m ? +m[1] : s ? Math.max(0, an - s.min) : 0; }
+function ueber(p, an) { const f = frist(p), s = spaetestens((D.ziele[p.ziel] || {}).offen), g = zuUm(p, an); return f && an > f.bis ? an - f.bis : s && an > s.min ? an - s.min : g ? an - g[0] : 0; }
+// Der Termin an einem Punkt: um = gebuchte Uhrzeit, bis = bis wann man noch reinkommt (steht manchmal im Hinweis der Buchung)
+function frist(p) {
+  const b = buchungVon(p); if (!b || b.status === 'nicht nötig') return null;
+  const um = minuten(b.uhr || (/^\d\d:\d\d$/.test(b.wunsch) && !/Flug|Zug|Shinkansen|Koffer/.test(b.was) ? b.wunsch : '')); if (um == null) return null;
+  const f = String(b.hinweis).match(/Einlass \d\d:\d\d bis (\d\d):(\d\d)/), k = String(b.hinweis).match(/Mehr als (\d+) Min zu spät[^.]*\./), bis = f ? f[1] * 60 + +f[2] : um;
+  return { um, bis: Math.max(um, bis), fest: b.status === 'gebucht', regel: k ? k[0] : '', b };
+}
+// Mittagspause eines Lokals: [zu ab, wieder ab], wenn man genau dann ankommt
+function zuUm(p, an) {
+  const m = String((D.ziele[p.ziel] || {}).offen || '').match(/(\d{1,2})(?::(\d\d))?–(\d{1,2})(?::(\d\d))? und (\d{1,2})(?::(\d\d))?–(\d{1,2})(?::(\d\d))?/); if (!m) return null;
+  const z = k => m[k] * 60 + +(m[k + 1] || 0); return z(3) < z(5) && an >= z(3) && an < z(5) - 20 ? [z(3), z(5)] : null;
+}
 // Ein Satz, wenn eine Ankunft nicht passt, sonst ''
 function warnung(p, an) {
-  const b = buchungVon(p), termin = b && b.status !== 'nicht nötig' ? minuten(b.uhr || (/^\d\d:\d\d$/.test(b.wunsch) && !/Flug|Zug|Shinkansen|Koffer/.test(b.was) ? b.wunsch : '')) : null;
-  if (termin != null && an > termin) return `${an - termin} Min zu spät für ${uhr(termin)} Uhr`;
+  const f = frist(p), g = zuUm(p, an);
+  if (f && an > f.bis) return `${an - f.bis} Min zu spät für ${f.bis > f.um ? 'den Einlass bis ' : ''}${uhr(f.bis)} Uhr`;
   const s = spaetestens((D.ziele[p.ziel] || {}).offen);
-  return s && an > s.min ? `${s.text} nur bis ${uhr(s.min)} Uhr` : '';
+  return s && an > s.min ? `${s.text} nur bis ${uhr(s.min)} Uhr` : g ? `Hat von ${uhr(g[0])} bis ${uhr(g[1])} Uhr zu` : '';
 }
-// Was eine Änderung für den Rest des Tages heißt. Feste Lücken im Plan fangen eine Verspätung auf.
+// Was eine Änderung für den Rest des Tages heißt
 function vorschau(t, zeileNr, neu) {
-  const z = lage(t).zeiten, i = z.findIndex(x => x.p.zeile === zeileNr), aus = [];
-  if (i < 0) return aus;
-  let vor = null;
-  z.forEach((x, k) => {
-    const alt = z[k - 1], dauer = y => dauerMin(y.p.dauer);
-    let l = x.l, d = dauer(x);
-    if (k === i && neu.los != null) l = neu.los;
-    else if (k > i && vor) { const frueh = alt.a + dauer(alt), luecke = x.l - frueh, kann = vor.a + vor.d; l = luecke > 15 ? Math.max(x.l, kann) : Math.max(kann, x.l + (kann - frueh)); }
-    if (k === i && neu.dauer != null) d = neu.dauer;
-    vor = { p: x.p, l, a: l + (x.a - x.l), d, alt: x.a };
-    if (k >= i) aus.push(vor);
-  });
-  return aus;
+  const alt = new Map(lage(t).zeiten.map(x => [x.p, x])), v = rechne(t, { los: neu.los != null ? { [zeileNr]: neu.los } : {}, dauer: neu.dauer != null ? { [zeileNr]: neu.dauer } : {} });
+  return v.slice(Math.max(0, v.findIndex(x => x.p.zeile === zeileNr))).map(x => ({ ...x, alt: alt.get(x.p).a }));
+}
+const zeitNeu = (neu, alt) => Math.abs(neu - alt) < 3 ? `<time>${uhr(neu)}</time>` : `<time class="zneu"><s>${uhr(alt)}</s> ${uhr(neu)}</time>`;
+function folgenListe(rest) {
+  const g = rest.filter(x => Math.abs(x.a - x.alt) >= 3), ruhe = g.length && rest.find((x, i) => i > rest.indexOf(g[0]) && Math.abs(x.a - x.alt) < 3);
+  return g.length ? `<ul class="wirkt">${g.slice(0, 5).map(x => `<li><span>${esc(name1(x.p))}</span>${zeitNeu(x.a, x.alt)}</li>`).join('')}</ul>${g.length > 5 ? `<p class="mut">und ${g.length - 5} weitere</p>` : ''}${ruhe ? `<p class="gut">Ab ${esc(name1(ruhe.p))} seid ihr wieder im Plan.</p>` : ''}` : '<p class="mut">Die Zeiten danach bleiben gleich.</p>';
 }
 function folgen(neu) {
   const feld = $('folgen');
   if (!feld) return;
-  const v = vorschau(D.tage[punktTag], +feld.dataset.z, neu), rest = v.slice(neu.dauer != null ? 1 : 0), schlecht = rest.map(x => [x, warnung(x.p, x.a)]).filter(x => x[1]);
-  const ende = v[v.length - 1], anders = ende && ende.a - ende.alt;
-  feld.innerHTML = `${schlecht.length ? schlecht.map(x => `<p class="warn">${esc(name1(x[0].p))}: ${esc(x[1])}</p>`).join('') + '<p>Nach dem Speichern könnt ihr auf dem Startbild etwas weglassen.</p>' : `<p class="gut">Das passt, auch alle Termine danach.</p>`}
-    ${rest.length ? `<p class="mut">${esc(name1(rest[0].p))} ab etwa ${uhr(rest[0].a)}${ende !== rest[0] ? `, ${/^Zurück/.test(ende.p.was) ? 'im Hotel' : 'Tagesende'} gegen ${uhr(ende.a)}${anders ? ` (${lang(Math.abs(anders))} ${anders > 0 ? 'später' : 'früher'})` : ''}` : ''}</p>` : ''}`;
+  const z = +feld.dataset.z, v = vorschau(D.tage[punktTag], z, neu), rest = v.slice(neu.dauer != null ? 1 : 0), schlecht = rest.map(x => [x, warnung(x.p, x.a)]).filter(x => x[1]);
+  feld.innerHTML = `${schlecht.map(x => `<p class="warn">${esc(name1(x[0].p))}: ${esc(x[1])}</p>`).join('') || '<p class="gut">Das passt, auch alle Termine danach.</p>'}
+    ${schlecht.length && istHeute(punktTag) ? `<button class="k" data-tu="loesung" data-w="${schlecht[0][0].p.zeile}|${neu.los != null ? 'los' : 'dauer'}|${z}|${neu.los != null ? neu.los : neu.dauer}">Lösung suchen</button>` : ''}${folgenListe(rest)}`;
 }
 // Hilfe, wenn ein Punkt nicht mehr zu schaffen ist: früher los oder etwas davor weglassen
-function kuerzen(w) {
-  punktTag = heuteTag().name;
-  const t = D.tage[punktTag], nun = jetzt().min, l = lage(t), start = l.unterwegs ? l.letzter : l.naechster, spaet = start ? verzug(start, l, nun) : 0;
-  const v = start ? prognose(t, start, spaet) : [], bis = v.findIndex(x => x.p.zeile === +w), ziel = v[bis] || l.zeiten.find(x => x.p.zeile === +w), zuViel = ueber(ziel.p, ziel.a);
-  // Wie viel von der Ersparnis am Ziel ankommt: nach einer festen Lücke im Plan geht es nie früher weiter als geplant
-  const plan = start ? prognose(t, start, 0) : [], kommtAn = (k, spart) => { for (let j = k + 1; j <= bis; j++) if (plan[j].l - plan[j - 1].a - plan[j - 1].d > 15) spart = Math.min(spart, Math.max(0, v[j].l - plan[j].l)); return spart; };
-  const z = v.slice(0, bis + 1).map((x, k) => ({ ...x, k })).filter(x => x.l > nun && !fest(x.p) && x.d).map(x => ({ ...x, reicht: x.k === bis || kommtAn(x.k, x.d) >= zuViel, gebucht: (buchungVon(x.p) || {}).status === 'gebucht' }));
-  z.sort((a, b) => (a.k === bis) - (b.k === bis) || a.gebucht - b.gebucht || b.reicht - a.reicht || a.d - b.d);
-  const gut = z.find(x => x.reicht && !x.gebucht && x.k !== bis), vor = v.slice(0, bis + 1).filter(x => x.l > nun), frueh = vor[0] && vor[0].l - nun, auchDa = l.letzter && !l.unterwegs && frueh > 5;
-  blatt(`<h2>${esc(name1(ziel.p))} wird knapp</h2><p class="warn">${esc(warnung(ziel.p, ziel.a) || 'Passt jetzt wieder')}</p>${spaet ? '<p class="mut">Gerechnet ab eurem Standort.</p>' : ''}
-    ${auchDa ? `<button class="k voll" data-tu="losBlatt" data-w="${vor[0].p.zeile}">${zuViel && frueh >= zuViel && kommtAn(v.indexOf(vor[0]), zuViel) >= zuViel ? `Spätestens um ${uhr(vor[0].l - zuViel)} losgehen` : 'Früher losgehen'} (jetzt ${uhr(vor[0].l)})</button>` : ''}
-    ${z.length ? `<h3 class="mut">${auchDa ? 'Oder etwas weglassen' : 'Etwas weglassen'}</h3><ul class="z">${z.map(x => `<li>${zeile('streichen', x.p.zeile, `<b>${esc(name1(x.p))}</b><small>${x.k === bis ? 'Ganz auslassen' : 'Spart etwa ' + lang(x.d)}</small>${x.k === bis || !zuViel ? '' : x === gut ? '<small class="gut">Am besten: dann passt es wieder</small>' : x.reicht ? '<small class="gut">Dann passt es auch</small>' : '<small>Reicht allein nicht</small>'}${x.gebucht ? '<small class="warn">Ist gebucht</small>' : ''}`, '', `<time>${uhr(x.a)}</time>`)}</li>`).join('')}</ul><p class="mut">Weggelassenes könnt ihr im Plan zurückholen.</p>` : ''}`);
+// Sucht Wege, einen Termin doch noch zu schaffen. Jede Lösung wird mit dem ganzen Tag durchgerechnet, kleine Eingriffe zuerst.
+function loesungenFuer(t, ziel, vor) {
+  const nun = jetzt().min, basis = rechne(t, vor), i = basis.findIndex(x => x.p.zeile === ziel), da = basis[i]; if (!da) return { da: null, l: [] };
+  const mit = n => ({ los: { ...vor.los, ...(n.los || {}) }, dauer: { ...vor.dauer, ...(n.dauer || {}) }, weg: [...(vor.weg || []), ...(n.weg || [])] });
+  const schlecht = z => z.filter(x => x.l > nun || x.p.zeile === ziel).map(x => ueber(x.p, x.a)).reduce((a, b) => a + b, 0), vorher = schlecht(basis), l = [];
+  const pruef = (n, titel, text, kosten, art) => { const neu = mit(n), z = rechne(t, neu), x = z.find(y => y.p.zeile === ziel), ok = x ? !warnung(x.p, x.a) : false; if (ok && schlecht(z) < vorher) { l.push({ neu, n, z, x, titel, text, kosten: kosten + schlecht(z) * 3, art }); return true; } return false; };
+  const wartet = basis.slice(0, i).filter(x => x.a + x.d > nun + 5 && x.d), naechst = basis.find(x => x.l > nun), hier_ = [...basis].reverse().find(x => x.a <= nun && x.l <= nun && x.a + x.d > nun && x.d);
+  // früher gehen
+  if (naechst && basis.indexOf(naechst) <= i) for (let m = 5; naechst.l - m >= nun + 2; m += 5) if (pruef({ los: { [naechst.p.zeile]: naechst.l - m } }, `Schon um ${uhr(naechst.l - m)} losgehen`, `${hier_ ? 'Bei ' + name1(hier_.p) + ' bleibt' : 'Es bleibt'} ${lang(m)} weniger Zeit als jetzt eingetragen`, m * .6 + (vor.los[naechst.p.zeile] != null ? 40 : 0), 'heute')) break;
+  // an einem Punkt kürzer bleiben
+  // Pausen und freie Zeit zuerst kürzen, sie tun am wenigsten weh
+  const weh = x => /\b(Pause|[Ff]reie[rs]?|Ausruhen|ausruhen|erholen|Bummeln)\b/.test(x.p.was) ? .25 : 1;
+  const kurz = x => Math.max(15, Math.ceil(x.d * .5 / 5) * 5);
+  for (const x of wartet) if (x !== hier_ && x.p.zeile !== ziel) for (let d = Math.floor((x.d - 1) / 5) * 5; d >= kurz(x); d -= 5) if (pruef({ dauer: { [x.p.zeile]: d } }, `Nur ${lang(d)} bei ${name1(x.p)}`, `Geplant waren ${lang(x.d)}`, (x.d - d) * weh(x) + 2, 'kurz')) break;
+  // überall etwas kürzer
+  const viele = wartet.filter(x => x !== hier_ && x.d > 20); if (viele.length > 1) for (let f = .9; f >= .5; f -= .1) { const dauer = {}; viele.forEach(x => dauer[x.p.zeile] = Math.max(15, Math.round(x.d * f / 5) * 5)); if (pruef({ dauer }, 'Überall etwas kürzer bleiben', viele.map(x => `${name1(x.p)} ${lang(dauer[x.p.zeile])}`).join(', '), viele.reduce((a, x) => a + x.d - dauer[x.p.zeile], 0) * .8 + 4, 'kurz')) break; }
+  // einen Punkt weglassen
+  for (const x of basis.slice(0, i)) if (x.l > nun && x.d <= 150 && !fest(x.p) && !/^(Zurück|Check)/.test(x.p.was)) { const g = (buchungVon(x.p) || {}).status === 'gebucht'; pruef({ weg: [x.p.zeile] }, `${name1(x.p)} weglassen`, g ? 'Achtung, das ist gebucht' : `Spart etwa ${lang(x.d)}`, x.d + 25 + (g ? 300 : 0), 'weg'); }
+  l.sort((a, b) => a.kosten - b.kosten);
+  const o = [], je = {}; for (const x of l) { je[x.art] = (je[x.art] || 0) + 1; if (je[x.art] <= 2 && o.length < 4) o.push(x); }
+  return { da, l: o, basis };
+}
+let LOES = null;
+// w: „zeile“ oder „zeile|los|zeile2|minuten“ mit einer noch nicht gespeicherten Änderung
+function loesung(w) {
+  const [z, art, z2, m] = String(w).split('|'); if (!art || !istHeute(punktTag)) punktTag = heuteTag().name;
+  const t = D.tage[punktTag], l = lage(t), nun = jetzt().min, start = l.unterwegs ? l.letzter : l.naechster, spaet = !art && start ? verzug(start, l, nun) : 0;
+  const vor = { los: {}, dauer: {}, weg: [] }; if (art) vor[art][z2] = +m; else if (spaet) vor.los[start.p.zeile] = start.l + spaet;
+  const s = loesungenFuer(t, +z, vor); if (!s.da) return;
+  LOES = { ...s, t: punktTag, vor, z: +z, i: s.l.length ? 0 : -1, spaet }; loesungZeigen();
+}
+function loesungZeigen() {
+  const { da, l, vor, i, spaet } = LOES, p = da.p, f = frist(p), w = warnung(p, da.a), x = l[i], nun = jetzt().min, tel = telefon((D.ziele[p.ziel] || {}).reservieren) || telefon(f && f.b.hinweis), zuSpaet = Math.max(5, Math.ceil(ueber(p, da.a) / 5) * 5), vorbei = f && nun > f.bis;
+  const alt = new Map(lage(D.tage[LOES.t]).zeiten.map(y => [y.p, y]));
+  blatt(`<h2>${esc(name1(p))} ${vorbei ? 'verpasst' : w ? 'wird knapp' : 'passt wieder'}</h2><p class="${w ? 'warn' : 'gut'}">${esc(w || 'Ihr schafft es ohne Änderung.')}${w && f && !f.fest ? '. Noch nicht gebucht' : ''}</p>${spaet ? '<p class="mut">Gerechnet ab eurem Standort.</p>' : ''}
+    ${l.length ? `<div class="loes" role="radiogroup" aria-label="Lösungen">${l.map((y, k) => `<button role="radio" aria-checked="${k === i}" data-tu="loesungWahl" data-w="${k}"><i></i><span><b>${esc(y.titel)}</b><small>${esc(y.text)}</small>${k ? '' : '<em>Kleinste Änderung</em>'}</span></button>`).join('')}</div>` : w ? `<p>${vorbei ? 'Der Termin ist vorbei.' : 'Auch mit kürzeren Pausen ist das nicht mehr pünktlich zu schaffen.'} ${tel ? 'Ruft am besten an, oft geht es trotzdem noch.' : f ? 'Fragt am besten gleich dort nach.' : ''}</p>` : ''}
+    ${x ? `<div class="folgen"><p class="gut">Ihr seid um ${uhr(x.x.a)} dort${f ? x.x.a <= f.um - 3 ? `, ${lang(f.um - x.x.a)} vorher` : f.um === f.bis ? ', genau pünktlich' : ', rechtzeitig' : ''}.</p>${folgenListe(x.z.filter(y => y.a > nun).map(y => ({ ...y, alt: alt.get(y.p).a })))}</div><button class="k voll" data-tu="loesungNehmen">So machen</button>` : ''}
+    ${w && f ? `${f.regel ? `<p class="mut">${esc(f.regel)}</p>` : ''}<div class="paar">${tel ? `<a class="k" href="tel:${esc(tel.replace(/[^\d+]/g, ''))}">${ic('telefon')}Anrufen</a>` : ''}<button class="k" data-tu="spaeterSatz" data-w="${zuSpaet}">Satz auf Japanisch</button></div>` : ''}
+    ${w && !fest(p) ? `<button class="k" data-tu="streichen" data-w="${p.zeile}">${esc(name1(p))} auslassen</button>` : ''}`);
+}
+// Mehrere Änderungen auf einmal in die Tabelle, mit einem Rückgängig für alles
+function paket(tag, neu, text) {
+  const t = D.tage[tag], von = z => t.punkte.find(p => p.zeile === +z), hin = [], zurueck = [];
+  Object.entries(neu.los || {}).forEach(([z, m]) => { const p = von(z); hin.push({ art: 'los', zeile: +z, was: p.was, wert: uhr(m) }); zurueck.push({ art: 'los', zeile: +z, was: p.was, wert: (p.wirklich.match(/\d\d:\d\d/) || [''])[0] }); });
+  Object.entries(neu.dauer || {}).forEach(([z, m]) => { const p = von(z), alt = dauerMin(p.dauer); dauerMerken(tag, p); hin.push({ art: 'dauer', zeile: +z, was: p.was, wert: m }); zurueck.push({ art: 'dauer', zeile: +z, was: p.was, wert: alt }); });
+  (neu.weg || []).forEach(z => { const p = von(z); hin.push({ art: 'mitmachen', zeile: +z, was: p.was, wert: false }); zurueck.push({ art: 'mitmachen', zeile: +z, was: p.was, wert: true }); });
+  if (hin.length) aendern({ art: 'paket', tag, liste: hin }, null, text, () => aendern({ art: 'paket', tag, liste: zurueck }, null, 'Alles wieder wie vorher'));
+}
+// Die geplante Dauer merken, damit alte und neue Zeit nebeneinander stehen können
+function dauerMerken(tag, p) { const k = tag + p.was; if (urDauer[k] == null) { urDauer[k] = dauerMin(p.dauer); merken.setz('handy-dauer', JSON.stringify(urDauer)); } }
+// ---- Wie liegt ihr im Plan? ----
+function tagesstand(t) {
+  const l = lage(t), nun = jetzt().min, z = l.unterwegs ? l.letzter : l.naechster, vorn = l.zeiten.filter(x => x.l > nun || x === z), ende = vorn[vorn.length - 1]; if (!z) return null;
+  const d = l.unterwegs ? z.a - z.sa : z.l - z.sl, v = verzug(z, l, nun), schlecht = prognose(t, z, v).map(x => [x, warnung(x.p, x.a)]).find(x => x[1] && (x[0].l > nun || x[0].p === z.p)), ruhe = Math.abs(d) >= 3 && vorn.find(x => x !== z && Math.abs(x.a - x.sa) < 3);
+  return { l, z, d: v ? d + v : d, v, schlecht, ruhe, ende, geaendert: l.zeiten.some(x => x.p.wirklich && x.l > nun) };
+}
+function zStand(tag) {
+  if (!istHeute(tag) || jetztMs() < abflug()) return '';
+  const s = tagesstand(D.tage[tag]); if (!s) return '';
+  const spaet = s.d >= 3, frueh = s.d <= -3, e = s.ende, um = e && Math.abs(e.a - e.sa) >= 3 ? `${/^Zurück/.test(e.p.was) ? 'Im Hotel' : 'Ende'} um ${uhr(e.a)} statt ${uhr(e.sa)}` : '';
+  return `<div class="stand ${s.schlecht ? 'not' : spaet ? 'spaet' : 'gut_'}"><div><i>${ic(s.schlecht || spaet ? 'heute' : 'haken')}</i><span><b>${spaet ? lang(s.d) + ' später als geplant' : frueh ? lang(-s.d) + ' früher als geplant' : 'Ihr liegt im Plan'}</b><small>${s.ruhe && !s.v ? `Ab ${esc(name1(s.ruhe.p))} wieder pünktlich` : um || (s.l.unterwegs ? `Ankunft um ${uhr(s.z.a)}` : `Losgehen um ${uhr(s.z.l)}`)}</small></span><button class="k" data-tu="passiert">Ändern</button></div>${s.schlecht ? `<button class="hilf" data-tu="loesung" data-w="${s.schlecht[0].p.zeile}"><span><b>${esc(name1(s.schlecht[0].p))}</b>${esc(s.schlecht[1])}</span><em>Lösung</em></button>` : ''}</div>`;
+}
+function passiert() {
+  const h = heuteTag(); punktTag = h.name; const t = D.tage[h.name], s = tagesstand(t), nun = jetzt().min; if (!s) return;
+  const { l, z } = s, da = !l.unterwegs && l.letzter && dauerMin(l.letzter.p.dauer) ? l.letzter : null, bahn = mittel(z.p.weg) === 'bahn' && nun >= z.l - 15;
+  const jetztDort = [...l.zeiten].reverse().find(x => frist(x.p) && x.a <= nun + 30 && x.a + x.d > nun - 30 || frist(x.p) && warnung(x.p, x.a) && x.a > nun - 120);
+  const punkt_ = (tu, w, titel, text, icon) => `<li>${zeile(tu, w, `<b>${titel}</b><small>${text}</small>`, '', ic(icon))}</li>`;
+  blatt(`<h2>Was ist passiert?</h2><p class="mut">Die Seite rechnet den Rest des Tages neu. Ihr seht erst, was sich ändert, und speichert dann.</p><ul class="z">
+    ${punkt_('losBlatt', z.p.zeile, l.unterwegs ? 'Wir sind noch nicht los' : 'Wir gehen später los', `Zu: ${esc(name1(z.p))}, geplant ${uhr(z.l)}`, 'heute')}
+    ${da ? punkt_('dauerBlatt', da.p.zeile, 'Wir bleiben länger hier', esc(name1(da.p)), 'plus') : ''}
+    ${!l.unterwegs && z.l - nun > 5 ? punkt_('frueher', z.p.zeile, 'Wir gehen jetzt schon los', `${lang(z.l - nun)} früher als geplant`, 'fuss') : ''}
+    ${bahn ? punkt_('bahnWeg', z.p.zeile, 'Bahn verpasst', `Zu: ${esc(name1(z.p))}`, 'bahn') : ''}
+    ${jetztDort ? punkt_('verpasst', jetztDort.p.zeile, 'Termin verpasst', `${esc(name1(jetztDort.p))} um ${uhr(frist(jetztDort.p).um)}`, 'ticket') : ''}
+    ${l.zeiten.filter(x => x.l > nun && x !== jetztDort && frist(x.p)).slice(0, 2).map(x => punkt_('schaffen', x.p.zeile, `Schaffen wir ${uhr(frist(x.p).um)} Uhr?`, esc(name1(x.p)), 'uhrq')).join('')}
+    ${s.geaendert ? punkt_('planZurueck', '', 'Wieder wie geplant', 'Alle geänderten Startzeiten ab jetzt zurücksetzen', 'zurueck_') : ''}</ul>`);
+}
+// Bahn verpasst: nächste nehmen, Folgen sehen
+function bahnWeg(w) {
+  const p = punkt(w), m = p.weg.match(/Bahn ab (\d\d:\d\d)/), b = buchungVon(p), nun = jetzt().min, zt = lage(D.tage[punktTag]).zeiten.find(x => x.p === p), z = fahrtZeiten(p), versatz = zt.l - minuten(p.los);
+  const imText = [...p.weg.matchAll(/([A-ZÄÖÜ][\wäöüß-]+) um (\d\d:\d\d)(?: ab ([A-ZÄÖÜ][\wäöüßō-]+))?/g)].map(x => ({ name: x[1] + (x[3] ? ' ab ' + x[3] : ''), ab: minuten(x[2]) + versatz }));
+  const zuege = imText.length ? imText : z && z.passt ? z.f.filter(t => t.linie).map(t => ({ name: t.linie, ab: z.null0 + t.ab + versatz, wo: t.von.name || t.von.en || '' })) : m ? [{ name: 'Bahn', ab: minuten(m[1]) + versatz }] : [{ name: 'Bahn', ab: Math.max(zt.l, nun) }];
+  const wahl = Math.max(0, zuege.reduce((k, x, i) => x.ab <= nun + 2 ? i : k, 0)), zug = D.buchungen.tickets.find(x => /Shinkansen|^Zug/.test(x.was) && String(x.wann).includes(punktTag.slice(3)) && (x === b || /Shinkansen|Hikari|Nozomi|Aoniyoshi/i.test(p.weg + p.was))), shin = zug && /Shinkansen/.test(zug.was);
+  BAHN = { zuege, i: wahl, z: p.zeile, los: zt.l, n: 10 };
+  blatt(`<h2>Bahn verpasst</h2>${zuege.length > 1 ? `<h3>Welche?</h3><div class="welche">${zuege.map((x, i) => `<button data-tu="bahnWahl" data-w="${i}" aria-pressed="${i === wahl}"><time>${uhr(x.ab)}</time><span>${esc(x.name)}</span></button>`).join('')}</div>` : ''}
+    <h3>Die nächste fährt in</h3><div class="drei vier">${[5, 10, 20, 30, 60].map(n => `<button class="k" data-tu="bahnIn" data-w="${n}">${n}<small>Min</small></button>`).join('')}</div>${link(abHier(p), 'In Google Maps nachsehen', '', 'bahn')}
+    ${shin ? '<details class="regel"><summary>Was gilt für die Shinkansen-Karte?</summary><p>Mit einer normalen Platzkarte von smartEX dürft ihr am selben Tag in einen späteren Zug, in die Wagen ohne Reservierung. Mit dem Rabatt „Hayatoku“ geht das nicht, dann braucht ihr eine neue Fahrkarte. Nicht jeder Zug hält an eurem Bahnhof.</p></details>' : zug ? '<details class="regel"><summary>Was gilt für die Platzkarte?</summary><p>Sie gilt nur für diesen einen Zug. Fragt am Schalter, was ihr mit der Karte noch machen könnt.</p></details>' : ''}
+    <div class="folgen" id="folgen" data-z="${p.zeile}" aria-live="polite"></div><button class="k voll" data-tu="bahnSpeichern" data-w="${p.zeile}">Speichern</button>`);
+  bahnRechnen();
+}
+let BAHN = null;
+function bahnRechnen() {
+  document.querySelectorAll('[data-tu=bahnIn]').forEach(k => k.setAttribute('aria-pressed', +k.dataset.w === BAHN.n)); document.querySelectorAll('[data-tu=bahnWahl]').forEach(k => k.setAttribute('aria-pressed', +k.dataset.w === BAHN.i));
+  BAHN.neu = BAHN.los + Math.max(0, jetzt().min + BAHN.n - BAHN.zuege[BAHN.i].ab); folgen({ los: BAHN.neu });
+}
+// Schaffen wir das noch? Und wie viel Luft ist da?
+function schaffen(w) {
+  const t = D.tage[punktTag], s = tagesstand(t), ziel = +w, v = s.v || 0, da = prognose(t, s.z, v).find(x => x.p.zeile === ziel), f = frist(da.p), ohne = D.tage[punktTag];
+  if (warnung(da.p, da.a)) return loesung(w);
+  let m = 0; while (m < 240) { const x = prognose(ohne, s.z, v + m + 5).find(y => y.p.zeile === ziel); if (!x || warnung(x.p, x.a)) break; m += 5; }
+  const start = s.z.l + v + m;
+  blatt(`<h2>${esc(name1(da.p))}</h2><p class="gut">Ja, ihr seid um ${uhr(da.a)} dort${f.um - da.a > 2 ? `, ${lang(f.um - da.a)} vorher` : ''}.</p>${s.l.unterwegs ? '' : m ? `<p>Es reicht, wenn ihr bis <b>${uhr(start)}</b> losgeht. Geplant ist ${uhr(s.z.l)}.</p>` : `<p>Geht aber pünktlich um <b>${uhr(s.z.l)}</b> los, Luft ist keine mehr.</p>`}${f.regel ? `<p class="mut">${esc(f.regel)}</p>` : ''}<button class="k" data-tu="punkt" data-w="${ziel}">Alle Infos zum Termin</button>`);
+}
+// Der Termin ist weg oder läuft schon: anrufen, Satz zeigen, weitermachen
+function verpasst(w) {
+  const p = punkt(w), f = frist(p), t = D.tage[punktTag], l = lage(t), x = l.zeiten.find(y => y.p === p), nun = jetzt().min, tel = telefon((D.ziele[p.ziel] || {}).reservieren) || telefon(f.b.hinweis), spaet = Math.max(5, Math.ceil(Math.max(nun - f.um, x.a - f.um, 0) / 5) * 5);
+  blatt(`<h2>Termin verpasst</h2><p>${esc(name1(p))}, ${uhr(f.um)} Uhr</p>${f.regel ? `<p class="warn">${esc(f.regel)}</p>` : ''}<ol class="ruf"><li><b>${tel ? 'Ruft an oder geht hin' : 'Geht hin und fragt'}</b><small>Zeigt dort diesen Satz. Oft geht es mit etwas Glück trotzdem.</small><div class="paar">${tel ? `<a class="k" href="tel:${esc(tel.replace(/[^\d+]/g, ''))}">${ic('telefon')}Anrufen</a>` : ''}<button class="k" data-tu="spaeterSatz" data-w="${spaet}">Satz auf Japanisch</button></div></li><li><b>Klappt es nicht?</b><small>${dauerMin(p.dauer) ? `Dann habt ihr ${lang(dauerMin(p.dauer))} mehr Zeit.` : 'Dann geht ihr gleich weiter.'}</small><div class="paar">${fest(p) ? '' : `<button class="k" data-tu="planB" data-w="${p.zeile}">${istEssen(p) ? 'Woanders essen' : 'Etwas anderes machen'}</button><button class="k" data-tu="streichen" data-w="${p.zeile}">Auslassen</button>`}</div></li></ol>`);
 }
 
 // ---- Dabei haben ----
@@ -1135,17 +1263,18 @@ function wegMarken(p, vorAus) {
   const namen1 = f.length ? [] : ausText(p), marken = f.length || namen1.length ? (f.length ? f : namen1).map(marke).join(ic('rechts')) : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<em style="--l:var(--c);--s:#fff">${ic(m)}${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em>`;
   return { f, namen1, marken };
 }
-function bein(p, w, heute, auf, vorbei, faehrt, vorAus, zeit) {
+const altZeit = (neu, alt) => alt != null && Math.abs(neu - alt) >= 3 ? `<s>${uhr(alt)}</s>` : '';
+function bein(p, w, heute, auf, vorbei, faehrt, vorAus, zeit, zt) {
   if (!p.weg || p.von === p.nach) return '';
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
   const { namen1, marken } = wegMarken(p, vorAus);
   const schiene = f.length ? f.map(t => `<i class="${t.linie ? '' : 'geh'}" style="flex:${Math.max(t.an - t.ab, 3)};--l:${t.linie ? t.farbe || 'var(--c)' : 'var(--mut)'}"></i>`).join('') : `<i class="${m === 'fuss' ? 'geh' : ''}" style="flex:1;--l:${m === 'fuss' ? 'var(--mut)' : (namen1[0] || {}).farbe || 'var(--c)'}"></i>`;
   const bahnAb = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
-  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene">${schiene}</span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}<span class="marken">${marken}</span>${min && !(m === 'fuss' && !f.length) ? `<small>${bahnAb && !vorAus ? `Bahn um ${bahnAb}, ` : ''}${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' neu' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
+  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${zt ? uhr(zt.l) + altZeit(zt.l, zt.sl) : esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene">${schiene}</span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}<span class="marken">${marken}</span>${min && !(m === 'fuss' && !f.length) ? `<small>${bahnAb && !vorAus ? `Bahn um ${zt ? uhr(zt.l + minuten(bahnAb) - minuten(p.los)) : bahnAb}, ` : ''}${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' neu' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
 }
 // Zeit zwischen „fertig“ und „losgehen“, aus den Zeiten der Tabelle gerechnet
 const puffer = (z, folgt, d) => { const n = z && folgt && minuten(z.p.an) != null ? folgt.l - z.a - d : 0; return n > 0 ? `<small class="fertig"><b>Fertig um ${uhr(z.a + d)}</b>, ${lang(n)} ${n > 30 ? 'frei' : 'Puffer'}</small>` : ''; };
-const standVon = l => (l.letzter ? l.letzter.p.zeile : 0) + (l.unterwegs ? 'u' : '');
+const standVon = l => (l.letzter ? l.letzter.p.zeile : 0) + (l.unterwegs ? 'u' : '') + (l.naechster ? l.naechster.l : '');
 // Der Punkt, der mit der Uhr durch den Tag wandert. Er zeigt den Plan, nicht den Standort.
 function laufpunkt() {
   const ab = [...document.querySelectorAll('.ab.lauf')].find(x => x.offsetParent);
@@ -1183,13 +1312,13 @@ function ablauf(name) {
   const l = lage(t), heute = istHeute(name), da = heute && l.letzter && l.letzter.p;
   const w = name + '|', dran = heute ? (l.unterwegs ? l.letzter : l.naechster) : null, nun = jetzt().min;
   const offen = p => beinAuf[w + p.zeile] ?? !!(dran && dran.p === p);
-  return `<ul class="ab${heute ? ' lauf' : ''}"${heute ? ` data-tag="${esc(name)}" data-stand="${standVon(l)}"` : ''}>${t.punkte.map((p, nr) => {
+  return zStand(name) + `<ul class="ab${heute ? ' lauf' : ''}"${heute ? ` data-tag="${esc(name)}" data-stand="${standVon(l)}"` : ''}>${t.punkte.map((p, nr) => {
     if (aus(p)) return `<li class="pt weg-da"><button data-tu="detail" data-w="${w + p.zeile}"><time></time><i></i><span><b>${esc(name1(p))}</b><small>Weggelassen</small></span>${ic('rechts')}</button></li>`;
     const b = buchungVon(p), z = l.zeiten.find(x => x.p === p), d = dauerMin(p.dauer), n = namen(p.was), da_ = p === da && !l.unterwegs, war = heute && z && z.a + d <= nun && !da_ && !(l.unterwegs && p === da), vorAus = !p.navi && nr && aus(t.punkte[nr - 1]);
     const spaet = z && !(heute && z.l <= nun) && warnung(p, z.a);
     const klein = spaet ? `<small class="warn">${esc(spaet)}</small>` : b && b.status === 'gebucht' ? `<small class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}</small>` : b && b.status === 'offen' ? '<small class="warn">Noch nicht gebucht</small>' : /⚠/.test(p.weiter) ? '<small class="warn">Zeit ist zu knapp</small>' : n.klein ? `<small>${esc(n.klein)}</small>` : '';
     const folgt = z && l.zeiten[l.zeiten.indexOf(z) + 1], zeit = heute && z ? ` data-l="${z.l}" data-a="${z.a}" data-e="${folgt ? folgt.l : z.a + d}"` : '';
-    return bein(p, w, heute, offen(p), heute && z && z.a <= nun, dran && dran.p === p && l.unterwegs, vorAus, zeit) + `<li${zeit} class="pt${da_ ? ' hier' : war ? ' vorbei' : ''}${nr === t.punkte.length - 1 ? ' ende' : ''}"><button data-tu="detail" data-w="${w + p.zeile}"><time>${esc((p.an || p.los || '').slice(0, 5))}</time><i></i><span>${da_ ? `<small class="jz" data-fertig="${d && folgt && z.a + d < folgt.l ? z.a + d : ''}" data-bis="${folgt ? folgt.l : ''}">Laut Plan seid ihr hier</small>` : ''}<b>${esc(n.gross)}</b>${klein}${d ? `<small>${lang(d)} dort</small>${puffer(z, folgt, d)}` : ''}</span>${ic('rechts')}</button></li>`;
+    return bein(p, w, heute, offen(p), heute && z && z.a <= nun, dran && dran.p === p && l.unterwegs, vorAus, zeit, z) + `<li${zeit} class="pt${da_ ? ' hier' : war ? ' vorbei' : ''}${nr === t.punkte.length - 1 ? ' ende' : ''}"><button data-tu="detail" data-w="${w + p.zeile}"><time>${z ? uhr(z.a) + altZeit(z.a, z.sa) : esc((p.an || p.los || '').slice(0, 5))}</time><i></i><span>${da_ ? `<small class="jz" data-fertig="${d && folgt && z.a + d < folgt.l ? z.a + d : ''}" data-bis="${folgt ? folgt.l : ''}">Laut Plan seid ihr hier</small>` : ''}<b>${esc(n.gross)}</b>${klein}${d ? `<small>${lang(d)} dort</small>${puffer(z, folgt, d)}` : ''}</span>${ic('rechts')}</button></li>`;
   }).join('')}${t.punkte.length ? '' : `<li><p class="laden" style="padding:36px 20px">Noch nichts geplant.</p></li><li>${zeileLink(D.tabelle + '#gid=' + t.gid, 'In der Tabelle planen')}</li>`}</ul>
     <ul class="z">${u ? `<li>${zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</b><small>Hier schlaft ihr</small>`, '', ic('hotel'))}</li>` : ''}<li>${zeile('neu', name, '<b>Neuen Punkt eintragen</b>', '', ic('plus'))}</li></ul>`;
 }
@@ -1346,12 +1475,14 @@ function toast(text, knopf, tu) {
 }
 
 // Zeigt die Änderung sofort, schreibt sie in die Tabelle und übernimmt dann deren Stand.
+// Mehrere Änderungen auf einmal. Kennt der Zugang das noch nicht (vor Version 15), gehen sie nacheinander hin und die erste Ablehnung stoppt.
+const senden = a => a.art !== 'paket' || D.reise.puffer != null ? ruf('handyAendern', schluessel, a) : a.liste.reduce((v, x) => v.then(roh => roh && JSON.parse(roh).fehler ? roh : ruf('handyAendern', schluessel, { ...x, tag: a.tag })), Promise.resolve(''));
 function aendern(auftrag, sofort, text, rueck, danach) {
   const tag = auftrag.tag;
   arbeit++;
   if (sofort) sofort();
   zeichne();
-  kette = kette.then(() => ruf('handyAendern', schluessel, auftrag)).then(roh => {
+  kette = kette.then(() => senden(auftrag)).then(roh => {
     const a = JSON.parse(roh);
     let nachher = false;
     if (a.tag) { D.tage[tag] = a.tag; }
@@ -1381,13 +1512,23 @@ const TU = {
   detail, fahrt: fahrtBlatt, losBlatt, dauerBlatt, buchBlatt, ticket: ticketBlatt,
   schieb: w => { $('zeitfeld').value = uhr((minuten($('zeitfeld').value) || 0) + +w); folgenLos(); },
   jetztLos: w => { $('zeitfeld').value = w; TU.losSpeichern($('folgen').dataset.z); },
-  kuerzen, wetter: wetterBlatt, wetterVor: wetterVorBlatt, suche: sucheBlatt, alleTage: alleTageBlatt,
+  loesung, passiert, bahnWeg,
+  loesungWahl: w => { LOES.i = +w; loesungZeigen(); },
+  loesungNehmen: () => { const x = LOES.l[LOES.i]; $('blatt').close(); paket(LOES.t, x.neu, 'Eingetragen, auch in der Tabelle'); },
+  spaeterSatz: w => grossBlatt(`Wir kommen etwa ${w} Minuten später`, `予約しています。${w}分ほど遅れます。すみません。`, 'Yoyaku shite imasu. Sukoshi okuremasu. Sumimasen.'),
+  frueher: w => { losBlatt(w); $('zeitfeld').value = uhr(jetzt().min); folgenLos(); },
+  verpasst, schaffen,
+  bahnIn: w => { BAHN.n = +w; bahnRechnen(); }, bahnWahl: w => { BAHN.i = +w; bahnRechnen(); },
+  bahnSpeichern: w => { $('blatt').close(); paket(punktTag, { los: { [w]: BAHN.neu } }, 'Neue Zeit eingetragen'); },
+  planZurueck: () => { const nun = jetzt().min, t = D.tage[punktTag], tag = punktTag, l = lage(t).zeiten.filter(x => x.p.wirklich && x.l > nun).map(x => x.p); $('blatt').close();
+    aendern({ art: 'paket', tag, liste: l.map(p => ({ art: 'los', zeile: p.zeile, was: p.was, wert: '' })) }, null, 'Wieder die Zeiten laut Plan', () => aendern({ art: 'paket', tag, liste: l.map(p => ({ art: 'los', zeile: p.zeile, was: p.was, wert: (p.wirklich.match(/\d\d:\d\d/) || [''])[0] })) }, null, 'Zurückgesetzt')); },
+  wetter: wetterBlatt, wetterVor: wetterVorBlatt, suche: sucheBlatt, alleTage: alleTageBlatt,
   satz: w => { const k = w.split('|'), x = SAETZE[k[0]][1][k[1]]; grossBlatt(x[0], x[1], x[2], k[0] === '0' || k[1] !== '3' ? '<button class="k" data-tu="mehr" data-w="zeigen">Andere Sätze</button>' : ''); },
   losSpeichern: w => { const p = punkt(w), alt = p.wirklich, neu = $('zeitfeld').value, t = punktTag; if (!neu) return; $('blatt').close();
     aendern(tagAuftrag('los', +w, p.was, neu), null, 'Ihr geht um ' + neu + ' los', () => aendern({ art: 'los', tag: t, zeile: +w, was: p.was, wert: (alt.match(/\d\d:\d\d/) || [''])[0] }, null, 'Zeit zurückgesetzt')); },
   losPlan: w => { const p = punkt(w); $('blatt').close(); aendern(tagAuftrag('los', +w, p.was, ''), null, 'Wieder die Zeit laut Plan'); },
   strecken: w => { const f = $('dauerfeld'), n = Math.min(720, Math.max(5, +f.dataset.min + +w)); f.dataset.min = n; f.textContent = lang(n); folgen({ dauer: n }); },
-  dauerSpeichern: w => { const p = punkt(w), alt = dauerMin(p.dauer), n = +$('dauerfeld').dataset.min, t = punktTag; $('blatt').close();
+  dauerSpeichern: w => { const p = punkt(w), alt = dauerMin(p.dauer), n = +$('dauerfeld').dataset.min, t = punktTag; dauerMerken(t, p); $('blatt').close();
     aendern(tagAuftrag('dauer', +w, p.was, n), null, 'Ihr bleibt jetzt ' + lang(n), () => aendern({ art: 'dauer', tag: t, zeile: +w, was: p.was, wert: alt }, null, 'Wieder ' + lang(alt))); },
   notiz: w => { punktTag = tagName; const n = D.tage[tagName].notizen.find(x => x.zeile === +w), an = !n.haken; aendern(tagAuftrag('notiz', +w, n.text, an), () => n.haken = an, an ? 'Abgehakt' : 'Wieder offen'); },
   aufgabe: w => { const a = D.buchungen.aufgaben.find(x => x.zeile === +w), an = !a.haken; aendern({ art: 'aufgabe', zeile: +w, was: a.was, wert: an }, () => { a.haken = an; if ($('blatt').open) mehrBlatt('aufgaben'); }, an ? 'Abgehakt' : 'Wieder offen'); },
@@ -1423,10 +1564,9 @@ document.addEventListener('submit', e => {
   if (e.target.id === 'pin') anmelden();
 });
 // ---- Karte in der Seite ----
-// Leaflet kommt erst beim ersten Öffnen dazu. Der Kasten bleibt bestehen, auch wenn die Seite neu gezeichnet wird.
+// Die Karte kommt erst beim ersten Öffnen dazu. Der Kasten bleibt bestehen, auch wenn die Seite neu gezeichnet wird.
 let K = null, kartenDaten = {}, kAuswahl = -1, kTag = '', kAnsicht = '', hier = null, ortUhr = null, ortStand = 0, ortGenau = 0, folgeMir = false, kLaedt = '', kartenGeholt = 0;
 try { kartenDaten = JSON.parse(merken.lies('handy-karten')) || {}; } catch (e) {}
-const KSTRICH = { schiff: '10 8', seil: '1 9', zahn: '14 5', flug: '4 10', fuss: '1 9', offen: '2 12' };
 const kSichern = () => merken.setz('handy-karten', JSON.stringify(kartenDaten));
 const meter = (a, b) => { const r = Math.PI / 180, s = (x, y) => Math.sin((y - x) * r / 2) ** 2; return 12742000 * Math.asin(Math.min(1, Math.sqrt(s(a[0], b[0]) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * s(a[1], b[1])))); };
 const weit = m => m < 950 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: m < 9500 ? 1 : 0 }) + ' km';
@@ -1444,11 +1584,30 @@ function kLinie(teil) {
 }
 // Koordinaten zu einer Adresse aus dem Plan, sonst null
 const ortVon = adresse => { for (const t of Object.values(kartenDaten)) { for (const p of t.punkte) { if (p.nach === adresse && p.z) return p.z; if (p.von === adresse && p.a) return p.a; } if (t.basis && t.basis.name === adresse && t.basis.ort) return t.basis.ort; } return null; };
-const leaflet = () => window.L ? Promise.resolve() : new Promise((gut, schlecht) => {
-  const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'leaflet.css'; document.head.appendChild(c);
-  const s = document.createElement('script'); s.src = 'leaflet.js'; s.onload = gut; s.onerror = () => { s.remove(); schlecht(new Error('Karte')); }; document.head.appendChild(s);
+// MapLibre zeichnet die Karte aus eigenen Kartenstücken im Ordner karte/. Kommt erst beim ersten Öffnen dazu.
+const kLaden = () => window.maplibregl ? Promise.resolve() : new Promise((gut, schlecht) => {
+  const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'karte.css'; document.head.appendChild(c);
+  const s = document.createElement('script'); s.src = 'karte.js'; s.onload = gut; s.onerror = () => { s.remove(); schlecht(new Error('Karte')); }; document.head.appendChild(s);
 });
-
+const dunkel = () => matchMedia('(prefers-color-scheme: dark)').matches, LEER = { type: 'FeatureCollection', features: [] };
+const kFarbe = ort => (dunkel() ? { Tokyo: '#ff7566', Hakone: '#35c2b8', Kyoto: '#cf8be3', Osaka: '#ffa04d', Hiroshima: '#7fb0ff' } : { Tokyo: '#c8281a', Hakone: '#0b6f6a', Kyoto: '#76288a', Osaka: '#a94d00', Hiroshima: '#1c57b0' })[ort] || (dunkel() ? '#b4c0c5' : '#3a4650');
+function kZeichen(art) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 44; g.scale(2, 2); g.lineCap = g.lineJoin = 'round';
+  if (art === 'pfeil') { g.strokeStyle = dunkel() ? '#15191b' : '#fff'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(8.5, 7); g.lineTo(13, 11); g.lineTo(8.5, 15); g.stroke(); }
+  else if (art === 'station') { g.fillStyle = dunkel() ? '#8a979d' : '#5b676c'; g.beginPath(); g.roundRect(4, 4, 14, 14, 4); g.fill(); g.strokeStyle = g.fillStyle; g.fillStyle = dunkel() ? '#15191b' : '#fff'; g.beginPath(); g.roundRect(7, 6.500, 8, 7.500, 2); g.fill(); g.fillStyle = dunkel() ? '#8a979d' : '#5b676c'; g.fillRect(8, 8, 6, 2.500); g.fillRect(7.500, 15, 2, 1.500); g.fillRect(12.500, 15, 2, 1.500); }
+  else { g.fillStyle = dunkel() ? '#6f7c82' : '#7c888d'; g.beginPath(); g.roundRect(7, 7, 8, 8, 2); g.fill(); }
+  return g.getImageData(0, 0, 44, 44);
+}
+function kStil() {
+  const q = K.quelle, farbe = ['get', 'farbe'], breit = (a, b) => ['interpolate', ['linear'], ['zoom'], 9, ['*', ['get', 'dick'], a], 15, ['*', ['get', 'dick'], b]], rund = { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'hoch'] };
+  const wege = (id, filter, mehr) => ({ id, type: 'line', source: 'wege', filter, layout: rund, paint: { 'line-color': farbe, 'line-width': breit(3.5, 5.5), ...mehr } }), unten = KARTENSTIL(dunkel()), i = unten.findIndex(x => x.id === 'wassername');
+  return { version: 8, glyphs: K.ordner + 'f/{fontstack}/{range}.pbf', sources: { k: q, wege: { type: 'geojson', data: LEER }, genau: { type: 'geojson', data: LEER } }, layers: [...unten.slice(0, i),
+    { ...wege('w-rand', ['!=', ['get', 'strich'], 'fuss']), paint: { 'line-color': dunkel() ? '#0f1214' : '#fff', 'line-width': breit(6.5, 9), 'line-opacity': .9 } },
+    { ...wege('w-randfuss', ['==', ['get', 'strich'], 'fuss']), paint: { 'line-color': dunkel() ? '#0f1214' : '#fff', 'line-width': breit(6, 9), 'line-opacity': .75 } },
+    wege('w-voll', ['==', ['get', 'strich'], 'voll']), wege('w-fuss', ['==', ['get', 'strich'], 'fuss'], { 'line-dasharray': [.01, 1.7] }), wege('w-strich', ['==', ['get', 'strich'], 'strich'], { 'line-dasharray': [1.6, 1.8] }),
+    { id: 'w-pfeil', type: 'symbol', source: 'wege', filter: ['all', ['==', ['get', 'dran'], 1], ['==', ['get', 'strich'], 'voll']], layout: { 'symbol-placement': 'line', 'symbol-spacing': 90, 'icon-image': 'pfeil', 'icon-size': .8, 'icon-allow-overlap': true, 'icon-ignore-placement': true } },
+    { id: 'genau', type: 'fill', source: 'genau', paint: { 'fill-color': '#1a73e8', 'fill-opacity': .14 } }, ...unten.slice(i)] };
+}
 // wohin: 'tag' (im Plan) oder 'reise' (ganze Reise). Nach jedem Zeichnen der Seite aufgerufen.
 function karteEinsetzen() {
   const platz = $('kartenplatz');
@@ -1456,28 +1615,36 @@ function karteEinsetzen() {
   const art = ansicht === 'reisekarte' ? 'reise' : tagName;
   if (!K) {
     K = { kasten: document.createElement('div') }; K.kasten.id = 'kkasten';
-    K.kasten.innerHTML = '<div id="kmap"></div>';
-    leaflet().then(() => {
-      K.map = L.map(K.kasten.firstChild, { zoomControl: false, attributionControl: false, tapHold: true, zoomSnap: .5 }).setView([35.68, 139.76], 11);
-      // OpenStreetMap verlangt, dass die Anfrage die Seite nennt
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, crossOrigin: true, referrerPolicy: 'strict-origin-when-cross-origin' }).addTo(K.map);
-      L.control.attribution({ position: 'topleft', prefix: false }).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Wege: NAVITIME, <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS</a>').addTo(K.map);
-      K.ebene = L.layerGroup().addTo(K.map); K.ich = L.layerGroup().addTo(K.map);
-      K.map.on('contextmenu', e => { if (ansicht === 'plan') neuBlatt({ p: [e.latlng.lat, e.latlng.lng] }); });
+    K.kasten.innerHTML = '<div id="kmap"></div>'; K.pins = []; K.gruppen = []; K.linien = [];
+    kLaden().then(() => {
+      K.ordner = new URL('karte/', document.baseURI).href;
+      const pm = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', pm.tile); pm.add(new pmtiles.PMTiles(new KARTENSTUECKE(K.ordner)));
+      K.quelle = { type: 'vector', url: 'pmtiles://karte' };
+      K.map = new maplibregl.Map({ container: K.kasten.firstChild, style: kStil(), center: [139.76, 35.68], zoom: 11, minZoom: 3.5, maxZoom: 18.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 120, localIdeographFontFamily: '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif' });
+      K.map.touchZoomRotate.disableRotation();
+      K.map.on('styleimagemissing', e => { if (['pfeil', 'station', 'ausgang'].includes(e.id) && !K.map.hasImage(e.id)) K.map.addImage(e.id, kZeichen(e.id), { pixelRatio: 2 }); });
+      let drueck = 0; const los = () => clearTimeout(drueck), neu = p => { if (ansicht === 'plan' && !$('blatt').open) neuBlatt({ p: [p.lat, p.lng] }); };
+      K.map.on('contextmenu', e => neu(e.lngLat));
+      K.map.on('touchstart', e => { los(); if (e.points.length === 1) drueck = setTimeout(() => neu(e.lngLat), 650); }); ['touchend', 'touchmove', 'touchcancel', 'movestart'].forEach(x => K.map.on(x, los));
       K.map.on('dragstart', () => { folgeMir = false; kOrtKnopf(); });
+      let uhrwerk = 0; K.map.on('move', () => { if (!uhrwerk) uhrwerk = setTimeout(() => { uhrwerk = 0; kZahlen(); }, 140); }); K.map.on('moveend', kZahlen);
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { K.map.setStyle(kStil()); K.bild = ''; K.map.once('styledata', () => kMalen(false)); });
+      K.map.once('load', () => { K.da = true; K.bild = ''; karteEinsetzen(); });
       K.zeigt = ''; karteEinsetzen();
-    }).catch(() => { K = null; kMeld('Die Karte braucht beim ersten Mal Internet.'); });
+    }).catch(() => { K = null; kMeld(window.maplibregl ? 'Die Karte lässt sich auf diesem Gerät nicht zeigen.' : 'Die Karte braucht beim ersten Mal Internet.'); });
   }
   if (K.kasten.parentNode !== platz) platz.prepend(K.kasten);
   // genau der Platz bis zur Leiste unten, auch wenn oben ein Hinweis steht
   if (innerWidth < 900) platz.style.height = Math.max(330, innerHeight - platz.getBoundingClientRect().top - scrollY - $('nav').offsetHeight) + 'px';
   if (!K.map) return;
-  K.map.invalidateSize({ pan: false });
+  K.map.resize();
   const neu = K.zeigt !== art;
-  if (neu) { K.zeigt = art; kAuswahl = -1; K.bild = ''; if (art !== 'reise' && istHeute(art)) { const l = D.tage[art] && lage(D.tage[art]), z = l && (l.unterwegs ? l.letzter : l.naechster); if (z) kAuswahl = kPunkte(art).findIndex(x => x.was === z.p.was); } kHolen(art); }
+  if (neu) { K.zeigt = art; K.passt = true; K.bild = ''; kVorwahl(); K.wartet = !kPunkte(art).length; kHolen(art); }
   kMalen(neu);
   if (merken.lies('handy-standort') && ortUhr == null) ortStarten(false);
 }
+// Am Reisetag gleich den nächsten Weg zeigen, sonst den ganzen Tag
+const kVorwahl = () => { kAuswahl = K.zeigt !== 'reise' && istHeute(K.zeigt) && kPunkte(K.zeigt).length ? kNaechster() : -1; };
 const kPunkte = tag => ((kartenDaten[tag] || {}).punkte || []);
 const kMeld = t => { const m = $('kmeld'); if (m) { m.textContent = t; m.hidden = !t; } };
 
@@ -1486,7 +1653,7 @@ function kHolen(art) {
   if (kLaedt === art) return;
   kLaedt = art;
   if (tag ? !kartenDaten[tag] : Object.keys(kartenDaten).length < D.reise.tage.length) kMeld('Karte wird geladen …');
-  const nehmen = liste => { liste.forEach(t => kartenDaten[t.tag] = t); kSichern(); kMeld(''); if ($('kartenplatz') && K && K.map && K.zeigt === art) kMalen(false); };
+  const nehmen = liste => { liste.forEach(t => kartenDaten[t.tag] = t); kSichern(); kMeld(''); if ($('kartenplatz') && K && K.map && K.zeigt === art) { if (K.wartet) { K.wartet = false; kVorwahl(); K.passt = true; } kMalen(false); } };
   ruf('handyKarte', schluessel, tag).then(r => {
     const l = JSON.parse(r); nehmen(l); if (!tag) kartenGeholt = Date.now();
     if (tag && l[0] && l[0].punkte.some(p => p.laden)) { if (K.zeigt === art) kMeld('Neue Wege werden geladen …'); return ruf('handyStrecken', schluessel, tag).then(x => nehmen(JSON.parse(x).tage)); }
@@ -1499,60 +1666,108 @@ function kVorladen() {
   ruf('handyKarte', schluessel, '').then(r => { JSON.parse(r).forEach(t => kartenDaten[t.tag] = t); kSichern(); merken.setz('handy-karten-am', Date.now()); }).catch(() => { kartenGeholt = 0; });
 }
 
+// Zeichnet Strecken und Punkte. Die Strecke liegt über Straßen und Häusern, aber unter den Ortsnamen.
 function kMalen(passend) {
-  const reise = K.zeigt === 'reise', bild = K.zeigt + kAuswahl + (reise ? Object.values(kartenDaten) : [kartenDaten[K.zeigt]]).map(t => t ? t.punkte.map(p => p.was + p.genau + (p.teile || []).length).join() : '').join('|') + (reise ? '' : jetzt().min);
-  kInfo();
+  kInfo(); if (!K.da) return;
+  const reise = K.zeigt === 'reise', bild = K.zeigt + kAuswahl + (reise ? Object.values(kartenDaten) : [kartenDaten[K.zeigt]]).map(t => t ? t.punkte.map(p => p.was + p.genau + (p.teile || []).length).join() : '').join('|') + (reise || !istHeute(K.zeigt) ? '' : Math.floor(jetzt().min / 5));
   if (bild === K.bild) return;
-  K.bild = bild; K.ebene.clearLayers();
-  const grenze = [], farbeVon = ort => ({ Tokyo: '#c8281a', Hakone: '#0b6f6a', Kyoto: '#76288a', Osaka: '#a94d00', Hiroshima: '#1c57b0' })[ort] || '#3a4650';
-  const weg = (p, farbe, stark, leise) => (p.teile || []).forEach(t => {
+  K.bild = bild; const f = [], g = [], grenze = [];
+  const weg = (p, farbe, art) => (p.teile || []).forEach(t => {
     const l = kLinie(t); if (!l || l.length < 2) return;
-    const o = { dashArray: KSTRICH[t[0]] || (p.genau ? null : '12 8'), lineCap: 'round', lineJoin: 'round', interactive: false };
-    if (!leise) L.polyline(l, { ...o, dashArray: null, color: '#fff', weight: stark ? 11 : 8, opacity: .85 }).addTo(K.ebene);
-    L.polyline(l, { ...o, color: farbe, weight: (stark ? 7 : 5) + (t[0] === 'fuss' ? 1 : 0), opacity: leise ? .5 : 1 }).addTo(K.ebene);
+    f.push({ type: 'Feature', properties: { farbe: art === 'war' ? (dunkel() ? '#66737a' : '#98a2a6') : art === 'leise' ? (dunkel() ? '#7c8a91' : '#87939a') : farbe, dick: art === 'dran' ? 1.25 : art === 'leise' || art === 'war' ? .75 : 1, hoch: art === 'dran' ? 3 : art === 'war' ? 0 : 1, dran: art === 'dran' || !art && !reise ? 1 : 0, strich: t[0] === 'fuss' ? 'fuss' : ['schiff', 'seil', 'flug', 'offen', 'zahn'].includes(t[0]) || !p.genau ? 'strich' : 'voll' }, geometry: { type: 'LineString', coordinates: l.map(x => [x[1], x[0]]) } });
+    K.linien.push(l); grenze.push(...l);
   });
-  const pin = (ort, html, klasse, tu, titel, hoch) => { const g = /dran/.test(klasse) ? 0 : 0; grenze.push(ort); return L.marker(ort, { title: titel, alt: titel, zIndexOffset: hoch || 0, icon: L.divIcon({ className: '', html: `<div class="kpin ${klasse}">${html}</div>`, iconSize: [32, 32], iconAnchor: [16 + g, 16 + g] }) }).on('click', tu).addTo(K.ebene); };
+  K.linien = [];
+  const punkt_ = (ort, x) => { const da = g.find(y => meter(y.ort, ort) < 20); if (da) { da.teile.push(x); if (x.klasse === 'dran') da.klasse = 'dran'; if (x.hotel) { da.hotel = true; da.name = x.name; } } else g.push({ ort, teile: [x], klasse: x.klasse, hotel: x.hotel, name: x.name }); grenze.push(ort); };
   if (reise) {
-    D.reise.tage.forEach(r => (kartenDaten[r.name] || { punkte: [] }).punkte.forEach(p => { if (p.art !== 'flug' || !/Frankfurt/.test(p.von + p.nach)) weg(p, farbeVon(r.ort), false, false); }));
-    D.buchungen.unterkuenfte.forEach(u => { const o = ortVon(u.adresse); if (o) pin(o, ic('hotel'), 'hotel', () => TU.hotel(u.zeile), u.was); });
+    D.reise.tage.forEach(r => (kartenDaten[r.name] || { punkte: [] }).punkte.forEach(p => { if (p.art !== 'flug' || !/Frankfurt/.test(p.von + p.nach)) weg(p, kFarbe(r.ort)); }));
+    D.buchungen.unterkuenfte.forEach(u => { const o = ortVon(u.adresse); if (o) punkt_(o, { hotel: true, name: u.was.split(':')[0], tu: () => TU.hotel(u.zeile) }); });
   } else {
-    const t = kartenDaten[K.zeigt], farbe = farbeVon(info(K.zeigt).ort);
+    const t = kartenDaten[K.zeigt], farbe = kFarbe(info(K.zeigt).ort);
     if (t) {
-      const gesehen = {}, h = istHeute(K.zeigt), l = D.tage[K.zeigt] && lage(D.tage[K.zeigt]);
-      t.punkte.forEach((p, i) => { if (i !== kAuswahl) weg(p, farbe, false, kAuswahl >= 0); });
-      if (t.punkte[kAuswahl]) weg(t.punkte[kAuswahl], farbe, true, false);
-      if (t.basis && t.basis.ort) { pin(t.basis.ort, ic(t.basis.hotel ? 'hotel' : 'punkte'), 'hotel', () => kWaehlen(-1), 'Start: ' + t.basis.name); gesehen[t.basis.name] = 1; }
-      t.punkte.forEach((p, i) => {
-        if (!p.z || (gesehen[p.nach] && i !== kAuswahl)) return;
-        gesehen[p.nach] = 1;
-        const war = h && l && l.zeiten.some(z => z.p.was === p.was && z.a + dauerMin(z.p.dauer) < jetzt().min);
-        pin(p.z, p.hotelZ ? ic('hotel') : String(i + 1), (p.hotelZ ? 'hotel ' : '') + (i === kAuswahl ? 'dran' : war ? 'war' : ''), () => kWaehlen(i), name1(p), i === kAuswahl ? 1000 : 0);
-      });
+      const h = istHeute(K.zeigt), l = D.tage[K.zeigt] && lage(D.tage[K.zeigt]), nun = jetzt().min, war = p => h && l && l.zeiten.some(z => z.p.was === p.was && z.a + z.d < nun);
+      t.punkte.forEach((p, i) => weg(p, farbe, i === kAuswahl ? 'dran' : war(p) ? 'war' : kAuswahl >= 0 ? 'leise' : ''));
+      if (t.basis && t.basis.ort) punkt_(t.basis.ort, { hotel: t.basis.hotel, name: t.basis.hotel ? 'Hotel' : 'Start', klasse: '', tu: () => kWaehlen(0) });
+      t.punkte.forEach((p, i) => { if (p.z) punkt_(p.z, { nr: i + 1, hotel: p.hotelZ, name: p.hotelZ ? 'Hotel' : name1(p), klasse: i === kAuswahl ? 'dran' : war(p) ? 'war' : kAuswahl >= 0 && i !== kAuswahl - 1 ? 'leise' : '', tu: () => kWaehlen(i) }); });
     }
   }
-  if (passend || K.passt) kPassend(grenze);
-  K.passt = false; K.grenze = grenze;
+  K.map.getSource('wege').setData({ type: 'FeatureCollection', features: f });
+  K.pins.forEach(m => m.remove()); K.gruppen = g; $('kmap').style.setProperty('--kl', kFarbe(reise ? '' : info(K.zeigt).ort));
+  K.pins = g.map((x, i) => {
+    const e = document.createElement('div'); e.className = 'kpin zu'; e.addEventListener('click', ev => { ev.stopPropagation(); kTipp(i); });
+    return new maplibregl.Marker({ element: e, anchor: 'top-left' }).setLngLat([x.ort[1], x.ort[0]]).addTo(K.map);
+  });
+  K.grenze = grenze; if (passend || K.passt) { kPassend(grenze); K.passt = false; }
+  kZahlen();
 }
+// Tippen auf einen Punkt: mehrere übereinander erst auseinanderziehen
+function kTipp(i) {
+  const g = K.gruppen[i], alle = (g.mit || [g]), t = alle.flatMap(x => x.teile);
+  if (alle.length > 1) { const b = new maplibregl.LngLatBounds(); alle.forEach(x => b.extend([x.ort[1], x.ort[0]])); K.map.fitBounds(b, { padding: kRand(), maxZoom: 17.5, duration: 500 }); return; }
+  const nr = t.findIndex(x => x.nr - 1 === kAuswahl); t[(nr + 1) % t.length].tu();
+}
+// Setzt die Zahlen neben die Strecke: probiert Plätze rund um den Punkt und nimmt den nächsten, der weder Strecke noch andere Zahlen verdeckt
+function kZahlen() {
+  if (!K || !K.da || !K.gruppen.length || !$('kmap')) return;
+  const W = $('kmap').clientWidth, H = $('kmap').clientHeight, pr = o => { const p = K.map.project([o[1], o[0]]); return [p.x, p.y]; }, seg = [], rand = 40, zoom = K.map.getZoom();
+  for (const l of K.linien) { let v = null; for (const o of l) { const p = pr(o); if (v) { if (Math.hypot(p[0] - v[0], p[1] - v[1]) < 3) continue; if (Math.max(v[0], p[0]) > -rand && Math.min(v[0], p[0]) < W + rand && Math.max(v[1], p[1]) > -rand && Math.min(v[1], p[1]) < H + rand) seg.push([v[0], v[1], p[0], p[1]]); } v = p; } }
+  // trifft eine Strecke das Rechteck?
+  const trifft = (s, x0, y0, x1, y1) => { if (Math.max(s[0], s[2]) < x0 || Math.min(s[0], s[2]) > x1 || Math.max(s[1], s[3]) < y0 || Math.min(s[1], s[3]) > y1) return false; let a = 0, b = 1; const dx = s[2] - s[0], dy = s[3] - s[1]; for (const [p, q] of [[-dx, s[0] - x0], [dx, x1 - s[0]], [-dy, s[1] - y0], [dy, y1 - s[1]]]) { if (!p) { if (q < 0) return false; continue; } const t = q / p; if (p < 0) a = Math.max(a, t); else b = Math.min(b, t); if (a > b) return false; } return true; };
+  const g = K.gruppen.map((x, i) => ({ x, i, p: pr(x.ort) })).sort((a, b) => (b.x.klasse === 'dran') - (a.x.klasse === 'dran') || (b.x.hotel ? 1 : 0) - (a.x.hotel ? 1 : 0) || (a.x.klasse === 'leise') - (b.x.klasse === 'leise')), weg = new Set(), voll = [];
+  // Punkte, die aufeinander liegen, zusammenfassen
+  g.forEach(a => { if (weg.has(a.i)) return; a.mit = [a.x]; g.forEach(b => { if (b !== a && !weg.has(b.i) && !b.mit && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < 15) { weg.add(b.i); a.mit.push(b.x); } }); });
+  const sicht = g.filter(a => !weg.has(a.i)), oben = 64, unten = H - kUnten() - 20, mess = kZahlen.c || (kZahlen.c = document.createElement('canvas').getContext('2d'));
+  const punkte = sicht.map(a => [a.p[0] - 9, a.p[1] - 9, a.p[0] + 9, a.p[1] + 9, a.i]);
+  weg.forEach(i => { K.pins[i].getElement().style.display = 'none'; K.gruppen[i].mit = null; });
+  for (const a of sicht) {
+    const e = K.pins[a.i].getElement(), t = a.mit.flatMap(x => x.teile), nr = [...new Set(t.map(x => x.nr).filter(Boolean))].sort((x, y) => x - y), dran = a.mit.some(x => x.klasse === 'dran'), hotel = a.mit.some(x => x.hotel);
+    a.x.mit = a.mit; e.style.display = ''; e.style.zIndex = dran ? 3 : 1;
+    const zahl = dran && nr.includes(kAuswahl + 1) && nr.length > 1 ? String(kAuswahl + 1) : nr.length > 3 ? nr[0] + '–' + nr[nr.length - 1] : nr.join(' · '), nurHotel = hotel && a.mit.length === 1, name = a.mit.length > 1 && !dran ? '' : dran && !nurHotel ? name1(kPunkte(K.zeigt)[kAuswahl]) : a.x.name || '', kurz = name.length > 24 ? name.slice(0, 22).trim() + '…' : name;
+    const klasse = 'kpin' + (dran ? ' dran' : '') + (nurHotel ? ' hotel' : a.mit.every(x => x.teile.every(y => y.klasse === 'war')) ? ' war' : a.mit.every(x => x.klasse === 'leise') ? ' leise' : ''), hoehe = dran ? 34 : 28;
+    mess.font = '600 14px ' + getComputedStyle(document.body).fontFamily; const bName = mess.measureText(kurz).width + 2, bZahl = nurHotel ? 16 : mess.measureText(zahl).width * 1.25;
+    const sichtbar = a.p[0] > 4 && a.p[0] < W - 4 && a.p[1] > 4 && a.p[1] < unten; let best = null;
+    if (sichtbar) for (const mitName of (kurz && (zoom >= 13.5 || dran || K.zeigt === 'reise') ? [1, 0] : [0])) {
+      const b = Math.max(hoehe, bZahl + (dran ? 24 : 18) + (mitName ? bName + 6 : 0));
+      for (const r of [16, 24, 34, 46, 60, 78]) { for (let w = 0; w < 16; w++) {
+        const c = Math.cos(w * Math.PI / 8 - .4), s = Math.sin(w * Math.PI / 8 - .4), x0 = a.p[0] + c * r + (c > .35 ? 0 : c < -.35 ? -b : -b / 2), y0 = a.p[1] + s * r + (Math.abs(c) > .35 ? -hoehe / 2 : s > 0 ? 0 : -hoehe), x1 = x0 + b, y1 = y0 + hoehe;
+        if (x0 < 6 || x1 > W - 6 || y0 < 6 || y1 > unten - 4 || y0 < oben && (x0 < 262 || x1 > W - 70) || x1 > W - 70 && y0 < 128) continue;
+        if (voll.some(v => x0 < v[2] + 4 && x1 > v[0] - 4 && y0 < v[3] + 4 && y1 > v[1] - 4) || punkte.some(v => x0 < v[2] && x1 > v[0] && y0 < v[3] && y1 > v[1]) || seg.some(q => trifft(q, x0 - 6, y0 - 6, x1 + 6, y1 + 6))) continue;
+        const wert = r + (mitName ? 0 : 0) + (s > .2 ? 4 : 0) + (e.w === w && e.r === r ? -12 : 0); if (!best || wert < best.wert) best = { wert, x0, y0, x1, y1, w, r, mitName };
+      } if (best) break; }
+      if (best) break;
+    }
+    e.className = klasse + (best ? '' : ' zu'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', (zahl ? 'Punkt ' + zahl + ', ' : '') + (name || t.map(x => x.name).join(', ')));
+    if (!best) { if (e.h !== '0') { e.innerHTML = '<i></i>'; e.h = '0'; } continue; }
+    e.w = best.w; e.r = best.r; voll.push([best.x0, best.y0, best.x1, best.y1]);
+    const bx = best.x0 - a.p[0], by = best.y0 - a.p[1], nx = Math.max(bx, Math.min(0, best.x1 - a.p[0])), ny = Math.max(by + hoehe * .3, Math.min(0, by + hoehe * .7)), lang_ = Math.hypot(nx, ny), html = `<u style="width:${lang_.toFixed(0)}px;transform:rotate(${Math.atan2(ny, nx).toFixed(3)}rad)"></u><i></i><b style="transform:translate(${bx.toFixed(0)}px,${by.toFixed(0)}px);width:${(best.x1 - best.x0).toFixed(0)}px">${nurHotel ? ic('hotel') : zahl}${best.mitName ? `<span>${esc(kurz)}</span>` : ''}</b>`;
+    if (e.h !== html) { e.innerHTML = html; e.h = html; }
+  }
+  K.probe = { seg, voll, sicht: sicht.length };
+}
+const kUnten = () => { const k = $('kinfo'); return k && !k.hidden ? k.offsetHeight : 0; }, kRand = () => ({ top: 78, left: 48, right: 72, bottom: kUnten() + 48 });
 function kPassend(grenze) {
   const p = !/reise/.test(K.zeigt) && kPunkte(K.zeigt)[kAuswahl], alle = p ? [p.a, p.z].filter(Boolean).concat((p.teile || []).flatMap(t => kLinie(t) || [])) : grenze;
-  if (alle && alle.length) K.map.fitBounds(L.latLngBounds(alle), { paddingTopLeft: [38, 50], paddingBottomRight: [38, 110], maxZoom: 17, animate: false });
+  if (!alle || !alle.length) return;
+  const b = new maplibregl.LngLatBounds(); alle.forEach(x => b.extend([x[1], x[0]])); K.map.fitBounds(b, { padding: kRand(), maxZoom: 16.8, animate: false });
 }
 function kWaehlen(i) { kAuswahl = i; folgeMir = false; kOrtKnopf(); K.passt = true; kMalen(true); }
+function kNaechster() { const l = istHeute(K.zeigt) && D.tage[K.zeigt] && lage(D.tage[K.zeigt]), z = l && (l.unterwegs ? l.letzter : l.naechster), i = z ? kPunkte(K.zeigt).findIndex(x => x.was === z.p.was) : -1; return Math.max(0, i); }
 function kInfo() {
-  const k = $('kinfo'); if (!k || !K) return;
-  if (K.zeigt === 'reise') { k.hidden = true; return; }
-  const l = kPunkte(K.zeigt), p = l[kAuswahl], plan = p && (D.tage[K.zeigt] || { punkte: [] }).punkte.find(x => x.was === p.was && x.nach === p.nach);
-  const pf = (r, aus) => `<button class="rund" data-tu="kGeh" data-w="${r}"${aus ? ' disabled' : ''} aria-label="${r < 0 ? 'Vorheriger' : 'Nächster'} Punkt">${ic(r < 0 ? 'links' : 'rechts')}</button>`;
-  let mitte;
-  if (!l.length) mitte = `<span class="mitte"><b>Noch nichts geplant</b><small>Lange auf die Karte drücken, um einen Punkt einzutragen</small></span>`;
-  else if (!p) mitte = `<span class="mitte"><b>${l.length === 1 ? '1 Weg' : l.length + ' Wege'} an diesem Tag</b><small>Nummer antippen oder durchblättern</small></span>`;
+  const k = $('kinfo'), q = document.querySelector('.kquelle'), wahl = $('kwahl'); if (!k || !K) return;
+  if (K.zeigt === 'reise') { k.hidden = true; wahl.hidden = true; if (q) q.style.bottom = 0; return; }
+  const l = kPunkte(K.zeigt), p = l[kAuswahl], t = D.tage[K.zeigt], plan = p && (t || { punkte: [] }).punkte.find(x => x.was === p.was && x.nach === p.nach), heute = istHeute(K.zeigt);
+  const pf = (r, aus) => `<button class="rund" data-tu="kGeh" data-w="${r}"${aus ? ' disabled' : ''} aria-label="${r < 0 ? 'Vorheriger' : 'Nächster'} Weg">${ic(r < 0 ? 'links' : 'rechts')}</button>`;
+  let mitte, unten = '';
+  if (!l.length) mitte = '<span class="mitte"><b>Noch nichts geplant</b><small>Lange auf die Karte drücken, um einen Punkt einzutragen</small></span>';
+  else if (!p) mitte = `<span class="mitte"><b>${l.length === 1 ? '1 Weg' : l.length + ' Wege'} an diesem Tag</b><small>Zahl antippen oder durchblättern</small></span>`;
   else {
-    const m = wegMin(p.weg), fern = hier && p.z ? meter(hier, p.z) : null;
-    mitte = `<button class="mitte" data-tu="${plan ? 'detail' : ''}" data-w="${plan ? esc(K.zeigt + '|' + plan.zeile) : ''}"><b>${esc(name1(p))}</b><small>${esc([fern != null && fern < 80000 ? weit(fern) + ' von euch' : '', p.an ? 'an ' + p.an.slice(0, 5) : '', m && +m ? lang(+m) + (p.art === 'fuss' ? ' zu Fuß' : ' Weg') : ''].filter(Boolean).slice(0, 3).join(', '))}${p.genau || p.von === p.nach ? '' : ', Weg nur ungefähr'}</small></button>`;
+    const fern = hier && p.z ? meter(hier, p.z) : null, z = plan && lage(t).zeiten.find(x => x.p === plan), vor = plan && !aus(plan) && t.punkte.slice(0, t.punkte.indexOf(plan)).some(x => aus(x) && x.nach === plan.von);
+    mitte = `<button class="mitte" data-tu="${plan ? 'detail' : ''}" data-w="${plan ? esc(K.zeigt + '|' + plan.zeile) : ''}"><b><i class="nr" style="font-style:normal">${kAuswahl + 1}</i>${esc(name1(p))}</b><small>${z ? `Los ${altZeit(z.l, z.sl)}${uhr(z.l)}, da ${altZeit(z.a, z.sa)}${uhr(z.a)}` : esc(p.an ? 'da ' + p.an.slice(0, 5) : '')}${fern != null && fern < 80000 ? ', ' + weit(fern) + ' von euch' : ''}</small></button>`;
+    if (plan && plan.von !== plan.nach) unten = `<div class="weg"><span class="marken">${wegMarken(plan, vor).marken}</span>${link(heute ? abHier(plan) : plan.karte && plan.karte.url || abHier(plan), 'Google Maps', 'voll', 'route')}</div>${p.genau ? '' : '<small>Der Verlauf ist hier nur ungefähr.</small>'}`;
   }
-  k.hidden = false;
-  const h = pf(-1, kAuswahl < 0) + mitte + pf(1, kAuswahl >= l.length - 1);
-  if (k.innerHTML !== h) k.innerHTML = h;
+  k.hidden = false; wahl.hidden = l.length < 2; wahl.innerHTML = `<button data-tu="kTeil" data-w="weg" aria-pressed="${kAuswahl >= 0}">${heute ? 'Nächster Weg' : 'Ein Weg'}</button><button data-tu="kTeil" data-w="tag" aria-pressed="${kAuswahl < 0}">Ganzer Tag</button>`;
+  const h = `<div class="kopf">${pf(-1, kAuswahl < 0)}${mitte}${pf(1, kAuswahl >= l.length - 1)}</div>${unten}`;
+  if (k.innerHTML !== h) k.innerHTML = h; if (q) q.style.bottom = k.offsetHeight + 'px';
 }
 // Standort: nur auf Wunsch, bleibt auf dem Handy
 const ORTZU = 'Der Standort ist für diese Seite gesperrt. Am iPhone: Einstellungen, Datenschutz, Ortungsdienste, Safari.';
@@ -1565,9 +1780,7 @@ function ortStarten(zeigen) {
     hier = [o.coords.latitude, o.coords.longitude]; ortStand = Date.now(); ortGenau = o.coords.accuracy; merken.setz('handy-standort', '1');
     if (ansicht === 'jetzt') return takt();
     if (!K || !K.map || !$('kartenplatz')) return;
-    K.ich.clearLayers();
-    if (o.coords.accuracy > 25) L.circle(hier, { radius: o.coords.accuracy, weight: 1, color: '#1a73e8', fillOpacity: .1, interactive: false }).addTo(K.ich);
-    L.marker(hier, { interactive: false, zIndexOffset: 2000, icon: L.divIcon({ className: '', html: '<div class="ich"></div>', iconSize: [20, 20] }) }).addTo(K.ich);
+    kIch(o.coords.accuracy);
     if (folgeMir) kZuMir();
     kInfo(); kOrtKnopf();
   }, e => {
@@ -1577,14 +1790,19 @@ function ortStarten(zeigen) {
   }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
   kOrtKnopf();
 }
+function kIch(genau) {
+  if (!K.ich) { const e = document.createElement('div'); e.className = 'ich'; e.style.zIndex = 4; K.ich = new maplibregl.Marker({ element: e }); }
+  K.ich.setLngLat([hier[1], hier[0]]).addTo(K.map); if (!K.da) return;
+  const r = genau > 25 ? genau / 111320 : 0; K.map.getSource('genau').setData(r ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[...Array(49)].map((x, i) => [hier[1] + Math.cos(i * Math.PI / 24) * r / Math.cos(hier[0] * Math.PI / 180), hier[0] + Math.sin(i * Math.PI / 24) * r])] } } : LEER);
+}
 function kZuMir() {
   const g = K.grenze && K.grenze.length && Math.min(...K.grenze.map(p => meter(p, hier)));
   if (g > 80000) { folgeMir = false; kOrtKnopf(); return toast('Ihr seid gerade weit weg von diesem Plan.'); }
-  K.map.setView(hier, Math.max(15.5, K.map.getZoom()), { animate: true });
+  K.map.easeTo({ center: [hier[1], hier[0]], zoom: Math.max(15.5, K.map.getZoom()), padding: { bottom: kUnten() }, duration: 500 });
 }
 function kOrtKnopf() { const k = $('kort'); if (k) k.classList.toggle('an', ortUhr != null && folgeMir); }
 const einmalOrt = () => hier && ortUhr != null ? Promise.resolve(hier) : new Promise((g, s) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(o => { hier = [o.coords.latitude, o.coords.longitude]; ortStand = Date.now(); ortGenau = o.coords.accuracy; merken.setz('handy-standort', '1'); g(hier); }, s, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }) : s());
-const kPlatz = () => `<div id="kartenplatz"><div id="kmeld" role="status" hidden></div><button class="kknopf" id="kort" style="top:12px" data-tu="kOrt" aria-label="Mein Standort">${ic('ziel')}</button><button class="kknopf" style="top:70px" data-tu="kAlles" aria-label="Alles zeigen">${ic('alles')}</button><div id="kinfo" hidden></div></div>`;
+const kPlatz = () => `<div id="kartenplatz"><div id="kmeld" role="status" hidden></div><div class="kwahl" id="kwahl" hidden></div><button class="kknopf" id="kort" style="top:12px" data-tu="kOrt" aria-label="Mein Standort">${ic('ziel')}</button><small class="kquelle">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Protomaps, NAVITIME, FOSSGIS</small><div id="kinfo" hidden></div></div>`;
 const zurueckKnopf = (w, text) => `<button class="zurueck" data-tu="ansicht" data-w="${w}">${ic('links')}${text}</button>`;
 const zReisekarte = () => `<div class="tk kopfzeile"><div>${zurueckKnopf('mehr', 'Mehr')}<h1>Ganze Reise</h1></div></div>${kPlatz()}`;
 
@@ -1837,7 +2055,7 @@ function geldMerken(x, text) { x = [].concat(x); geldWarte = geldWarte.filter(w 
 Object.assign(TU, {
   kGeh: w => kWaehlen(Math.max(-1, Math.min(kPunkte(K.zeigt).length - 1, kAuswahl + +w))),
   luecke, tippWeg: w => { tippWeg = tippWeg.concat(w).slice(-40); merken.setz('handy-tipp-weg', JSON.stringify(tippWeg)); zeichne(); },
-  ortAn: ortSchalten, kAlles: () => { if (K && K.map) kWaehlen(-1); }, kOrt: () => ortStarten(true),
+  ortAn: ortSchalten, kAlles: () => { if (K && K.map) kWaehlen(-1); }, kTeil: w => { if (K && K.map) kWaehlen(w === 'tag' ? -1 : kNaechster()); }, kOrt: () => ortStarten(true),
   neu: w => neuBlatt(w ? { tag: w } : null), neuSpeichern,
   neuDauer: w => { const n = Math.min(720, Math.max(5, N.dauer + +w)); N.dauer = n; $('dauerfeld').textContent = lang(n); neuFolgen(); },
   neuOrt: i => { const o = suchErgebnis[+i]; Object.assign(N, { was: o.name || '', adresse: o.name && o.adresse && !glatt(o.adresse).includes(glatt(o.name)) ? o.name.replace(/,/g, '') + ', ' + o.adresse : o.adresse || o.name, p: o.p }); if (o.dauer) { N.dauer = o.dauer; N.kosten = o.kosten; } if (!N.statt && !istHeute(N.tag)) N.nach = naechsterPunkt(planPunkte(N.tag).filter(p => !aus(p)), o.p); neuZeigen(); },
@@ -2001,7 +2219,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='d092d670049e';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='cfd1bf94d770';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
