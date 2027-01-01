@@ -118,8 +118,10 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
 #toast{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));margin:auto;max-width:520px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 #toast button{min-height:44px;padding:0 12px;font-weight:700;text-decoration:underline}
 #netz{background:var(--warn);color:var(--bg);font-size:15px;text-align:center;padding:8px 14px;font-weight:700}
-#pin{min-height:100dvh;display:grid;place-content:center;gap:16px;padding:24px;max-width:380px;margin:auto;text-align:center}
-#pin h1{font-size:40px;font-weight:900;line-height:1.05}#pin input{text-align:center;font-size:30px;height:64px;letter-spacing:.3em;font-weight:700}
+#pin{min-height:100dvh;display:grid;align-content:center;gap:22px;padding:24px;max-width:420px;margin:auto}
+#pin h1{font-size:34px;font-weight:900;line-height:1.05}#pin form,.kform{display:grid;gap:16px}#pin p{margin:0}
+#pin input,.kform input{width:100%;font-size:18px;height:54px}#pin .warn:empty,.kform .warn:empty{display:none}
+.klinks{display:grid;gap:4px}.klinks button{min-height:46px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .laden{padding:60px 20px;text-align:center;color:var(--mut)}.nurpc{display:none}
 @media(min-width:900px){
  main{padding:28px 28px 28px 138px;max-width:760px;margin:0}
@@ -224,13 +226,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;
 </svg>
 <div id="rand"></div>
 <div id="netz" role="status" hidden></div>
-<form id="pin" hidden>
-  <h1>Reise</h1>
-  <label for="pinfeld">Bitte einmal eure PIN eingeben
-  <input id="pinfeld" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
-  <button class="k voll" type="submit">Öffnen</button>
-  <p id="pinfehler" class="warn" role="alert"></p>
-</form>
+<div id="pin" hidden></div>
 <main id="inhalt"><p class="laden">Reiseplan wird geladen …</p></main>
 <nav id="nav" aria-label="Bereiche" hidden></nav>
 <div id="toast" role="status" hidden></div>
@@ -764,7 +760,8 @@ function zMehr() {
     <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen in der Nähe</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen in Euro')}${kachel('notruf', 'sos', 'Notfall')}</div>
     <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
     <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${m('kosten', 'Kosten')}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
-    <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an, bleibt auf diesem Handy' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} kopieren</b>`)}</li><li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`;
+    <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an, bleibt auf diesem Handy' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} kopieren</b>`)}</li></ul>
+    <h2 class="titel">Konto</h2><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc(merken.lies('handy-konto'))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b><small>Ersetzt die gemeinsame PIN</small>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`;
 }
 function mehrBlatt(w) {
   const dl = z => `<dl>${z.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`, not = x => /^(110|119)$/.test(x[1]);
@@ -891,7 +888,13 @@ const TU = {
   flug: w => { const f = D.buchungen.fluege.find(x => x.zeile === +w); blatt(`<h2>Flug ${esc(f.was)}</h2><dl><div><dt>Strecke</dt><dd>${esc(f.strecke)}</dd></div><div><dt>Abflug</dt><dd><b>${esc(f.wann)}, ${esc(f.ab)} Uhr</b></dd></div><div><dt>Ankunft</dt><dd>${esc(f.an)} Uhr</dd></div>${f.code ? `<div><dt>Code</dt><dd>${esc(f.code)}</dd></div>` : ''}</dl><p>${esc(f.hinweis)}</p>`); },
   zeigen,
   linkKopieren: () => { const url = echt || window.PROBE ? D.karte + '?seite=plan' : location.origin + location.pathname + '#a=' + zugang; navigator.clipboard.writeText(url).then(() => toast('Link kopiert'), () => blatt(`<h2>Link zum Weitergeben</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>`)); },
-  abmelden: () => { merken.setz('handy-schluessel', null); ['handy-daten', 'handy-karten', 'handy-karten-am', 'handy-geld', 'handy-ideen'].forEach(k => merken.setz(k, null)); kartenDaten = {}; GELD = IDEEN = null; if (echt) google.script.history.replace(null, null, ''); pinZeigen(); }
+  abmelden: () => { const s = schluessel; abraeumen(); if (s) ruf('handyKontoAbmelden', s).catch(() => {}); },
+  kontoAnlegen: () => kontoZeigen('neu'),
+  kontoArt: w => kontoZeigen(w),
+  kontoSpaeter: () => { $('pin').hidden = true; clearTimeout(kontoUhr); los(true); },
+  kontoPruefen: () => kontoPruefen(true),
+  kontoVerwerfen: () => { const s = merken.lies('handy-wartet'); merken.setz('handy-wartet', null); clearTimeout(kontoUhr); if (s) ruf('handyKontoAbmelden', s).catch(() => {}); kontoZeigen('an'); },
+  kontoPasswort: () => blatt(`<h2>Passwort ändern</h2><p>Alle anderen Geräte werden dabei abgemeldet. Das hilft auch, wenn ein Handy verloren geht.</p><form class="kform" data-konto="wechsel"><input type="email" name="email" autocomplete="username" value="${esc(merken.lies('handy-email'))}" hidden>${feld('alt', 'Bisheriges Passwort', 'password', 'current-password')}${feld('pw', NEUPW, 'password', 'new-password')}<p class="warn" role="alert"></p><button class="k voll">Passwort ändern</button></form>`)
 };
 document.addEventListener('click', e => { const k = e.target.closest('[data-tu]'); if (k && !k.disabled) TU[k.dataset.tu](k.dataset.w); else if (e.target === $('blatt')) $('blatt').close(); });
 document.addEventListener('input', e => { if (e.target.id === 'yen') rechneEuro(); if (e.target.id === 'suchfeld') sucheZeigen(); if (e.target.id === 'zeitfeld') folgenLos(); if (e.target.id === 'ortfeld') ortSuchen(); if (e.target.id === 'g-betrag') geldTeil(); if (e.target.id === 'n-nach') { neuLesen(); neuFolgen(); } });
@@ -1197,7 +1200,8 @@ function planB(w) {
 // Jede Ausgabe bekommt am Handy eine Kennung und wartet hier, bis die Tabelle sie bestätigt hat.
 let GELD = null, geldWarte = [], geldLaeuft = false, A = null;
 try { GELD = JSON.parse(merken.lies('handy-geld')); geldWarte = JSON.parse(merken.lies('handy-geld-warte')) || []; } catch (e) {}
-const wer = () => GELD && GELD.personen.includes(merken.lies('handy-wer')) ? merken.lies('handy-wer') : '';
+// Wer das Handy benutzt: selbst gewählt, sonst nach dem Namen des Kontos
+const wer = () => { if (!GELD) return ''; const g = merken.lies('handy-wer'), n = (merken.lies('handy-konto') || '').toLowerCase().split(' ')[0]; return GELD.personen.includes(g) ? g : GELD.personen.find(p => p.toLowerCase() === n) || ''; };
 const euro = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const geldListe = () => { const l = GELD.liste.filter(x => !geldWarte.some(w => w.kennung === x.kennung)); return l.concat(geldWarte.filter(w => !w.weg).map(w => ({ ...w, art: w.kategorie, euro: w.geld === '€' ? w.betrag : Math.round(w.betrag / w.kurs * 100) / 100, wartet: true }))).sort((a, b) => a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : 0); };
 // Plus: die zweite Person schuldet der ersten
@@ -1320,23 +1324,26 @@ document.addEventListener('touchend', e => {
 // ---- Laden ----
 const ohneNetz = () => 'Keine Verbindung. Plan von ' + new Date(D.stand).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
 function netz(text) { $('netz').textContent = text; $('netz').hidden = !text; }
-function abgemeldet(e) { if (!/ANMELDEN/.test(e && e.message)) return false; TU.abmelden(); return true; }
+function abgemeldet(e) { if (!/ANMELDEN/.test(e && e.message)) return false; abraeumen(); return true; }
 function sichern() { merken.setz('handy-daten', JSON.stringify(D)); }
 
 // Mehrere Anfragen gleichzeitig: es zählt nur, was nicht älter ist als die letzte Änderung
 function tagLaden(name) {
-  return ruf('handyTagLaden', schluessel, name).then(r => { if (arbeit && name === tagName) return; D.tage[name] = JSON.parse(r); D.stand = Date.now(); netz(''); sichern(); if (name === tagName || ansicht === 'jetzt') zeichne(); })
+  const s = schluessel;
+  return ruf('handyTagLaden', s, name).then(r => { if (s !== schluessel || !D) return; if (arbeit && name === tagName) return; D.tage[name] = JSON.parse(r); D.stand = Date.now(); netz(''); sichern(); if (name === tagName || ansicht === 'jetzt') zeichne(); })
     .catch(e => { if (!abgemeldet(e)) netz(ohneNetz()); });
 }
 function frisch() {
-  return ruf('handyLaden', schluessel, tagName).then(r => {
+  const s = schluessel;
+  return ruf('handyLaden', s, tagName).then(r => {
+    if (s !== schluessel) return false;
     const neu = JSON.parse(r), erst = !D;
     neu.tage = Object.assign({}, D && D.tage, neu.tage);
     D = neu;
     if (!tagName) tagName = Object.keys(JSON.parse(r).tage)[0];
     netz(''); sichern(); zeichne();
     setTimeout(() => { kVorladen(); ideenLaden(); geldSenden(); }, 1500);
-    if (erst || D.reise.tage.some(t => !D.tage[t.name])) ruf('handyAlleTage', schluessel).then(x => { if (arbeit) return; Object.assign(D.tage, JSON.parse(x)); sichern(); zeichne(); }).catch(() => {});
+    if (erst || D.reise.tage.some(t => !D.tage[t.name])) ruf('handyAlleTage', s).then(x => { if (arbeit || s !== schluessel || !D) return; Object.assign(D.tage, JSON.parse(x)); sichern(); zeichne(); }).catch(() => {});
     return true;
   }).catch(e => {
     if (abgemeldet(e)) return false;
@@ -1345,29 +1352,86 @@ function frisch() {
     return false;
   });
 }
-function pinZeigen() { D = null; $('inhalt').innerHTML = ''; $('nav').hidden = true; $('pin').hidden = false; $('pinfeld').value = ''; $('pinfeld').focus(); }
-function anmelden() {
-  $('pinfehler').textContent = '';
-  ruf('handyAnmelden', $('pinfeld').value).then(a => {
-    if (a.fehler) { $('pinfehler').textContent = a.fehler; $('pinfeld').value = ''; return; }
-    schluessel = a.schluessel;
-    merken.setz('handy-schluessel', schluessel);
-    // Am iPhone geht der Speicher im Home-Bildschirm-Fenster verloren, darum steht der Schlüssel auch in der Adresse
-    if (echt) google.script.history.replace(null, null, 'k=' + schluessel);
-    $('pin').hidden = true;
-    $('inhalt').innerHTML = '<p class="laden">Reiseplan wird geladen …</p>';
-    frisch();
-  }, () => $('pinfehler').textContent = 'Keine Verbindung. Bitte noch einmal versuchen.');
+// ---- Konto ----
+// Das Passwort bleibt auf dem Gerät. Verschickt wird nur ein Abdruck, der absichtlich langsam zu berechnen ist.
+const NEUPW = 'Neues Passwort, mindestens 10 Zeichen';
+let kontoUhr = 0, kontoSeit = 0;
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function abdruck(email, passwort) {
+  const t = new TextEncoder(), k = await crypto.subtle.importKey('raw', t.encode(passwort.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 600000, salt: t.encode('reise-konto-1|' + email.trim().toLowerCase()) }, k, 256));
 }
-function los(ausAdresse) {
-  schluessel = ausAdresse || merken.lies('handy-schluessel') || (window.PROBE ? 'probe' : '');
-  if (!schluessel) return pinZeigen();
+const geraet = () => /iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(navigator.userAgent) ? 'iPad' : /Android/.test(navigator.userAgent) ? 'Android' : 'Computer';
+const feld = (name, text, typ, auto, mehr) => `<label>${text}<input name="${name}" type="${typ}" autocomplete="${auto}" ${name === 'pw' && auto === 'new-password' ? 'minlength="10"' : ''} maxlength="100" ${typ === 'email' ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ''} ${mehr || ''} required></label>`;
+function abraeumen() {
+  ['handy-schluessel', 'handy-konto', 'handy-email', 'handy-wer', 'handy-daten', 'handy-karten', 'handy-karten-am', 'handy-geld', 'handy-ideen'].forEach(k => merken.setz(k, null));
+  schluessel = ''; kartenDaten = {}; GELD = IDEEN = null;
+  if ($('blatt').open) $('blatt').close();
+  netz('');
+  kontoZeigen(merken.lies('handy-wartet') ? 'wartet' : 'an');
+}
+// art: an (anmelden), neu (Konto erstellen), code (Passwort vergessen), wartet
+function kontoZeigen(art) {
+  D = null; $('inhalt').innerHTML = ''; $('nav').hidden = true; $('pin').hidden = false; clearTimeout(kontoUhr);
+  const link = (w, text) => `<button type="button" data-tu="kontoArt" data-w="${w}">${text}</button>`, warn = '<p class="warn" role="alert"></p>', email = feld('email', 'E-Mail', 'email', 'username'),
+    spaeter = schluessel ? '<button type="button" data-tu="kontoSpaeter">Später, erst einmal zum Plan</button>' : '';
+  $('pin').innerHTML = art === 'wartet' ? `<h1>Fast fertig</h1><p>Dein Konto ist erstellt. Jetzt muss es noch am Computer in der Tabelle im Menü „Karte“ aktiviert werden. Danach geht es hier von selbst weiter.</p>${warn}<button class="k voll" data-tu="kontoPruefen">Jetzt prüfen</button><div class="klinks">${spaeter}<button type="button" data-tu="kontoVerwerfen">Mit einem anderen Konto anmelden</button></div>`
+    : art === 'neu' ? `<h1>Konto erstellen</h1><form data-konto="neu">${feld('name', 'Vorname', 'text', 'given-name')}${email}${feld('pw', 'Passwort, mindestens 10 Zeichen', 'password', 'new-password')}${warn}<button class="k voll">Konto erstellen</button></form><div class="klinks">${link('an', 'Ich habe schon ein Konto')}${spaeter}</div>`
+    : art === 'code' ? `<h1>Neues Passwort</h1><p>Lass dir einen Code geben. Den gibt es am Computer in der Tabelle im Menü „Karte“ bei deinem Konto.</p><form data-konto="code">${email}${feld('code', 'Code', 'text', 'one-time-code', 'autocapitalize="characters" spellcheck="false"')}${feld('pw', NEUPW, 'password', 'new-password')}${warn}<button class="k voll">Passwort speichern</button></form><div class="klinks">${link('an', 'Zurück zur Anmeldung')}</div>`
+    : `<h1>Anmelden</h1><form data-konto="an">${email}${feld('pw', 'Passwort', 'password', 'current-password')}${warn}<button class="k voll">Anmelden</button></form><div class="klinks">${link('neu', 'Neues Konto erstellen')}${link('code', 'Passwort vergessen?')}${spaeter}</div>`;
+  scrollTo(0, 0);
+  if (art === 'wartet') { kontoSeit = Date.now(); kontoUhr = setTimeout(kontoPruefen, 4000); }
+}
+function kontoDa(a, email) {
+  if (email) merken.setz('handy-email', email.trim().toLowerCase());
+  if (a.stand !== 'aktiv') { merken.setz('handy-wartet', a.schluessel); return kontoZeigen('wartet'); }
+  clearTimeout(kontoUhr);
+  schluessel = a.schluessel;
+  merken.setz('handy-schluessel', schluessel); merken.setz('handy-konto', a.name); merken.setz('handy-wartet', null);
+  $('pin').hidden = true; $('pin').innerHTML = '';
+  $('inhalt').innerHTML = '<p class="laden">Reiseplan wird geladen …</p>';
+  frisch();
+}
+function kontoPruefen(getippt) {
+  clearTimeout(kontoUhr);
+  const s = merken.lies('handy-wartet'), da = () => s && s === merken.lies('handy-wartet') && !$('pin').hidden, sag = t => { const w = $('pin').querySelector('.warn'); if (w) w.textContent = t; };
+  if (!da()) return;
+  const weiter = () => { if (da()) kontoUhr = setTimeout(kontoPruefen, Date.now() - kontoSeit < 300000 ? 5000 : 30000); };
+  if (document.hidden) return weiter();
+  ruf('handyKontoStand', s).then(a => {
+    if (!da()) return;
+    if (a.stand === 'aktiv') return kontoDa({ ...a, schluessel: s });
+    if (a.stand === 'weg' || a.stand === 'aus') { merken.setz('handy-wartet', null); kontoZeigen('an'); return sag('Dieses Konto wurde nicht freigegeben oder gelöscht.'); }
+    sag(getippt === true ? 'Noch nicht aktiviert.' : ''); weiter();
+  }, () => { if (da()) { sag('Keine Verbindung.'); weiter(); } });
+}
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('[data-konto]');
+  if (!f) return;
+  e.preventDefault();
+  const w = Object.fromEntries(new FormData(f)), art = f.dataset.konto, k = f.querySelector('.k'), sag = t => { f.querySelector('.warn').textContent = t; };
+  if (k.disabled) return;
+  k.disabled = true; sag('');
+  try {
+    const p = await abdruck(w.email, w.pw);
+    const a = art === 'neu' ? await ruf('handyKontoNeu', w.name, w.email, p, geraet()) : art === 'an' ? await ruf('handyKontoAnmelden', w.email, p, geraet())
+      : art === 'code' ? await ruf('handyKontoCode', w.email, w.code, p, geraet()) : await ruf('handyKontoPasswort', schluessel, await abdruck(w.email, w.alt), p, geraet());
+    if (a.fehler) sag(a.fehler);
+    else if (art === 'wechsel') { schluessel = a.schluessel; merken.setz('handy-schluessel', schluessel); $('blatt').close(); toast('Passwort geändert'); }
+    else if (f.isConnected) kontoDa(a, w.email);
+  } catch (x) { if (!abgemeldet(x)) sag(/^Unbekannte/.test(x.message) ? 'Das geht gerade nicht. Bitte später noch einmal.' : 'Keine Verbindung. Bitte noch einmal versuchen.'); }
+  k.disabled = false;
+});
+function los(spaeter) {
+  schluessel = merken.lies('handy-schluessel') || (window.PROBE ? 'probe' : '');
+  const wartet = merken.lies('handy-wartet');
+  if (!window.PROBE && spaeter !== true && (wartet || !schluessel || !merken.lies('handy-konto'))) return kontoZeigen(wartet ? 'wartet' : schluessel ? 'neu' : 'an');
   if (!window.PROBE) try { D = JSON.parse(merken.lies('handy-daten')); } catch (e) { D = null; }
   if (D) { const h = D.reise.tage.find(t => istHeute(t.name)); tagName = (h || D.reise.tage[0]).name; zeichne(); }
   frisch();
 }
 window.HANDY = { zeichne, takt, tag: n => TU.tag(n) };
-if (echt && !window.PROBE) google.script.url.getLocation(o => los((o.hash.match(/k=([0-9a-f]{64})/) || [])[1])); else {
+{
   zugang = (location.hash.match(/a=([\w-]{40,120})/) || [])[1] || merken.lies('handy-zugang') || '';
   if (zugang) merken.setz('handy-zugang', zugang);
   if (zugang || window.PROBE) los();
