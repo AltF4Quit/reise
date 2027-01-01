@@ -122,6 +122,7 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
 #pin h1{font-size:34px;font-weight:900;line-height:1.05}#pin form,.kform{display:grid;gap:16px}#pin p{margin:0}
 #pin input,.kform input{width:100%;font-size:18px;height:54px}#pin .warn:empty,.kform .warn:empty{display:none}
 .klinks{display:grid;gap:4px}.klinks button{min-height:46px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.wegz small{display:block;font-size:16px}.r .weg1 b,.weg1 b{display:inline;font-size:inherit;color:var(--ink)}.r .weg1{color:var(--ink)}
 .laden{padding:60px 20px;text-align:center;color:var(--mut)}.nurpc{display:none}
 @media(min-width:900px){
  main{padding:28px 28px 28px 138px;max-width:760px;margin:0}
@@ -1138,7 +1139,7 @@ function ortSuchen() {
       if (nr !== sucheNr || !$('orte')) return;
       suchErgebnis = ideen.map(x => ({ name: x.name, adresse: x.adresse, p: x.p, dauer: x.dauer, kosten: x.yen || '' })).concat(JSON.parse(r));
       if (/^https:/.test(q) && suchErgebnis.length === 1) return TU.neuOrt(0);
-      $('orte').innerHTML = suchErgebnis.length ? `<ul class="z">${suchErgebnis.map((o, i) => `<li>${zeile('neuOrt', i, `<b>${esc(o.name || o.adresse)}</b><small>${esc(o.name ? o.adresse : '')}</small>`, da && o.p && meter(da, o.p) < 80000 ? weit(meter(da, o.p)) + ' von euch' : '')}</li>`).join('')}</ul>` : '<p class="mut">Nichts gefunden. Mit einem Link aus Google Maps klappt es fast immer.</p>';
+      $('orte').innerHTML = suchErgebnis.length ? `<ul class="z">${suchErgebnis.map((o, i) => `<li>${zeile('neuOrt', i, `<b>${esc(o.name || o.adresse)}</b><small>${esc(o.name ? o.adresse : '')}</small>`, da && o.p && meter(da, o.p) < 80000 ? weit(meter(da, o.p)) + '<br>' + wegVon(da, o.p).text.replace(' mit Bahn oder Taxi', ' Fahrt') : '')}</li>`).join('')}</ul>` : '<p class="mut">Nichts gefunden. Mit einem Link aus Google Maps klappt es fast immer.</p>';
     }).catch(e => { if (nr === sucheNr && $('orte') && !abgemeldet(e)) $('orte').innerHTML = `<p class="warn">${esc(/Link|Japan/.test(e.message) ? e.message : 'Die Suche braucht Internet.')}</p>`; });
   }, 600);
 }
@@ -1165,11 +1166,11 @@ try { IDEEN = JSON.parse(merken.lies('handy-ideen')); } catch (e) {}
 const ideenLaden = () => ruf('handyIdeen', schluessel).then(r => { if (r !== JSON.stringify(IDEEN)) { IDEEN = JSON.parse(r); merken.setz('handy-ideen', r); if (ansicht === 'ideen') zeichne(); } }).catch(() => {});
 const imPlan = x => { for (const r of D.reise.tage) { const t = D.tage[r.name]; const p = t && t.punkte.find(q => !aus(q) && (q.nach === x.adresse || namen(q.was).gross === x.name)); if (p) return r.name; } return ''; };
 // ab sagt immer dazu, von wo gemessen wird, z. B. "vom Hotel"
-const ideeZeile = (x, von, ab, mehr) => zeile('idee', IDEEN.indexOf(x), `<b>${esc(x.name)}</b><small>${esc(x.darum)}</small>${von && x.p ? `<small>${weit(meter(von, x.p))} ${ab}</small>` : ''}${mehr || ''}${imPlan(x) ? `<small class="gut">Im Plan am ${esc(imPlan(x))}.</small>` : ''}`, '', ic(x.art === 'Essen' ? 'essen' : x.drinnen ? 'haus' : 'stern'));
+const ideeZeile = (x, von, ab, mehr) => zeile('idee', IDEEN.indexOf(x), `<b>${esc(x.name)}</b><small>${esc(x.darum)}</small>${von && x.p ? `<small>${weit(meter(von, x.p))} ${ab}${ab === 'von euch' ? ', ' + wegVon(von, x.p).text : ''}</small>` : ''}${mehr || ''}${imPlan(x) ? `<small class="gut">Im Plan am ${esc(imPlan(x))}.</small>` : ''}`, '', ic(x.art === 'Essen' ? 'essen' : x.drinnen ? 'haus' : 'stern'));
 function zIdeen() {
   const orte = [...new Set((IDEEN || []).map(x => x.ort))], h = heuteTag();
   if (!orte.includes(ideenOrt)) ideenOrt = h && orte.includes(h.ort) ? h.ort : orte[0] || '';
-  const u = D.buchungen.unterkuenfte.find(x => x.was.startsWith(ideenOrt)), hotel = u && ortVon(u.adresse), ich = hier && Date.now() - ortStand < 900000 ? hier : null, fern = ich ? Math.min(...(IDEEN || []).filter(x => x.ort === ideenOrt && x.p).map(x => meter(x.p, ich))) : 0, nah = ich && fern < 40000, von = nah ? ich : hotel;
+  const u = D.buchungen.unterkuenfte.find(x => x.was.startsWith(ideenOrt)), hotel = u && ortVon(u.adresse), ich = ichHier(), fern = ich ? Math.min(...(IDEEN || []).filter(x => x.ort === ideenOrt && x.p).map(x => meter(x.p, ich))) : 0, nah = ich && fern < 40000, von = nah ? ich : hotel;
   const l = (IDEEN || []).filter(x => x.ort === ideenOrt && (ideenArt === 'alle' || (ideenArt === 'essen' ? x.art === 'Essen' : ideenArt === 'drinnen' ? x.drinnen && x.art !== 'Essen' : x.art !== 'Essen')));
   if (von) l.sort((a, b) => (a.p ? meter(a.p, von) : 1e9) - (b.p ? meter(b.p, von) : 1e9));
   return `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ideen</h1><p>${nah ? 'Entfernungen von euch aus, das Nächste zuerst' : (ich && fern < 1e9 ? `Ihr seid gerade rund ${weit(fern)} von ${esc(ideenOrt)} entfernt. ` : '') + (von ? `Entfernungen ab eurem Hotel in ${esc(ideenOrt)}, das Nächste zuerst` : '')}</p></div>
@@ -1180,21 +1181,63 @@ function zIdeen() {
 }
 function ideeBlatt(w) {
   const x = IDEEN[+w], statt = ideenVon, da = imPlan(x), f = [['Geöffnet', x.offen], ['Preis', x.preis], ['Dauer', 'etwa ' + lang(x.dauer)], ['Adresse', x.adresse]].filter(y => y[1]);
-  blatt(`<h2>${esc(x.name)}</h2><p class="mut">${esc(x.darum)}</p>${da ? `<p class="gut">Steht am ${esc(da)}. im Plan</p>` : ''}<dl>${f.map(y => `<div><dt>${y[0]}</dt><dd>${esc(y[1])}</dd></div>`).join('')}</dl>
+  blatt(`<h2>${esc(x.name)}</h2><p class="mut">${esc(x.darum)}</p>${statt && statt.weg ? `<div class="wegz">${(statt.weg(x) || {}).html || ''}</div>` : ''}${da ? `<p class="gut">Steht am ${esc(da)}. im Plan</p>` : ''}<dl>${f.map(y => `<div><dt>${y[0]}</dt><dd>${esc(y[1])}</dd></div>`).join('')}</dl>
     ${statt ? `<button class="k voll" data-tu="ideeTausch" data-w="${w}">Statt „${esc(name1(statt.p))}“ nehmen</button>` : `<button class="k voll" data-tu="ideeRein" data-w="${w}">In einen Tag eintragen</button>`}
-    <div class="paar">${link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.name + ', ' + x.adresse), 'Google Maps', '', 'karte')}${link(x.url, 'Mehr Infos')}</div>${x.stand ? `<p class="mut">Geprüft am ${esc(x.stand)}. Öffnungszeiten vorher noch einmal ansehen.</p>` : ''}`);
+    <div class="paar">${heuteTag() && (!statt || istHeute(statt.tag)) ? link('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(x.name + ', ' + x.adresse) + (statt && statt.weg && / zu Fuß/.test((statt.weg(x) || {}).text) ? '&travelmode=walking' : '&travelmode=transit'), 'Route ab hier', '', 'karte') : link(sucheMaps(x.name + ', ' + x.adresse), 'Google Maps', '', 'karte')}${link(x.url, 'Mehr Infos')}</div>${x.stand ? `<p class="mut">Geprüft am ${esc(x.stand)}. Öffnungszeiten vorher noch einmal ansehen.</p>` : ''}`);
 }
 const ESSEN = /^(Mittagessen|Frühstück|Abendessen|Snack|Kaffeepause)/;
 const istEssen = p => ESSEN.test(sauber(p.was)) || (IDEEN || []).some(x => x.art === 'Essen' && x.adresse === p.nach);
 const ersatzFuer = p => (IDEEN || []).filter(x => x.ersatz && x.ersatz.split(';').some(e => e.trim() && glatt(p.was + ' ' + p.nach).includes(glatt(e.trim()))));
-function planB(w) {
-  const p = punkt(waehle(w)), ort = info(punktTag).ort, hin = ortVon(p.nach), essen = istEssen(p), vorzug = ersatzFuer(p).filter(x => !hatZu(x, punktTag));
-  ideenVon = { p, tag: punktTag };
-  const rest = (IDEEN || []).filter(x => !vorzug.includes(x) && !hatZu(x, punktTag) && x.adresse !== p.nach && (essen ? x.art === 'Essen' : x.art !== 'Essen' && x.drinnen) && !imPlan(x) && (hin && x.p ? meter(hin, x.p) < 12000 : x.ort === ort));
-  if (hin) rest.sort((a, b) => (a.p ? meter(a.p, hin) : 1e9) - (b.p ? meter(b.p, hin) : 1e9));
-  const l = vorzug.filter(x => !imPlan(x)).concat(rest).slice(0, 7), b = buchungVon(p);
-  blatt(`<h2>Statt ${esc(name1(p))}</h2><p class="mut">${essen ? 'Essen in der Nähe, falls es dort nicht klappt' : 'Drinnen und in der Nähe, zum Beispiel bei Regen'}</p>${b && b.status === 'gebucht' ? '<p class="warn">Dieser Punkt ist gebucht. Denkt ans Stornieren.</p>' : ''}
-    ${l.length ? `<ul class="z">${l.map(x => `<li>${ideeZeile(x, hin, 'vom geplanten Ort', vorzug.includes(x) ? '<small class="gut">Passt besonders gut</small>' : '')}</li>`).join('')}</ul>` : '<p>In der Nähe steht noch nichts in euren Ideen.</p>'}<button class="k" data-tu="planBSuche">${ic('lupe')}Selbst etwas suchen</button>`);
+// Echte Gehzeiten von einem Punkt zu vielen, von OpenStreetMap. Der Start ist auf rund 100 m gerundet, mehr wird nicht verschickt.
+let gehNetz = {};
+const gehSchluessel = (von, z) => von.map(v => v.toFixed(3)).join() + '>' + z.map(v => v.toFixed(5)).join();
+function gehzeiten(von, ziele) {
+  const neu = ziele.filter(z => !gehNetz[gehSchluessel(von, z)] && meter(von, z) < 6000).slice(0, 25);
+  if (!neu.length) return Promise.resolve(false);
+  const ab = new AbortController(), uhrAb = setTimeout(() => ab.abort(), 7000);
+  return fetch('https://routing.openstreetmap.de/routed-foot/table/v1/foot/' + [von.map(v => v.toFixed(3)), ...neu.map(z => z.map(v => v.toFixed(5)))].map(z => z[1] + ',' + z[0]).join(';') + '?sources=0&annotations=duration,distance', { signal: ab.signal, referrerPolicy: 'no-referrer' })
+    .then(a => a.json()).then(a => { if (a.code !== 'Ok') return false; neu.forEach((z, i) => { if (a.durations[0][i + 1] != null) gehNetz[gehSchluessel(von, z)] = { m: a.distances[0][i + 1], min: Math.max(1, Math.ceil(a.durations[0][i + 1] / 60)) }; }); return true; })
+    .catch(() => false).finally(() => clearTimeout(uhrAb));
+}
+// Weg von a nach b: zu Fuß bis 40 Min, darüber eine grobe Schätzung mit Bahn oder Taxi
+function wegVon(a, b) {
+  const n = gehNetz[gehSchluessel(a, b)], m = n ? n.m : meter(a, b), fuss = n ? n.min : gehMin(m);
+  return fuss <= 40 ? { min: fuss, m, text: `${n ? '' : 'etwa '}${fuss} Min zu Fuß` } : { min: reiseMin(meter(a, b)), m: meter(a, b), text: `etwa ${reiseMin(meter(a, b))} Min mit Bahn oder Taxi` };
+}
+const ichHier = () => hier && Date.now() - ortStand < 900000 ? hier : null;
+// Von wo aus wird ein Ersatz erreicht? Steht der Punkt als Nächstes an, von euch aus, sonst vom Punkt davor.
+function planBStart(p) {
+  const l = lage(D.tage[punktTag]), i = l.zeiten.findIndex(x => x.p.zeile === p.zeile), vor = l.zeiten[i - 1], z = l.zeiten[i], heute = istHeute(punktTag), nun = jetzt().min, ort = ortVon(p.nach), davor = ortVon(vor ? vor.p.nach : p.von);
+  const ich = heute && ichHier(), da = ich && [ort, davor].some(x => x && meter(ich, x) < 40000) ? ich : null;
+  const dran = heute && z && (!vor || nun >= vor.a - 10 || z.l <= nun || (l.naechster && l.naechster.p.zeile === p.zeile));
+  const s = { da, heute, dran, nach: l.zeiten[i + 1] };
+  if (da && dran) return { ...s, von: da, ab: 'von euch', los: nun };
+  if (davor) return { ...s, von: davor, ab: `ab ${esc(name1(vor ? vor.p : { was: '', nach: p.von }) || 'dem Startpunkt')}`, los: z ? Math.max(z.l, heute ? nun : 0) : null };
+  return { ...s, von: ort, ab: 'vom geplanten Ort', los: null };
+}
+// Entfernung, Dauer und was dann nicht mehr passt
+function ersatzWeg(x, s, tag) {
+  if (!x.p || !s.von) return null;
+  const g = wegVon(s.von, x.p), an = s.los == null ? null : s.los + g.min, warn = [];
+  if (an != null && !wohlOffen(x, tag, an)) warn.push(`Bei Ankunft gegen ${uhr(an)} wohl geschlossen`);
+  const n = s.nach, b = n && ortVon(n.p.nach);
+  if (an != null && b) { const dort = Math.ceil((an + x.dauer + wegVon(x.p, b).min) / 5) * 5, w = dort > n.a && warnung(n.p, dort); if (w) warn.push(`${name1(n.p)} erst gegen ${uhr(dort)}. ${w}`); }
+  return { ...g, an, html: `<small class="weg1"><b>${g.text}</b> ${s.ab}, ${weit(g.m)}</small>${s.da && !(s.von === s.da) ? `<small>Jetzt von euch ${wegVon(s.da, x.p).text}, ${weit(meter(s.da, x.p))}</small>` : ''}${warn.map(w => `<small class="warn">${esc(w)}</small>`).join('')}` };
+}
+function planB(w, nochmal) {
+  const p = punkt(waehle(w)), tag = punktTag, ort = info(tag).ort, essen = istEssen(p), s = planBStart(p), mitte = s.von === s.da ? s.von : ortVon(p.nach) || s.von, vorzug = ersatzFuer(p).filter(x => !hatZu(x, tag) && !imPlan(x));
+  const weg = x => ersatzWeg(x, s, tag), min = x => (weg(x) || { min: 1e9 }).min;
+  ideenVon = { p, tag, weg };
+  const rest = (IDEEN || []).filter(x => !vorzug.includes(x) && !hatZu(x, tag) && x.adresse !== p.nach && (essen ? x.art === 'Essen' : x.art !== 'Essen' && x.drinnen) && !imPlan(x) && (mitte && x.p ? meter(mitte, x.p) < 12000 : x.ort === ort));
+  if (mitte) rest.sort((a, b) => (a.p ? meter(a.p, mitte) : 1e9) - (b.p ? meter(b.p, mitte) : 1e9));
+  const l = vorzug.concat(rest).slice(0, 8).sort((a, b) => min(a) - min(b)), b = buchungVon(p), k = tag + '|' + p.zeile;
+  const netzda = l.some(x => x.p && s.von && gehNetz[gehSchluessel(s.von, x.p)]);
+  blatt(`<h2>Statt ${esc(name1(p))}</h2><p class="mut" id="planb" data-k="${esc(k)}">${essen ? 'Anderes Essen' : 'Drinnen, zum Beispiel bei Regen'}, das Schnellste zuerst. ${s.von === s.da && s.da ? 'Gemessen von dort, wo ihr gerade seid.' : s.heute && s.dran ? '' : 'Gemessen ab dem Punkt davor.'} ${netzda ? 'Bahn und Taxi sind geschätzt.' : 'Die Zeiten sind geschätzt.'}</p>${s.heute && !s.da && navigator.geolocation ? `<button class="k" data-tu="planBOrt" data-w="${esc(k)}">${ic('ziel')}Ab meinem Standort zeigen</button>` : ''}${b && b.status === 'gebucht' ? '<p class="warn">Dieser Punkt ist gebucht. Denkt ans Stornieren.</p>' : ''}
+    ${l.length ? `<ul class="z">${l.map(x => `<li>${ideeZeile(x, null, '', ((weg(x) || {}).html || '') + (vorzug.includes(x) ? '<small class="gut">Passt besonders gut</small>' : ''))}</li>`).join('')}</ul>` : '<p>In der Nähe steht noch nichts in euren Ideen.</p>'}<button class="k" data-tu="planBSuche">${ic('lupe')}Selbst etwas suchen</button>`);
+  if (nochmal) return;
+  const offen = () => { const e = $('planb'); return $('blatt').open && e && e.dataset.k === k; };
+  if (s.von) gehzeiten(s.von, l.filter(x => x.p).map(x => x.p)).then(neu => { if (neu && offen()) planB(k, true); });
+  if (s.heute && !s.da && ortAn()) einmalOrt().then(() => { if (offen()) planB(k); }, () => {});
 }
 
 // ---- Ausgaben ----
@@ -1294,6 +1337,7 @@ Object.assign(TU, {
   ideenOrt: w => { ideenOrt = w; zeichne(); }, ideenArt: w => { ideenArt = w; zeichne(); }, ideenNah: () => einmalOrt().then(zeichne, () => toast('Euer Standort ist gerade nicht zu finden.')),
   idee: w => { if (ansicht === 'ideen') ideenVon = null; ideeBlatt(w); }, planB,
   ideeTausch: w => { const x = IDEEN[+w], v = ideenVon; neuBlatt({ tag: v.tag, statt: v.p, nach: v.p.zeile, was: x.name, adresse: x.adresse, p: x.p, dauer: x.dauer, kosten: x.yen || '' }); },
+  planBOrt: w => { toast('Standort wird gesucht …'); einmalOrt().then(() => { $('toast').hidden = true; planB(w); if (!planBStart(punkt(w.split('|')[1])).da) toast('Ihr seid gerade zu weit weg von diesem Plan.'); }, () => toast('Euer Standort ist gerade nicht zu finden.')); },
   planBSuche: () => neuBlatt({ tag: ideenVon.tag, statt: ideenVon.p, nach: ideenVon.p.zeile }),
   ideeRein: w => { const x = IDEEN[+w], t = D.reise.tage.filter(r => r.ort === x.ort); blatt(`<h2>An welchem Tag?</h2><p class="mut">${esc(x.name)}</p><ul class="z">${t.map(r => `<li>${zeile('ideeTag', w + '|' + r.name, `<b>${esc(r.name)}.</b><small>${esc(r.programm || 'Noch nichts geplant')}</small>`)}</li>`).join('')}</ul>`); },
   ideeTag: w => { const [i, tag] = w.split('|'), x = IDEEN[+i]; neuBlatt({ tag, was: x.name, adresse: x.adresse, p: x.p, dauer: x.dauer, kosten: x.yen || '' }); },
