@@ -1220,16 +1220,28 @@ const gart = a => `<span class="gart ${GARTEN[a] ? a : ''}">${ic(GARTEN[a] || 'p
 const pers = (p, klein) => `<span class="pers ${p === GELD.personen[1] ? 'zweite' : ''} ${klein ? 'klein' : ''}" aria-hidden="true">${esc(p.slice(0, 1).toUpperCase())}</span>`;
 const yen = n => n.toLocaleString('de-DE') + '\u00a0¥';
 const anteil = (x, p) => x.fuer === 'beide' ? x.euro / 2 : x.fuer === p ? x.euro : 0;
+// „Anteil bezahlt“ ist eine eigene Rückzahlung mit der Kennung z-<Ausgabe>. So zählt jeder Cent nur einmal, und löschen macht ihn wieder offen.
+const ANTEIL = 'z-', schuldner = x => x.art === 'Ausgleich' ? '' : GELD.personen.find(p => p !== x.von && anteil(x, p) > 0) || '';
+const anteilCent = x => Math.round(anteil(x, schuldner(x)) * 100) / 100;
+const anteilZeile = (x, l) => (l || geldListe()).find(y => y.kennung === ANTEIL + x.kennung);
+// 'einzeln' bezahlt, durch ein späteres „Ausgleichen“ für 'alles' erledigt, sonst ''
+function beglichen(x, l) {
+  if (!schuldner(x)) return '';
+  if (anteilZeile(x, l)) return 'einzeln';
+  const reihe = GELD.liste.concat(geldWarte.filter(w => !w.weg && !GELD.liste.some(y => y.kennung === w.kennung)).map(w => ({ ...w, art: w.kategorie }))), weg = k => geldWarte.some(w => w.weg && w.kennung === k);
+  const i = reihe.findIndex(y => y.kennung === x.kennung);
+  return reihe.some((y, k) => k > i && y.art === 'Ausgleich' && !y.kennung.startsWith(ANTEIL) && !weg(y.kennung)) ? 'alles' : '';
+}
 const mitreise = () => GELD && GELD.personen.find(p => p !== (wer() || GELD.personen[0]));
 function zGeld() {
   const kopf = `<div class="tk">${zurueckKnopf('mehr', 'Mehr')}<h1>Ausgaben</h1></div>`;
   if (!GELD) return kopf + '<p class="laden">Wird geladen …</p>';
-  const st = geldStand(), [a, b] = GELD.personen, ich = wer(), g = st.s >= 0 ? b : a, n = st.s >= 0 ? a : b, l = geldListe(), quitt = Math.abs(st.s) < .01, start = datum(D.reise.tage[0].name);
+  const st = geldStand(), [a, b] = GELD.personen, ich = wer(), g = st.s >= 0 ? b : a, n = st.s >= 0 ? a : b, alle = geldListe(), l = alle.filter(x => !(x.kennung.startsWith(ANTEIL) && alle.some(y => ANTEIL + y.kennung === x.kennung))), quitt = Math.abs(st.s) < .01, start = datum(D.reise.tage[0].name);
   const satz = quitt ? 'Alles ausgeglichen' : ich === g ? `Du schuldest ${esc(n)}` : ich === n ? `${esc(g)} schuldet dir` : `${esc(g)} schuldet ${esc(n)}`;
   const zahlte = p => l.filter(x => x.von === p && x.art !== 'Ausgleich').reduce((s, x) => s + x.euro, 0);
   const gruppen = []; l.forEach(x => { const k = x.datum < start ? 'vor' : x.datum; let y = gruppen.find(z => z.k === k); if (!y) gruppen.push(y = { k, l: [] }); y.l.push(x); });
   const name = k => { if (k === 'vor') return 'Vor der Reise'; const r = D.reise.tage.find(t => datum(t.name) === k); return new Date(k + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + (r && r.ort !== 'Flug' ? ', ' + r.ort : ''); };
-  const eintrag = x => `<li><button class="gz" data-tu="geldZeigen" data-w="${esc(x.kennung)}">${gart(x.art)}<span><b>${esc(x.was)}</b><small>${x.art === 'Ausgleich' ? `${esc(x.von)} an ${esc(x.fuer)}` : `${esc(x.von)} hat bezahlt${x.fuer === 'beide' ? '' : ', für ' + esc(x.fuer)}`}${x.wartet ? ', wird gespeichert' : ''}</small></span><em><b>${euro(x.euro)}</b>${x.geld === '¥' ? `<small>${yen(x.betrag)}</small>` : ''}</em></button></li>`;
+  const eintrag = x => `<li><button class="gz" data-tu="geldZeigen" data-w="${esc(x.kennung)}">${gart(x.art)}<span><b>${esc(x.was)}</b><small>${x.art === 'Ausgleich' ? `${esc(x.von)} an ${esc(x.fuer)}` : `${esc(x.von)} hat bezahlt${x.fuer === 'beide' ? '' : ', für ' + esc(x.fuer)}${!schuldner(x) ? '' : beglichen(x, alle) ? '</small><small class="gut">Beglichen' : `</small><small>Offen von ${esc(schuldner(x))}: ${euro(anteilCent(x))}`}`}${x.wartet ? ', wird gespeichert' : ''}</small></span><em><b>${euro(x.euro)}</b>${x.geld === '¥' ? `<small>${yen(x.betrag)}</small>` : ''}</em></button></li>`;
   return `${kopf}<section class="gkarte"><div class="gstand"><div><p>${satz}</p><strong class="${quitt ? '' : ich === g ? 'gminus' : ich === n ? 'gplus' : ''}">${euro(Math.abs(st.s)).replace(/\s?€/, '<small>€</small>')}</strong></div><div class="gwer">${pers(a)}${pers(b)}</div></div>
     ${quitt ? '' : `<button class="k" data-tu="geldAusgleich">${ic('tausch')}Ausgleichen</button>`}
     <div class="gsumme"><div class="ganz"><span>Zusammen ausgegeben</span><b>${euro(st.summe)}</b></div>${[a, b].map(p => `<div>${pers(p, true)}<span>${esc(p)} hat bezahlt</span><b>${euro(zahlte(p))}</b></div>`).join('')}</div></section>
@@ -1241,10 +1253,11 @@ function zGeld() {
 }
 const werBlatt = weiter => { blatt(`<h2>Wem gehört dieses Handy?</h2><p class="mut">Dann ist beim Eintragen gleich der richtige Name ausgewählt.</p><div class="gwahl">${GELD.personen.map(p => `<button data-tu="geldBin" data-w="${esc(p)}|${weiter || ''}" style="min-height:72px">${pers(p)}${esc(p)}</button>`).join('')}</div>`); };
 function geldDetail(x) {
-  const aus = x.art === 'Ausgleich';
+  const aus = x.art === 'Ausgleich', s = schuldner(x), ok = s && beglichen(x);
   blatt(`<div class="gkopf">${gart(x.art)}<div><h2>${esc(x.was)}</h2><p>${esc(new Date(x.datum + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }))}</p></div></div>
     <div><div class="ggross">${euro(x.euro)}</div>${x.geld === '¥' ? `<p class="mut">${yen(x.betrag)}</p>` : ''}</div>
-    <div class="gteile"><div>${pers(x.von, true)}<span>${esc(x.von)} hat ${aus ? esc(x.fuer) + ' zurückgezahlt' : 'bezahlt'}</span><b>${euro(x.euro)}</b></div>${aus ? '' : GELD.personen.filter(p => anteil(x, p)).map(p => `<div>${pers(p, true)}<span>Anteil ${esc(p)}</span><b>${euro(anteil(x, p))}</b></div>`).join('')}</div>
+    <div class="gteile"><div>${pers(x.von, true)}<span>${esc(x.von)} hat ${aus ? esc(x.fuer) + ' zurückgezahlt' : 'bezahlt'}</span><b>${euro(x.euro)}</b></div>${aus ? '' : GELD.personen.filter(p => anteil(x, p)).map(p => `<div>${pers(p, true)}<span>Anteil ${esc(p)}${p === s ? ok ? ', beglichen' : ', noch offen' : ''}</span><b>${euro(anteil(x, p))}</b></div>`).join('')}</div>
+    ${!s ? '' : ok === 'alles' ? '<p class="mut">Beglichen, als ihr alles ausgeglichen habt.</p>' : ok ? `<button class="k" data-tu="anteilOffen" data-w="${esc(x.kennung)}">Doch noch nicht bezahlt</button>` : `<button class="k voll" data-tu="anteilBezahlt" data-w="${esc(x.kennung)}">${ic('haken')}${esc(s)} hat ${euro(anteilCent(x))} bezahlt</button>`}
     <div class="paar">${aus ? '' : `<button class="k" data-tu="geldAendern" data-w="${esc(x.kennung)}">Bearbeiten</button>`}<button class="k warn" data-tu="geldWeg" data-w="${esc(x.kennung)}">Löschen</button></div>`);
 }
 function geldBlatt(x) {
@@ -1261,7 +1274,7 @@ function geldBlatt(x) {
 const betragLesen = () => { let t = $('g-betrag').value.replace(/[^\d.,]/g, ''); if (A.geld === '¥') return +t.replace(/[.,]/g, '') || 0; if (/[.,]\d{1,2}$/.test(t)) { const i = Math.max(t.lastIndexOf(','), t.lastIndexOf('.')); return +(t.slice(0, i).replace(/[.,]/g, '') + '.' + t.slice(i + 1)) || 0; } return +t.replace(/[.,]/g, '') || 0; };
 function geldTeil() { const n = betragLesen(), e = A.geld === '€' ? n : n / (A.kurs || D.reise.kurs || 172), f = $('g-betrag'); f.style.width = Math.min(8, Math.max(1, f.value.length) * .62 + .15) + 'em'; $('g-geld').textContent = A.geld; f.inputMode = A.geld === '¥' ? 'numeric' : 'decimal';
   $('g-teil').textContent = !n ? 'Ganzer Betrag, nicht pro Person' : [A.geld === '¥' ? 'Etwa ' + euro(e) : '', A.fuer === 'beide' ? euro(e / 2) + ' pro Person' : 'Nur für ' + A.fuer].filter(Boolean).join(', '); }
-function geldMerken(x, text) { geldWarte = geldWarte.filter(w => w.kennung !== x.kennung).concat(x); merken.setz('handy-geld-warte', JSON.stringify(geldWarte)); $('blatt').close(); ansicht = 'geld'; zeichne(); toast(text); geldSenden().then(() => { if (geldWarte.length && !geldLaeuft) geldSenden(); }); }
+function geldMerken(x, text) { x = [].concat(x); geldWarte = geldWarte.filter(w => !x.some(y => y.kennung === w.kennung)).concat(x); merken.setz('handy-geld-warte', JSON.stringify(geldWarte)); $('blatt').close(); ansicht = 'geld'; zeichne(); toast(text); geldSenden().then(() => { if (geldWarte.length && !geldLaeuft) geldSenden(); }); }
 
 Object.assign(TU, {
   kGeh: w => kWaehlen(Math.max(-1, Math.min(kPunkte(K.zeigt).length - 1, kAuswahl + +w))),
@@ -1285,9 +1298,12 @@ Object.assign(TU, {
   geldWahl: w => { const [f, v] = w.split('|'); A[f] = v; document.querySelectorAll(`[data-feld=${f}] button`).forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)); geldTeil(); },
   geldZeigen: w => { if (!w) return toast('In der Tabelle eingetragen, bitte dort ändern'); geldDetail(geldListe().find(y => y.kennung === w)); },
   geldAendern: w => geldBlatt(geldListe().find(y => y.kennung === w)),
+  anteilBezahlt: w => { const x = geldListe().find(y => y.kennung === w); geldMerken({ kennung: ANTEIL + w, datum: new Date().toLocaleDateString('sv'), was: ('Anteil ' + x.was).slice(0, 100), betrag: anteilCent(x), geld: '€', kurs: 0, von: schuldner(x), fuer: x.von, kategorie: 'Ausgleich' }, ''); toast('Als bezahlt eingetragen', 'Rückgängig', () => TU.anteilOffen(w)); },
+  anteilOffen: w => geldMerken({ kennung: ANTEIL + w, weg: true }, 'Ist wieder offen'),
   geldArten: () => { const s = {}; let g = 0; geldListe().forEach(x => { if (x.art !== 'Ausgleich') { s[x.art] = (s[x.art] || 0) + x.euro; g += x.euro; } }); blatt(`<h2>Wofür ihr Geld ausgebt</h2><div class="gbalken">${Object.entries(s).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div>${gart(k)}<span>${esc(k)}</span><b>${euro(v)}</b><i style="--w:${Math.max(2, v / g * 100)}%"></i></div>`).join('')}</div>`); },
-  geldSpeichern: () => { const n = betragLesen(), was = $('g-was').value.trim() || A.kategorie; if (!n) { toast('Bitte einen Betrag eintippen.'); return $('g-betrag').focus(); } geldMerken({ kennung: A.kennung, datum: $('g-datum').value || A.datum, was, betrag: n, geld: A.geld, kurs: A.kurs || D.reise.kurs || 172, von: A.von, fuer: A.fuer, kategorie: A.kategorie }, 'Ausgabe gespeichert'); },
-  geldWeg: w => { const x = geldListe().find(y => y.kennung === w); geldMerken({ kennung: w, weg: true }, 'Gelöscht'); toast('Gelöscht', 'Rückgängig', () => geldMerken({ kennung: w, datum: x.datum, was: x.was, betrag: x.betrag, geld: x.geld, kurs: x.kurs || D.reise.kurs, von: x.von, fuer: x.fuer, kategorie: x.art }, 'Wieder da')); },
+  geldSpeichern: () => { const n = betragLesen(), was = $('g-was').value.trim() || A.kategorie; if (!n) { toast('Bitte einen Betrag eintippen.'); return $('g-betrag').focus(); } const neu = { kennung: A.kennung, datum: $('g-datum').value || A.datum, was, betrag: n, geld: A.geld, kurs: A.kurs || D.reise.kurs || 172, von: A.von, fuer: A.fuer, kategorie: A.kategorie }, alt = geldListe().find(y => y.kennung === A.kennung);
+    const auf = alt && anteilZeile(alt) && ['betrag', 'geld', 'von', 'fuer'].some(f => alt[f] !== neu[f]); geldMerken(auf ? [neu, { kennung: ANTEIL + A.kennung, weg: true }] : neu, auf ? 'Gespeichert. Der Anteil ist wieder offen, weil sich der Betrag geändert hat.' : 'Ausgabe gespeichert'); },
+  geldWeg: w => { const x = geldListe().find(y => y.kennung === w), l = [x, anteilZeile(x)].filter(Boolean); geldMerken(l.map(y => ({ kennung: y.kennung, weg: true })), 'Gelöscht'); toast('Gelöscht', 'Rückgängig', () => geldMerken(l.map(y => ({ kennung: y.kennung, datum: y.datum, was: y.was, betrag: y.betrag, geld: y.geld, kurs: y.kurs || D.reise.kurs, von: y.von, fuer: y.fuer, kategorie: y.art })), 'Wieder da')); },
   geldAusgleich: () => { const st = geldStand(), [a, b] = GELD.personen, g = st.s >= 0 ? b : a, n = st.s >= 0 ? a : b; blatt(`<h2>Ausgleichen</h2><p>${esc(g)} hat ${esc(n)} diesen Betrag gegeben. Danach ist alles ausgeglichen.</p><div class="ggross">${euro(Math.abs(st.s))}</div><button class="k voll" data-tu="geldQuitt" data-w="${esc(g)}|${esc(n)}|${Math.abs(st.s)}">Als bezahlt eintragen</button>`); },
   geldQuitt: w => { const [g, n, s] = w.split('|'); geldMerken({ kennung: crypto.randomUUID ? crypto.randomUUID() : 'a' + Date.now(), datum: new Date().toLocaleDateString('sv'), was: 'Zurückgezahlt', betrag: +s, geld: '€', kurs: 0, von: g, fuer: n, kategorie: 'Ausgleich' }, 'Alles ausgeglichen'); }
 });
