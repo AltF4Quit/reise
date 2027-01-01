@@ -74,7 +74,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .bein button>time{font-weight:500;color:var(--mut);font-size:16px}.schiene{display:flex;flex-direction:column;position:relative;z-index:1}.schiene i{display:block;margin-left:8px;border-left:6px solid var(--l);min-height:8px}.schiene i.geh{border-left:5px dotted var(--l);margin-left:9px;opacity:.75}
 .marken{display:flex;flex-wrap:wrap;align-items:center;gap:5px 3px}.marken>svg{width:13px;height:13px;color:var(--mut)}.marken em,.geh{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:700}.marken em{background:var(--l);color:var(--s);border-radius:6px;padding:3px 8px 3px 6px}.marken em svg,.geh svg{width:17px;height:17px;flex:none}.geh{color:var(--mut);gap:2px}.schiene .geh{display:block}
 .bein>button>svg{transform:rotate(90deg)}.bein.auf>button>svg{transform:rotate(-90deg)}.bein .innen{padding:2px 20px 16px;display:grid;gap:12px;position:relative}.bein .innen>p:not(.fjetzt),.bein .innen>.k{margin-left:86px}.bein .innen>p.fjetzt{margin:0;border-radius:10px;padding:10px 12px;position:relative;z-index:2;background:color-mix(in srgb,var(--c) 15%,var(--card))}.bein .innen>.k{min-height:48px;font-size:16px;padding-inline:10px;background:var(--soft)}
-.bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:0;border-left:5px dotted var(--line)}.bein .schritte{position:relative;background:var(--card)}.bein .schritte time{font-size:16px}.bein .schritte>li>div{padding-left:34px}.faehrt>button{background:color-mix(in srgb,var(--c) 13%,var(--card))}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
+.bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:0;border-left:5px dotted var(--line)}.innen.neu{animation:auf .22s ease-out}@keyframes auf{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.innen.neu{animation:none}}.schritte .mit{display:flex;align-items:center;gap:8px;font-size:18px}.schritte .mit svg{flex:none;width:20px;height:20px;color:var(--l)}.bein .schritte{position:relative;background:var(--card)}.bein .schritte time{font-size:16px}.bein .schritte>li>div{padding-left:34px}.faehrt>button{background:color-mix(in srgb,var(--c) 13%,var(--card))}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
 .ab .vorbei .marken,.ab .vorbei .schiene,.ab .vorbei>button>i{opacity:.5}.ab .vorbei small{color:var(--mut)}.unter{display:grid;gap:10px}.oben0{margin-top:-8px!important}
 .vorbei b,.vorbei time{color:var(--mut);font-weight:500}
 .hier{background:color-mix(in srgb,var(--c) 13%,var(--card))}.hier time{color:var(--ct)}
@@ -118,7 +118,7 @@ dialog{border:0;padding:0;width:100%;max-width:600px;max-height:90dvh;margin:aut
 dialog::backdrop{background:rgba(8,12,14,.55)}
 dialog .in{padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
 dialog h2{font-size:25px;font-weight:900;line-height:1.2;padding-right:52px;overflow-wrap:anywhere}
-dialog .in>p.mut{margin-top:-10px}
+dialog .in>p.mut{margin-top:-10px}.foto{margin:-22px -20px 0}.foto button{display:block;width:100%;background:var(--soft)}.foto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.foto.ganz img{aspect-ratio:auto;max-height:80dvh;object-fit:contain}.foto figcaption{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:8px 20px 0;font-size:14px;line-height:1.35;color:var(--mut)}.foto figcaption b{color:var(--ink);font-weight:700}.foto a{color:inherit}.foto~h2{padding-right:0}.foto~.zu{background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.35)}
 .zu{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
 dialog .z{margin:0 -20px;border-block:1px solid var(--line)}
 dl{margin:0;display:grid;gap:10px;font-size:16px}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
@@ -299,7 +299,9 @@ function namen(was) {
   return { gross: t, klein: klein.join(', ') };
 }
 const name1 = p => namen(p.was).gross;
-const mittel = t => /zu Fuß/.test(t) && !/Bahn|bahn|Bus|Zug|ropeway|Seil/i.test(t) ? 'fuss' : /^Taxi/.test(t) ? 'taxi' : /Flug|flug\b/.test(t) ? 'flug' : /schiff/i.test(t) ? 'schiff' :
+// Gesamtdauer eines Wegs: erst die allein stehende Angabe, sonst die erste
+const wegMin = t => (t.match(/(?:^| · )(\d+) Min(?= ·|$)/) || t.match(/(\d+) Min/) || [])[1];
+const mittel = t => /zu Fuß/i.test(t) && !/Bahn|bahn|Bus|Zug|ropeway|Seil|Schiff|Taxi/i.test(t) ? 'fuss' : /^Taxi/.test(t) ? 'taxi' : /Flug|flug\b/.test(t) ? 'flug' : /schiff/i.test(t) ? 'schiff' :
   /Ropeway/.test(t) ? 'seil' : /^im Hotel/.test(t) ? 'hotel' : /Bahn|bahn|Zug|Line|Hikari/.test(t) ? 'bahn' : /Bus/.test(t) ? 'bus' : 'route';
 // Hotels mit japanischer Adresse suchen: mit dem englischen Hotelnamen landet Google Maps in Tokyo beim falschen Haus
 const zielText = a => (D.buchungen.unterkuenfte.some(u => u.adresse === a) && japanisch(a)) || a;
@@ -312,7 +314,7 @@ const zeileLink = (url, text, klein) => `<a class="r" href="${esc(url)}" target=
 // Der Weg in zwei Zeilen: das Wichtigste (wann fährt was), darunter die Linien
 function weg(p) {
   if (!p.weg) return '';
-  const m = (p.weg.match(/(\d+) Min/) || [])[1], bahn = p.weg.match(/^Bahn ab (\d\d:\d\d) · an (\d\d:\d\d) · (.*?)(?: · \d+ Min.*)?$/);
+  const m = wegMin(p.weg), bahn = p.weg.match(/^Bahn ab (\d\d:\d\d) · an (\d\d:\d\d) · (.*?)(?: · \d+ Min.*)?$/);
   const gross = bahn ? `Bahn fährt um ${bahn[1]}` : /^(an \d\d:\d\d · )?zu Fuß · \d+ Min$/.test(p.weg) ? `${m} Min zu Fuß` : m && +m ? lang(+m) + ' unterwegs' : p.weg;
   const klein = bahn ? `${bahn[3]}, ${lang(+m)} insgesamt` : gross === p.weg || /^\d+ Min zu Fuß$/.test(gross) ? '' : p.weg.replace(/ · /g, ', ');
   return `<div class="fahrt">${ic(mittel(p.weg))}<div><b>${esc(gross)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</div></div>`;
@@ -828,20 +830,42 @@ function zPlan() {
 }
 
 // Der Weg zwischen zwei Punkten wie in einer Zug-App: links die Linie in ihrer Farbe, daneben die Verkehrsmittel, antippen klappt die Halte auf
-const beinAuf = {};
+const beinAuf = {}; let beinNeu = '';
 const hell = f => { const n = parseInt(f.slice(1), 16); return (n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114 > 150; };
 // Farben der Linien, solange die Schritte einer Fahrt noch nicht geladen sind
-const LINIEN = { Ginza: '#ff9500', Marunouchi: '#f62e36', Hibiya: '#b5b5ac', Tozai: '#009bbf', Chiyoda: '#00bb85', Yurakucho: '#c1a470', Hanzomon: '#8f76d6', Namboku: '#00ac9b', Fukutoshin: '#9c5e31', Asakusa: '#e85298', Mita: '#0079c2', Shinjuku: '#6cbb5a', Oedo: '#b6007a', Yamanote: '#9acd32', 'Keihin-Tohoku': '#00a7d8', Chuo: '#f15a22' };
+const LINIEN = { Ginza: '#ff9500', Marunouchi: '#f62e36', Hibiya: '#b5b5ac', Tozai: '#009bbf', Chiyoda: '#00bb85', Yurakucho: '#c1a470', Hanzomon: '#8f76d6', Namboku: '#00ac9b', Fukutoshin: '#9c5e31', Asakusa: '#e85298', Mita: '#0079c2', Shinjuku: '#6cbb5a', Oedo: '#b6007a', Yamanote: '#9acd32', 'Chuo-Sobu': '#ffd400', 'Keihin-Tohoku': '#00a7d8', Chuo: '#f15a22' };
 const ausText = p => { const m = p.weg.match(/^Bahn ab \d\d:\d\d · an \d\d:\d\d · (.*?)(?: · \d+ Min.*)?$/); return m ? m[1].split(/\s*(?:→|›|,|\+| und | dann )\s*/).filter(Boolean).slice(0, 4).map(linie => ({ linie, farbe: LINIEN[(Object.keys(LINIEN).find(k => new RegExp('(Metro|Toei|JR|^)\\b.*' + k + ' Line').test(linie)))] || '' })) : []; };
-const linieKurz = s => s.replace(/\s*\(.*$/, '').replace(/\/.*$/, '').replace(/^(Tokyo Metro|Toei Subway|Toei|Osaka Metro|Kyoto City Subway|Kyoto Municipal Subway)\s+(?=\S)/, '');
+const linieKurz = s => s.replace(/\s*\(.*$/, '').replace(/ Line (Local|Rapid|Express|Limited Express|Rapid Service|Local Train)( Train| Service)?$/, ' Line').replace(/\/.*$/, '').replace(/^(Tokyo Metro|Toei Subway|Toei|Osaka Metro|Kyoto City Subway|Kyoto Municipal Subway)\s+(?=\S)/, '');
+// Dieselben Schritte für Wege, die nur als Text in der Tabelle stehen
+function textSchritte(p) {
+  const los = minuten(p.los), bahn = p.weg.match(/^Bahn ab (\d\d:\d\d) · an (\d\d:\d\d)/), min = wegMin(p.weg), ziel = namen(p.was).gross.split(/, (?:danach|der|und) /)[0].replace(/^Zurück zum Hotel.*/, 'Hotel');
+  const fuss = (zeit, b, s) => `<li class="fuss"><time>${zeit}</time><div><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div></li>`;
+  const fahrt = (zeit, art, b, s, farbe, icon) => `<li class="bahn" style="--l:${farbe || 'var(--c)'}"><time>${zeit}</time><div><p class="mut">${art}</p><b class="mit">${ic(icon)}${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div></li>`;
+  const ende = `<li class="raus"><time>${esc((p.an || '').slice(0, 5))}</time><div><p class="mut">Ankunft</p><b>${esc(ziel)}</b></div></li>`;
+  let o;
+  if (bahn) {
+    const vor = los == null ? 0 : minuten(bahn[1]) - los, linien = ausText(p);
+    o = (vor > 0 ? fuss(esc(p.los.slice(0, 5)), `${vor} Min bis zur Abfahrt`, 'Zu Fuß zum Bahnhof') : '') + linien.map((t, i) => fahrt(i ? '' : bahn[1], i ? 'Umsteigen' : 'Einsteigen', t.linie, '', t.farbe, 'bahn')).join('');
+  } else if (mittel(p.weg) === 'fuss') {
+    const art = (p.weg.match(/^(?:an \d\d:\d\d · )?zu Fuß ([^·]+?) ·/) || [])[1];
+    o = fuss(esc((p.los || '').slice(0, 5)), min ? `${min} Min zu Fuß` : 'Zu Fuß', `${art ? art.replace(/^./, c => c.toUpperCase()) + ', bis ' : 'Bis '}${ziel}`);
+  } else {
+    const rest = [], teile = p.weg.split(/ · |, (?=\d+ (?:Min|h)\b(?! zu Fuß))/).filter(x => !/^(an \d\d:\d\d|\d+ (Min|h)\b.*)$/i.test(x) && !(/^(im Freepass|bis Odawara|dazu )/.test(x) && rest.push(x))).join(', ').split(/, (?:dann )?(?!vorher|Preis|Umstieg|mit )/);
+    o = teile.map((t, i) => {
+      const zeit = (t.match(/ um (\d\d:\d\d)/) || [])[1] || (i ? '' : (p.los || '').slice(0, 5)), text = t.replace(/ um \d\d:\d\d/, '').replace(/^./, c => c.toUpperCase());
+      return /^(kurz |das letzte Stück |\d+ Min )?zu Fuß|^mit Fußwegen/i.test(t) ? fuss(zeit, text) : fahrt(zeit, i && !/^(kurz|zu Fuß)/i.test(teile[i - 1]) ? 'Weiter mit' : 'Einsteigen', text, '', '', mittel(text) === 'fuss' ? 'bahn' : mittel(text));
+    }).join('') + (rest.length ? `<li class="fuss"><time></time><div><small>${esc(rest.join(', ').replace(/^./, c => c.toUpperCase()))}</small></div></li>` : '');
+  }
+  return `<ol class="schritte">${o}${mittel(p.weg) === 'fuss' && !bahn ? '' : ende}</ol>`;
+}
 function bein(p, w, heute, auf, vorbei, faehrt, vorAus) {
   if (!p.weg || p.von === p.nach) return '';
-  const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = (p.weg.match(/(\d+) Min/) || [])[1], f = z ? z.f.filter(t => t.an > t.ab) : [];
+  const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
   const marke = t => t.linie ? `<em style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieKurz(t.linie))}</em>` : `<span class="geh">${ic('fuss')}${t.an - t.ab}</span>`;
   const namen1 = f.length ? [] : ausText(p), marken = f.length || namen1.length ? (f.length ? f : namen1).map(marke).join(ic('rechts')) : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<em style="--l:var(--c);--s:#fff">${ic(m)}${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em>`;
   const schiene = f.length ? f.map(t => `<i class="${t.linie ? '' : 'geh'}" style="flex:${Math.max(t.an - t.ab, 3)};--l:${t.linie ? t.farbe || 'var(--c)' : 'var(--mut)'}"></i>`).join('') : `<i class="${m === 'fuss' ? 'geh' : ''}" style="flex:1;--l:${m === 'fuss' ? 'var(--mut)' : (namen1[0] || {}).farbe || 'var(--c)'}"></i>`;
   const j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
-  return `<li class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${esc((p.los || '').slice(0, 5))}</time><span class="schiene">${schiene}</span><span>${faehrt ? '<small class="jz">Ihr seid unterwegs</small>' : ''}<span class="marken">${marken}</span>${min && !(m === 'fuss' && !f.length) ? `<small>${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : m === 'fuss' ? '' : `<p>${esc(p.weg.replace(/ · /g, ', '))}</p>`}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
+  return `<li class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${esc((p.los || '').slice(0, 5))}</time><span class="schiene">${schiene}</span><span>${faehrt ? '<small class="jz">Ihr seid unterwegs</small>' : ''}<span class="marken">${marken}</span>${min && !(m === 'fuss' && !f.length) ? `<small>${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' neu' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
 }
 function ablauf(name) {
   const t = D.tage[name], u = unterkunft(name);
@@ -931,13 +955,24 @@ function blatt(html) { const neu = !$('blatt').open, y = $('blatt').scrollTop; $
 const waehle = w => { const t = String(w).split('|'); if (t[1]) punktTag = t[0]; else if (ansicht === 'jetzt' && heuteTag() && !$('blatt').open) punktTag = heuteTag().name; return +t[t.length - 1]; };
 const punkt = z => D.tage[punktTag].punkte.find(p => p.zeile === +z);
 
+// Foto oben im Blatt, Antippen zeigt es ganz
+const foto = (b, was) => b && /^(https:|bilder\/)/.test(b.u) ? `<figure class="foto"><button data-tu="foto" aria-label="Foto ganz zeigen"><img src="${esc(b.u)}" alt="${esc(was)}" ${/^https:/.test(b.u) ? 'crossorigin="anonymous" ' : ''}onerror="this.closest('figure').remove()"></button><figcaption>${b.text ? `<b>${esc(b.text)}</b>` : ''}${b.von ? `<span>Foto: ${/^https:/.test(b.seite || '') ? `<a href="${esc(b.seite)}" target="_blank" rel="noopener">${esc(b.von)}</a>` : esc(b.von)}</span>` : ''}</figcaption></figure>` : '';
+// Fotos von heute und morgen vorab holen, damit sie ohne Internet da sind
+let fotosGeholt = '';
+async function fotosVorladen() {
+  const i = D.reise.tage.findIndex(t => istHeute(t.name));
+  if (i < 0 || fotosGeholt === D.reise.tage[i].name || (navigator.connection || {}).saveData) return;
+  fotosGeholt = D.reise.tage[i].name;
+  const u = new Set(D.reise.tage.slice(i, i + 2).flatMap(t => ((D.tage[t.name] || {}).punkte || []).map(p => ((D.ziele[p.ziel] || {}).bild || {}).u)).filter(x => /^https:/.test(x || '')));
+  for (const x of u) await fetch(x).catch(() => {});
+}
 function detail(w) {
   const z0 = waehle(w), t = D.tage[punktTag], p = punkt(z0), n = namen(p.was), b = buchungVon(p), z = D.ziele[p.ziel] || {}, tel = telefon(z.reservieren) || telefon(b && b.hinweis), i = t.punkte.indexOf(p), d = dauerMin(p.dauer);
   if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Weggelassen. Der Punkt bleibt in der Tabelle stehen und zählt nicht mit.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>${p.eigen ? `<button class="k" data-tu="entfernen" data-w="${p.zeile}">Ganz entfernen</button>` : ''}`);
   const fakten = [['Geöffnet', z.offen], ['Preis', z.preis || p.kosten], ['Bezahlen', z.tickets ? '' : z.zahlen], ['Reservieren', b ? '' : z.reservieren], ['Adresse', p.nach], ['Telefon', tel]].filter(x => x[1] && !/^(–|0 ¥)$/.test(x[1]));
   const vorAus = !p.navi && i && aus(t.punkte[i - 1]) && p.von !== p.nach;
   const mapsUrl = p.karte && p.karte.url, flug = mittel(p.weg) === 'flug', steps = fahrtZeiten(p) && !vorAus, was = z.darum || n.klein;
-  blatt(`<h2>${esc(n.gross)}</h2><p>${p.an ? `<b>${esc(p.an)}${d ? ' bis ' + uhr(minuten(p.an) + d) : ''} Uhr</b>` : ''}${was ? `<span class="mut" style="display:block">${esc(was)}</span>` : ''}</p>
+  blatt(`${foto(z.bild, n.gross)}<h2>${esc(n.gross)}</h2><p>${p.an ? `<b>${esc(p.an)}${d ? ' bis ' + uhr(minuten(p.an) + d) : ''} Uhr</b>` : ''}${was ? `<span class="mut" style="display:block">${esc(was)}</span>` : ''}</p>
     ${b ? `<ul class="z"><li>${zeile('ticket', b.zeile, `<b>${b.status === 'gebucht' ? 'Ticket' : 'Buchung'}</b><small class="${b.status === 'gebucht' ? 'gut' : 'warn'}">${b.status === 'gebucht' ? 'Gebucht' + (b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : '') : b.status === 'offen' ? 'Noch nicht gebucht' : 'Nicht nötig'}</small>`, '', ic('ticket'))}</li></ul>` : ''}
     ${p.weg && p.von !== p.nach ? `<div><p class="mut" style="margin-bottom:6px">So kommt ihr hin</p>${weg(p)}${p.los ? `<p style="margin:-6px 0 14px">Losgehen um <b>${esc(p.los)}</b>${p.wirklich ? ' (von euch geändert)' : ''}</p>` : ''}${vorAus ? '<p class="warn" style="margin-bottom:12px">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}<div class="unter">${steps ? fahrtKnopf(p, 'voll') : '<span id="fahrtstelle"></span>'}${link(mapsUrl, flug ? 'Flugstatus' : 'Weg in Google Maps öffnen', steps ? '' : 'voll', flug ? 'flug' : 'route')}</div></div>` : ''}
     <dl>${fakten.map(x => `<div><dt>${x[0]}</dt><dd>${x[0] === 'Telefon' ? `<a href="tel:${esc(x[1].replace(/[^\d+]/g, ''))}">${esc(x[1])}</a>` : esc(x[1])}</dd></div>`).join('')}</dl>
@@ -1006,8 +1041,9 @@ const tagAuftrag = (art, zeile, was, wert) => ({ art, tag: punktTag, zeile, was,
 
 const TU = {
   ansicht: w => { ansicht = w; $('blatt').close(); if (w === 'plan') { teil = 'ablauf'; const h = heuteTag(); if (h) tagName = h.name; } zeichne(); scrollTo(0, 0); },
+  foto: (w, k) => { const f = document.querySelector('#blatt .foto'); if (f) f.classList.toggle('ganz'); },
   tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; if (teil !== 'karte') teil = 'ablauf'; $('blatt').close(); zeichne(); scrollTo(0, 0); tagLaden(w); },
-  teil: w => { teil = w; zeichne(); }, bein: w => { const [tag, z, auf] = w.split('|'), p = D.tage[tag].punkte.find(x => x.zeile === +z); beinAuf[tag + '|' + z] = auf === '1'; zeichne(); if (auf === '1' && p) { punktTag = tag; fahrtNachladen(p, tag); } }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
+  teil: w => { teil = w; zeichne(); }, bein: w => { const [tag, z, auf] = w.split('|'), p = D.tage[tag].punkte.find(x => x.zeile === +z); beinAuf[tag + '|' + z] = auf === '1'; beinNeu = auf === '1' ? tag + '|' + z : ''; zeichne(); beinNeu = ''; if (auf === '1' && p) { punktTag = tag; fahrtNachladen(p, tag); } }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
   notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
   neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
   zu: () => $('blatt').close(),
@@ -1182,7 +1218,7 @@ function kInfo() {
   if (!l.length) mitte = `<span class="mitte"><b>Noch nichts geplant</b><small>Lange auf die Karte drücken, um einen Punkt einzutragen</small></span>`;
   else if (!p) mitte = `<span class="mitte"><b>${l.length === 1 ? '1 Weg' : l.length + ' Wege'} an diesem Tag</b><small>Nummer antippen oder durchblättern</small></span>`;
   else {
-    const m = (p.weg.match(/(\d+) Min/) || [])[1], fern = hier && p.z ? meter(hier, p.z) : null;
+    const m = wegMin(p.weg), fern = hier && p.z ? meter(hier, p.z) : null;
     mitte = `<button class="mitte" data-tu="${plan ? 'detail' : ''}" data-w="${plan ? esc(K.zeigt + '|' + plan.zeile) : ''}"><b>${esc(name1(p))}</b><small>${esc([fern != null && fern < 80000 ? weit(fern) + ' von euch' : '', p.an ? 'an ' + p.an.slice(0, 5) : '', m && +m ? lang(+m) + (p.art === 'fuss' ? ' zu Fuß' : ' Weg') : ''].filter(Boolean).slice(0, 3).join(', '))}${p.genau || p.von === p.nach ? '' : ', Weg nur ungefähr'}</small></button>`;
   }
   k.hidden = false;
@@ -1532,7 +1568,7 @@ function frisch() {
     D = neu;
     if (!tagName) tagName = Object.keys(JSON.parse(r).tage)[0];
     netz(''); sichern(); zeichne();
-    setTimeout(() => { kVorladen(); ideenLaden(); geldSenden(); }, 1500);
+    setTimeout(() => { kVorladen(); ideenLaden(); geldSenden(); fotosVorladen(); }, 1500);
     if (erst || D.reise.tage.some(t => !D.tage[t.name])) ruf('handyAlleTage', s).then(x => { if (arbeit || s !== schluessel || !D) return; Object.assign(D.tage, JSON.parse(x)); sichern(); zeichne(); }).catch(() => {});
     return true;
   }).catch(e => {
