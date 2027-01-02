@@ -1137,7 +1137,7 @@ function feierabend(t) {
   return { weg, bleibt, heim, neu: { weg: weg.map(x => x.p.zeile), los: bleibt.length ? {} : { [heim.p.zeile]: Math.max(los, hier_) } } };
 }
 function passiert() {
-  const h = heuteTag(); punktTag = h.name; const t = D.tage[h.name], s = tagesstand(t), nun = jetzt().min; if (!s) return;
+  const h = heuteTag(); if (!h) return; punktTag = h.name; const t = D.tage[h.name], s = tagesstand(t), nun = jetzt().min; if (!s) return;
   const { l, z } = s, da = !l.unterwegs && l.letzter && dauerMin(l.letzter.p.dauer) ? l.letzter : null, bahn = mittel(z.p.weg) === 'bahn' && nun >= z.l - 15;
   const jetztDort = [...l.zeiten].reverse().find(x => frist(x.p) && x.a <= nun + 30 && x.a + x.d > nun - 30 || frist(x.p) && warnung(x.p, x.a) && x.a > nun - 120);
   const punkt_ = (tu, w, titel, text, icon) => `<li>${zeile(tu, w, `<b>${titel}</b><small>${text}</small>`, '', ic(icon))}</li>`;
@@ -1280,7 +1280,7 @@ const glatt = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u03
 // Auch Hilfen, Ideen und japanische Sätze lassen sich suchen: [was es öffnet, Wert, Name, weitere Wörter]
 const HILFEN = [['mehr', 'notruf', 'Notfall', 'notruf polizei krankenwagen feuerwehr botschaft konsulat hilfe erdbeben arzt unfall pass verloren'], ['mehr', 'yen', 'Yen und Euro', 'umrechnen kurs währung geld'], ['mehr', 'taxi', 'Taxi zum Hotel', 'adresse japanisch fahrer'], ['mehr', 'zeigen', 'Japanisch zeigen', 'sätze sprache übersetzen speisekarte'],
   ['geld', '', 'Ausgaben', 'geld bezahlt schulden ausgleichen kosten'], ['ideen', '', 'Ideen je Stadt', 'regen vorschläge'], ['standortBlatt', '', 'Standort schicken', 'wo bin ich teilen'], ['stelleMerken', '', 'Stelle merken', 'schließfach fahrrad treffpunkt koffer'], ['koffer', '', 'Koffer und Wäsche', 'gepäck waschen packen versand'],
-  ['mehr', 'aufgaben', 'Vor der Reise erledigen', 'aufgaben checkliste packen'], ['mehr', 'wissen', 'Gut zu wissen', 'strom stecker steuer zeitunterschied einreise suica pasmo'], ['zahlen', '', 'Reise in Zahlen', 'statistik'], ['vorrat', '', 'Ohne Internet', 'offline laden karte'], ['einstellungen', '', 'Einstellungen', 'passwort konto abmelden standort link']];
+  ['mehr', 'aufgaben', 'Vor der Reise erledigen', 'aufgaben checkliste packen'], ['mehr', 'wissen', 'Gut zu wissen', 'strom stecker steuer zeitunterschied einreise suica pasmo'], ['alltag', '', 'So läuft es im Alltag', 'müll mülleimer trinkgeld rolltreppe schuhe rauchen zug benehmen last order'], ['zahlen', '', 'Reise in Zahlen', 'statistik'], ['vorrat', '', 'Ohne Internet', 'offline laden karte'], ['einstellungen', '', 'Einstellungen', 'passwort konto abmelden standort link']];
 function treffer(frage) {
   const woerter = glatt(frage).split(/\s+/).filter(Boolean), passt = t => { const g = glatt(t); return woerter.every(w => g.includes(w)); }, o = [], notizen = [];
   if (!woerter.length) return o;
@@ -1520,6 +1520,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['2.9', '02.01.2027', ['Unter „Gut zu wissen“: So läuft es im Alltag, von Müll bis Trinkgeld', 'Doppelt tippen bringt nichts mehr durcheinander']],
   ['2.8', '02.01.2027', ['Linienfarben sind im Plan und auf der Karte gleich und besser zu lesen']],
   ['2.7', '02.01.2027', ['Die Suche findet jetzt auch Hilfen, Ideen, japanische Sätze und Orte in der Nähe']],
   ['2.6', '02.01.2027', ['Am Computer nutzen Buchungen, Ideen und Mehr die ganze Breite', 'Passende Zeichen für Züge und Gepäck bei den Buchungen', 'Nach der Reise: Erinnerung, wenn bei den Ausgaben noch etwas offen ist']],
@@ -1598,6 +1599,8 @@ const bebenBlatt = () => blatt(`<h2>Erdbeben: was tun?</h2>
   <h3>Am Meer</h3><p>Nach einem starken Beben sofort weg vom Wasser und nach oben. Nicht auf eine Warnung warten.</p>
   <h3>Danach</h3><p>Tut, was das Personal sagt, und rechnet mit Nachbeben.</p>
   <a class="k" href="https://apps.apple.com/DE/app/id858357174" target="_blank" rel="noopener">App „Safety tips“ laden</a><p class="mut">Die kostenlose App warnt auf Englisch vor Erdbeben, Tsunami und Unwetter. Sie entstand mit der japanischen Tourismusbehörde. Ladet sie am besten vor der Reise.</p>`);
+const ALLTAG = [['Müll', 'Mülleimer gibt es kaum. Nehmt eine kleine Tüte mit und werft den Müll im Hotel weg.'], ['Essen gehen', 'Die Küche nimmt oft 30 Minuten vor Ladenschluss die letzte Bestellung an. Fragt nach „Last Order“.'], ['Trinkgeld', 'Gibt man nicht, auch nicht im Taxi.'], ['Im Zug', 'Handy auf lautlos und nicht telefonieren. Rucksack nach vorn nehmen.'], ['Rolltreppe', 'In Tokyo steht man links, in Osaka meist rechts.'], ['Schuhe', 'Ausziehen, wo der Boden höher liegt oder Hausschuhe stehen. Im Tempel, in der Unterkunft und in manchen Lokalen.'], ['Bezahlen', 'Geld oder Karte in die kleine Schale an der Kasse legen.'], ['Rauchen', 'Auf der Straße meist verboten, nur in markierten Bereichen.']];
+const alltagBlatt = () => blatt(`<h2>So läuft es im Alltag</h2>${dl(ALLTAG)}<button class="k" style="width:100%" data-tu="mehr" data-w="zeigen">Japanisch zeigen</button>`);
 const steuerBlatt = () => blatt(`<h2>Steuer zurückholen</h2><p class="mut">Seit November 2026 zahlt ihr im Laden den vollen Preis und bekommt die Steuer bei der Ausreise zurück. Ab 5.000 ¥ ohne Steuer je Laden und Tag.</p>
     <ol class="schritte1"><li><b>Im Laden</b><span>Reisepass zeigen und „Steuerfrei, bitte“ sagen. Kassenzettel behalten.</span></li><li><b>Nichts davon in den Koffer schließen</b><span>Alle Sachen vom selben Kassenzettel müssen am Flughafen dabei sein, sonst gilt der ganze Zettel nicht.</span></li><li><b>Am Flughafen zuerst zum Automaten</b><span>In der Abflughalle, vor der Gepäckabgabe. Jeder scannt seinen eigenen Pass.</span></li><li><b>Grün oder Rot</b><span>Bei Grün seid ihr fertig. Bei Rot zeigt ihr die Sachen nebenan beim Zoll.</span></li><li><b>Erst danach Koffer aufgeben</b><span>Plant dafür etwas mehr Zeit ein.</span></li></ol>
     <ul class="z"><li>${zeile('satz', '2|0', '<b>„Steuerfrei, bitte“ zeigen</b>')}</li></ul>${link('https://www.japan.travel/en/us/blog/everything-you-need-to-know-japans-new-tax-free-shopping-system/', 'Mehr dazu (Englisch)')}`);
@@ -1644,7 +1647,7 @@ function mehrBlatt(w) {
   }
   if (w === 'zeigen') blatt(`<h2>Japanisch zeigen</h2><p class="mut">Antippen und das Handy hinhalten</p>${link('https://translate.google.com/?sl=ja&tl=de&op=images', 'Speisekarte oder Schild übersetzen', '', 'sprache')}${SAETZE.map((g, i) => `<h3 class="mut">${g[0]}</h3><ul class="z">${g[1].map((x, k) => `<li>${zeile('satz', i + '|' + k, `<b>${esc(x[0])}</b>`)}</li>`).join('')}</ul>`).join('')}`);
   if (w === 'notruf') blatt(`<h2>Notfall</h2>${D.reise.wissen.filter(not).map(x => `<a class="k voll" href="tel:${esc(x[1])}">${esc(x[0])}: ${esc(x[1])}</a>`).join('')}<a class="k" href="tel:05038162787">Hilfe auf Englisch: 050-3816-2787</a><p class="mut">Die Hotline der Tourismuszentrale hilft rund um die Uhr bei Unfall, Krankheit und Erdbeben.</p><a class="k" href="tel:+81357917700">Deutsche Botschaft Tokyo</a><a class="k" href="tel:+81664405070">Konsulat Osaka</a><a class="k" href="tel:+819017084823">Botschaft nachts und am Wochenende</a><p class="mut">Die Botschaft hilft zum Beispiel, wenn ein Reisepass weg ist. Meldet den Verlust zuerst bei der Polizei.</p><ul class="z"><li>${zeile('satz', '1|3', '<b>„Bitte helfen Sie mir“ zeigen</b>')}</li><li>${zeile('beben', '', '<b>Erdbeben: was tun?</b>')}</li></ul>`);
-  if (w === 'wissen') blatt(`<h2>Gut zu wissen</h2><ul class="z oben0"><li>${zeile('steuer', '', '<b>Steuer zurückholen</b>')}</li></ul>${dl(D.reise.wissen.filter(x => !not(x)))}`);
+  if (w === 'wissen') blatt(`<h2>Gut zu wissen</h2><ul class="z oben0"><li>${zeile('steuer', '', '<b>Steuer zurückholen</b>')}</li><li>${zeile('alltag', '', '<b>So läuft es im Alltag</b><small>Müll, Essen gehen, Zug, Schuhe</small>')}</li></ul>${dl(D.reise.wissen.filter(x => !not(x)))}`);
   if (w === 'kosten') blatt(`<h2>Kosten pro Person</h2>${dl(D.reise.kosten.map(x => [x[0], x[2] + ', ' + x[1]]))}`);
   if (w === 'aufgaben') blatt(`<h2>Vor der Reise erledigen</h2><ul class="z">${D.buchungen.aufgaben.map(a => `<li>${zHaken('a' + a.zeile, a.haken, a.was, 'aufgabe', a.zeile, a.bis.replace(/\.$/, '').replace(/^v/, 'V').replace(/(\d\d\.\d\d)$/, '$1.') + ' ' + a.wie.replace('Name links antippen, um das Formular zu öffnen.', 'Formular ausfüllen.'))}${a.url ? `<div style="padding:0 20px 14px">${link(a.url, 'Seite öffnen')}</div>` : ''}</li>`).join('')}</ul>`);
 }
@@ -1849,7 +1852,7 @@ const TU = {
   teil: w => { teil = w; zeichne(); }, bein: w => { const [tag, z, auf] = w.split('|'), p = D.tage[tag].punkte.find(x => x.zeile === +z); beinAuf[tag + '|' + z] = auf === '1'; beinNeu = auf === '1' ? tag + '|' + z : ''; zeichne(); beinNeu = ''; if (auf === '1' && p) { punktTag = tag; fahrtNachladen(p, tag); const i = BREIT.matches && K && K.da && K.zeigt === tag ? kPunkte(tag).findIndex(x => x.was === p.was && x.nach === p.nach) : -1; if (i >= 0) kWaehlen(i); } }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
   notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
   version: versionBlatt, versionLaden: () => { const k = $('blatt').querySelector('[data-tu=versionLaden]'); if (k) { k.disabled = true; k.textContent = 'Wird geladen …'; } FASSUNG.laden().catch(() => { toast('Keine Verbindung. Bitte später noch einmal.'); versionBlatt(); }); },
-  vorrat: vorratBlatt, vorratLaden, koffer: kofferBlatt, steuer: steuerBlatt, beben: bebenBlatt,
+  vorrat: vorratBlatt, vorratLaden, koffer: kofferBlatt, steuer: steuerBlatt, alltag: alltagBlatt, beben: bebenBlatt,
   kofferHaken: w => { const [tag, z] = w.split('|'); punktTag = tag; const n = D.tage[tag].notizen.find(x => x.zeile === +z), an = !n.haken; aendern(tagAuftrag('notiz', +z, n.text, an), () => { n.haken = an; if ($('blatt').open) kofferBlatt(); }, an ? 'Abgehakt' : 'Wieder offen'); if (an) gehakt('k' + tag + z); },
   einstellungen: () => einstellungen(),
   neuladen: () => { frisch().then(ok => ok && toast('Alles neu geladen')); },
@@ -1905,7 +1908,7 @@ const TU = {
   kontoVerwerfen: () => { const s = merken.lies('handy-wartet'); merken.setz('handy-wartet', null); clearTimeout(kontoUhr); if (s) ruf('handyKontoAbmelden', s).catch(() => {}); kontoZeigen('an'); },
   kontoPasswort: () => blatt(`<h2>Passwort ändern</h2><p>Alle anderen Geräte werden dabei abgemeldet. Das hilft auch, wenn ein Handy verloren geht.</p><form class="kform" data-konto="wechsel"><input type="email" name="email" autocomplete="username" value="${esc(merken.lies('handy-email'))}" hidden>${feld('alt', 'Bisheriges Passwort', 'password', 'current-password')}${feld('pw', NEUPW, 'password', 'new-password')}<p class="warn" role="alert"></p><button class="k voll">Passwort ändern</button></form>`)
 };
-document.addEventListener('click', e => { const k = e.target.closest('[data-tu]'); if (k && !k.disabled) TU[k.dataset.tu](k.dataset.w); else if (e.target === $('blatt')) blattZu(); });
+document.addEventListener('click', e => { const k = e.target.closest('[data-tu]'); if (k && $('blatt').contains(k) && !$('blatt').open) return; /* doppelt getippt, das Fenster geht schon zu */ if (k && !k.disabled) TU[k.dataset.tu](k.dataset.w); else if (e.target === $('blatt')) blattZu(); });
 document.addEventListener('input', e => { if (e.target.id === 'yen') rechneEuro(); if (e.target.id === 'suchfeld') sucheZeigen(); if (e.target.id === 'zeitfeld') folgenLos(); if (e.target.id === 'ortfeld') ortSuchen(); if (e.target.id === 'g-betrag') geldTeil(); if (e.target.id === 'n-nach') { neuLesen(); neuFolgen(); } });
 document.addEventListener('submit', e => {
   const st = e.target.dataset.stelle;
@@ -2254,6 +2257,7 @@ function kIch(genau) {
   const r = genau > 25 ? genau / 111320 : 0; K.map.getSource('genau').setData(r ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[...Array(49)].map((x, i) => [hier[1] + Math.cos(i * Math.PI / 24) * r / Math.cos(hier[0] * Math.PI / 180), hier[0] + Math.sin(i * Math.PI / 24) * r])] } } : LEER);
 }
 function kZuMir() {
+  if (!K || !K.map) return; // Karte lädt noch
   const g = K.grenze && K.grenze.length && Math.min(...K.grenze.map(p => meter(p, hier)));
   if (g > 80000) { folgeMir = false; kOrtKnopf(); return toast('Ihr seid gerade weit weg von diesem Plan.'); }
   K.map.easeTo({ center: [hier[1], hier[0]], zoom: Math.max(15.5, K.map.getZoom()), padding: { bottom: kUnten() }, duration: 500 });
@@ -2521,7 +2525,7 @@ Object.assign(TU, {
   luecke, tippWeg: w => { tippWeg = tippWeg.concat(w).slice(-40); merken.setz('handy-tipp-weg', JSON.stringify(tippWeg)); zeichne(); },
   ortAn: ortSchalten, kAlles: () => { if (K && K.map) kWaehlen(-1); }, kTeil: w => { if (K && K.map) kWaehlen(w === 'tag' ? -1 : kNaechster()); }, kOrt: () => ortStarten(true),
   neu: w => neuBlatt(w ? { tag: w } : null), neuSpeichern,
-  neuDauer: w => { const n = Math.min(720, Math.max(5, N.dauer + +w)); N.dauer = n; $('dauerfeld').textContent = lang(n); neuFolgen(); },
+  neuDauer: w => { if (!N) return; const n = Math.min(720, Math.max(5, N.dauer + +w)); N.dauer = n; $('dauerfeld').textContent = lang(n); neuFolgen(); },
   neuOrt: i => { const o = suchErgebnis[+i]; Object.assign(N, { was: o.name || '', adresse: o.name && o.adresse && !glatt(o.adresse).includes(glatt(o.name)) ? o.name.replace(/,/g, '') + ', ' + o.adresse : o.adresse || o.name, p: o.p }); if (o.dauer) { N.dauer = o.dauer; N.kosten = o.kosten; } if (!N.statt && !istHeute(N.tag)) N.nach = naechsterPunkt(planPunkte(N.tag).filter(p => !aus(p)), o.p); neuZeigen(); },
   neuHier: () => { toast('Standort wird gesucht …'); einmalOrt().then(p => { $('toast').hidden = true; if (p[0] < 24 || p[0] > 46 || p[1] < 122 || p[1] > 146) return toast('Das geht erst, wenn ihr in Japan seid.'); neuBlatt({ tag: N.tag, statt: N.statt, p }); }, () => toast('Euer Standort ist gerade nicht zu finden.')); },
   entfernen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); punktEntfernen(t, p, null); },
@@ -2773,7 +2777,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='3d9c3cadb56f';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='4dfe3f177e14';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
