@@ -322,6 +322,9 @@ const merken = { lies: k => { try { return localStorage.getItem(k); } catch (e) 
 
 // ---- Verbindung zur Tabelle ----
 // Im Entwurf gibt es window.PROBE, das dieselben Funktionen an einer Kopie ausführt.
+// Meldungen vom Zugang, die noch von der Technik dahinter erzählen
+const KLAR = [[/Zu viele Konten|zu viele Konten/, 'Gerade warten schon zu viele Konten auf die Freigabe.'], [/anders aufgebaut/, 'An diesem Tag geht das nur am Computer.'], [/Tag ist voll/, 'Dieser Tag ist voll. Bitte erst einen Punkt ganz entfernen.'], [/Vorlage für neue Zeilen|Spalte „|Bereich „Notizen“/, 'Das geht an diesem Tag nur am Computer.'], [/stammt aus der Tabelle/, 'Dieser Punkt lässt sich nur weglassen, nicht ganz entfernen.'], [/im Tab „/, 'Dein Name ist noch nicht eingerichtet.']];
+const klar = t => (KLAR.find(x => x[0].test(t || '')) || [, t])[1];
 const ruf = (name, ...werte) => new Promise((gut, schlecht) => {
   if (window.PROBE) return window.PROBE(name, werte).then(gut, schlecht);
   if (!echt) return fetch('https://script.google.com/macros/s/' + zugang + '/exec', { method: 'POST', body: JSON.stringify({ f: name, w: werte }), ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(45000) } : {}) })
@@ -1289,7 +1292,7 @@ let letzteSuche = '';
 function sucheZeigen() {
   letzteSuche = $('suchfeld').value;
   const o = treffer(letzteSuche);
-  $('treffer').innerHTML = o.length ? `<ul class="z">${o.slice(0, 40).map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="mut">${letzteSuche.trim() ? 'Nichts gefunden.' : 'Zum Beispiel „Ramen“, „Kyoto“ oder „Hotel“.'}</p>`;
+  $('treffer').innerHTML = o.length ? `<ul class="z">${o.slice(0, 40).map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="mut">${letzteSuche.trim() ? 'Nichts gefunden.' : 'Zum Beispiel „Ramen“, „Tempel“ oder „Hotel“.'}</p>`;
 }
 function alleTageBlatt() {
   let ort = '';
@@ -1418,7 +1421,7 @@ function ablauf(name) {
     const klein = spaet ? `<small class="warn">${esc(spaet)}</small>` : b && b.status === 'gebucht' ? `<small class="gut">Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}</small>` : b && b.status === 'offen' ? '<small class="warn">Noch nicht gebucht</small>' : /⚠/.test(p.weiter) ? '<small class="warn">Zeit ist zu knapp</small>' : n.klein ? `<small>${esc(n.klein)}</small>` : '';
     const folgt = z && l.zeiten[l.zeiten.indexOf(z) + 1], zeit = heute && z ? ` data-l="${z.l}" data-a="${z.a}" data-e="${folgt ? folgt.l : z.a + d}"` : '';
     return (ankunft ? '' : bein(p, w, heute, offen(p), heute && z && z.a <= nun, dran && dran.p === p && l.unterwegs, vorAus, zeit, z)) + `<li${zeit} class="pt${ankunft ? ' landung' : ''}${da_ ? ' hier' : war ? ' vorbei' : ''}${nr === t.punkte.length - 1 ? ' ende' : ''}"><button data-tu="detail" data-w="${w + p.zeile}"><time>${z ? uhr(z.a) + altZeit(z.a, z.sa) : esc((p.an || p.los || '').slice(0, 5))}</time><i></i><span>${ankunft && dran && dran.p === p && l.unterwegs ? '<small class="jz" data-bis="an">Laut Plan im Flugzeug</small>' : ''}${da_ ? `<small class="jz" data-fertig="${d && folgt && z.a + d < folgt.l ? z.a + d : ''}" data-bis="${folgt ? folgt.l : ''}">Laut Plan seid ihr hier</small>` : ''}<b>${esc(n.gross)}</b>${klein}${d ? `<small>${lang(d)} dort</small>${puffer(z, folgt, d)}` : ''}</span>${ic('rechts')}</button></li>`;
-  }).join('')}${t.punkte.length ? '' : `<li><p class="laden" style="padding:36px 20px">Noch nichts geplant.</p></li><li>${zeileLink(D.tabelle + '#gid=' + t.gid, 'In der Tabelle planen')}</li>`}</ul>
+  }).join('')}${t.punkte.length ? '' : `<li><p class="laden" style="padding:36px 20px">Noch nichts geplant.</p></li><li>${zeileLink(D.tabelle + '#gid=' + t.gid, 'Am Computer planen')}</li>`}</ul>
     <ul class="z">${u ? `<li>${zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</b><small>Hier schlaft ihr</small>`, '', ic('hotel'))}</li>` : ''}<li>${zeile('neu', name, '<b>Neuen Punkt eintragen</b>', '', ic('plus'))}</li></ul>`;
 }
 
@@ -1473,13 +1476,14 @@ function zBuchungen() {
   return `${band('Buchungen', zahl ? `Noch ${zahl} offen` : 'Alles gebucht')}<div class="seg">${[['offen', 'Offen (' + zahl + ')'], ['gebucht', 'Gebucht (' + da.length + ')'], ['wohnen', 'Hotel, Flug']].map(x => `<button data-tu="fach" data-w="${x[0]}" aria-pressed="${fach === x[0]}">${x[1]}</button>`).join('')}</div>
     ${fach === 'offen' && off.length ? offenBild : `<ul class="z">${liste.map(x => `<li>${x}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`}`;
 }
-const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(u.code)}</p></div>` : '<p class="warn">In der Tabelle steht noch kein Buchungscode.</p>'}
+const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(u.code)}</p></div>` : '<p class="warn">Hier ist noch kein Buchungscode eingetragen.</p>'}
   <a class="k voll" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=${encodeURIComponent(zielText(u.adresse))}">${ic('route')}Weg zum Hotel in Google Maps</a>
   <dl><div><dt>Adresse</dt><dd>${esc(u.adresse)}</dd></div><div><dt>Check-in</dt><dd>${esc(u.checkin)}</dd></div><div><dt>Check-out</dt><dd>${esc(u.checkout)}</dd></div><div><dt>Zugang</dt><dd>${esc(u.zugang)}</dd></div>${u.storno ? `<div><dt>Stornierbar</dt><dd>bis ${esc(u.storno)} Uhr</dd></div>` : ''}</dl>`;
 
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['2.3', '02.01.2027', ['Hinweise und Knöpfe überall einfacher beschrieben']],
   ['2.2', '02.01.2027', ['U-Bahn und Umstiege klarer beschrieben', 'Bei der Gepäckaufbewahrung steht gleich, was dort zu tun ist']],
   ['2.1', '02.01.2027', ['Wege kürzer und klarer beschrieben', 'Kein Weg mehr zwischen zwei Punkten im selben Hotel', 'Hinweis zum Home-Bildschirm bei der ersten Anmeldung am iPhone']],
   ['2.0', '02.01.2027', ['Was tun bei einem Erdbeben, unter „Notfall“', 'Namen der Bahnlinien besser lesbar']],
@@ -1543,7 +1547,7 @@ function kofferBlatt() {
   const l = kofferListe(), h = heuteTag(), i = x => D.reise.tage.findIndex(t => t.name === x), vorbei = h ? l.filter(x => i(x.tag) < i(h.name)) : [], rest = l.filter(x => !vorbei.includes(x));
   const teil = x => { let tag = ''; return `<ul class="z">${x.map(k => { const kopf = k.tag !== tag ? `<li class="ktag">${esc(k.tag)}.</li>` : ''; tag = k.tag; return kopf + `<li>${zHaken('k' + k.tag + k.n.zeile, k.n.haken, k.n.text, 'kofferHaken', k.tag + '|' + k.n.zeile)}</li>`; }).join('')}</ul>`; };
   blattAuf = kofferBlatt;
-  blatt(`<h2>Koffer und Wäsche</h2><p class="mut">Die Häkchen gelten auch im Plan und in der Tabelle.</p>${rest.length ? teil(rest) : ''}${vorbei.length ? `<details class="alt"><summary>Schon vorbei</summary>${teil(vorbei)}</details>` : ''}`);
+  blatt(`<h2>Koffer und Wäsche</h2><p class="mut">Die Häkchen gelten auch im Plan.</p>${rest.length ? teil(rest) : ''}${vorbei.length ? `<details class="alt"><summary>Schon vorbei</summary>${teil(vorbei)}</details>` : ''}`);
 }
 // Ratschläge der Feuerwehr Tokyo und der Tourismuszentrale JNTO, gehen auch ohne Netz auf
 const bebenBlatt = () => blatt(`<h2>Erdbeben: was tun?</h2>
@@ -1553,12 +1557,12 @@ const bebenBlatt = () => blatt(`<h2>Erdbeben: was tun?</h2>
   <h3>Danach</h3><p>Tut, was das Personal sagt, und rechnet mit Nachbeben.</p>
   <a class="k" href="https://apps.apple.com/DE/app/id858357174" target="_blank" rel="noopener">App „Safety tips“ laden</a><p class="mut">Die kostenlose App warnt auf Englisch vor Erdbeben, Tsunami und Unwetter. Sie entstand mit der japanischen Tourismusbehörde. Ladet sie am besten vor der Reise.</p>`);
 const steuerBlatt = () => blatt(`<h2>Steuer zurückholen</h2><p class="mut">Seit November 2026 zahlt ihr im Laden den vollen Preis und bekommt die Steuer bei der Ausreise zurück. Ab 5.000 ¥ ohne Steuer je Laden und Tag.</p>
-    <ol class="schritte1"><li><b>Im Laden</b><span>Reisepass zeigen und „Steuerfrei, bitte“ sagen. Kassenzettel behalten.</span></li><li><b>Nichts davon in den Koffer schließen</b><span>Alle Sachen vom selben Kassenzettel müssen am Flughafen dabei sein, sonst gilt der ganze Zettel nicht.</span></li><li><b>In Haneda zuerst zum Automaten</b><span>In der Abflughalle, 3. Stock, vor der Gepäckabgabe. Jeder scannt seinen eigenen Pass.</span></li><li><b>Grün oder Rot</b><span>Bei Grün seid ihr fertig. Bei Rot zeigt ihr die Sachen nebenan beim Zoll.</span></li><li><b>Erst danach Koffer aufgeben</b><span>Plant dafür etwas mehr Zeit ein.</span></li></ol>
+    <ol class="schritte1"><li><b>Im Laden</b><span>Reisepass zeigen und „Steuerfrei, bitte“ sagen. Kassenzettel behalten.</span></li><li><b>Nichts davon in den Koffer schließen</b><span>Alle Sachen vom selben Kassenzettel müssen am Flughafen dabei sein, sonst gilt der ganze Zettel nicht.</span></li><li><b>Am Flughafen zuerst zum Automaten</b><span>In der Abflughalle, vor der Gepäckabgabe. Jeder scannt seinen eigenen Pass.</span></li><li><b>Grün oder Rot</b><span>Bei Grün seid ihr fertig. Bei Rot zeigt ihr die Sachen nebenan beim Zoll.</span></li><li><b>Erst danach Koffer aufgeben</b><span>Plant dafür etwas mehr Zeit ein.</span></li></ol>
     <ul class="z"><li>${zeile('satz', '2|0', '<b>„Steuerfrei, bitte“ zeigen</b>')}</li></ul>${link('https://www.japan.travel/en/us/blog/everything-you-need-to-know-japans-new-tax-free-shopping-system/', 'Mehr dazu (Englisch)')}`);
 // Selten gebraucht, darum nicht auf der Seite „Mehr“ selbst
 const einstellungen = () => blatt(`<h2 id="einst">Einstellungen</h2>
-    <ul class="z oben0"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an. Nur für Gehzeiten geht er gerundet an OpenStreetMap.' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} ${kannTeilen() ? 'schicken' : 'kopieren'}</b>`)}</li></ul>
-    <h3 class="mut">Konto</h3><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc('Angemeldet als ' + (D.ich || merken.lies('handy-konto')))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b><small>Ersetzt die gemeinsame PIN</small>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`);
+    <ul class="z oben0"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an. Nur für Gehzeiten geht er gerundet an OpenStreetMap.' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Alles neu laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} ${kannTeilen() ? 'schicken' : 'kopieren'}</b>`)}</li></ul>
+    <h3 class="mut">Konto</h3><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc('Angemeldet als ' + (D.ich || merken.lies('handy-konto')))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`);
 function zMehr() {
   const offen = D.buchungen.aufgaben.filter(a => !a.haken).length;
   const m = (w, text, klein) => `<li>${zeile('mehr', w, `<b>${text}</b>${klein ? `<small>${klein}</small>` : ''}`)}</li>`;
@@ -1567,7 +1571,7 @@ function zMehr() {
     ${heim ? `<div class="heim"><a class="k voll" target="_blank" rel="noopener" href="${esc(heim.url)}">${ic('hotel')}Zurück zum Hotel</a></div>` : ''}
     <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen je Stadt</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen und Euro')}${kachel('notruf', 'sos', 'Notfall')}<button class="kachel" data-tu="standortBlatt">${ic('senden')}<b>Standort schicken</b></button><button class="kachel" data-tu="zahlen">${ic('zahlen')}<b>Reise in Zahlen</b></button></div>
     <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
-    <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${kofferListe().length ? `<li>${zeile('koffer', '', `<b>Koffer und Wäsche</b><small>${esc(kofferNext())}</small>`)}</li>` : ''}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
+    <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${kofferListe().length ? `<li>${zeile('koffer', '', `<b>Koffer und Wäsche</b><small>${esc(kofferNext())}</small>`)}</li>` : ''}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Am Computer bearbeiten')}</li></ul>
     <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('vorrat', '', '<b>Ohne Internet</b><small>Plan, Karte und Fotos aufs Handy laden</small>')}</li><li>${zeile('einstellungen', '', `<b>Einstellungen</b><small>Standort ${ortAn() ? 'an' : 'aus'}, Konto, Link zum Schicken</small>`)}</li></ul>
     <button class="version" data-tu="version">Version ${VERSIONEN[0][0]} vom ${VERSIONEN[0][1]}</button>`;
 }
@@ -1575,7 +1579,7 @@ function mehrBlatt(w) {
   const dl = z => `<dl>${z.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`, not = x => /^(110|119)$/.test(x[1]);
   blattAuf = () => mehrBlatt(w);
   if (w === 'yen') {
-    blatt(`<h2>Yen und Euro</h2><div class="tauscher"><label for="yen">Yen<input id="yen" inputmode="numeric" autocomplete="off" value="1000"></label><label for="euro">Euro<input id="euro" inputmode="decimal" autocomplete="off"></label></div><div class="chips">${[500, 1000, 3000, 5000, 10000].map(x => `<button data-tu="yenWahl" data-w="${x}">${x.toLocaleString('de-DE')} ¥</button>`).join('')}</div>${GELD ? '<button class="k" data-tu="yenAusgabe">Als Ausgabe eintragen</button>' : ''}<p class="mut">1 € = ${esc(String(D.reise.kurs).replace('.', ','))} ¥, Kurs aus der Tabelle</p>`);
+    blatt(`<h2>Yen und Euro</h2><div class="tauscher"><label for="yen">Yen<input id="yen" inputmode="numeric" autocomplete="off" value="1000"></label><label for="euro">Euro<input id="euro" inputmode="decimal" autocomplete="off"></label></div><div class="chips">${[500, 1000, 3000, 5000, 10000].map(x => `<button data-tu="yenWahl" data-w="${x}">${x.toLocaleString('de-DE')} ¥</button>`).join('')}</div>${GELD ? '<button class="k" data-tu="yenAusgabe">Als Ausgabe eintragen</button>' : ''}<p class="mut">1 € = ${esc(String(D.reise.kurs).replace('.', ','))} ¥, Kurs für diese Reise</p>`);
     rechneEuro(); $('euro').oninput = e => { e.stopPropagation(); const n = parseFloat(e.target.value.replace(/\./g, '').replace(',', '.')) || 0; $('yen').value = Math.round(n * (D.reise.kurs || 172)); };
   }
   if (w === 'taxi') {
@@ -1620,7 +1624,7 @@ async function fotosVorladen() {
 function detail(w) {
   const z0 = waehle(w), t = D.tage[punktTag], p = punkt(z0), n = namen(p.was), b = buchungVon(p), z = D.ziele[p.ziel] || {}, tel = telefon(z.reservieren) || telefon(b && b.hinweis), i = t.punkte.indexOf(p), d = dauerMin(p.dauer);
   if (flugVon(p.was)) return TU.flug(flugVon(p.was).f.zeile);
-  if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Weggelassen. Der Punkt bleibt in der Tabelle stehen und zählt nicht mit.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>${p.eigen ? `<button class="k" data-tu="entfernen" data-w="${p.zeile}">Ganz entfernen</button>` : ''}`);
+  if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Weggelassen. Der Punkt zählt nicht mit und lässt sich jederzeit zurückholen.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>${p.eigen ? `<button class="k" data-tu="entfernen" data-w="${p.zeile}">Ganz entfernen</button>` : ''}`);
   const fakten = [['Geöffnet', z.offen], ['Preis', z.preis || p.kosten], ['Bezahlen', z.tickets ? '' : z.zahlen], ['Reservieren', b ? '' : z.reservieren], ['Adresse', p.nach], ['Telefon', tel]].filter(x => x[1] && !/^(–|0 ¥)$/.test(x[1]));
   const vorAus = !p.navi && i && aus(t.punkte[i - 1]) && p.von !== p.nach;
   const mapsUrl = p.karte && p.karte.url, flug = mittel(p.weg) === 'flug', steps = fahrtZeiten(p) && !vorAus, was = z.darum || n.klein;
@@ -1696,11 +1700,11 @@ function warteSenden() {
   return warteLauf = (async () => {
     let fehler = '', n = 0;
     while (warte.length) {
-      try { const roh = await senden(warte[0]), a = roh && JSON.parse(roh); if (a && a.fehler) fehler = a.fehler; else n++; }
+      try { const roh = await senden(warte[0]), a = roh && JSON.parse(roh); if (a && a.fehler) fehler = klar(a.fehler); else n++; }
       catch (e) { if (abgemeldet(e) || netzFehler(e)) break; fehler = 'Eine Änderung ließ sich nicht speichern.'; }
       warte.shift(); warteMerken();
     }
-    if (!warte.length && (n || fehler)) toast(fehler || (n === 1 ? 'Eure Änderung ist jetzt in der Tabelle' : 'Eure Änderungen sind jetzt in der Tabelle'));
+    if (!warte.length && (n || fehler)) toast(fehler || (n === 1 ? 'Eure Änderung ist jetzt gespeichert' : 'Eure Änderungen sind jetzt gespeichert'));
   })().finally(() => { warteLauf = null; });
 }
 addEventListener('online', () => { if (D && schluessel && warte.length && !arbeit) frisch(); });
@@ -1714,7 +1718,7 @@ function aendern(auftrag, sofort, text, rueck, danach) {
     let nachher = false;
     if (a.tag) { D.tage[tag] = a.tag; }
     if (a.buchungen) { D.buchungen = a.buchungen; nachher = true; }
-    if (a.fehler) toast(a.fehler); else { toast(text, rueck && 'Rückgängig', rueck); if (danach) danach(); else if (tag) setTimeout(() => kHolen(tag), 0); }
+    if (a.fehler) toast(klar(a.fehler)); else { toast(text, rueck && 'Rückgängig', rueck); if (danach) danach(); else if (tag) setTimeout(() => kHolen(tag), 0); }
     if (a.tag && a.tag.punkte.some(p => /^(Loading|Wird geladen|Lädt)/i.test(p.weg))) setTimeout(() => tagLaden(tag), 4000);
     netz('');
     if (nachher) return ruf('handyTagLaden', schluessel, punktTag || tagName).then(x => { const t = JSON.parse(x); D.tage[t.name] = t; }).catch(() => {});
@@ -1724,7 +1728,7 @@ function aendern(auftrag, sofort, text, rueck, danach) {
       // ein neuer Wert für dieselbe Zeile ersetzt den wartenden
       warte = warte.filter(w => w.art === 'paket' || !(w.art === auftrag.art && w.tag === auftrag.tag && w.zeile === auftrag.zeile)).concat(auftrag); warteMerken();
       if (sofort) { if (auftrag.art === 'mitmachen') vorOrt(auftrag); } else if (!['los', 'dauer', 'paket'].includes(auftrag.art)) vorOrt(auftrag);
-      sichern(); netz(ohneNetz()); return toast('Gemerkt. Kommt in die Tabelle, sobald ihr Netz habt.', rueck && 'Rückgängig', rueck);
+      sichern(); netz(ohneNetz()); return toast('Gemerkt. Wird gespeichert, sobald ihr Netz habt.', rueck && 'Rückgängig', rueck);
     }
     toast('Nicht gespeichert. Habt ihr Internet?', 'Nochmal', () => aendern(auftrag, sofort, text, rueck, danach));
     return frisch();
@@ -1787,9 +1791,9 @@ const TU = {
   vorrat: vorratBlatt, vorratLaden, koffer: kofferBlatt, steuer: steuerBlatt, beben: bebenBlatt,
   kofferHaken: w => { const [tag, z] = w.split('|'); punktTag = tag; const n = D.tage[tag].notizen.find(x => x.zeile === +z), an = !n.haken; aendern(tagAuftrag('notiz', +z, n.text, an), () => { n.haken = an; if ($('blatt').open) kofferBlatt(); }, an ? 'Abgehakt' : 'Wieder offen'); if (an) gehakt('k' + tag + z); },
   einstellungen: () => einstellungen(),
-  neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
+  neuladen: () => { frisch().then(ok => ok && toast('Alles neu geladen')); },
   zu: () => blattZu(),
-  streichen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, false), () => p.mit = 'FALSE', 'Weggelassen, auch in der Tabelle', () => { punktTag = t; TU.zurueck(w); }); },
+  streichen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, false), () => p.mit = 'FALSE', 'Weggelassen', () => { punktTag = t; TU.zurueck(w); }); },
   zurueck: w => { const p = punkt(w); $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, true), () => p.mit = 'TRUE', 'Wieder im Plan'); },
   detail, fahrt: fahrtBlatt, losBlatt, dauerBlatt, buchBlatt, ticket: ticketBlatt,
   schieb: w => { $('zeitfeld').value = uhr((minuten($('zeitfeld').value) || 0) + +w); folgenLos(); },
@@ -1801,7 +1805,7 @@ const TU = {
     blatt(`<h2>Für heute reicht es</h2><p>Das lasst ihr heute weg:</p><ul class="z">${f.weg.map(x => `<li><div class="r"><span><b>${esc(name1(x.p))}</b>${(buchungVon(x.p) || {}).status === 'offen' ? '<small>War noch nicht gebucht</small>' : ''}</span><time>${uhr(x.a)}</time></div></li>`).join('')}</ul>${f.bleibt.length ? `<p class="warn">Gebucht ist noch: ${f.bleibt.map(x => esc(name1(x.p)) + ' um ' + uhr(x.a)).join(', ')}. Das bleibt im Plan.</p>` : ''}${z ? `<p>Ihr seid etwa um <b>${uhr(z.a)}</b> im Hotel statt um ${uhr(f.heim.a)}.</p>` : ''}<button class="k voll" data-tu="feierabendJa">So eintragen</button><p class="mut">Ihr könnt es danach wieder rückgängig machen.</p>`);
   },
   feierabendJa: () => { const f = feierabend(D.tage[punktTag]), t = punktTag; $('blatt').close(); if (f) paket(t, f.neu, 'Eingetragen. Kommt gut zurück!'); },
-  loesungNehmen: () => { const x = LOES.l[LOES.i]; $('blatt').close(); paket(LOES.t, x.neu, 'Eingetragen, auch in der Tabelle'); },
+  loesungNehmen: () => { const x = LOES.l[LOES.i]; $('blatt').close(); paket(LOES.t, x.neu, 'Eingetragen'); },
   spaeterSatz: w => grossBlatt(`Wir kommen etwa ${w} Minuten später`, `予約しています。${w}分ほど遅れます。すみません。`, 'Yoyaku shite imasu. Sukoshi okuremasu. Sumimasen.'),
   frueher: w => { losBlatt(w); $('zeitfeld').value = uhr(jetzt().min); folgenLos(); },
   verpasst, schaffen,
@@ -1822,7 +1826,7 @@ const TU = {
   status: w => [...$('status').children].forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)),
   ticketSpeichern: w => { const t = D.buchungen.tickets.find(x => x.zeile === +w), alt = { status: t.status, uhr: t.uhr, code: t.code };
     const wert = { status: $('status').querySelector('[aria-pressed=true]').dataset.w, uhr: $('b-uhr').value, code: $('b-code').value.trim() }; $('blatt').close();
-    aendern({ art: 'buchung', zeile: +w, was: t.was, wert }, null, 'In der Tabelle eingetragen', () => aendern({ art: 'buchung', zeile: +w, was: t.was, wert: alt }, null, 'Zurückgesetzt')); },
+    aendern({ art: 'buchung', zeile: +w, was: t.was, wert }, null, 'Gespeichert', () => aendern({ art: 'buchung', zeile: +w, was: t.was, wert: alt }, null, 'Zurückgesetzt')); },
   hotel: w => { const u = D.buchungen.unterkuenfte.find(x => x.zeile === +w); blatt(`<h2>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</h2>${zHotel(u)}`); },
   flug: w => {
     const f = D.buchungen.fluege.find(x => x.zeile === +w), fl = flugVon(f.was), p = Object.values(D.tage).flatMap(t => t.punkte).filter(x => (flugVon(x.was) || {}).f === f).sort((a, b) => !!flugDauer(b.weg) - !!flugDauer(a.weg))[0];
@@ -1830,8 +1834,8 @@ const TU = {
     blatt(`<h2>Flug ${esc(p ? flugVon(p.was).name : f.was)}</h2><dl>${z('Abflug', `<b>${esc(f.wann)}, ${esc(f.ab)} Uhr</b><br>${esc(fl.von)}`)}${z('Ankunft', `<b>${fl.am ? fl.am + '., ' : ''}${esc(f.an)} Uhr</b> Ortszeit<br>${esc(fl.nach)}`)}${z('Dauer', p && flugDauer(p.weg))}${z('Code', esc(f.code))}</dl>${f.hinweis ? `<p>${esc(f.hinweis)}</p>` : ''}${link(p && p.karte && p.karte.url, 'Flugstatus ansehen', 'voll', 'flug')}`);
   },
   zeigen,
-  linkKopieren: () => { const url = echt || window.PROBE ? D.karte + '?seite=plan' : location.origin + location.pathname + '#a=' + zugang; schicken('Unsere Japan-Reise', url); },
-  abmelden: () => blatt(`<h2>Wirklich abmelden?</h2><p>Danach braucht ihr auf diesem Gerät wieder E-Mail und Passwort. Ohne Internet ist der Plan dann nicht mehr zu sehen.</p>${warte.length || geldWarte.length ? '<p class="warn">Achtung: Es warten noch Änderungen, die nicht in der Tabelle sind. Sie gehen beim Abmelden verloren.</p>' : ''}<button class="k voll" data-tu="abmeldenJa">Abmelden</button><button class="k" data-tu="zu">Angemeldet bleiben</button>`),
+  linkKopieren: () => { const url = echt || window.PROBE ? D.karte + '?seite=plan' : location.origin + location.pathname + '#a=' + zugang; schicken('Unsere Reise', url); },
+  abmelden: () => blatt(`<h2>Wirklich abmelden?</h2><p>Danach braucht ihr auf diesem Gerät wieder E-Mail und Passwort. Ohne Internet ist der Plan dann nicht mehr zu sehen.</p>${warte.length || geldWarte.length ? '<p class="warn">Achtung: Es warten noch Änderungen, die nicht gespeichert sind. Sie gehen beim Abmelden verloren.</p>' : ''}<button class="k voll" data-tu="abmeldenJa">Abmelden</button><button class="k" data-tu="zu">Angemeldet bleiben</button>`),
   abmeldenJa: () => { $('blatt').close(); const s = schluessel; abraeumen(); if (s) ruf('handyKontoAbmelden', s).catch(() => {}); },
   kontoAnlegen: () => kontoZeigen('neu'),
   kontoArt: w => kontoZeigen(w),
@@ -2269,7 +2273,7 @@ function neuSpeichern() {
   const auftrag = { art: n.statt ? 'tausch' : 'punktNeu', tag: n.tag, nach: v ? { zeile: v.zeile, was: v.was } : null, wert: { was: n.was, adresse: n.adresse, p: n.p, dauer: n.dauer, kosten: +n.kosten || 0 } };
   N = null; $('blatt').close(); tagName = n.tag; if (ansicht !== 'jetzt') { ansicht = 'plan'; if (teil === 'notizen') teil = 'ablauf'; }
   toast('Wird eingetragen …');
-  aendern(auftrag, null, n.statt ? 'Getauscht, auch in der Tabelle' : 'Eingetragen, auch in der Tabelle', () => {
+  aendern(auftrag, null, n.statt ? 'Getauscht' : 'Eingetragen', () => {
     const p = D.tage[n.tag].punkte.find(x => x.was === n.was && x.eigen); if (!p) return;
     punktEntfernen(n.tag, p, v && n.statt ? { zeile: v.zeile, was: v.was } : null);
   }, () => { if (K) { K.bild = ''; kLaedt = ''; } kHolen(n.tag); });
@@ -2376,7 +2380,7 @@ function geldSenden() {
   return ruf('handyGeld', schluessel, mit).then(r => {
     const g = JSON.parse(r); geldWarte = geldWarte.filter(x => !(mit.includes(x) && g && (g.erledigt || []).includes(x.kennung)));
     GELD = g && { personen: g.personen, liste: g.liste }; merken.setz('handy-geld', JSON.stringify(GELD)); merken.setz('handy-geld-warte', JSON.stringify(geldWarte));
-    if (g && g.fehler) toast(g.fehler); if (ansicht === 'geld') zeichne();
+    if (g && g.fehler) toast(klar(g.fehler)); if (ansicht === 'geld') zeichne();
   }).catch(abgemeldet).then(() => { geldLaeuft = false; });
 }
 const GARTEN = { Essen: 'essen', Bahn: 'bahn', Eintritt: 'ticket', Einkauf: 'tasche', Unterkunft: 'hotel', Sonstiges: 'punkte', Ausgleich: 'tausch' };
@@ -2467,7 +2471,7 @@ Object.assign(TU, {
   geldNeu: () => geldBlatt(), geldOrt: w => { const i = w.indexOf('|'); $('g-was').value = w.slice(i + 1); TU.geldWahl('kategorie|' + w.slice(0, i)); },
 
   geldWahl: w => { const [f, v] = w.split('|'); A[f] = v; document.querySelectorAll(`[data-feld=${f}] button`).forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)); geldTeil(); },
-  geldZeigen: w => { if (!w) return toast('In der Tabelle eingetragen, bitte dort ändern'); geldDetail(geldListe().find(y => y.kennung === w)); },
+  geldZeigen: w => { if (!w) return toast('Diese Ausgabe lässt sich nur am Computer ändern'); geldDetail(geldListe().find(y => y.kennung === w)); },
   geldAendern: w => geldBlatt(geldListe().find(y => y.kennung === w)),
   anteilBezahlt: w => { const x = geldListe().find(y => y.kennung === w); geldMerken({ kennung: ANTEIL + w, datum: new Date().toLocaleDateString('sv'), was: ('Anteil ' + x.was).slice(0, 100), betrag: anteilCent(x), geld: '€', kurs: 0, von: schuldner(x), fuer: x.von, kategorie: 'Ausgleich' }, ''); toast('Als bezahlt eingetragen', 'Rückgängig', () => TU.anteilOffen(w)); },
   anteilOffen: w => geldMerken({ kennung: ANTEIL + w, weg: true }, 'Ist wieder offen'),
@@ -2500,7 +2504,7 @@ async function neuLaden() {
   const z = $('ziehen'), vorher = inhaltVon(D); z.style.setProperty('--z', 1); z.classList.add('laedt');
   const [ok] = await Promise.all([Promise.race([frisch(), new Promise(a => setTimeout(a, 12000, 'lang'))]), new Promise(a => setTimeout(a, 600))]);
   laedt = false; ziehWeg(); if (!D) return;
-  toast(ok === 'lang' ? 'Das Netz ist gerade langsam. Ihr seht den letzten Stand.' : !ok ? 'Keine Verbindung. Ihr seht den letzten Stand.' : vorher === inhaltVon(D) ? 'Alles aktuell' : 'Neu aus der Tabelle geladen');
+  toast(ok === 'lang' ? 'Das Netz ist gerade langsam. Ihr seht den letzten Stand.' : !ok ? 'Keine Verbindung. Ihr seht den letzten Stand.' : vorher === inhaltVon(D) ? 'Alles aktuell' : 'Alles neu geladen');
 }
 const zieht = (e, a) => { const t = e.touches[0]; return [t.clientX - a.x, t.clientY - a.y]; };
 document.addEventListener('touchstart', e => {
@@ -2623,9 +2627,9 @@ function kontoZeigen(art) {
     spaeter = schluessel ? '<button type="button" data-tu="kontoSpaeter">Später, erst einmal zum Plan</button>' : '';
   // Am iPhone teilen sich Safari und der Home-Bildschirm keine Anmeldung, darum vorher sagen
   const heim = navigator.standalone === false && zugang ? '<p class="mut">Leg die Seite am besten zuerst auf den Home-Bildschirm: auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Melde dich danach dort an, sonst musst du es zweimal machen.</p>' : '';
-  $('pin').innerHTML = art === 'wartet' ? `<h1>Fast fertig</h1><p>Dein Konto ist erstellt. Jetzt muss es noch am Computer in der Tabelle im Menü „Karte“ aktiviert werden. Danach geht es hier von selbst weiter.</p>${warn}<button class="k voll" data-tu="kontoPruefen">Jetzt prüfen</button><div class="klinks">${spaeter}<button type="button" data-tu="kontoVerwerfen">Mit einem anderen Konto anmelden</button></div>`
+  $('pin').innerHTML = art === 'wartet' ? `<h1>Fast fertig</h1><p>Dein Konto ist erstellt. Jetzt muss es noch freigegeben werden, von der Person, die eure Reise verwaltet. Danach geht es hier von selbst weiter.</p>${warn}<button class="k voll" data-tu="kontoPruefen">Jetzt prüfen</button><div class="klinks">${spaeter}<button type="button" data-tu="kontoVerwerfen">Mit einem anderen Konto anmelden</button></div>`
     : art === 'neu' ? `<h1>Konto erstellen</h1>${heim}<form data-konto="neu">${feld('name', 'Vorname', 'text', 'given-name')}${email}${feld('pw', 'Passwort, mindestens 10 Zeichen', 'password', 'new-password')}${warn}<button class="k voll">Konto erstellen</button></form><div class="klinks">${link('an', 'Ich habe schon ein Konto')}${spaeter}</div>`
-    : art === 'code' ? `<h1>Neues Passwort</h1><p>Lass dir einen Code geben. Den gibt es am Computer in der Tabelle im Menü „Karte“ bei deinem Konto.</p><form data-konto="code">${email}${feld('code', 'Code', 'text', 'one-time-code', 'autocapitalize="characters" spellcheck="false"')}${feld('pw', NEUPW, 'password', 'new-password')}${warn}<button class="k voll">Passwort speichern</button></form><div class="klinks">${link('an', 'Zurück zur Anmeldung')}</div>`
+    : art === 'code' ? `<h1>Neues Passwort</h1><p>Lass dir einen Code geben, von der Person, die eure Reise verwaltet.</p><form data-konto="code">${email}${feld('code', 'Code', 'text', 'one-time-code', 'autocapitalize="characters" spellcheck="false"')}${feld('pw', NEUPW, 'password', 'new-password')}${warn}<button class="k voll">Passwort speichern</button></form><div class="klinks">${link('an', 'Zurück zur Anmeldung')}</div>`
     : `<h1>Anmelden</h1>${heim}<form data-konto="an">${email}${feld('pw', 'Passwort', 'password', 'current-password')}${warn}<button class="k voll">Anmelden</button></form><div class="klinks">${link('neu', 'Neues Konto erstellen')}${link('code', 'Passwort vergessen?')}${spaeter}</div>`;
   scrollTo(0, 0);
   if (art === 'wartet') { kontoSeit = Date.now(); kontoUhr = setTimeout(kontoPruefen, 4000); }
@@ -2664,7 +2668,7 @@ document.addEventListener('submit', async e => {
     const p = await abdruck(w.email, w.pw);
     const a = art === 'neu' ? await ruf('handyKontoNeu', w.name, w.email, p, geraet()) : art === 'an' ? await ruf('handyKontoAnmelden', w.email, p, geraet())
       : art === 'code' ? await ruf('handyKontoCode', w.email, w.code, p, geraet()) : await ruf('handyKontoPasswort', schluessel, await abdruck(w.email, w.alt), p, geraet());
-    if (a.fehler) sag(a.fehler);
+    if (a.fehler) sag(klar(a.fehler));
     else if (art === 'wechsel') { schluessel = a.schluessel; merken.setz('handy-schluessel', schluessel); $('blatt').close(); toast('Passwort geändert'); }
     else if (f.isConnected) kontoDa(a, w.email);
   } catch (x) { if (!abgemeldet(x)) sag(/^Unbekannte/.test(x.message) ? 'Das geht gerade nicht. Bitte später noch einmal.' : 'Keine Verbindung. Bitte noch einmal versuchen.'); }
@@ -2697,7 +2701,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='ea53971f2930';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='84f0f7662ad7';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
