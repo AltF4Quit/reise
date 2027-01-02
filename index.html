@@ -66,7 +66,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .mini .bild :is(.geht,.boe,.springt,.platsch,.begleiter,.landung,.shinkansen,.linie,.glanzpunkt){display:none}.bild .wurf{position:absolute;width:calc(11*var(--u));height:calc(8*var(--u))}
 .bild .mal{position:absolute}.mal img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;max-width:none}.bild .warm{opacity:var(--gs,0)}.bild .warm .schein{width:calc(330*var(--u));height:calc(330*var(--u));left:calc(-165*var(--u));top:calc(-165*var(--u));background:radial-gradient(closest-side,rgb(255 190 110/.55),rgb(255 150 90/.2) 50%,transparent);opacity:1}
 .bild .federn{position:absolute;left:-16%;top:0;width:150%;height:74%;background:var(--feder,#fff);-webkit-mask:url(gemalt-1/federn.webp) 0 0/100% 100%;mask:url(gemalt-1/federn.webp) 0 0/100% 100%;opacity:.46}.bild .milchstr{position:absolute;left:0;top:0;width:145%;height:auto;max-width:none;opacity:var(--milch,0)}.bild[data-gemalt] .milch,.bild[data-gemalt] .gestirn svg circle{display:none}.bild[data-gemalt] .gestirn:not(.warm):before{content:"";position:absolute;width:calc(150*var(--u));height:calc(150*var(--u));left:calc(-75*var(--u));top:calc(-75*var(--u));background:radial-gradient(closest-side,#fffdf4 15%,rgb(255 246 214/.75) 21%,rgb(255 232 180/.28) 42%,transparent)}.bild[data-gemalt] .mond:before{background:radial-gradient(closest-side,rgb(214 224 255/.34),rgb(200 214 255/.10) 50%,transparent)!important}.schwebt2{position:absolute;inset:0;transform-origin:76% 48%}.bild .jet{transform:rotate(-7deg)}
-.bild[data-gemalt] .strahlen{display:none}.bild .bank img{-webkit-mask:radial-gradient(58% 62% at 20% 14%,rgb(0 0 0/.22) 55%,#000);mask:radial-gradient(58% 62% at 20% 14%,rgb(0 0 0/.22) 55%,#000)}.startet,.glimmer{position:absolute;inset:0}.glimmer{opacity:var(--dunkel,0)}.glimmer i{position:absolute;aspect-ratio:1;background:radial-gradient(closest-side,var(--f),transparent);opacity:.55;mix-blend-mode:screen}.bild .weg{position:absolute;left:calc(-34*var(--u));top:83%;width:calc(68*var(--u));height:17%;background:radial-gradient(50% 75% at 50% 0,rgb(255 226 170/.75),rgb(255 210 150/.25) 55%,transparent)}.bild[data-gemalt] .mal>img{filter:var(--trueb,none)}.bild .mal{will-change:transform}.bild[data-gemalt] .wogt{opacity:0}.bild .hauch4{position:absolute;left:-50%;width:200%;height:9%;background:radial-gradient(28% 50% at 30% 50%,var(--h),transparent),radial-gradient(24% 45% at 66% 55%,var(--h),transparent);opacity:.42}.bild .nebel{position:absolute;left:-60%;width:220%;top:69%;height:17%;background:radial-gradient(30% 50% at 22% 55%,var(--h),transparent),radial-gradient(24% 42% at 52% 60%,var(--h),transparent),radial-gradient(28% 50% at 82% 50%,var(--h),transparent);opacity:.5}.bild .nebel.zwei{top:84%;height:22%;opacity:.28}
+.bild canvas.leben{position:absolute;inset:0;width:100%;height:100%;display:block}.bild[data-leben]~:is(.regen,.schnee,.dunst,.blitz){display:none}.bild[data-leben] .zacke{display:none}.bild[data-gemalt] .strahlen{display:none}.bild .bank img{-webkit-mask:radial-gradient(58% 62% at 20% 14%,rgb(0 0 0/.22) 55%,#000);mask:radial-gradient(58% 62% at 20% 14%,rgb(0 0 0/.22) 55%,#000)}.startet,.glimmer{position:absolute;inset:0}.glimmer{opacity:var(--dunkel,0)}.glimmer i{position:absolute;aspect-ratio:1;background:radial-gradient(closest-side,var(--f),transparent);opacity:.55;mix-blend-mode:screen}.bild .weg{position:absolute;left:calc(-34*var(--u));top:83%;width:calc(68*var(--u));height:17%;background:radial-gradient(50% 75% at 50% 0,rgb(255 226 170/.75),rgb(255 210 150/.25) 55%,transparent)}.bild[data-gemalt] .mal>img{filter:var(--trueb,none)}.bild .mal{will-change:transform}.bild[data-gemalt] .wogt{opacity:0}.bild .hauch4{position:absolute;left:-50%;width:200%;height:9%;background:radial-gradient(28% 50% at 30% 50%,var(--h),transparent),radial-gradient(24% 45% at 66% 55%,var(--h),transparent);opacity:.42}.bild .nebel{position:absolute;left:-60%;width:220%;top:69%;height:17%;background:radial-gradient(30% 50% at 22% 55%,var(--h),transparent),radial-gradient(24% 42% at 52% 60%,var(--h),transparent),radial-gradient(28% 50% at 82% 50%,var(--h),transparent);opacity:.5}.bild .nebel.zwei{top:84%;height:22%;opacity:.28}
 @media(prefers-reduced-motion:no-preference){
 .bild .m,.bild .funkel,.bild .faellt,.bild .faellt svg,.bild .schlag,.bild .wiege,.bild .hof,.bild .blinkt{animation:0s linear infinite;animation-delay:calc(var(--t)*-1s - var(--v,0s))}
 .bild .funkel{animation-name:funkel;animation-duration:7s;animation-timing-function:ease-in-out}.bild .schnuppe{animation-name:schnuppe;animation-duration:31s}
@@ -592,6 +592,469 @@ function zeichne() {
 }
 
 // ---- Gezeichnete Szene je Ort auf „Jetzt“, selbst gezeichnet, 390 x 480 ----
+// ---- Bewegung: alles Gemalte auf einer einzigen Fläche, gerechnet von der Grafikeinheit ----
+// LEBEN malt Landschaft, Wasser, Wolken, Regen, Schnee, Figuren und zufällige Ereignisse. Maße wie in SZENE: 390 x 480.
+const LEBEN = (() => {
+  const PFAD = 'gemalt-2/', B = 390, H = 480, { sin, cos, PI, min, max, abs, floor, random, hypot, atan2 } = Math;
+  const klemm = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, glatt = (a, b, v) => { v = klemm((v - a) / (b - a)); return v * v * (3 - 2 * v); }, misch = (a, b, t) => a + (b - a) * t, bruch = v => v - floor(v);
+  const wuerfel = (i, k = 0) => bruch(sin(i * 127.1 + k * 311.7 + 7.3) * 43758.5453), ruhig = matchMedia('(prefers-reduced-motion:reduce)');
+  // Filme: Anzahl Bilder, Spalten, Zeilen, Breite, Höhe; Bilder stehen untereinander
+  const FILM = {wal:[20,2,10,250,136],kraniche:[14,2,7,230,130],moewe:[10,1,10,90,60],fuchs:[12,1,12,110,80],katze:[12,1,12,80,64],glueck:[10,1,10,96,110],schirm1:[1,1,1,36,72],schirm2:[1,1,1,36,72],schirm3:[1,1,1,36,72],schirm4:[1,1,1,36,72],drache:[16,2,8,230,130],kimono1:[12,1,12,36,72],kimono2:[12,1,12,36,72],tourist1:[12,1,12,36,72],tourist2:[12,1,12,36,72],kind:[12,1,12,32,80],moench:[12,1,12,38,76],shiba:[12,1,12,24,34],shiba2:[12,1,12,24,34],kimono3:[12,1,12,36,72],kimono4:[12,1,12,36,72],schueler:[12,1,12,36,72],herr:[12,1,12,36,72],frau:[12,1,12,36,72],rikscha:[12,1,12,64,104],schneemann:[8,1,8,72,76],kappa:[10,1,10,80,90],koi:[12,2,6,230,150],delphin:[10,1,10,110,64],jet:[14,1,14,600,240]};
+  const JETPUNKTE = [[[0.012,0.642],[0.59,0.146],[0.184,0.502],[0.507,0.666],[0.429,0.766],[0.606,0.569]],[[0.013,0.667],[0.585,0.133],[0.182,0.506],[0.508,0.666],[0.431,0.772],[0.606,0.563]],[[0.015,0.692],[0.58,0.121],[0.18,0.511],[0.509,0.665],[0.433,0.777],[0.605,0.556]],[[0.018,0.713],[0.578,0.104],[0.178,0.516],[0.509,0.664],[0.436,0.782],[0.604,0.55]],[[0.02,0.738],[0.573,0.092],[0.176,0.52],[0.51,0.663],[0.438,0.787],[0.604,0.543]],[[0.022,0.762],[0.568,0.079],[0.173,0.525],[0.511,0.662],[0.44,0.792],[0.603,0.536]],[[0.027,0.783],[0.563,0.067],[0.171,0.53],[0.511,0.661],[0.443,0.797],[0.602,0.53]],[[0.028,0.808],[0.558,0.054],[0.169,0.534],[0.512,0.66],[0.445,0.802],[0.601,0.523]],[[0.032,0.833],[0.552,0.042],[0.167,0.539],[0.512,0.659],[0.447,0.806],[0.6,0.517]],[[0.035,0.858],[0.547,0.029],[0.165,0.544],[0.513,0.658],[0.45,0.811],[0.599,0.51]],[[0.042,0.879],[0.543,0.017],[0.163,0.549],[0.514,0.657],[0.452,0.815],[0.598,0.504]],[[0.042,0.904],[0.533,0.008],[0.161,0.553],[0.514,0.656],[0.454,0.82],[0.597,0.497]],[[0.047,0.929],[0.53,0.008],[0.159,0.558],[0.515,0.655],[0.457,0.824],[0.596,0.491]],[[0.052,0.95],[0.527,0.008],[0.157,0.563],[0.515,0.654],[0.459,0.828],[0.595,0.484]]];
+  let gl, flaeche, P1, P2, puffer, langsam = false, maxTex = 4096;
+
+  const VS1 = 'attribute vec2 e;uniform vec4 q;uniform vec2 r;varying vec2 v;void main(){vec2 o=(e-.5)*q.zw;v=e;o=vec2(o.x*r.x-o.y*r.y,o.x*r.y+o.y*r.x)+q.xy+.5*q.zw;gl_Position=vec4(o.x/195.-1.,1.-o.y/240.,0.,1.);}';
+  const FS1 = `precision highp float;varying vec2 v;uniform sampler2D t,m,n;uniform vec4 a,b,farbe;uniform float mi,al,z,wind,gr,funkel,pf,ws,weg,kante;uniform int art;uniform vec2 g,boen;uniform vec3 mul,glanz;uniform vec4 fl;
+vec4 hol(vec2 p){p=clamp(p,0.,1.);vec4 c=texture2D(t,a.xy+p*a.zw);return mi>0.?mix(c,texture2D(t,b.xy+p*b.zw),mi):c;}
+void main(){vec2 p=v;vec4 c;
+if(art==1){vec4 k=texture2D(m,p);vec2 d=(k.rg-.50196)*24.;float f=k.b*12.566;d*=(sin(z*.9+f)*.75+sin(z*.53+f*.7)*.35)*(1.-k.a)+(sin(z*2.9+f*3.)*.6+sin(z*4.7+f*5.+p.x*40.)*.4)*k.a;float bx=fl.y+p.x*g.x,bo=boen.x*clamp(.55+.45*sin(bx*.021+boen.y)+.22*sin(bx*.053+boen.y*1.7+p.y*3.),0.,1.3);
+d=d*wind*(1.+.7*bo)-(k.rg-.50196)*24.*bo*(1.15+.35*sin(z*(5.+3.*k.a)+f+bx*.05));
+float w=texture2D(n,p).r,s=0.;if(w>.01){float e=(p.y-fl.x)/(1.-fl.x),h=1./(e+.10);vec2 u=vec2(sin(h*13.+z*1.25+p.x*5.)*(.5+2.1*e)+sin(h*29.-z*1.9+p.x*11.)*(.2+1.*e),sin(h*9.+p.x*17.+z*1.6)*(.25+.7*e));d+=u*w*min(wind,1.7);
+s=sin(h*41.+p.x*70.+z*1.9)*sin(h*23.-p.x*96.-z*1.3)*sin(p.x*31.+z*.7+h*5.);s=smoothstep(.55,.95,s)*w*funkel*(.35+.65*e);}
+c=hol(p-d/g);c.rgb+=glanz*s*c.a;
+if(pf>0.){float q=texture2D(n,p).g,sw=1.-pf*.92,e=smoothstep(sw,sw+.05,q);if(e>0.){float n1=sin(p.y*260.+z*2.1+p.x*40.)*sin(p.x*90.-z*1.3),w1=.5+2.2*boen.x;vec2 r=vec2(p.x+n1*.0016*w1,2.*fl.w-p.y+sin(p.y*330.-z*2.6+p.x*25.)*.0022*w1);vec4 sp=hol(r);vec3 re=sp.rgb+farbe.rgb*(1.-sp.a);re=mix(mix(vec3(dot(re,vec3(.3,.59,.11))),re,.75),farbe.rgb,.30);float fr=mix(.86,.60,clamp((p.y-fl.w)/(1.-fl.w),0.,1.));c.rgb=mix(c.rgb*(1.-.35*e),re,e*fr*e);c.rgb+=.10*e*(1.-e)*4.*farbe.rgb;}}}
+else if(art==2){vec2 o=fl.xy;float q=fract(z),q2=fract(q+.5),w=1.-abs(2.*q-1.);c=hol(o+(p-o)/mix(1.,fl.z,q)-vec2(fl.w*(q-.5),0.))*w+hol(o+(p-o)/mix(1.,fl.z,q2)-vec2(fl.w*(q2-.5),0.))*(1.-w);c*=smoothstep(1.,.965,p.y)*(al<0.?1.:smoothstep(0.,.16,p.y));}
+else if(art==3){c=texture2D(t,vec2(fract(p.x*fl.x+z),p.y));c=vec4(farbe.rgb*c.a,c.a);}
+else if(art==4){c=vec4(farbe.rgb,1.)*farbe.a*smoothstep(fl.x,fl.y,p.y)*smoothstep(fl.w,fl.z,p.y);}
+else if(art==5){c=hol(p);float k=c.a,r=k*(1.-hol(p+fl.xy).a),r2=k*(1.-hol(p+fl.xy*3.2).a),sch=k*(1.-hol(p-fl.xy*3.6).a);float l0=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(l0),gr)*mul;c.rgb*=mix(vec3(1.),vec3(.70,.77,.94),fl.z*clamp(.55*sch+.45*smoothstep(.3,1.,p.y),0.,1.));c.rgb+=(glanz*(r*.85+r2*.30)*(.35+1.1*l0))*step(.001,k);
+float n0=sin(p.x*5.1+z*.31+sin(p.y*3.7-z*.22)*1.4)*.5+sin(p.x*9.7-z*.47+p.y*6.3)*.3+sin(p.y*12.1+p.x*3.1+z*.6)*.2,du=clamp(farbe.a*(.75+.5*p.y)+fl.w*smoothstep(.0,.9,n0+p.y*.5),0.,.92);c.rgb=mix(c.rgb,farbe.rgb*k,du);c*=1.-fl.w*.15*smoothstep(.35,1.,n0+p.y*.4);if(kante>0.)c*=1.-smoothstep(kante-.20,kante,p.y+.025*sin(p.x*23.+z)+.02*sin(p.x*51.-z*.7));gl_FragColor=c*al;return;}
+else c=hol(p);
+if(ws>0.){float wx=(fl.y+p.x*g.x)*.0095+weg*.05,wy=(p.y*g.y+fl.y)*.017;float w2=sin(wx*3.1+sin(wy*2.3+weg*.02)*1.3)+.7*sin(wx*5.3-wy*3.7+1.7)+.5*sin(wx*9.1+wy*6.1+sin(wx*4.)*1.2);c.rgb*=mix(vec3(1.),vec3(.66,.72,.86),ws*smoothstep(.35,1.25,w2));}
+float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(l),gr)*mul;gl_FragColor=c*al;}`;
+  const VS2 = 'attribute vec2 o;attribute vec3 u;attribute vec4 c;varying vec3 w;varying vec4 f;void main(){w=u;f=c;gl_Position=vec4(o.x/195.-1.,1.-o.y/240.,0.,1.);}';
+  const FS2 = `precision mediump float;varying vec3 w;varying vec4 f;void main(){float k=w.z,d=length(w.xy),a;
+if(k<.5)a=pow(max(0.,1.-d),2.);
+else if(k<1.5){vec2 p=w.xy;p.y+=.25*(1.-p.x*p.x)*.6;float e=length(vec2(p.x,p.y*1.7+.12*p.x*p.x));a=smoothstep(1.,.86,e)*(1.-smoothstep(.05,0.,abs(p.y))*step(.62,p.x));}
+else if(k<2.5)a=(1.-abs(w.x))*smoothstep(-1.,.55,w.y)*smoothstep(1.,.8,w.y);
+else if(k<3.5)a=smoothstep(.30,0.,abs(d-.68));
+else if(k<4.5){vec2 p=abs(w.xy);a=max(0.,1.-d)*.5+max(0.,1.-p.x*9.)*max(0.,1.-p.y)+max(0.,1.-p.y*9.)*max(0.,1.-p.x);}
+else if(k<5.5)a=smoothstep(1.,.35,d);
+else a=(1.-abs(w.x))*(1.-abs(w.x));
+gl_FragColor=f*min(a,1.);}`;
+
+  function bauProgramm(vs, fs, at) {
+    const p = gl.createProgram();
+    for (const [a, q] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(a); gl.shaderSource(s, q); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+    at.forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); p.u = {};
+    const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; for (let i = 0; i < n; i++) { const x = gl.getActiveUniform(p, i).name; p.u[x] = gl.getUniformLocation(p, x); } return p;
+  }
+  function einrichten() {
+    P1 = bauProgramm(VS1, FS1, ['e']); P2 = bauProgramm(VS2, FS2, ['o', 'u', 'c']);
+    ecken = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ecken); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); puffer = gl.createBuffer();
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE); bilder.clear(); karten.clear();
+    leer = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, leer); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 0, 0])); schwarz = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, schwarz); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  }
+  let ecken, leer, schwarz; const bilder = new Map(), karten = new Map();
+  const moeglich = (() => {
+    try {
+      flaeche = document.createElement('canvas'); flaeche.className = 'leben'; const o = { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true };
+      gl = flaeche.getContext('webgl', o); if (!gl) { flaeche = document.createElement('canvas'); flaeche.className = 'leben'; gl = flaeche.getContext('webgl', { ...o, failIfMajorPerformanceCaveat: false }); langsam = true; }
+      if (!gl) return false; einrichten();
+      flaeche.addEventListener('webglcontextlost', e => { e.preventDefault(); verloren = true; }); flaeche.addEventListener('webglcontextrestored', () => { verloren = false; einrichten(); }); return true;
+    } catch (e) { console.warn('LEBEN', e); return false; }
+  })();
+  let verloren = false, jetzt = 0, voll = 480;
+
+  function textur(q) { gl.bindTexture(gl.TEXTURE_2D, q); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); }
+  // Bilder laden erst, wenn sie gebraucht werden, und verschwinden nach einer Minute ohne Gebrauch aus dem Speicher
+  function bild(name) {
+    let e = bilder.get(name);
+    if (!e) {
+      bilder.set(name, e = { seit: 0, zuletzt: jetzt }); const im = new Image(); im.decoding = 'async'; if (/^https?:/.test(PFAD)) im.crossOrigin = 'anonymous';
+      im.onload = () => { if (verloren || bilder.get(name) !== e) return; let q = im, f = min(1, maxTex / max(im.width, im.height)); if (f < 1) { q = document.createElement('canvas'); q.width = im.width * f; q.height = im.height * f; q.getContext('2d').drawImage(im, 0, 0, q.width, q.height); }
+        const t = gl.createTexture(); textur(t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, q); e.t = t; e.v = im.height / im.width; e.seit = jetzt; offen--; if (stand) stand.neu = true; anstoss(); };
+      im.onerror = () => { offen--; setTimeout(() => { if (bilder.get(name) === e) bilder.delete(name); }, 2e4); }; offen++; window.HOLBILD ? HOLBILD(name).then(u => im.src = u, () => im.onerror()) : im.src = PFAD + name + '.webp';
+    }
+    e.zuletzt = jetzt; return e.t ? e : null;
+  }
+  let offen = 0;
+  const aufraeumen = () => { for (const [k, e] of bilder) if (e.t && jetzt - e.zuletzt > 60) { gl.deleteTexture(e.t); bilder.delete(k); } };
+
+  // Bewegungskarten: wohin sich welcher Bildteil neigt. Je Ebene klein gerechnet, der Rest ist Mischung auf der Grafikeinheit.
+  // baum x y rx ry Weite | dreh x y rx ry Drehpunktx -y Winkel | wiege x y rx ry (Boot) | zweig Drehpunktx -y Weite | gras Linie Weite
+  function karte(schluessel, x0, y0, b, h, teile) {
+    if (karten.has(schluessel)) return karten.get(schluessel);
+    const W = 210, N = max(8, Math.round(W * h / b)), d = new Uint8Array(W * N * 4);
+    for (let j = 0; j < N; j++) for (let i = 0; i < W; i++) {
+      const x = x0 + (i + .5) / W * b, y = y0 + (j + .5) / N * h; let dx = 0, dy = 0, ph = 0, fl = 0, s = 0;
+      for (let [art, a, c, e, f, k, l, m] of teile) {
+        let vx = 0, vy = 0, p = 0, q = 0;
+        if (art === 'zweig') { const r = hypot(x - a, y - c); const g = e * (r / 150) ** 1.3; vy = g; vx = g * .35; p = .15 + r / 700; q = .28 * klemm(r / 110); }
+        else if (art === 'gras') { const o = a.find((_, n) => n === a.length - 1 || x < a[n + 1][0]), n = a.indexOf(o), z = a[n + 1] || o, lin = misch(o[1], z[1], klemm((x - o[0]) / (z[0] - o[0] || 1))); if (x > a[a.length - 1][0] || y < lin - 14) continue; const t = glatt(lin - 14, lin - 4, y) * (1 - .45 * klemm((y - lin) / 60)); vx = c * t; vy = c * .18 * t; p = x / 170 + y / 260; q = .35; }
+        else {
+          const u = (x - a) / e, v = (y - c) / f, r = hypot(u, v); if (r >= 1) continue; const t = 1 - glatt(art === 'baum' ? .62 : .72, 1, r);
+          if (art === 'baum') { vx = k * t * klemm(.75 - v * .5); vy = k * .22 * t; p = .1 + a / 300 + c / 900 + u * .05; q = .36; }
+          else if (art === 'mensch') { vx = k * t * klemm(.5 - v * .5); vy = k * .22 * t; p = bruch(a * .037) * .9; }
+          else if (art === 'wiege') { vx = k * .25 * t; vy = k * t * (1 + u * .25); p = bruch(a * .013) * .9; }
+          else if (art === 'stoff') { vx = k * t * klemm(.5 + v * .5); vy = -k * .25 * t * klemm(.5 + v * .5); p = bruch(a * .021 + u * .12); q = .55; }
+          else { m = -abs(m); vx = m * (l - y) * -1 * t; vy = -m * (x - k) * t; p = bruch(a * .0171 + c * .003) * .95; }
+        }
+        const g = hypot(vx, vy); dx += vx; dy += vy; ph += p * g; fl += q * g; s += g;
+      }
+      const o = (j * W + i) * 4; d[o] = klemm(128 + dx / 12 * 128, 0, 255); d[o + 1] = klemm(128 + dy / 12 * 128, 0, 255); d[o + 2] = s ? klemm(ph / s / 2) * 255 : 0; d[o + 3] = s ? klemm(fl / s) * 255 : 0;
+    }
+    const t = gl.createTexture(); textur(t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); karten.set(schluessel, t); return t;
+  }
+  function wasserkarte(schluessel, x0, y0, b, h, vielecke) {
+    if (karten.has(schluessel)) return karten.get(schluessel);
+    const c = document.createElement('canvas'); c.width = 195; c.height = Math.round(195 * h / b); const k = c.getContext('2d'), s = 195 / b; k.fillRect(0, 0, 999, 999);
+    vielecke.forEach((v, i) => { k.fillStyle = i ? '#000' : '#f00'; k.beginPath(); v.forEach(([x, y]) => k.lineTo((x - x0) * s, (y - y0) * s)); k.fill(); });
+    const t = gl.createTexture(); textur(t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); karten.set(schluessel, t); return t;
+  }
+
+  // Pfützen liegen in den Senken des Pflasters: Grün = Tiefe der Senke. Je nasser, desto weiter laufen sie aus.
+  function pfuetzenkarte(schluessel, x0, y0, b, h) {
+    if (karten.has(schluessel)) return karten.get(schluessel);
+    const W = 390, N = Math.round(W * h / b), d = new Uint8Array(W * N * 4), S = []; for (let i = 0; i < 46; i++) S.push([(wuerfel(i, 61) - .5) * 6.4, 19 + 42 * wuerfel(i, 62) ** 1.5, .45 + 1.15 * wuerfel(i, 63), .5 + .5 * wuerfel(i, 64), 1.3 + 1.2 * wuerfel(i, 65)]);
+    for (let j = 0; j < N; j++) { const sy = y0 + (j + .5) / N * h; if (sy < 372) continue; let y = 25; for (let k = 0; k < 14; k++) y = 520 * (6.6 - gasse.z(y)) / (sy - 346); if (y > 62 || y < 12) continue;
+      for (let i = 0; i < W; i++) { const u = (x0 + (i + .5) / W * b - 195) * y / 520 - gasse.x(y); if (abs(u) > 4.2) continue; let v = 0; for (const [a, c, r, t, l] of S) { const q = hypot((u - a) / r, (y - c) / r / l) + .16 * sin(u * 4.1 + c) * sin(y * 2.7 + a * 3) + .07 * sin(u * 11 + y * 5); v = max(v, t * (1 - q * .62)); } d[(j * W + i) * 4 + 1] = klemm(v) * glatt(4.2, 3.7, abs(u)) * (1 - .45 * glatt(32, 54, y)) * 255; d[(j * W + i) * 4 + 3] = 255; } }
+    const t = gl.createTexture(); textur(t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); karten.set(schluessel, t); return t;
+  }
+
+  // ---- Zeichnen ----
+  let programm = null, N2 = 0; const V2 = new Float32Array(54 * 1400);
+  function nutze(p) { if (programm === p) return; programm = p; gl.useProgram(p); for (let i = 0; i < 3; i++) i < (p === P1 ? 1 : 3) ? gl.enableVertexAttribArray(i) : gl.disableVertexAttribArray(i); if (p === P1) { gl.bindBuffer(gl.ARRAY_BUFFER, ecken); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.uniform1i(p.u.t, 0); gl.uniform1i(p.u.m, 1); gl.uniform1i(p.u.n, 2); } }
+  const GANZ = [0, 0, 1, 1], EINS = [1, 1, 1];
+  function rechteck(t, x, y, b, h, o = {}) {
+    punkteRaus(); nutze(P1); const u = P1.u, w = o.dreh || 0; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, o.wasser || schwarz); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.karte || leer); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t || leer);
+    gl.uniform4f(u.q, x, y, b, h); gl.uniform2f(u.r, cos(w), sin(w)); gl.uniform4fv(u.a, o.a || GANZ); gl.uniform4fv(u.b, o.b || GANZ); gl.uniform1f(u.mi, o.mi || 0); gl.uniform1f(u.al, o.al == null ? 1 : o.al); gl.uniform1f(u.z, o.z || 0); gl.uniform1f(u.wind, o.wind || 1); gl.uniform1f(u.gr, o.gr || 0); gl.uniform1f(u.funkel, o.funkel || 0); gl.uniform1f(u.pf, o.pf || 0); gl.uniform1f(u.ws, o.ws || 0); gl.uniform1f(u.weg, windweg); gl.uniform1f(u.kante, o.kante || 0); gl.uniform1i(u.art, o.art || 0); gl.uniform2f(u.g, b, h); gl.uniform2f(u.boen, boenstark, boenlauf); gl.uniform3fv(u.mul, o.mul || EINS); gl.uniform3fv(u.glanz, o.glanz || EINS); gl.uniform4fv(u.fl, o.fl || GANZ); gl.uniform4fv(u.farbe, o.farbe || GANZ); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // Ein kleines Teilchen: Mitte, halbe Breite und Höhe, Drehung, Farbe (0 bis 1), Deckkraft; licht = leuchtet auf
+  const WEICH = 0, BLATT = 1, STRICH = 2, RING = 3, STERN = 4, FLOCKE = 5, BAND = 6;
+  function punkt(art, x, y, b, h, w, f, al, licht = 0) {
+    if (al < .004 || N2 >= 1400) return; const c = cos(w), s = sin(w), r = f[0] * al, g = f[1] * al, l = f[2] * al, a = al * (1 - licht); let o = N2++ * 54;
+    for (const [i, j] of SECHS) { const p = i * b, q = j * h; V2[o] = x + p * c - q * s; V2[o + 1] = y + p * s + q * c; V2[o + 2] = i; V2[o + 3] = j; V2[o + 4] = art; V2[o + 5] = r; V2[o + 6] = g; V2[o + 7] = l; V2[o + 8] = a; o += 9; }
+  }
+  const SECHS = [[-1, -1], [1, -1], [-1, 1], [-1, 1], [1, -1], [1, 1]];
+  function strecke(x1, y1, x2, y2, b, f, al, licht, art = BAND) { punkt(art, (x1 + x2) / 2, (y1 + y2) / 2, b, hypot(x2 - x1, y2 - y1) / 2 + b * .5, atan2(y2 - y1, x2 - x1) - PI / 2, f, al, licht); }
+  function punkteRaus() {
+    if (!N2) return; nutze(P2); gl.bindBuffer(gl.ARRAY_BUFFER, puffer); gl.bufferData(gl.ARRAY_BUFFER, V2.subarray(0, N2 * 54), gl.DYNAMIC_DRAW); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 36, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 36, 8); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 36, 20); gl.drawArrays(gl.TRIANGLES, 0, N2 * 6); N2 = 0;
+  }
+  // Unterhalb einer Wasserlinie abschneiden
+  function bis(y, tu) { punkteRaus(); gl.enable(gl.SCISSOR_TEST); const h = voll; gl.scissor(0, h * (1 - y / H), flaeche.width, h); tu(); punkteRaus(); gl.disable(gl.SCISSOR_TEST); }
+  // Der Wind: eine Böe für das ganze Bild. boenstark 0 bis 1,6, windweg = wie weit die Luft schon geweht ist
+  let boenstark = 0, boenlauf = 0, windweg = 0, schritt = 0;
+  const boe = (x, y = 300) => boenstark * klemm(.55 + .45 * sin(x * .021 + boenlauf) + .22 * sin(x * .053 + boenlauf * 1.7 + y / 130), 0, 1.3);
+  function wehen(s, dt) {
+    const q = .5 + .5 * sin(jetzt * .36 + 1.9 * sin(jetzt * .083 + 1)), r = .5 + .5 * sin(jetzt * 1.1 + 2 * sin(jetzt * .29)), k = s.sturm ? 1.75 : s.nass ? 1.05 : s.nebel ? .25 : .9;
+    boenstark = k * (.10 + .90 * glatt(.45, 1, q) * (.65 + .35 * r) + (s.sturm ? .35 : 0)); boenlauf += dt * (1.5 + 1.1 * boenstark); windweg += dt * (1 + 2.6 * boenstark); schritt = dt;
+  }
+  const ein = e => langsam ? 1 : klemm((jetzt - e.seit) / .5);
+  // Gemaltes Bild in der aktuellen Lichtstimmung; bei Regen und Schnee die passende Fassung, sobald sie geladen ist
+  function ebene(s, name, x, y, b, o = {}) {
+    const L = o.ohneWetter ? s.licht : s.stimmung; let da = false;
+    for (const [l, al] of L) { const e = al > .003 && bild(name + '-' + l); if (!e) continue; da = true; const grund = l.length < 7 && !/regen|schnee/.test(l); rechteck(e.t, x, y, b, b * e.v, { ...o, al: al * (o.al == null ? 1 : o.al) * ein(e), gr: grund ? s.grauton : 0, mul: grund ? s.ton : s.tonWetter }); }
+    if (!da && !o.ohneWetter && (s.nass || s.schnee)) for (const [l, al] of s.licht) { const e = bild(name + '-' + l); if (e) rechteck(e.t, x, y, b, b * e.v, { ...o, al: al * (o.al == null ? 1 : o.al), gr: s.grauton, mul: s.ton }); }
+  }
+  // Umgebung einer Figur: Dunst der Ferne, Sonnenkante zur Sonne hin, kühle Schattenseite, ziehende Schleier
+  let buehne = null; const LUFT = { himmel: [.20, .45, .75], mitte: [.07, 0, .8], vorn: [0, 0, .7] };
+  function umgebung(s, x, y, b, h, w) {
+    const gasse_ = buehne !== 'himmel' && s.dunkel > .4 && s.an > .3 && STAEDTE.includes(s.name) && s.feuer < .05; const [d, sl, sch] = LUFT[buehne] || [0, 0, .5], himmel = buehne === 'himmel', tief = himmel ? glatt(170, 420, y) : 0, naechste = himmel ? klemm(b / 180, 0, 1) : 1, du = himmel ? (d + .34 * tief) * (1.15 - .55 * naechste) : d, Q = gasse_ ? [x + 30 * (x < 200 ? -1 : 1), y - 40] : s.feuer > .05 ? [290, 185] : s.sonne || [300, 90], st = gasse_ ? .75 * s.dunkel : s.feuer > .05 ? s.feuer : max(s.sonneStark || 0, .22 * s.dunkel), F = gasse_ ? [1, .70, .38] : s.feuer > .05 ? [1, .7, .5] : s.dunkel > .6 ? [.62, .74, 1] : s.glanz;
+    let dx = Q[0] - x, dy = Q[1] - y; const l = hypot(dx, dy) || 1, r = klemm(b * .016, .7, 1.7), c = cos(w), q = sin(w); dx *= r / l; dy *= r / l; const lx = dx * c + dy * q, ly = -dx * q + dy * c, trueb = s.nass || s.schnee || s.nebel ? .18 : 0;
+    return { art: 5, z: jetzt, fl: [lx / b, ly / h, sch * (1 - .5 * s.dunkel), himmel ? sl * (.35 + .65 * tief) * (.6 + .4 * s.hellig) : 0], farbe: [...s.H[himmel ? 2 : 3], klemm(du + (himmel ? trueb : trueb * .5), 0, .7)], glanz: F.map(v => v * st * (himmel ? 1 : .8)) };
+  }
+  // Figur: Film mit weichem Übergang zwischen den Haltungen; x, y = Mitte, lauf = Anteil des Durchgangs
+  function figur(s, name, x, y, b, o = {}) {
+    const f = FILM[name], n = f ? f[0] : 1, lauf = f ? bruch(o.lauf || 0) * n : 0, h = f ? b * f[4] / f[3] : 0, aus = k => { k %= n; const sp = floor(k / f[2]); return [sp / f[1], (k % f[2]) / f[2], 1 / f[1], 1 / f[2]]; }, naht = .5 / 600;
+    const k0 = floor(lauf), k1 = o.fest ? min(n - 1, k0 + 1) : k0 + 1; let A = f ? aus(k0) : GANZ, C = f ? aus(k1) : GANZ; if (f) { A = [A[0], A[1] + naht, A[2], A[3] - naht * 2]; C = [C[0], C[1] + naht, C[2], C[3] - naht * 2]; } if (o.spiegel) { A = [A[0] + A[2], A[1], -A[2], A[3]]; C = [C[0] + C[2], C[1], -C[2], C[3]]; }
+    if (o.kopf) { A = [A[0], A[1] + A[3], A[2], -A[3]]; C = [C[0], C[1] + C[3], C[2], -C[3]]; }
+    for (const [l, al] of o.lichter || s.licht) { const e = al > .003 && bild((f ? 'film-' : 'gast-') + name + '-' + l); if (!e) continue; const hh = f ? h : b * e.v; rechteck(e.t, x - b / 2, y - hh / 2, b, hh, { a: A, b: C, mi: f ? lauf - k0 : 0, dreh: o.dreh, al: al * (o.al == null ? 1 : o.al) * ein(e), gr: s.grauton, mul: s.ton, ...(o.nackt ? null : umgebung(s, x, y, b, hh, o.dreh || 0)), kante: o.bis ? max(.001, (o.bis - y + hh / 2) / hh) : 0 }); }
+  }
+  const nachts = s => s.dunkel, hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
+  const WARM = hx('#ffb45a'), WEISS = [1, 1, 1], ROSA = ['#ffd3e0', '#ffc0d3', '#ffe6ee', '#f6a9c2'].map(hx);
+  // ---- Die Orte: Ebenen von hinten nach vorn, was sich darin bewegt, Lichter, Wasser ----
+  const ORT = {
+    Tokyo: { bank: [-20, 230, 430], hinten: [0, 150, 390, 330], vorn: [-15, 370, 420, 110], zweig: [250, 110, 170, 140], nass: 455, blueten: [300, 210, 90, 11],
+      wasser: [[[206, 380], [250, 382], [259, 398], [252, 424], [268, 446], [302, 482], [62, 482], [134, 426], [196, 404]], [[0, 413], [390, 413], [390, 424], [0, 424]], [[173, 420], [189, 420], [189, 450], [173, 450]]], horizont: 380,
+      hintenBewegt: [['baum', 20, 432, 42, 30, 1.6], ['baum', 62, 415, 34, 26, 1.5], ['baum', 100, 402, 24, 18, 1.1], ['baum', 130, 394, 20, 12, .7], ['baum', 165, 384, 26, 11, .5], ['baum', 300, 403, 44, 14, 1], ['baum', 314, 424, 34, 24, 1.5], ['baum', 346, 442, 34, 22, 1.6], ['baum', 366, 432, 36, 26, 1.3], ['mensch', 58, 454, 12, 14, .9], ['mensch', 300, 456, 14, 14, .9]],
+      vornBewegt: [['wiege', 178, 460, 56, 18, 1.1], ['baum', 372, 462, 60, 38, 2]], zweigBewegt: [['zweig', 402, 185, 5]],
+      lampen: [[88, 436, 7], [130, 412, 5], [262, 428, 7], [270, 436, 7], [62, 445, 7], [287, 442, 7], [298, 245, 14, '#8fb8ff']], rot: [[298, 152], [221, 318], [356, 304]], moewen: [300, 300] },
+    Hakone: { bank: [-20, 230, 430], hinten: [0, 255, 390, 225], vorn: [-15, 330, 420, 150], zweig: [270, 110, 170, 225], nass: 420, blueten: [320, 250, 90, 12],
+      wasser: [[[-2, 402], [392, 402], [392, 482], [-2, 482]]], horizont: 400,
+      hintenBewegt: [['baum', 50, 368, 95, 36, .9], ['baum', 150, 382, 80, 20, .6], ['baum', 320, 378, 100, 26, .8]],
+      vornBewegt: [['gras', [[-20, 408], [30, 420], [100, 438], [180, 450], [250, 462], [300, 476]], 2], ['wiege', 234, 442, 36, 16, 1.3], ['dreh', 300, 401, 6, 9, 300, 393, .22], ['dreh', 313, 403, 6, 9, 313, 394, .22], ['dreh', 326, 403, 6, 9, 326, 394, .22], ['dreh', 340, 401, 6, 9, 340, 393, .22]], zweigBewegt: [['zweig', 402, 200, 5]],
+      lampen: [[39, 413, 20], [132, 398, 6], [155, 398, 6], [246, 399, 6]], dampf: [[152, 388], [248, 390]], moewen: [190, 330] },
+    Kyoto: { bank: [-20, 230, 430], hinten: [0, 180, 390, 300], vorn: [280, 320, 125, 160], zweig: [250, 80, 170, 280], nass: 425, blueten: [300, 250, 90, 15],
+      hintenBewegt: [['baum', 60, 302, 70, 13, .9], ['baum', 190, 300, 80, 14, 1.0], ['baum', 340, 297, 70, 14, .9], ['baum', 242, 349, 34, 28, 3.2], ['baum', 219, 316, 20, 15, 1.8], ['baum', 246, 318, 20, 14, 1.8], ['baum', 115, 314, 17, 10, 1.4], ['stoff', 317, 384, 22, 26, 3.4], ['baum', 350, 419, 46, 9, 1.5], ['baum', 28, 427, 30, 10, 1.5],
+        ['stoff', 25, 391, 30, 8, 2.2], ['stoff', 358, 386, 34, 8, 2.2], ['stoff', 346, 455, 23, 17, 2.4], ['stoff', 78, 449, 10, 17, 2.2], ['stoff', 117, 376, 8, 11, 2], ['baum', 112, 457, 9, 9, 1.6], ['baum', 132, 441, 9, 9, 1.4], ['baum', 157, 418, 7, 8, 1.1], ['baum', 263, 456, 9, 9, 1.6],
+        ['dreh', 33, 392, 9, 12, 33, 382, .14], ['dreh', 329, 387, 9, 12, 329, 377, .14], ['dreh', 322, 445, 10, 14, 322, 434, .12], ['dreh', 382, 445, 10, 14, 382, 434, .12], ['dreh', 93, 442, 9, 12, 93, 432, .13], ['dreh', 105, 433, 7, 9, 105, 426, .14], ['dreh', 262, 433, 8, 12, 262, 423, .13], ['dreh', 8, 399, 5, 9, 8, 392, .3], ['dreh', 351, 394, 5, 9, 351, 387, .3],
+        ['dreh', 152, 370, 7, 8, 152, 364, .16], ['dreh', 169, 372, 7, 8, 169, 366, .16], ['dreh', 184, 374, 7, 8, 184, 368, .16], ['dreh', 200, 374, 7, 8, 200, 368, .16], ['dreh', 216, 374, 7, 8, 216, 368, .16], ['dreh', 232, 372, 7, 8, 232, 366, .16], ['dreh', 247, 370, 7, 8, 247, 364, .16]],
+      vornBewegt: [['baum', 372, 400, 60, 60, 4], ['baum', 372, 455, 50, 40, 3.4]], zweigBewegt: [['zweig', 402, 195, 7]],
+      lampen: [[33, 392, 14, '#ff8a5a'], [329, 387, 14, '#ff8a5a'], [322, 445, 20], [382, 445, 20], [93, 442, 16], [105, 433, 12], [262, 433, 16], [20, 460, 34], [346, 462, 34], [152, 370, 9], [169, 372, 9, '#ff8a5a'], [184, 374, 9], [200, 374, 9, '#ff8a5a'], [216, 374, 9], [232, 372, 9, '#ff8a5a'], [247, 370, 9]], dampf: [[187, 392], [352, 440]], name2: 'kyoto4' },
+    Osaka: { bank: [-20, 230, 430], hinten: [0, 90, 390, 390], vorn: [-15, 330, 420, 160], zweig: [220, 90, 200, 280], nass: 440, blueten: [330, 420, 60, 7],
+      wasser: [[[168, 409], [216, 409], [232, 420], [304, 482], [100, 482], [160, 416]]], horizont: 405,
+      hintenBewegt: [['dreh', 30, 447, 11, 14, 30, 436, .10], ['dreh', 60, 438, 9, 12, 60, 428, .10], ['dreh', 81, 431, 8, 11, 81, 422, .10], ['dreh', 96, 427, 7, 9, 96, 419, .10], ['dreh', 361, 446, 11, 14, 361, 435, .10], ['dreh', 329, 438, 9, 12, 329, 428, .10], ['dreh', 309, 431, 8, 11, 309, 422, .10], ['dreh', 294, 427, 7, 9, 294, 419, .10], ['dreh', 326, 358, 18, 14, 342, 362, .10], ['dreh', 378, 358, 18, 14, 362, 362, -.10], ['mensch', 41, 452, 8, 14, .8], ['mensch', 332, 450, 8, 14, .8], ['mensch', 374, 462, 12, 18, 1]],
+      vornBewegt: [['wiege', 164, 450, 32, 32, 1.4], ['baum', 372, 455, 60, 38, 2]], zweigBewegt: [['dreh', 262, 285, 24, 34, 262, 262, .07], ['dreh', 309, 290, 24, 34, 309, 274, .07], ['dreh', 356, 292, 24, 34, 356, 278, .07]],
+      lampen: [[356, 268, 46, '#ff5aa8'], [296, 300, 44, '#ffb04a'], [258, 316, 40, '#4ac8ff'], [376, 338, 40, '#4ae0ff'], [14, 410, 44, '#ffd24a'], [198, 372, 40, '#7a8cff'], [30, 447, 16, '#ff7a4a'], [361, 446, 16, '#ff7a4a'], [60, 438, 13], [329, 438, 13]], neon: 1, dampf: [[300, 400], [44, 412]], rot: [[222, 200], [371, 164]] },
+    Hiroshima: { bank: [-20, 230, 430], hinten: [0, 290, 390, 190], vorn: [-15, 270, 420, 210], zweig: [250, 110, 190, 180], nass: 425, blueten: [320, 260, 90, 7],
+      wasser: [[[-2, 410], [392, 410], [392, 482], [-2, 482]]], horizont: 408,
+      hintenBewegt: [['baum', 90, 350, 90, 34, .7], ['baum', 180, 350, 90, 40, .8], ['baum', 300, 345, 100, 50, .9]],
+      vornBewegt: [['gras', [[-20, 428], [40, 436], [110, 448], [180, 464], [260, 472], [300, 482]], 1.8], ['dreh', 108, 388, 24, 34, 92, 414, .060], ['dreh', 56, 417, 8, 12, 59, 411, .30], ['dreh', 184, 454, 18, 16, 168, 444, .13], ['dreh', 139, 444, 7, 8, 142, 440, .30]], zweigBewegt: [['zweig', 410, 190, 4]],
+      lampen: [[9, 396, 20], [226, 448, 16], [30, 401, 9], [80, 400, 9], [130, 401, 9]], moewen: [150, 330] },
+    Haneda: { bank: [-20, 230, 430], hinten: [0, 215, 390, 265], vorn: [-15, 370, 420, 110], zweig: [250, 110, 170, 140], nass: 440, blueten: [310, 220, 90, 8],
+      hintenBewegt: [], vornBewegt: [['mensch', 87, 434, 22, 46, 1.5], ['mensch', 120, 433, 22, 46, 1.4], ['baum', 322, 446, 52, 16, 1.5], ['baum', 383, 430, 30, 36, 2.2]], zweigBewegt: [['zweig', 402, 175, 5]],
+      lampen: [[134, 361, 9, '#fff0c8'], [236, 361, 9, '#fff0c8'], [366, 264, 22, '#9fd0ff'], [45, 390, 26, '#ffe2a8']], rot: [[366, 233], [44, 346], [139, 346]], moewen: [150, 322] },
+    Reise: {}, Flug: {}
+  };
+  // ---- Himmel und Wetter ----
+  function decke(s, name, al, dauer, zoom, zug, x = -105, y = 0, b = 600, mitte = .52) {
+    for (const [l, a] of s.licht) { const e = a > .003 && bild(name + '-' + l); if (e) rechteck(e.t, x, y, b, b * e.v, { art: 2, z: jetzt / dauer, fl: [mitte, 1, zoom, zug], al: al * a * ein(e), mul: s.blitz ? [1 + s.blitz * 1.3, 1 + s.blitz * 1.3, 1 + s.blitz * 1.6] : EINS }); }
+  }
+  function verlauf(f, al, a, b, c = 1.01, d = 1.02, y = 0, h = H) { rechteck(null, 0, y, B, h, { art: 4, farbe: [...f, al], fl: [a, b, c, d] }); }
+  function dunstband(s, y, h, al, dauer, breit, f) { const e = bild('nebelband'); if (e) rechteck(e.t, -5, y, B + 10, h, { art: 3, z: jetzt / dauer, fl: [breit, 0, 0, 0], farbe: [...f, 1], al: al * ein(e) }); }
+  function himmel(s) {
+    const c = s.code, art = s.sturm ? 'sturm' : s.nass ? 'regen' : s.schnee ? 'schnee' : s.nebel || c === 3 ? 'bedeckt' : c ? 'heiter' : '';
+    if (!art || art === 'heiter') { decke(s, 'federn', c > 1 ? .2 : .46, 190, 1.10, .03, -62, 0, 585, .5); decke(s, s.ort.datei + '-bank', c > 1 ? .5 : 1, 130, 1.05, .05, -20, 230, 430, .5); vorbei(s, 'haufen3', 262, 104, 2.1, .18, .92, .2); vorbei(s, 'haufen1', 296, 78, 1.4, .62, .9, .5); }
+    if (art) { decke(s, 'decke-' + art, c === 1 ? .6 : 1, s.sturm ? 34 : s.nass ? 60 : 85, s.sturm ? 1.5 : 1.34, s.sturm ? .16 : .07); punkt(WEICH, 92, 188, 235, 245, 0, s.H[0], s.hellig * .5 + .12); }
+  }
+  // Blitz: Zeitpunkt und Form aus der laufenden Zeit gewürfelt
+  function gewitter(s) {
+    s.blitz = 0; if (!s.sturm) return; const takt = 6.5, n = floor(jetzt / takt), t = jetzt - n * takt - wuerfel(n, 1) * 3; if (t < 0 || t > .9) return;
+    s.blitz = max(0, 1 - t / .10) * .7 + (t > .2 ? max(0, 1 - (t - .2) / .55) : 0);
+  }
+  function blitze(s) {
+    if (!s.blitz) return; const n = floor(jetzt / 6.5), al = min(1, s.blitz * 1.5), zweig = (x, y, bis, b, k, tief) => { let r = 0; while (y < bis) { const nx = x + (wuerfel(n * 31 + k, r) - .5) * 26 * (tief ? 1.3 : 1) + (tief ? (k % 2 ? 9 : -9) : 0), ny = y + 9 + wuerfel(n * 17 + k, r + 50) * 13; strecke(x, y, nx, ny, b * 7, [.45, .55, 1], al * .30, 1); strecke(x, y, nx, ny, b, WEISS, al, .6, STRICH === 2 ? BAND : 6); if (!tief && wuerfel(n * 7, r) > .78) zweig(nx, ny, ny + 40 + wuerfel(n, r) * 60, b * .55, k + r + 1, 1); x = nx; y = ny; r++; } };
+    zweig(235 + wuerfel(n, 9) * 125, 40, 330, 1.15, 1, 0);
+  }
+  function regen(s) {
+    const c = s.code, st = s.sturm ? 1.5 : [65, 67, 82].includes(c) ? 1.25 : [63, 81].includes(c) ? .95 : c < 58 ? .45 : .7, schraeg = .05 + .24 * boenstark, f = s.H[3].map((v, i) => misch(v, [.86, .92, 1][i], .6)), hell = misch(1, .6, s.dunkel);
+    [[120, .42, 14, 430, .46], [80, .62, 30, 640, .56], [22, 1.05, 66, 930, .32]].forEach(([n, b, l, v, al], k) => { n = Math.round(n * st); for (let i = 0; i < n; i++) { const w = wuerfel(i, k), q = (w * 7 + jetzt * v * (.85 + .3 * wuerfel(i, k + 9)) / 640), r = floor(q), y = (q - r) * 640 - 60, x = wuerfel(i * 3 + r, k + 20) * 560 - y * schraeg * .3 - 30; punkt(STRICH, x - y * schraeg, y, b, l / 2, schraeg, f, al * hell * (.5 + .5 * w)); } });
+    if (s.ort.nass) for (let i = 0; i < 34 * st; i++) { const d = .5 + .3 * wuerfel(i, 2), q = jetzt / d + wuerfel(i), r = floor(q), t = q - r, e = wuerfel(i + r * 53, 5) ** .8, y = s.ort.nass + e * (478 - s.ort.nass), x = wuerfel(i + r * 91, 6) * B, g = .5 + e; punkt(RING, x, y, (1 + 6 * t) * g, (1 + 6 * t) * g * .32, 0, f, (1 - t) * .55 * hell); if (t < .5) for (const z of [-1, 1]) punkt(FLOCKE, x + z * t * 5 * g, y - sin(t * 2 * PI) * 5 * g, .45 * g, .6 * g, 0, f, .7 * hell); }
+  }
+  function schneefall(s) {
+    const st = [71, 77, 85].includes(s.code) ? .6 : 1, f = misch(1, .74, s.dunkel), farbe = [f, f, min(1, f * 1.05)], wind = 15;
+    [[120, .7, .6, 20, .85], [64, 1.5, 1.2, 38, .9], [13, 4.5, 4.5, 74, .34]].forEach(([n, r0, dr, v, al], k) => { for (let i = 0; i < n * st; i++) { const w = wuerfel(i, k), q = w * 9 + jetzt * v * (.8 + .4 * wuerfel(i, k + 3)) / 520, r = floor(q), y = (q - r) * 520 - 20, x = bruch(wuerfel(i * 5 + r, k + 7) + -(windweg * wind * (.4 + k * .4) + sin(jetzt * (.5 + w) + i) * 16) / 430) * 430 - 20, g = r0 + dr * wuerfel(i, k + 11); punkt(k === 2 ? WEICH : FLOCKE, x, y, g, g * (.85 + .15 * sin(jetzt + i)), i, farbe, al); } });
+  }
+  // Blüten haben eigenes Gewicht: sie fallen, taumeln und werden von jeder Böe mitgenommen; am Boden wirbelt sie der Wind wieder auf
+  let bl = [], blOrt = '';
+  function bluetenfall(s) {
+    const [x0, y0, r, n] = s.ort.blueten, soll = Math.round(n * 2.3 * s.menge * (s.nass ? .6 : s.schnee ? .4 : 1) * (1 + .9 * min(1, boenstark))), l = misch(1, .5, s.dunkel), boden = s.ort.nass || 440; if (blOrt !== s.name) { bl = []; blOrt = s.name; }
+    const neu = alt => { const g = .6 + random() * .9, auf = !alt && !s.nass && boenstark > .6 && random() < .35; return auf ? { x: 60 + random() * 380, y: boden + random() * (472 - boden), vx: -20, vy: -14 - random() * 26, g, a: random() * 6, w: 1 + random() * 2, t: 0, f: floor(random() * 4) } : { x: x0 + (random() - .5) * 2 * r - (alt ? random() * 190 : 0), y: y0 + (random() - .5) * r * .9 + (alt ? random() * (470 - y0) : 0), vx: -10, vy: 12, g, a: random() * 6, w: 1 + random() * 2, t: alt ? 1 : 0, f: floor(random() * 4) }; };
+    while (bl.length < soll && (bl.length < soll * .7 ? true : random() < schritt * 14)) bl.push(neu(!bl.length || bl.length < soll * .7));
+    for (let i = bl.length - 1; i >= 0; i--) {
+      const p = bl[i], b = boe(p.x, p.y), zx = -12 - 150 * b * (.6 + .5 * p.g), zy = (s.nass ? 42 : 20) + 9 * p.g + 16 * sin(jetzt * p.w * 2 + p.a) - 26 * b * sin(p.x * .03 + jetzt * 1.3 + p.a); p.vx += (zx + 15 * cos(jetzt * p.w * 2 + p.a) - p.vx) * min(1, schritt * 1.8); p.vy += (zy - p.vy) * min(1, schritt * 2.2); p.x += p.vx * schritt; p.y += p.vy * schritt; p.a += schritt * (p.w + 3.5 * b); p.t += schritt;
+      if (p.y > 486 || p.x < -14) { bl.splice(i, 1); continue; } const kipp = cos(p.a * 1.9), c = ROSA[p.f]; punkt(BLATT, p.x, p.y, 3.1 * p.g, (.5 + 2.1 * abs(kipp)) * p.g, p.a + atan2(p.vy, p.vx) * .3, [c[0] * l, c[1] * l, c[2] * min(1, l * 1.15)], min(1, p.t * 2) * min(1, (486 - p.y) / 14) * .95);
+    }
+  }
+  const sanft = (x, y, b, h, w, f, al, licht) => punkt(WEICH, x, y, b, h, w, f, al, licht);
+  function lichter(s) {
+    const an = s.an; if (an > .02) s.ort.lampen.forEach(([x, y, r0, f], i) => { const r = r0 * (s.nass || s.nebel || s.schnee ? 1.45 : 1); const n = s.ort.neon && r > 30, z = n ? (sin(jetzt * 1.3 + i * 2) > .96 ? .35 : 1) * (.8 + .2 * sin(jetzt * 2 + i * 1.7)) : .84 + .10 * sin(jetzt * 7 + i * 3) * sin(jetzt * 3.1 + i) + .06 * sin(jetzt * 13 + i); sanft(x, y, r * 1.7, r * 1.7, 0, f ? hx(f) : WARM, (n ? .34 : .5) * an * z, 1); });
+    if (s.dunkel > .1) (s.ort.rot || []).forEach(([x, y], i) => { const z = glatt(.2, .9, sin(jetzt * 2.2 + i * 1.3)) * s.dunkel; sanft(x, y, 9, 9, 0, [1, .22, .16], z * .8, 1); punkt(FLOCKE, x, y, 1.1, 1.1, 0, [1, .6, .5], z); });
+    (s.ort.dampf || []).forEach(([x, y], k) => { for (let i = 0; i < 7; i++) { const q = jetzt / 5 + i / 7 + k * .3, t = bruch(q); sanft(x + sin(t * 3 + i) * 3 + t * 5 - t * t * 62 * boe(x, y), y - t * 34, 4 + t * 11, 3 + t * 9, 0, s.H[3], (s.ort === ORT.Hakone ? .34 : .2) * sin(t * PI), 0); } });
+  }
+  function moewen(s) {
+    if (!s.ort.moewen || s.dunkel > .5 || s.sturm) return; const [x0, y0] = s.ort.moewen;
+    for (let i = 0; i < 3; i++) { const w = jetzt * (.13 + i * .021) + i * 2.1, x = x0 + cos(w) * (105 - i * 14), y = y0 + sin(w * 2) * 13 - i * 9 + sin(w * .7) * 7, r = -sin(w), p = bruch(jetzt / 6.5 + i * .37) * 6.5; figur(s, 'moewe', x, y, (17 + i * 4) * (1 + .25 * sin(w)), { lauf: p < 4 ? p * 1.25 : 0, spiegel: r < 0, dreh: -cos(w * 2) * .18 * (r < 0 ? -1 : 1), al: glatt(.03, .2, abs(r)) * (1 - s.dunkel) }); }
+  }
+  const vorbei = (s, name, y, b, v, p, al = 1, links = 1) => { const w = B + b + 20, x = B + 10 - (jetzt * v + p * w) % w; ebene(s, name, x, y, b, { al: al * misch(links, 1, glatt(150, 260, x + b * .5)), ohneWetter: 1 }); };
+  // Flugzeug: liegt in der Kurve, neigt sich langsam hin und her; Lichter, Dunstfahnen und Lichtkante rechnet die Seite dazu
+  // Nachts steigen Pilger mit Stirnlampen den Fuji hinauf, die Hütten leuchten
+  const PILGERWEG = [[123.5,446.4],[137.7,440.4],[152.2,432.0],[166.8,427.2],[181.4,426.6],[187.0,423.6],[175.2,419.7],[164.2,420.7],[154.2,417.0],[145.1,419.0],[150.0,416.2],[161.8,413.2],[173.6,410.6],[185.3,407.5],[197.0,411.3],[187.8,405.3],[179.3,402.9],[171.5,400.5],[164.4,397.0],[163.2,392.9],[172.7,393.7],[182.1,389.0],[191.5,386.0],[200.7,384.1],[199.2,383.0],[192.8,381.7],[187.0,379.6],[181.8,373.6],[177.1,370.3],[184.6,371.3],[192.0,370.7],[199.3,368.4],[206.5,365.5],[209.6,363.7],[205.1,359.8],[201.1,357.8],[197.4,358.2],[194.2,354.2],[197.1,351.1],[202.9,348.8],[208.5,347.2],[214.0,344.5],[219.3,340.8],[216.4,341.3],[213.9,339.4],[211.6,335.7],[209.7,332.1],[210.1,330.4],[214.5,330.7],[218.7,331.0],[222.8,330.0],[226.7,328.4],[226.9,324.6],[225.6,321.5],[224.5,318.2],[223.7,313.3],[223.2,309.9],[226.4,307.2],[229.5,306.0],[232.4,304.8],[235.2,302.3],[236.8,299.6],[236.4,298.4],[236.3,295.8],[236.4,293.1],[236.7,290.1],[238.2,288.1],[240.3,285.1],[242.2,281.8],[244.1,279.9]];
+  function pilger(s) {
+    if (s.dunkel < .25) return; const n = PILGERWEG.length - 1, ort = q => { const k = klemm(q, 0, .999) * n, i = floor(k), t = k - i; return [misch(PILGERWEG[i][0], PILGERWEG[i + 1][0], t), misch(PILGERWEG[i][1], PILGERWEG[i + 1][1], t)]; };
+    for (let i = 0; i < 26; i++) { const q = bruch(wuerfel(i, 61) + jetzt / (900 + 300 * wuerfel(i, 62))), [x, y] = ort(q), al = s.dunkel * glatt(0, .05, q) * (.6 + .4 * sin(jetzt * 1.7 + i * 2.6)), g = 1.15 - .5 * q; punkt(FLOCKE, x, y - .4, .55 * g, .55 * g, 0, [1, .93, .74], al, .8); sanft(x, y, 2.6 * g, 2.2 * g, 0, WARM, .35 * al, 1); }
+    for (let i = 2; i < 15; i += 2) { const [x, y] = ort(i / 15); sanft(x, y - .5, 6.5 - i * .22, 4.5 - i * .15, 0, WARM, .55 * s.dunkel * (.93 + .07 * sin(jetzt * 3 + i)), 1); }
+  }
+  function flieger(s, x, y, b, o = {}) {
+    const t = jetzt, k = .5 + .5 * klemm(sin(t * .31) * .72 + sin(t * .137 + 1) * .42, -1, 1), h = b * .4, p = JETPUNKTE.length ? JETPUNKTE[Math.round(k * (JETPUNKTE.length - 1))] : null, X = q => x - b / 2 + q[0] * b, Y = q => y - h / 2 + q[1] * h;
+    const wx = o.fern ? x : x + sin(t * .31 - .6) * 5, dy = o.fern ? 0 : sin(t * .47) * 3 + sin(t * .9) * .8; x = wx; y += dy; if (!p) return;
+    const [nah, fern, heck, bauch, t1, t2] = p, rx = X(heck) - X(bauch), ry = Y(heck) - Y(bauch), rl = hypot(rx, ry), fahne = (q, br, al, lang) => { for (let i = 0; i < 16; i++) { const a = i / 16, e = a * lang, w = bruch(a * 3 - t * 1.4); sanft(X(q) + rx / rl * e, Y(q) + ry / rl * e + sin(a * 7 - t * 2) * a * 1.6, lang / 16 * 1.3, br * (.6 + a * 2.2), atan2(ry, rx), s.H[3], al * (1 - a) * (.75 + .25 * w), .25); } };
+    fahne(t2, b * .009, .26, b * .9); figur(s, 'jet', x, y, b, { lauf: k * 13 / 14, fest: 1 }); fahne(t1, b * .011, .30, b * 1.0); fahne(nah, b * .004, .30 * (s.grau ? 1 : .8), b * .5);
+    const puls = (v, c) => max(0, 1 - bruch(t / v) * c), b2 = b / 190, doppel = max(puls(1.3, 16), max(0, 1 - abs(bruch(t / 1.3) - .14) * 22)), nz = .35 + .65 * s.dunkel;
+    for (const [q, f] of [[nah, [.3, 1, .5]], [fern, [1, .25, .2]]]) { sanft(X(q), Y(q), 7 * b2, 7 * b2, 0, f, .75 * nz, 1); sanft(X(q), Y(q), 15 * b2, 15 * b2, 0, WEISS, doppel * nz * .8, 1); punkt(STERN, X(q), Y(q), 7 * b2, 7 * b2, 0, WEISS, doppel * nz, 1); }
+    sanft(X(bauch), Y(bauch), 13 * b2, 13 * b2, 0, [1, .2, .15], puls(1.15, 4) * nz * .8, 1); sanft(X(heck), Y(heck), 9 * b2, 9 * b2, 0, WEISS, doppel * nz, 1);
+  }
+  const zugfahrt = s => { const t = jetzt % 34; if (t < 11) ebene(s, 'tokyo-zug', misch(440, -560, t / 11) - 45 + 15, 375, 480, { ohneWetter: 1 }); };
+  function malen(s) {
+    const o = s.ort, wind = s.sturm ? 1.9 : s.nass ? 1.1 : .8; gl.viewport(0, 0, flaeche.width, voll); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); programm = null; gewitter(s);
+    if (s.name === 'Reise') {
+      decke(s, 'federn', .46, 120, 1.06, .09, -62, 0, 585, .5); ebene(s, 'hinten', -10, 230, 410, { ohneWetter: 1 }); pilger(s); const fern = ['regenbogen', 'sternschnuppen', 'feuerwerk'].includes(laeuft && laeuft.name); if (fern) ereignis(s, 'himmel'); vorbei(s, 'haufen2', 306, 120, 7, .2); dunstband(s, 325, 70, .5, 70, .8, s.H[3]); vorbei(s, 'haufen1', 326, 100, 12, .7);
+      decke(s, 'vorn', 1, 30, 1.06, .11, -25, 300, 440, .5); if (!fern) ereignis(s, 'himmel'); dunstband(s, 395, 95, .34, 26, .6, s.H[3]); flieger(s, 284, 224, 216); vorbei(s, 'haufen3', 372, 210, 34, .1, .96); ereignis(s, 'mitte'); vorbei(s, 'haufen1', 418, 170, 54, .6, .9); ereignis(s, 'vorn');
+    } else if (s.name === 'Flug') {
+      decke(s, 'federn', .46, 120, 1.06, .09, -62, 0, 585, .5); ebene(s, 'flug-hinten', -10, 210, 410, { ohneWetter: 1 }); ereignis(s, 'himmel'); vorbei(s, 'haufen1', 308, 110, 7, .3); dunstband(s, 325, 70, .5, 70, .8, s.H[3]); decke(s, 'flug-mitte', 1, 32, 1.05, .11, -25, 300, 440, .5); vorbei(s, 'haufen2', 362, 190, 16, .4); ereignis(s, 'mitte'); dunstband(s, 395, 95, .3, 24, .6, s.H[3]);
+      const e = bild('flug-vorn-tag'), v = e ? 420 * e.v : 190; ebene(s, 'flug-vorn', -10, 290 + sin(jetzt * .8) * .6, 420, { ohneWetter: 1, art: 1, z: jetzt * .7, karte: karte('flug', -10, 290, 420, v, [['zweig', 425, 450, 3.2]]) }); const d = max(0, 1 - bruch(jetzt / 1.3) * 14); sanft(160, 304, 26, 26, 0, WEISS, d * (.35 + .65 * s.dunkel), 1); sanft(143, 357, 9, 9, 0, [1, .25, .2], .7 * (.3 + .7 * s.dunkel), 1); ereignis(s, 'vorn');
+    } else {
+      const n = s.name, d = o.datei, [hx0, hy, hb, hh] = o.hinten, [vx, vy, vb, vh] = o.vorn, [zx, zy, zb, zh] = o.zweig, licht = { art: 1, z: jetzt, ws: s.hellig * (s.nass || s.schnee || s.nebel ? 0 : s.grau > .9 ? .25 : .75) };
+      himmel(s); blitze(s); ereignis(s, 'himmel'); if (n === 'Haneda') verkehr(s);
+      ebene(s, d + '-hinten', hx0, hy, hb, { ...licht, wind, karte: o.hintenBewegt.length ? karte(n + 'h', hx0, hy, hb, hh, o.hintenBewegt) : null, wasser: o.wasser ? wasserkarte(n + 'w', hx0, hy, hb, hh, o.wasser) : n === 'Kyoto' && s.pfuetzen > .03 ? pfuetzenkarte(n + 'p', hx0, hy, hb, hh) : null, pf: o.wasser ? 0 : s.pfuetzen, farbe: [...s.H[2], 1], fl: [o.horizont ? (o.horizont - hy) / hh : 0, hx0, 0, (366 - hy) / hh], funkel: o.wasser ? s.funkeln : 0, glanz: s.glanz });
+      if (o.wasser && s.sonneStark > .02) { const [x, y] = s.sonne; for (let i = 0; i < 9; i++) { const e = (i + .5) / 9, yy = o.horizont + e * (478 - o.horizont); sanft(x + sin(jetzt * 1.7 + i * 2.1) * (1 + 4 * e), yy, (9 + 20 * e) * (.8 + .3 * sin(jetzt * 2.3 + i)), 5 + 5 * e, 0, s.glanz, s.sonneStark * .5, 1); } }
+      if (n === 'Tokyo') zugfahrt(s); if (n === 'Kyoto') { schattenspiel(s); kleintiere(s); leute(s); } moewen(s); ereignis(s, 'mitte'); if (s.nass || s.nebel) dunstband(s, (o.horizont || 360) - 70, 120, s.nebel ? .95 : .5, 60, .7, s.H[2]);
+      ebene(s, d + '-vorn', vx, vy, vb, { ...licht, wind, fl: [0, vx, 0, 0], karte: karte(n + 'v', vx, vy, vb, vh, o.vornBewegt) }); lichter(s);
+      if (s.sonneStark > .02 && !s.nass && !s.schnee) { const [x, y] = s.sonne; sanft(x, y + 40, 210, 230, 0, s.glanz, .15 * s.sonneStark, 1); sanft(x, y + 150, 120, 150, 0, s.glanz, .07 * s.sonneStark, 1); }
+      ebene(s, d + '-zweig', zx, zy, zb, { ...licht, wind: wind * (s.sturm ? 1.4 : 1), fl: [0, zx, 0, 0], karte: karte(n + 'z', zx, zy, zb, zh, o.zweigBewegt) }); if (n === 'Kyoto') feinheiten(s); if (s.menge) bluetenfall(s); ereignis(s, 'vorn');
+      if (s.nass) { verlauf(s.H[2], .22, .35, .8); regen(s); } if (s.schnee) { verlauf(s.H[3], .16, .3, .75); schneefall(s); } if (s.nebel) { verlauf(s.H[2], .55, .45, .85); dunstband(s, 330, 130, .9, 45, .5, s.H[2]); dunstband(s, 390, 100, .7, 28, .4, s.H[3]); }
+      if (s.blitz) verlauf([.75, .8, 1], s.blitz * .24, -.01, 0);
+    }
+    punkteRaus();
+  }
+  // ---- Menschen in der Gasse von Kyoto: gehen wirklich, Schritt und Weg passen zusammen ----
+  const gasse = { x: y => -.9 + 13.8 * klemm((y - 16) / 78) ** 1.5, z: y => 4.2 * klemm((y - 14) / 80, 0, 1.2) ** 1.2, P: (u, y, h = 0) => [195 + 520 * (gasse.x(y) + u) / y, 346 + 520 * (6.6 - gasse.z(y) - h) / y] };
+  // Name: [Breite des Bildes, Höhe der Bildmitte in m, Meter je Doppelschritt, Tempo, kommt entgegen]
+  const MENSCH = { rikscha: [64, .92, 1.5, 1.9, 1], kimono1: [36, .84, .52, .72, 0], kimono4: [36, .84, .52, .72, 0], kimono2: [36, .84, .52, .74, 1], kimono3: [36, .84, .52, .74, 1], tourist1: [36, .84, 1.2, 1.12, 0], tourist2: [36, .84, 1.2, 1.05, 1], schueler: [36, .84, .9, 1.15, 0], herr: [36, .84, 1.2, 1.2, 1], frau: [36, .84, .9, 1.02, 1], moench: [38, .90, .98, .8, 1], kind: [32, 1, 1.1, 1.02, 1], shiba: [24, .34, .5, 1.2, 1], shiba2: [24, .34, .5, 1.15, 0] };
+  // Gruppen, die zusammen gehen: [wer, seitlich, voraus]
+  const GRUPPEN = [[['kimono2', 0, 0], ['kimono3', .85, .25]], [['kimono1', 0, 0, 1]], [['tourist1', 0, 0]], [['tourist2', 0, 0]], [['herr', 0, 0], ['shiba', -.75, .9]], [['frau', 0, 0], ['kind', .72, .1]], [['schueler', 0, 0]], [['moench', 0, 0]], [['kimono1', 0, 0], ['kimono4', .8, -.2, 1]], [['schueler', 0, 0], ['shiba2', .7, .9]], [['tourist1', 0, 0], ['schueler', .85, .1]], [['tourist2', 0, 0], ['frau', .9, .2]]];
+  const WEIT = 52, NAH = 17.2;
+  function leute(s) {
+    const spaet = s.dunkel, zahl = s.sturm ? 4 : s.nass || s.schnee ? 7 : misch(11, 6, spaet), alle = [];
+    for (let i = 0; i < zahl; i++) {
+      const dauer = 52 + 9 * wuerfel(i, 31), q = jetzt / dauer + (i * .381966 + .07) % 1, r = floor(q), t = (q - r) * dauer; let g = GRUPPEN[(i * 7 + r * 5) % 12]; if (s.nass && g[1] && g[1][0] === 'kind') g = GRUPPEN[3];
+      const M = MENSCH[g[0][0]], v = (g.length > 1 ? min(...g.map(e => MENSCH[e[0]][3])) : M[3]) * (.94 + .12 * wuerfel(i + r, 33)) * (s.nass ? 1.12 : 1), halt = wuerfel(i + r * 3, 34) < .4 && !s.nass ? 4 + 4 * wuerfel(i + r, 35) : 0, wo = 6 + wuerfel(i + r, 36) * 14, tw = wo / v;
+      const weg = t < tw ? t * v : t < tw + halt ? wo : (t - halt) * v, u0 = (M[4] ? .5 : -2.5) + wuerfel(i * 3 + r, 37) * 1.5 + .12 * sin(weg * .5 + i);
+      g.forEach(([n, du, dv, schirm], k) => { const [, , schritt, , her] = MENSCH[n], e = weg + dv - 1, y = her ? WEIT - e : NAH + e; if (y > NAH - .2 && y < WEIT) alle.push({ n, y, u: u0 + du, lauf: e / schritt + k * .37, schirm: n.startsWith('shiba') ? 0 : s.nass || (s.schnee && k === 0) ? 1 + (i + k) % 3 : schirm && s.dunkel < .5 ? 4 : 0, leine: n.startsWith('shiba') && g[0], i }); });
+    }
+    // Ab und zu kommt eine Rikscha durch die Gasse
+    if (!s.sturm) { const T = 82, q = jetzt / T + .82, t = bruch(q) * T, e = t * 1.9 - 1, y = WEIT - e; if (y > 15.5 && y < WEIT) { alle.push({ n: 'rikscha', y, u: -.2, lauf: e / 1.5, schirm: 0, i: 1 }); for (const p of alle) if (p.n !== 'rikscha') { const d = abs(p.y - y - .8), w = glatt(5.5, 1.5, d); p.u = misch(p.u, p.u < -.2 ? min(p.u, -1.75) : max(p.u, 1.5), w); } } }
+    alle.sort((a, b) => b.y - a.y); const tag = s.licht.reduce((a, [l, w]) => a + (l === 'tag' ? w : 0), 0) * (s.grau || s.nass || s.schnee ? 0 : 1);
+    for (const p of alle) {
+      const [b0, mz, , ,] = MENSCH[p.n], k = 14.5 / p.y, b = b0 * k, wagen = p.n === 'rikscha', [fx, fy] = gasse.P(p.u, p.y), [, my] = gasse.P(p.u, p.y, mz), al = glatt(WEIT, WEIT - 5, p.y), m = 520 / p.y, hund = p.n.startsWith('shiba'), gr = hund ? .45 : p.n === 'rikscha' ? 2.1 : 1;
+      const schatten = tag * glatt(.1, -.7, p.u + .012 * (p.y - 22)), f = misch(1, .62, schatten), st = Object.create(s, { ton: { value: [s.ton[0] * f, s.ton[1] * misch(1, .70, schatten), s.ton[2] * misch(1, .84, schatten)] } });
+      sanft(fx, fy - .05 * m, .42 * m * gr, .15 * m * gr, 0, [.08, .08, .16], .55 * al, 0); if (tag > .05) punkt(WEICH, fx + .55 * m * gr, fy - .16 * m * gr, .75 * m * gr, .15 * m * gr, -.26, [.10, .10, .22], .6 * al * tag * (1 - schatten), 0);
+      if (s.nass || s.pfuetzen > .2) figur(st, p.n, fx, 2 * fy - my, b, { lauf: p.lauf, al: (s.nass ? .24 : .16) * s.pfuetzen * al, kopf: 1 });
+      if (s.dunkel > .2 && p.i % 2 && !hund && !s.nass && !wagen) { sanft(fx + .3 * m, fy - .55 * m, 1.1 * m, 1.0 * m, 0, WARM, .34 * al * s.dunkel, 1); }
+      figur(st, p.n, fx, my, b, { lauf: p.lauf, al });
+      if (wagen && s.an > .05) for (const z of [-1, 1]) sanft(fx + z * .5 * m, fy - .62 * m, .5 * m, .5 * m, 0, WARM, .6 * s.an * al, 1);
+      if (p.schirm) { const w = .03 * sin(p.lauf * 12.566) - .20 * boe(fx, my); figur(st, 'schirm' + p.schirm, fx, my + .25 * abs(sin(p.lauf * 6.283)) * k, 36 * k, { al, dreh: w }); }
+      if (s.dunkel > .2 && p.i % 2 && !hund && !p.schirm && !wagen) { const x = fx + .30 * m + .03 * m * sin(p.lauf * 6.283), y = fy - .50 * m; punkt(FLOCKE, x, y, .10 * m, .13 * m, 0, [1, .78, .42], al * s.dunkel); }
+    }
+  }
+  // Spatzen hüpfen auf dem Pflaster und fliegen auf, Falter tanzen über den Blumen, Vögel ziehen in der Ferne
+  function kleintiere(s) {
+    const hell = 1 - .5 * s.dunkel, farbe = (r, g, b) => [r * hell * s.ton[0], g * hell * s.ton[1], b * hell * s.ton[2]];
+    if (!s.nass && s.dunkel < .6) {
+      for (let g = 0; g < 2; g++) { const T = 31 + g * 9, q = jetzt / T + g * .45, r = floor(q), t = (q - r) * T, cy = 24.5 + 9 * wuerfel(r, 41 + g), cu = -1.6 + 3.2 * wuerfel(r, 43 + g);
+        for (let i = 0; i < 4; i++) { const a = wuerfel(i + r * 5, 45 + g), h = jetzt * (1.1 + a * .5) + a * 9, n = floor(h), e = h - n, sp = e < .28 ? e / .28 : 1, X = k => cu + (wuerfel(k + i * 31, 47) - .5) * 1.5, Y = k => cy + (wuerfel(k + i * 17, 48) - .5) * 2.4, flug = glatt(T - 4 + a * .5, T - .5, t) + glatt(2.5 - a, 0, t), y = misch(Y(n), Y(n + 1), sp), [x, yy] = gasse.P(misch(X(n), X(n + 1), sp) + flug * (i % 2 ? 5 : -5), y, .09 + .12 * sin(sp * PI) + flug * 6.5), m = 520 / y, re = X(n + 1) > X(n) ? 1 : -1, al = (1 - s.dunkel) * glatt(1, .8, flug);
+          if (!flug) sanft(x, gasse.P(0, y)[1], .11 * m, .04 * m, 0, [.1, .1, .15], .5 * al, 0); const pick = e > .5 && e < .7 ? .05 : 0; punkt(FLOCKE, x, yy, .085 * m, .062 * m, -.25 * re, farbe(.56, .38, .25), al); punkt(FLOCKE, x + .01 * m * re, yy + .025 * m, .055 * m, .035 * m, 0, farbe(.93, .87, .78), al); punkt(FLOCKE, x + .075 * m * re, yy - (.055 - pick * 1.6) * m, .045 * m, .042 * m, 0, farbe(.42, .24, .16), al); punkt(BLATT, x - .11 * m * re, yy + .005 * m, .06 * m, .02 * m, -.2 * re, farbe(.36, .25, .19), al); if (flug) for (const z of [-1, 1]) punkt(BLATT, x + z * .07 * m, yy - .03 * m, .10 * m, .05 * m * (.3 + abs(sin(jetzt * 26 + i))), z * sin(jetzt * 26 + i), farbe(.48, .33, .23), al); } }
+      if (!s.schnee) [[112, 438], [256, 440], [318, 412], [72, 404], [262, 462]].forEach(([x, y], i) => { const t = jetzt * .55 + i * 3.7, X = x + sin(t) * 13 + sin(t * 2.3 + i) * 6, Y = y - 7 + sin(t * 1.7) * 7 - 5 * abs(sin(t * 3.1)), fl = abs(sin(jetzt * 11 + i * 2)), c = [[1, .93, .55], [1, 1, 1], [.98, .72, .42], [.72, .84, 1], [1, .97, .82]][i], w = .5 * sin(t); for (const z of [-1, 1]) punkt(FLOCKE, X + z * 1.05 * fl, Y - .2, .35 + 1.0 * fl, 1.35, z * .45 + w, farbe(...c), 1 - s.dunkel); punkt(FLOCKE, X, Y, .25, 1.2, w, farbe(.25, .2, .2), 1 - s.dunkel); });
+      const t = jetzt % 74, x0 = 430 - t * 9; if (x0 > -60 && !s.sturm) for (let i = 0; i < 9; i++) { const z = (i % 2 ? 1 : -1) * ceilHalb(i), x = x0 + abs(z) * 6.5 + sin(t + i), y = 268 + z * 2.7 + sin(t * .4) * 5, f = sin(jetzt * 6 + i * .8); for (const q of [-1, 1]) punkt(BLATT, x + q * 1.35, y - f * .8, 1.7, .42, q * (-.25 - .5 * f) * -1, farbe(.24, .25, .34), .75 * (1 - s.dunkel)); }
+    }
+  }
+  const ceilHalb = i => floor((i + 1) / 2);
+
+  // Hinter den Papierfenstern bewegt sich abends jemand
+  function schattenspiel(s) {
+    if (s.an < .5) return; for (const [x0, x1, y, T, k] of [[332, 384, 404, 27, 0], [0, 17, 404, 33, .4]]) { const q = jetzt / T + k, t = bruch(q), r = floor(q), x = misch(x0, x1, .5 + .5 * sin(t * 6.283 + r)), al = .42 * (s.an - .3) * glatt(0, .1, t) * glatt(.75, .6, t); punkt(FLOCKE, x, y - 5, 2.6, 3, 0, [.25, .12, .08], al); punkt(FLOCKE, x, y + 3.5, 4.6, 6.5, 0, [.25, .12, .08], al); }
+  }
+  // Traufen: [x1, y1, x2, y2, Fallhöhe]
+  const TRAUFEN = [[80, 379, 121, 371, 34], [90, 441, 126, 413, 26], [0, 340, 78, 379, 60], [122, 373, 160, 358, 22], [262, 373, 346, 334, 50], [346, 334, 390, 352, 60], [258, 424, 290, 410, 30]];
+  function feinheiten(s) {
+    // Dachrinnen tropfen bei Regen, danach noch eine Weile, und wenn Schnee taut
+    const tropf = s.nass ? 1 : max(s.pfuetzen > .25 ? .35 * s.pfuetzen : 0, s.tiefe > .1 && !s.schnee ? .5 : 0), c = s.H[3].map(v => misch(v, 1, .5)), hell = misch(1, .55, s.dunkel);
+    if (tropf) for (let i = 0; i < 70 * tropf; i++) { const [x1, y1, x2, y2, f] = TRAUFEN[i % 7], T = (s.nass ? .9 : 2.6) + wuerfel(i, 71), q = jetzt / T + wuerfel(i, 72), r = floor(q), t = (q - r) * T, u = wuerfel(i * 3, 73), x = misch(x1, x2, u), y = misch(y1, y2, u), fall = (t - .35) ** 2 * 190, hh = f * (.9 + .2 * u); if (t < .35) punkt(FLOCKE, x, y + t * 2, .5, .5 + t * 1.6, 0, c, .75 * hell); else if (fall < hh) punkt(STRICH, x, y + fall, .45, 2.2 + fall * .05, 0, c, .8 * hell); else { const a = (fall - hh) / 24; if (a < 1) for (const z of [-1, 0, 1]) punkt(FLOCKE, x + z * a * 4, y + hh - sin(a * PI) * 3.5, .45, .45, 0, c, (1 - a) * .7 * hell); } }
+    // Starker Regen stäubt auf den Dächern
+    if (s.nass) for (const [x1, y1, x2, y2] of TRAUFEN) for (let i = 0; i < 5; i++) { const u = (i + .5) / 5; sanft(misch(x1, x2, u), misch(y1, y2, u) - 3, 13, 5, atan2(y2 - y1, x2 - x1), c, (s.sturm ? .20 : .11) * hell * (.7 + .3 * sin(jetzt * 3 + i * 2)), .3); }
+    // Lichtstrahlen durch die Blüten, darin tanzt Staub
+    const st = s.sonneStark * (1 - s.dunkel) * (s.nass || s.schnee ? 0 : 1), [sx, sy] = s.sonne; if (st > .02 && sy < 330) for (let i = 0; i < 6; i++) { const w = (sx > 195 ? 1 : -1) * (.35 + i * .13) + .02 * sin(jetzt * .2 + i), l = 230, a = st * (.055 + .04 * sin(jetzt * .33 + i * 2.2)); punkt(BAND, sx - sin(w) * l * .62, sy + cos(w) * l * .62, 9 + 6 * wuerfel(i, 75), l * .5, w, s.glanz, a, 1); }
+    if (!s.nass && !s.schnee && s.dunkel < .7) for (let i = 0; i < 26; i++) { const x = bruch(wuerfel(i, 76) - windweg * .012 * (.6 + wuerfel(i, 77)) + .02 * sin(jetzt * .5 + i)) * 400 - 5, y = 340 + 130 * wuerfel(i, 78) + 9 * sin(jetzt * .37 + i * 2), g = .5 + .6 * wuerfel(i, 79); sanft(x, y, g * 1.7, g * 1.7, 0, s.glanz, (.18 + .55 * st) * (.5 + .5 * sin(jetzt * .9 + i * 1.9)) * (1 - s.dunkel), .8); }
+    // Nachts schwirren Falter um die Laternen
+    if (s.dunkel > .4 && !s.nass && !s.schnee) [[322, 440], [93, 438], [262, 428], [33, 388]].forEach(([x, y], k) => { for (let i = 0; i < 3; i++) { const t = jetzt * (2.1 + i * .6) + i * 2 + k; punkt(FLOCKE, x + sin(t) * 9 + sin(t * 2.7) * 3, y + cos(t * 1.3) * 7, .55 + .35 * abs(sin(jetzt * 17 + i)), .6, t, [1, .93, .75], .8 * s.dunkel); } });
+  }
+  // ---- Ereignisse: kleine Überraschungen, zufällig gezogen. [Bühne, Dauer in s, Gewicht, wo, wann, malen(s, t, p)] ----
+  // Gewicht: 3 = oft, 1 = manchmal, .25 = selten (Glückssache). t = Sekunden seit Beginn, p = Anteil 0 bis 1.
+  const weg = (pkt, p) => { const n = pkt.length - 1, i = min(n - 1, floor(p * n)), t = p * n - i, P = k => pkt[klemm(k, 0, n)], [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)], f = k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); return [f(0), f(1), atan2(f(1) - (i || t ? b[1] + (c[1] - b[1]) * max(0, t - .1) : b[1]), 1)]; };
+  const tags = s => s.dunkel < .5, abends = s => s.dunkel > .35, trocken = s => !s.nass && !s.schnee && !s.sturm && !s.nebel, still = s => !s.sturm && !s.nebel, UEBERALL = null, STAEDTE = ['Tokyo', 'Hakone', 'Kyoto', 'Osaka', 'Hiroshima', 'Haneda'], FLUGE = ['Reise', 'Flug'];
+  const spritz = (s, x, y, t, g = 1) => { if (t < 0 || t > 1.1) return; for (let i = 0; i < 12; i++) { const w = (i / 11 - .5) * 2.2, v = (22 + 16 * wuerfel(i, 3)) * g; punkt(FLOCKE, x + sin(w) * v * t, y - cos(w) * v * t + 44 * g * t * t, .9 * g, 1.2 * g, 0, s.H[3], (1 - t / 1.1) * .9); } for (let i = 0; i < 2; i++) punkt(RING, x, y, (4 + 22 * t) * g * (1 - i * .4), (4 + 22 * t) * g * .25 * (1 - i * .4), 0, s.H[3], (1 - t / 1.1) * .7); };
+  const kiel = (s, x, y, b, al = .5) => { for (let i = 0; i < 9; i++) { const q = bruch(jetzt * .5 + i / 9); punkt(RING, x, y, b * (.3 + q * .6), b * (.3 + q * .6) * .13, 0, s.H[3], (1 - q) * al * .5); } };
+  const schein = (x, y, r, al, f = WARM) => sanft(x, y, r, r, 0, f, al, 1);
+  const FEUER = ['#ffc25a', '#ff5a7a', '#7ac8ff', '#ffffff', '#b06aff', '#7affb0', '#ffdf9a'].map(hx);
+  function feuerwerk(s, t, mitteX = 290, oben = 190) {
+    const E = ereignisse.feuerwerk.saat || 1; let hell = 0;
+    for (let r = 0; r < 15; r++) {
+      const st = r * 1.35 + wuerfel(r, E) * .7 + (r > 11 ? -(r - 11) * .8 : 0), q = t - st; if (q < 0 || q > 4) continue; const x = mitteX + (wuerfel(r, E + 1) - .5) * 150, y = oben + (wuerfel(r, E + 2) - .5) * 90, g = .75 + wuerfel(r, E + 3) * .5;
+      if (q < 1) { const e = 1 - (1 - q) ** 2; for (let i = 0; i < 6; i++) { const z = max(0, e - i * .02); sanft(x + sin(z * 20) * .8, misch(345, y, z), 1.6, 3, 0, FEUER[0], .7 * (1 - i / 6) * (1 - q * .4), .9); } continue; }
+      const a = q - 1, weide = r % 4 === 3, n = weide ? 46 : 64, f1 = FEUER[floor(wuerfel(r, E + 4) * 7)], f2 = FEUER[floor(wuerfel(r, E + 5) * 7)], lebt = weide ? 2.9 : 2.1, al = max(0, 1 - a / lebt); if (a < .16) { sanft(x, y, 95 * g, 95 * g, 0, f1, (1 - a / .16) * .8, 1); } hell = max(hell, al * max(0, 1 - a * .9));
+      for (let i = 0; i < n; i++) { const u = i / n * 2 - 1, w = i * 2.39996, k = Math.sqrt(1 - u * u), v = (i % 3 ? 1 : .55) * 62 * g, F = b => { const z = (1 - Math.exp(-b * 2.1)) * v; return [x + cos(w) * k * z, y + u * z + (weide ? 15 : 9) * b * b]; }, [x1, y1] = F(a), [x0, y0] = F(max(0, a - (weide ? .42 : .17))), fl = al * al * (a > lebt * .5 ? .55 + .45 * sin(a * 40 + i * 9) : 1); strecke(x0, y0, x1, y1, .75, weide ? FEUER[6] : i % 3 ? f1 : f2, fl * .8, .85); punkt(FLOCKE, x1, y1, 1.05, 1.05, 0, WEISS, fl, .8); }
+      sanft(x, y, 85 * g, 85 * g, 0, f1, al * .22, 1);
+    }
+    s.feuer = hell;
+  }
+  const watte = (s, x, y, b, al) => { const F = [.44, .51, .76], W = s.H[3].map((v, i) => misch(misch(v, 1, .35), F[i], s.dunkel)); for (let i = 0; i < 9; i++) { const u = i / 4 - 1, w = sin(jetzt * 1.1 + i * 1.7); sanft(x + u * b, y + 3 + w * 1.5, b * .34 + 5, 7 + 3 * wuerfel(i), 0, W, .75 * al, 0); } };
+  // Gleichmäßige Fahrt auf einer Kurve: bahn(Strecke) = [x, y, Richtung]; gelenkig = Bild in Gliedern, die der Kurve folgen
+  const straenge = new Map();
+  function strang(pkt) {
+    const k = pkt.join(); let f = straenge.get(k); if (f) return f; const P = []; for (let i = 0; i <= 160; i++) { const [x, y] = weg(pkt, i / 160); P.push([x, y, i ? P[i - 1][2] + hypot(x - P[i - 1][0], y - P[i - 1][1]) : 0]); } const lang = P[160][2];
+    const ort = d => { d = klemm(d, 0, lang - .01); let i = 0, j = 160; while (j - i > 1) { const m = (i + j) >> 1; P[m][2] <= d ? i = m : j = m; } const t = (d - P[i][2]) / (P[j][2] - P[i][2] || 1); return [misch(P[i][0], P[j][0], t), misch(P[i][1], P[j][1], t)]; };
+    f = d => { const [x, y] = ort(d), [a, b] = ort(d - 5), [c, e] = ort(d + 5); return [x, y, atan2(e - b, c - a)]; }; f.lang = lang; straenge.set(k, f); return f;
+  }
+  function gelenkig(s, name, bahn, D, b, n) {
+    for (const [l, al] of s.licht) { const e = al > .003 && bild('gast-' + name + '-' + l); if (!e) continue; const h = b * e.v, g = b / n; for (let i = 0; i < n; i++) { const d = D - b + (i + .5) * g; if (d < 6) continue; const [x, y, w] = bahn(d); rechteck(e.t, x - g * .53, y - h / 2, g * 1.06, h, { a: [(i - .03) / n, 0, 1.06 / n, 1], dreh: w, al: al * ein(e), gr: s.grauton, mul: s.ton }); } }
+  }
+  const EREIGNIS = {
+    wal: ['himmel', 30, .6, UEBERALL, s => tags(s) && still(s) && !s.nass, (s, t, p) => { const r = FLUGE.includes(s.name), [x, y, w] = weg(r ? [[-90, 410], [70, 372], [205, 338], [330, 306], [480, 262]] : [[40, 420], [150, 356], [245, 292], [345, 228], [500, 120]], p), gr = r ? 1 : .8; for (let i = 0; i < 9; i++) { const a = i / 9; sanft(x - 70 * gr - a * 90 + sin(i * 2 + t) * 4, y + 12 + a * 34 + sin(t * .8 + i) * 4, 20 * gr * (1 - a * .4), 9 * gr, .3, s.H[3], .38 * (1 - a)); } figur(s, 'wal', x, y, 176 * gr, { lauf: t / 4.6, dreh: -.26 + .05 * sin(t * 1.36 - 1) }); const q = t % 9 - 4; if (q > 0 && q < 2.4) for (let i = 0; i < 12; i++) { const a = q - i * .05; if (a > 0) sanft(x + 52 * gr + (wuerfel(i) - .6) * 26 * a, y - 34 * gr - 30 * a + 12 * a * a, 2.5 + 3 * a, 2.5 + 3 * a, 0, WEISS, max(0, .5 - a * .22)); } }],
+    kraniche: ['himmel', 22, 3, UEBERALL, s => tags(s) && still(s), (s, t, p) => { const [x, y] = weg(s.name === 'Reise' ? [[10, 420], [130, 372], [235, 338], [340, 306], [500, 262]] : [[30, 400], [140, 345], [230, 285], [320, 215], [500, 130]], p); figur(s, 'kraniche', x, y, 92 + 66 * p, { lauf: t / 1.25, dreh: -.12 }); }],
+    ballon: ['himmel', 52, 2, UEBERALL, s => tags(s) && trocken(s), (s, t, p) => { const R = s.name === 'Reise', x = R ? misch(20, 430, p) : 236 + 42 * sin(p * 4) + p * 20, y = R ? 420 - 105 * glatt(0, .55, p) + 3 * sin(t * .6) : misch(440, 60, p), f = t % 7 < 1.6 ? .5 + .5 * sin(t * 30) * .3 : 0; figur(s, 'ballon', x, y, 60, { dreh: .035 * sin(t * .7) }); schein(x, y + 22, 9, f); schein(x, y - 8, 30, f * .35); }],
+    koi: ['himmel', 34, 1.6, UEBERALL, s => tags(s) && trocken(s), (s, t, p) => { const [x, y] = weg(s.name === 'Reise' ? [[10, 440], [130, 384], [240, 346], [350, 316], [510, 276]] : [[20, 420], [150, 352], [240, 284], [330, 214], [500, 110]], p); figur(s, 'koi', x, y + sin(t * 1.3) * 3, 128, { lauf: t / 1.9, dreh: -.24 + .06 * sin(t * .9) }); }],
+    himmelslaternen: ['himmel', 44, 2.4, UEBERALL, s => abends(s) && trocken(s), (s, t) => { for (let i = 0; i < 17; i++) { const q = (t - i * 1.25) / 21; if (q < 0 || q > 1) continue; const g = .5 + wuerfel(i, 2) * .8, x = 170 + wuerfel(i) * 200 + sin(t * .4 + i * 2) * 9 + q * 16, y = 372 - q * (230 + 90 * g), al = glatt(0, .06, q) * glatt(1, .8, q); schein(x, y, 19 * g, .5 * al * (.85 + .15 * sin(t * 6 + i))); figur(s, 'himmelslat', x, y, 17 * g, { dreh: .1 * sin(t * .8 + i), al }); } }],
+    sternschnuppen: ['himmel', 16, 1.6, UEBERALL, s => s.dunkel > .8 && s.code < 2, (s, t) => { for (let i = 0; i < 13; i++) { const q = (t - i * 1.05 - wuerfel(i, ereignisse.sternschnuppen.saat) * 1.2) / .75; if (q < 0 || q > 1) continue; const x = 190 + wuerfel(i, 7) * 230, y = 40 + wuerfel(i, 8) * 130, e = q * 95, al = sin(q * PI); for (let k = 0; k < 9; k++) sanft(x - e + k * 5.5, y + (e - k * 5.5) * .42, 4.5, 1.1 * (1 - k / 11), -.4, [.85, .92, 1], al * (1 - k / 9), 1); punkt(STERN, x - e, y + e * .42, 5, 5, 0, WEISS, al, 1); } }],
+    bluetensturm: ['vorn', 14, 2, [...STAEDTE, 'Reise'], s => (s.menge > .3 || s.name === 'Reise') && !s.schnee, (s, t, p) => { const l = misch(1, .55, s.dunkel); for (let i = 0; i < 90; i++) { const v = 130 + 90 * wuerfel(i), x = 430 + wuerfel(i, 2) * 620 - t * v, y = 150 + wuerfel(i, 3) * 330 + sin(t * 2 + i) * 16 - 40 * sin((x / 390) * 3), g = .6 + wuerfel(i, 4) * 1.3, c = ROSA[i % 4]; if (x > -10 && x < 400) punkt(BLATT, x, y, 3.1 * g, (.5 + 2.2 * abs(cos(t * 7 + i))) * g, t * 5 + i, c.map(q => q * l), .95 * glatt(0, .1, p) * glatt(1, .85, p)); } }],
+    schiff: ['mitte', 62, 3, ['Hakone'], s => !s.sturm, (s, t, p) => { const x = misch(-70, 460, p), y = 418; kiel(s, x - 6, y, 62, .7); figur(s, 'schiff', x, y - 38 + sin(t * .9) * .7, 92, { dreh: .018 * sin(t * .8) }); if (s.dunkel > .3) schein(x - 30, y - 22, 16, .5 * s.dunkel); }],
+    drache: ['mitte', 30, .3, ['Hakone'], s => !s.sturm, (s, t) => { const auf = glatt(0, 4, t) * glatt(30, 25, t), x = misch(70, 330, t / 30), y = 424, b = 168; bis(y + 3, () => figur(s, 'drache', x, y - b * .165 + (1 - auf) * 92, b, { lauf: t / 3.2, dreh: .02 * sin(t) })); for (const z of [-.42, -.12, .2]) kiel(s, x + z * b, y + 2, 34, auf); spritz(s, x + 20, y, t - 1, 1.5); spritz(s, x + 50, y, t - 27, 1.5); const q = t % 11 - 7; if (q > 0 && q < 2.4) for (let i = 0; i < 14; i++) { const a = q - i * .06; if (a > 0) sanft(x + b * .47 + a * 34, y - b * .28 - a * 5 + sin(i) * 3, 4 + a * 7, 3 + a * 5, 0, s.H[3], max(0, .45 - a * .25) * auf); } }],
+    fuchs: ['mitte', 17, 1, ['Kyoto'], s => s.dunkel > .5 && !s.sturm, (s, t, p) => { const x = misch(240, 176, p), y = misch(392, 476, p ** 1.3), b = misch(15, 40, p); sanft(x, y + b * .30, b * .42, b * .07, 0, [0, 0, .05], .5); figur(s, 'fuchs', x, y, b, { lauf: t / .95, spiegel: 1, al: glatt(0, .05, p) * glatt(1, .95, p) }); schein(x - b * .42, y + b * .02, b * .62, .55 * (.9 + .1 * sin(t * 9)) * glatt(0, .05, p) * glatt(1, .95, p)); }],
+    fuchshochzeit: ['mitte', 30, .3, ['Kyoto'], s => s.dunkel > .3 && !s.sturm && s.code < 62, (s, t, p) => { for (let i = 0; i < 8; i++) { const q = p * 1.75 - i * .095; if (q < 0 || q > 1) continue; const x = misch(266, 120, q) + sin(i) * 2, y = misch(404, 472, q ** 1.2), b = misch(24, 50, q), al = glatt(0, .05, q) * glatt(1, .95, q); sanft(x, y + b * .30, b * .4, b * .06, 0, [0, 0, .05], .45 * al); figur(s, 'fuchs', x, y, b, { lauf: t / .95 + i * .37, spiegel: 1, al }); schein(x - b * .42, y, b * .6, .5 * al); } }],
+    katze: ['vorn', 19, 2, ['Kyoto', 'Haneda'], s => !s.sturm && !s.nass, (s, t, p) => { const K = s.name === 'Kyoto', halt = glatt(6, 7, t) - glatt(10.5, 11.5, t), g = (t < 6.5 ? t : t < 11 ? 6.5 : t - 4.5) / 14.5, x = K ? misch(-20, 92, g) : misch(150, 410, g), y = K ? 338 + x * .485 : 424, b = K ? 30 : 27; if (K && x > 74) return; figur(s, 'katze', x, y - b * .28, b, { lauf: halt > .5 ? .05 * sin(t * 2) : g * 14.5 / 1.1, dreh: K ? .45 : 0 }); }],
+    // Über den Wolken: ein Drache taucht auf, Delfine springen durchs Wolkenmeer, ein Zug fährt durch die Sterne
+    wolkendrache: ['mitte', 30, .5, FLUGE, s => 1, (s, t) => { const auf = glatt(0, 5, t) * glatt(30, 25, t), x = misch(60, 300, t / 30), y = 436, b = 196; bis(y + 6, () => figur(s, 'drache', x, y - b * .18 + (1 - auf) * 110 + sin(t * .9) * 3, b, { lauf: t / 3.2, dreh: .03 * sin(t), bis: y + 6 })); watte(s, x, y, b * .56, auf); }],
+    wolkendelfine: ['mitte', 15, 1.2, FLUGE, s => tags(s), (s, t) => { for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) { const d = 2.1, t0 = k * 2.9 + i * .5, q = (t - t0) / d, x0 = 28 + k * 72 + i * 22, L = 70, g = 1 - i * .16, y = 426 - i * 13; if (q < -.15 || q > 1.5) continue; if (q > 0 && q < 1) bis(y, () => figur(s, 'delphin', x0 + q * L, y + 12 - sin(q * PI) * 62 * g, 94 * g, { bis: y + 30, lauf: q * .98, dreh: (q - .5) * 1.75 })); watte(s, x0, y, 15 * g, glatt(-.15, .1, q) * glatt(.7, .3, q)); watte(s, x0 + L, y, 17 * g, glatt(.8, 1, q) * glatt(1.5, 1.1, q)); } }],
+    sternenzug: ['himmel', 19, .8, FLUGE, s => s.dunkel > .6, (s, t, p) => { const bahn = strang([[-330, 380], [-150, 440], [10, 426], [140, 366], [235, 352], [330, 318], [430, 250], [620, 210], [860, 120]]), b = 300, D = 60 + p * (bahn.lang - 60); for (let i = 0; i < 80; i++) { const q = D - b * .1 - i * 7, [x, y, w] = bahn(q), z = .5 + .5 * sin(t * 5 + i * 2.4); if (q < 0) break; punkt(STERN, x + (wuerfel(i) - .5) * 16, y + 9 + (wuerfel(i, 2) - .3) * 10, 2 + 3.4 * z, 2 + 3.4 * z, 0, [1, .88, .62], (1 - i / 80) * z, 1); sanft(x, y + 8, 14, 4.5, w, [.5, .7, 1], .14 * (1 - i / 80), 1); } gelenkig(s, 'shinkansen', bahn, D, b, 18); }],
+    regenbogen: ['himmel', 26, 1, UEBERALL, s => tags(s) && !s.sturm && !s.schnee && !s.nebel && (FLUGE.includes(s.name) || s.nass || s.pfuetzen > .15), (s, t, p) => { const F = ['#ff5a5a', '#ff9d4a', '#ffe45c', '#6fdc7a', '#56b8ff', '#5a74f0', '#a86ae8'].map(hx), al = glatt(0, .2, p) * glatt(1, .75, p) * .2; for (let k = 0; k < 7; k++) for (let i = 0; i < 44; i++) { const a = -PI + (i + .5) / 44 * PI, R = 205 - k * 4.2, d = glatt(0, .35, abs(sin(a))) * al * (.8 + .2 * sin(t * .8 + i * .2)); sanft(214 + cos(a) * R, 436 + sin(a) * R, 11.5, 4.6, a + PI / 2, F[k], d, .55); } }],
+    kappa: ['mitte', 15, 1, ['Tokyo', 'Osaka'], s => !s.sturm, (s, t) => { const x = s.name === 'Tokyo' ? 222 : 226, y = s.name === 'Tokyo' ? 462 : 466, auf = glatt(1, 2.2, t) * glatt(14, 13, t), b = 34; spritz(s, x, y, t - 1, .8); spritz(s, x, y, t - 13.3, .9); bis(y, () => figur(s, 'kappa', x, y - b * .45 + (1 - auf) * 42, b, { lauf: t / 1.15 })); kiel(s, x, y, 20, auf); }],
+    glueckskatze: ['mitte', 40, 1.2, ['Osaka'], s => !s.sturm, (s, t, p) => { const q = p ** 1.7, x = misch(190, 226, q), b = misch(9, 62, q), y = misch(412, 462, q) + sin(t * 1.4) * q * 1.2, al = glatt(0, .06, p) * glatt(1, .93, p); kiel(s, x, y + b * .42, b * .9, al); schein(x, y, b * .9, .25 * s.dunkel * al); figur(s, 'glueck', x, y, b, { lauf: t / 1.5, dreh: .03 * sin(t * 1.1), al }); for (let i = 0; i < 5; i++) { const z = bruch(t * .5 + i * .2); punkt(STERN, x + (wuerfel(i) - .5) * b, y - b * .3 - z * b * .5, 3 * q + 1, 3 * q + 1, 0, [1, .85, .4], sin(z * PI) * al, .7); } }],
+    delfine: ['mitte', 13, 1.6, ['Hiroshima'], s => !s.sturm && !s.schnee, (s, t) => { for (let i = 0; i < 2; i++) for (let k = 0; k < 4; k++) { const d = 1.7, t0 = k * 2.6 + i * .55, q = (t - t0) / d, x0 = 62 + k * 64 + i * 15, L = 52, g = i ? .78 : 1, y = 428 - i * 5; spritz(s, x0, y, t - t0 - .1, .7 * g); spritz(s, x0 + L, y, t - t0 - d * .9, .9 * g); if (q < 0 || q > 1) continue; bis(y + 2, () => figur(s, 'delphin', x0 + q * L, y + 10 - sin(q * PI) * 40 * g, 56 * g, { lauf: q * .98, dreh: (q - .5) * 1.75 })); } }],
+    schwimmlaternen: ['mitte', 48, 1.4, ['Hiroshima', 'Hakone', 'Tokyo'], s => abends(s) && !s.nass && !s.sturm, (s, t, p) => { const T = s.name === 'Tokyo'; for (let i = 0; i < 9; i++) { const q = wuerfel(i, 2), y = T ? 428 + q * 44 : 418 + q * 50, g = .45 + (y - 415) / 60, x = T ? 200 + (wuerfel(i) - .5) * 70 + t * .5 : (wuerfel(i) * 420 + t * 2.4 * g) % 430 - 20, al = glatt(0, .1, p - i * .01) * glatt(1, .9, p); schein(x, y + sin(t + i), 26 * g, .42 * al * (.9 + .1 * sin(t * 7 + i))); for (let k = 1; k < 5; k++) sanft(x + sin(t * 2 + k + i) * 1.5, y + k * 5 * g, 9 * g, 2 * g, 0, WARM, .32 * al / k, 1); figur(s, 'schwimm', x, y + sin(t + i), 40 * g, { al }); } }],
+    teru: ['vorn', 46, 3, STAEDTE.filter(x => x !== 'Osaka'), s => s.nass && !s.sturm, (s, t, p) => { const l = glatt(0, .05, p) * glatt(1, .95, p), w = .13 * sin(t * 1.5) + .05 * sin(t * 2.3), x = 326, y = 196, r = 34; figur(s, 'teru', x - sin(w) * r, y + cos(w) * r - (1 - l) * 90, 30, { dreh: w, al: l }); }],
+    schneemann: ['vorn', 60, 4, ['Kyoto', 'Hakone', 'Tokyo', 'Haneda', 'Hiroshima'], s => s.tiefe > .45, (s, t, p) => { const [x, y, b] = { Kyoto: [152, 450, 28], Hakone: [112, 440, 40], Tokyo: [318, 452, 34], Haneda: [226, 446, 46], Hiroshima: [142, 428, 34] }[s.name], g = glatt(0, 2.5, t), al = glatt(0, .8, t) * glatt(1, .96, p); sanft(x, y + b * .5, b * .5, b * .09, 0, [.3, .38, .55], .5 * al); figur(s, 'schneemann', x, y + (1 - g) * b * .3, b * (.6 + .4 * g), { lauf: t / 1.6, al, dreh: .02 * sin(t * 2) }); }],
+    shinkansen: ['mitte', 5, .8, ['Tokyo'], s => 1, (s, t, p) => { const x = misch(-260, 650, p); figur(s, 'shinkansen', x, 401, 470); }],
+    feuerwerk: ['himmel', 24, 1, ['Reise', 'Tokyo', 'Osaka', 'Hiroshima', 'Hakone'], s => s.dunkel > .7 && trocken(s), (s, t) => feuerwerk(s, t, s.name === 'Tokyo' ? 245 : s.name === 'Osaka' ? 275 : 290, s.name === 'Hakone' ? 170 : 185)],
+    bluetenjet: ['himmel', 15, 2, ['Haneda', 'Tokyo', 'Osaka'], s => !s.nebel && !s.sturm, (s, t, p) => { const [x, y] = weg([[-80, 400], [110, 345], [230, 288], [340, 210], [500, 90]], p); flieger(s, x, y, s.name === 'Haneda' ? 120 : 74, { fern: 1 }); }]
+  };
+  const ereignisse = {}; let laeuft = null, naechstes = 0, letztes = [], stand = null;
+  const passt = (s, e) => (!e[3] || e[3].includes(s.name)) && e[4](s);
+  const moeglicheEreignisse = s => s ? Object.keys(EREIGNIS).filter(k => passt(s, EREIGNIS[k])) : [];
+  function starte(name) { if (!EREIGNIS[name]) return; ereignisse[name] = { saat: floor(random() * 99) + 1 }; laeuft = { name, t: 0 }; }
+  function wuerfeln(s) {
+    if (laeuft || s.ruhend) return; if (!naechstes) naechstes = jetzt + 4 + random() * 4; if (jetzt < naechstes) return;
+    let l = moeglicheEreignisse(s).filter(k => !letztes.includes(k)); if (!l.length) l = moeglicheEreignisse(s); if (!l.length) { naechstes = jetzt + 20; return; }
+    let r = random() * l.reduce((a, k) => a + EREIGNIS[k][2], 0); const k = l.find(k => (r -= EREIGNIS[k][2]) < 0) || l[0]; letztes = [...letztes, k].slice(-3); starte(k);
+  }
+  function ereignis(s, wo) { if (!laeuft || s.ruhend) return; const e = EREIGNIS[laeuft.name]; if (e[0] !== wo) return; if (e[3] && !e[3].includes(s.name)) return; buehne = wo; e[5](s, laeuft.t, laeuft.t / e[1]); buehne = null; }
+  function weiter(s, dt) { s.feuer = 0; if (!laeuft) return; const e = EREIGNIS[laeuft.name]; laeuft.t += dt; if (laeuft.t >= e[1] || (e[3] && !e[3].includes(s.name))) { laeuft = null; naechstes = jetzt + 22 + random() * 34; } }
+  // Haneda: regelmäßig starten und landen Flugzeuge hinter dem Vorfeld
+  function verkehr(s) { const T = 44, n = floor(jetzt / T), t = jetzt % T / 20; if (t > 1 || (laeuft && laeuft.name === 'bluetenjet')) return; if (n % 2) { const [x, y] = weg([[-70, 394], [90, 384], [215, 330], [330, 236], [470, 110]], t * t * .4 + t * .6); flieger(s, x, y, 62, { fern: 1 }); } else { const [x, y] = weg([[-60, 250], [90, 318], [215, 352], [330, 378], [460, 388]], t); flieger(s, x, y, 54, { fern: 1 }); } }
+  // ---- Ablauf ----
+  let letzte = 0, frei = 0, uhr = 0, mess = [], guete = 1, skala = 0, vorher = 0, gedeckelt = false; // gedeckelt: das Handy begrenzt selbst auf 30 Bilder, etwa im Stromsparmodus
+  function groesse(el) {
+    const b = el.clientWidth || 390, h = el.clientHeight || b * H / B, d = min(window.devicePixelRatio || 1, 2) * guete * (langsam ? .5 : 1), w = Math.round(min(b * d, 1100)), hoch = el.offsetHeight || h, sicht = min(hoch, (el.parentNode && el.parentNode.clientHeight) || hoch), k = w * 1e4 + Math.round(sicht);
+    // Nur der sichtbare Teil wird gemalt: oben übersteht das Bild den Rahmen, unten schließt es ab
+    if (k !== skala) { skala = k; flaeche.width = w; flaeche.height = Math.round(w * sicht / b); flaeche.style.top = 'auto'; flaeche.style.height = sicht / hoch * 100 + '%'; }
+    voll = Math.round(w * H / B);
+  }
+  const ruht = () => !stand || !stand.el.isConnected || stand.el.classList.contains('still') || document.documentElement.classList.contains('schlaf') || ruhig.matches || document.hidden;
+  function bildchen(z) {
+    uhr = 0; if (verloren) return; const echt = z / 1000, dt = letzte ? min(.1, echt - letzte) : 0; letzte = echt;
+    if (ruht()) { letzte = 0; if (stand && stand.neu && stand.el.isConnected && !document.hidden) { stand.neu = false; groesse(stand.el); stand.ruhend = ruhig.matches; malen(stand); } return; }
+    if (langsam && echt < frei) return anstoss(); frei = echt + .1;
+    // Wird es zu langsam, sinkt zuerst die Auflösung, danach die Bildzahl
+    if (!langsam && dt) { mess.push(dt); if (mess.length > 90) { const m = mess.sort((a, b) => a - b)[60]; mess = []; if (m > .026 && offen < 1 && !gedeckelt) { if (vorher && m > vorher * .85 && m < .045) { gedeckelt = true; guete = 1; } else { vorher = vorher || m; if (guete > .55) guete *= .75; else langsam = true; } } } }
+    jetzt += dt; stand.neu = false; stand.ruhend = false; groesse(stand.el); wehen(stand, dt); wuerfeln(stand); malen(stand); weiter(stand, dt); if (floor(jetzt / 20) !== floor((jetzt - dt) / 20)) aufraeumen(); anstoss();
+  }
+  const anstoss = () => { if (!uhr) uhr = requestAnimationFrame(bildchen); };
+  // Kleine Nebenbilder (Auswahl, Kopf anderer Seiten) bekommen ein stehendes Bild
+  const neben = new Map();
+  function nebenbild(s) {
+    const c = s.el.querySelector('canvas.leben'); if (!c || !c.getContext || c === flaeche) return; const b = s.el.clientWidth; if (!b) return; const alt = [flaeche.width, flaeche.height, jetzt, guete]; const w = Math.round(min(b * min(devicePixelRatio || 1, 2), 800)), h = Math.round(w * H / B);
+    const vollAlt = voll; flaeche.width = w; flaeche.height = voll = h; jetzt += 9; s.ruhend = true; const vor = offen; malen(s); c.width = w; c.height = h; c.getContext('2d').drawImage(flaeche, 0, 0); flaeche.width = alt[0]; flaeche.height = alt[1]; voll = vollAlt; jetzt = alt[2]; if (stand) stand.neu = true; anstoss(); return offen > 0 || vor > 0;
+  }
+  function nebenher() { for (const [el, s] of neben) { if (!el.isConnected) { neben.delete(el); continue; } if (!nebenbild(s) || ++s.mal > 150) neben.delete(el); } if (neben.size) setTimeout(nebenher, 300); }
+  function setze(el, werte, haupt) {
+    const s = { el, ...werte, ort: { ...ORT[werte.name], datei: werte.name.toLowerCase() }, neu: true, mal: 0 }; if (ORT[werte.name]) s.ort = Object.assign(ORT[werte.name], { datei: werte.name.toLowerCase() });
+    if (haupt) { const c = el.querySelector('canvas.leben'); if (c && c !== flaeche) c.replaceWith(flaeche); if (stand && stand.name !== s.name) { laeuft = null; naechstes = 0; } stand = s; anstoss(); }
+    else { const leer = !neben.size; neben.set(el, s); if (leer) setTimeout(nebenher, 0); }
+  }
+  // Alle Bilder eines Orts zum Vorabladen
+  const dateien = (name, wetter) => { const d = name.toLowerCase(), L = ['nacht', 'abend', 'morgen', 'tag'], W = { regen: ['regen', 'regennacht'], schnee: ['schnee1', 'schnee1nacht', 'schnee2', 'schnee2nacht'] }, E = name === 'Reise' ? ['hinten', 'vorn', 'haufen1', 'haufen2', 'haufen3', 'federn', 'film-jet'] : name === 'Flug' ? ['flug-hinten', 'flug-mitte', 'flug-vorn', 'haufen1', 'haufen2', 'haufen3', 'federn'] : ['bank', 'hinten', 'vorn', 'zweig'].map(x => d + '-' + x).concat('federn'); return [...E.flatMap(e => L.map(l => `${PFAD}${e}-${l}.webp`)), ...(wetter && ORT[name] && ORT[name].hinten ? ['hinten', 'vorn', 'zweig'].flatMap(e => W[wetter].map(l => `${PFAD}${d}-${e}-${l}.webp`)).concat(L.map(l => `${PFAD}decke-${wetter}-${l}.webp`)) : []), ...(name === 'Kyoto' ? [...Object.keys(MENSCH), 'schirm1', 'schirm2', 'schirm3', 'schirm4'].map(x => 'film-' + x).concat('haufen1', 'haufen2', 'haufen3') : []).flatMap(e => L.map(l => `${PFAD}${e}-${l}.webp`)), PFAD + 'nebelband.webp']; };
+  ['visibilitychange', 'pageshow'].forEach(x => addEventListener(x, anstoss)); ruhig.addEventListener && ruhig.addEventListener('change', anstoss);
+  ['pointerdown', 'pointermove', 'scroll', 'keydown'].forEach(x => addEventListener(x, () => setTimeout(anstoss, 50), { passive: true }));
+  return { moeglich, setze, anstoss, dateien, starte: n => { starte(n); anstoss(); }, ereignisse: () => moeglicheEreignisse(stand), alle: Object.keys(EREIGNIS), hier: () => stand ? Object.keys(EREIGNIS).filter(k => !EREIGNIS[k][3] || EREIGNIS[k][3].includes(stand.name)) : [], stand: () => ({ laeuft: laeuft && laeuft.name, jetzt, langsam, guete, offen, bilder: bilder.size }), vor: d => { jetzt += d; if (laeuft) laeuft.t += d; } };
+})();
 // SZENE(name) liefert das Bild als Text, SZENE.licht(ms, wetterCode) stellt Sonne, Mond, Himmel und Farben auf die Uhrzeit ein.
 // Die Farben in den Zeichnungen sind die vom Abend. TAG nennt die Farbe bei Tag, die Nacht wird daraus gerechnet.
 // Klassen: w = Fenster (gehen abends an), s = wird nachts angestrahlt, n = nur wenn es dunkel ist, m = bewegtes Teil.
@@ -628,7 +1091,7 @@ const SZENE = (() => {
   // Blitz: gezackte Linie mit Ästen; rgb statt #, damit die Tageszeit ihn nicht abdunkelt
   const blitze = (s, x0, nr) => { const r = zufall(s); let haupt = '', ast = ''; const zack = (x, y, bis, drift, w) => { let d = `M${r1(x)} ${r1(y)}`; while (y < bis) { y += 9 + r() * 15; x += (r() - .5) * 26 + drift; d += `L${r1(x)} ${r1(y)}`; if (w && r() > .62) ast += zack(x, y, y + 35 + r() * 55, r() > .5 ? 8 : -8, 0); } return d; }; haupt = zack(x0, 6, 425, -1, 1);
     return M('zacke' + (nr > 1 ? ' zwei' : ''), x0 - 60, 6, 120, 430, L('rgb(170 190 255)', 12, haupt, .16) + L('rgb(190 205 255)', 6, haupt, .35) + L('rgb(215 225 255)', 1.3, ast, .9) + L('rgb(255 252 240)', 2.8, haupt)); };
-  const HIMMELSKOERPER = '<div class="tiefe"></div><div class="bogen">' + E(G('translate(330 470)', ['255 120 120', '255 190 110', '255 245 150', '150 230 160', '130 190 255', '190 150 255'].map((f, i) => L(`rgb(${f})`, 4.200, `M-${160 - i * 4} 0A${160 - i * 4} ${175 - i * 4} 0 0 1 ${160 - i * 4} 0`, .55)).join(''))) + '</div><div class="zacken">' + blitze(41, 262, 1) + blitze(67, 340, 2) + '</div><div class="gestirn sonne"><div class="schein"></div><svg viewBox="-60 -60 120 120"><g class="strahlen">' + Array.from({ length: 12 }, (_, i) => `<path opacity="${i % 2 ? .1 : .16}" d="M-3-24L${i % 2 ? "-6-52H6" : "-9-60H9"}L3-24z" transform="rotate(${i * 30})"/>`).join('') + '</g><g class="hof"><circle r="42" opacity=".1"/><circle r="29" opacity=".18"/></g><circle r="18"/></svg></div><div class="gestirn mond"><div class="schein"></div><svg viewBox="-60 -60 120 120" fill="#fdeccb"><circle r="36" opacity=".07"/><circle r="26" opacity=".1"/><circle r="17" opacity=".14"/><path class="phase"/></svg></div>';
+  const HIMMELSKOERPER = '<div class="tiefe"></div><div class="bogen">' + E(G('translate(330 470)', ['255 120 120', '255 190 110', '255 245 150', '150 230 160', '130 190 255', '190 150 255'].map((f, i) => L(`rgb(${f})`, 4.200, `M-${160 - i * 4} 0A${160 - i * 4} ${175 - i * 4} 0 0 1 ${160 - i * 4} 0`, .55)).join(''))) + '</div><div class="zacken">' + blitze(41, 262, 1) + blitze(67, 340, 2) + '</div><div class="gestirn sonne"><div class="schein"></div><svg viewBox="-60 -60 120 120"><g class="strahlen">' + Array.from({ length: 12 }, (_, i) => `<path opacity="${i % 2 ? .1 : .16}" d="M-3-24L${i % 2 ? "-6-52H6" : "-9-60H9"}L3-24z" transform="rotate(${i * 30})"/>`).join('') + '</g><g class="hof"><circle r="42" opacity=".1"/><circle r="29" opacity=".18"/></g><circle r="18"/></svg></div><div class="gestirn mond"><div class="schein"></div><svg viewBox="-60 -60 120 120" fill="#fdeccb"><circle r="36" opacity=".07"/><circle r="26" opacity=".1"/><defs><radialGradient id="mondl" cx=".38" cy=".36" r=".75"><stop offset="0" stop-color="#fffdf4"/><stop offset=".7" stop-color="#fbe9c6"/><stop offset="1" stop-color="#e3c592"/></radialGradient><filter id="mondw" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".55"/></filter><clipPath id="mondk"><circle r="13.9"/></clipPath></defs><g transform="scale(.82)"><circle r="17" fill="#7f90c4" opacity=".26"/><path class="phase" style="fill:url(#mondl)" filter="url(#mondw)"/></g><g clip-path="url(#mondk)" fill="#8d7a66" style="fill:#8d7a66" opacity=".30"><ellipse cx="-4.5" cy="-5" rx="4.6" ry="3.6"/><ellipse cx="2.6" cy="-5.8" rx="2.7" ry="2.3"/><ellipse cx="5.8" cy="-1.6" rx="2.9" ry="3.5"/><ellipse cx="-7" cy="1.6" rx="3.4" ry="4.4"/><ellipse cx="-1.4" cy="1.2" rx="2.2" ry="1.5"/><ellipse cx="2.9" cy="6.4" rx="1.5" ry="1.2"/><circle cx="-2" cy="9.4" r="1.1"/><circle cx="7.4" cy="5.6" r=".8"/></g></svg></div>';
   const schleier = (f, o, ...l) => l.map(([x, y, b]) => P(f, `M${x} ${y}q${b * .25} -7 ${b * .5} -5t${b * .5} 3q-${b * .2} 5-${b * .45} 4t-${b * .55} -2z`, o)).join('');
   const glanz = (r, y, n, f, o = .5, x0 = 0, x1 = 390) => { let w = ''; for (let i = 0; i < n; i++) { const t = r(), yy = y + t * (478 - y), l = 6 + t * 26 + r() * 20, x = x0 + r() * (x1 - x0) - l / 2; w += `M${r0(x)} ${r0(yy)}h${r0(l)}`; } return L(f, 1.3, w, o); };
   const spiegel = (r, x, b, y, n, f, o) => { let w = ''; for (let i = 0; i < n; i++) { const l = b * (.35 + r() * .75) * (1 - i / n * .35); w += `M${r0(x - l / 2 + (r() - .5) * 8)} ${r0(y + i * (476 - y) / n)}h${r0(l)}`; } return L(f, 2, w, o); };
@@ -797,10 +1260,10 @@ const SZENE = (() => {
     return [tags, nachts];
   }
   const mondPfad = f => { const r = 17, k = Math.cos(2 * Math.PI * f), b = Math.min(.72, Math.abs(k)) * r, zu = f < .5 ? 1 : -1; return [`M0 -${r}A${r} ${r} 0 0 1 0 ${r}A${r1(k > 0 ? b : Math.abs(k) * r)} ${r} 0 0 ${k > 0 ? 0 : 1} 0 -${r}z`, zu]; };
-  function licht(ms, code = 0, ziel) {
+  function licht(ms, code = 0, ziel, schneeStunden) {
     const el = ziel || document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (!el) return;
     const name = el.dataset.szene; if (name === 'Flug' || name === 'Reise') code = 0; // über den Wolken scheint die Sonne
-    const key = Math.floor(ms / 6e4) + '|' + code, tagNr = Math.floor((ms + 324e5) / 864e5); if (el.stand === key) return; el.stand = key;
+    const key = Math.floor(ms / 6e4) + '|' + code + '|' + JSON.stringify(schneeStunden), tagNr = Math.floor((ms + 324e5) / 864e5); if (el.stand === key) return; el.stand = key;
     const s = sonnenstand(ms, LAGE[name]), h = s.hoehe, schnee = (code > 70 && code < 78) || code === 85 || code === 86, nebel0 = code > 44 && code < 50, grau = code < 2 ? 0 : code === 2 ? .2 : code < 4 ? .6 : nebel0 ? .7 : .85, nass = code > 50 && !schnee, trocken = code < 45, sturm = code > 94;
     const morgen = s.min < (s.auf + s.unter) / 2, tag = morgen ? stufe(-6, 7, h) : stufe(0, 16, h), nacht = stufe(-3, -12, h), an = Math.max(stufe(5, -3, h), sturm ? .95 : nass ? .45 : 0), frueh = morgen;
     const H = himmelFarben(name, h, frueh, sturm ? 1.1 : grau).map((v, i) => farb(sturm ? misch(v.map(x => x * [.5, .5, .6, .72][i]), [34, 32, 66], .22) : v));
@@ -809,11 +1272,11 @@ const SZENE = (() => {
     const neu = tagNr + '|' + trocken;
     if (el.heute !== neu) {
       el.heute = neu; el.teile = null;
-      const [t, n] = trocken ? besonders(name, tagNr).map((x, i) => i || !GEMALT.includes(name) ? x : '') : ['', ''];
+      const [t, n] = trocken && !el.dataset.leben ? besonders(name, tagNr).map((x, i) => i || !GEMALT.includes(name) ? x : '') : ['', ''];
       const rg = el.querySelector('.reisegast'); if (rg) { const g = GASTBILD[tagNr % 4]; rg.innerHTML = gemalt('quert', 'gast-' + g[0], g[2], g[3], g[1], '--d:' + g[4] + 's;--v:' + g[4] * .46 + 's'); } const fe = el.querySelector('.ferne'); if (fe) fe.innerHTML = BEGLEITER[tagNr % BEGLEITER.length]();
       el.querySelector('.heute').innerHTML = (t ? `<div class="tags">${GAST[t]().replace('left:0.0%;top:0.0%', PLATZ[t])}</div>` : '') + (n ? `<div class="sterne">${GAST[n]()}</div>` : '');
       const voll = { Kyoto: 20914, Osaka: 20914, Hiroshima: 20913, Hakone: 20921 }[name] || 20908, menge = tagNr < 20800 || tagNr > 21000 ? 1 : Math.max(.25, Math.min(1, .35 + (tagNr - voll + 9) * .08) * (tagNr > voll + 12 ? .5 : 1)); // 20908 = 31.03.2027
-      el.querySelectorAll('.blaetter').forEach(b => [...b.children].forEach((x, i, a) => x.style.display = i < Math.ceil(a.length * menge) ? '' : 'none'));
+      el.menge = menge; el.querySelectorAll('.blaetter').forEach(b => [...b.children].forEach((x, i, a) => x.style.display = i < Math.ceil(a.length * menge) ? '' : 'none'));
       if (!el.parentNode.style.getPropertyValue('--t')) el.parentNode.style.setProperty('--t', r1(Date.now() / 1000 % 86400 + tagNr % 97 * 37));
     }
     const aus = { Tokyo: 1440, Hakone: 1440, Kyoto: 1290, Osaka: 1440, Hiroshima: 1380 }[name], strahl = !aus ? 1 : s.min < s.auf ? stufe(10, 0, s.min - (aus - 1440)) : 1 - stufe(0, 10, s.min - aus), spaet = s.min < 720 ? stufe(20, 50, s.min) * stufe(330, 280, s.min) : 0;
@@ -839,6 +1302,15 @@ const SZENE = (() => {
     for (const z in zeichen) st.setProperty(z, typeof zeichen[z] === 'number' ? zeichen[z].toFixed(3) : zeichen[z]);
     st.setProperty('--an', an.toFixed(3)); st.setProperty('--stern', (stufe(-3, -11, h) * (1 - grau)).toFixed(3)); st.setProperty('--tags', (stufe(-4, 4, h) * (trocken ? 1 : 0)).toFixed(3));
     el.parentNode.querySelector('.regen').style.opacity = sturm ? .9 : !nass ? 0 : [65, 67, 82].includes(code) ? .85 : code < 58 ? .38 : [63, 81].includes(code) ? .65 : .5;
+    if (el.dataset.leben) {
+      const nn = c => c.map(v => Math.max(0, Math.min(255, v)) / 255), zl = f => nn(zahl(f)), tn = stufe(-7, 9, h) * (sturm ? .5 : 1);
+      // Schnee liegt ab Beginn des Schneefalls und wächst etwa acht Stunden lang; schneeStunden kann die Seite mitgeben, auch nach dem Schneefall
+      const spur = schneeStunden && typeof schneeStunden === 'object' ? schneeStunden : null, std = spur ? (spur.schnee || 0) * 8 : schneeStunden != null ? schneeStunden : schnee ? (s.min / 60 - 5 + 24) % 24 : 0, pfuetzen = spur ? spur.nass || 0 : nass ? Math.min(1, .25 + ((s.min / 60 - 5 + 24) % 24) / 8) : 0, a0 = Math.min(1, .35 + pfuetzen * 2), tiefe = std > .1 || schnee ? Math.max(.12, Math.min(1, .12 + std / 8 * .88)) : 0, a1 = Math.min(1, tiefe * 2), a2 = Math.max(0, tiefe * 2 - 1);
+      const L = dunkelheit > 0 ? [['nacht', 1], [nl, 1 - dunkelheit]] : hellig < 1 ? [[nl, 1]] : []; if (hellig > 0) L.push(['tag', hellig]);
+      const S = nass ? [...(a0 < 1 ? L : []), ['regennacht', a0], ['regen', a0 * tn]] : tiefe ? [...(a1 < 1 ? L : []), ...(a2 < 1 ? [['schnee1nacht', a1], ['schnee1', a1 * tn]] : []), ...(a2 ? [['schnee2nacht', a2], ['schnee2', a2 * tn]] : [])] : L;
+      const sf1 = zl(tief > .05 ? sf : '#fff6dc'), klar = Math.max(0, 1 - grau * 1.15), stark = (h > -2 ? .2 + tief * .8 : .55 * stufe(-4, -9, h)) * klar, tr = grau > .5 ? 1 : 0, k = sturm ? [.62, .64, .74] : nass || nebel0 ? [.82, .84, .88] : tr ? [.90, .91, .94] : [1, 1, 1];
+      LEBEN.setze(el, { name, licht: L, stimmung: S, code, nass, schnee, sturm, nebel: nebel0, grau, tiefe, pfuetzen: tiefe ? 0 : pfuetzen, menge: el.menge || 1, tagNr, dunkel: nacht, hellig: tag, an, H: H.map(zl), ton: k, grauton: tr ? .35 : 0, tonWetter: sturm ? [.74, .76, .88] : [1, 1, 1], sonne: h > -2 ? [x, y] : [mx, my], sonneStark: stark, funkeln: .12 * klar + stark * .9, glanz: h > -2 ? sf1 : [.72, .80, 1] }, !ziel); return;
+    }
     // Farben
     const karte = Object.assign({}, TAG, TAG[name === 'Reise' ? 'Flug' : name]), merk = {}, rest = 1 - tag - nacht, nebel = zahl(H[2]);
     const ton = (c, art) => merk[c + art] || (merk[c + art] = (() => {
@@ -853,7 +1325,7 @@ const SZENE = (() => {
     for (const [e, a, c, art] of el.teile) e.setAttribute(a, ton(c, art));
   }
   // Pausiert, wenn das Bild aus dem Blick gescrollt ist. Im Hintergrund hält das Handy Animationen selbst an.
-  const blick = window.IntersectionObserver && new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle('still', !x.isIntersecting)));
+  const blick = window.IntersectionObserver && new IntersectionObserver(l => { l.forEach(x => x.target.classList.toggle('still', !x.isIntersecting)); LEBEN.anstoss && LEBEN.anstoss(); });
   let gesehen = null, druck = null;
   // Antippen: am Tag wirbeln Blüten auf, nachts Funken. Knöpfe und Links bleiben, was sie sind.
   addEventListener('pointerdown', e => { druck = e.isPrimary ? [e.clientX, e.clientY, e.timeStamp] : null; }, { passive: true });
@@ -870,8 +1342,15 @@ const SZENE = (() => {
   const fertig = {}, NASS = { Hakone: 412, Hiroshima: 414, Osaka: 460, Haneda: 458, Tokyo: 463 };
   // Regentropfen machen Ringe auf Wasser und nassem Boden
   const ringe = y => { const r = zufall(y); return `<div class="ringe">${Array.from({ length: 9 }, (_, i) => M('ring', r0(20 + r() * 340), r0(y + r() * (470 - y)), 20, 6, '<ellipse cx="10" cy="3" rx="9" ry="2.500" stroke="#dbe9f5" vector-effect="non-scaling-stroke"/>'.replace('<ellipse', `<ellipse transform="translate(X Y)"`), `--v:${r1(i * .37)}s`)).join('').replace(/viewBox="(\S+) (\S+) 20 6"([^>]*)>(<ellipse transform="translate\()X Y/g, 'viewBox="$1 $2 20 6"$3>$4$1 $2')}</div>`; };
-  const bild = name => `<div class="himmel"></div><div class="bild" data-szene="${name}"${GEMALT.includes(name) ? ' data-gemalt="1"' : ''} aria-hidden="true">${fertig[name] || (fertig[name] = A[name]())}<div class="truebe">${GEMALT.includes(name) ? GRAUWOLKEN : [[-34, 210, 420, 30], [6, 150, 310, 250], [-20, 180, 360, 130], [44, 120, 270, 90], [26, 170, 390, 330]].map(([y, b, d, v]) => `<svg class="m zieh" viewBox="0 0 86 29" style="left:-20%;top:${r1(y / 4.8)}%;width:${r1(b / 3.9)}%;--d:${d}s;--v:${v}s">${WOLKE.replace('#fdf6f2', '#5f7087').replace('#eadbe0', '#536379')}</svg>`).join('')}</div><div class="heute"></div><div class="gestirn warm"><div class="schein"></div></div>${NASS[name] ? ringe(NASS[name]) : ''}</div><div class="dunst"></div><div class="regen"></div><div class="schnee"></div><div class="blitz"></div>`;
-  bild.licht = (ms, code, ziel) => { licht(ms, code, ziel); if (ziel) return; const el = document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (blick && el && el !== gesehen) { if (gesehen) blick.unobserve(gesehen); blick.observe(gesehen = el); } };
+  // Mit Grafikeinheit malt LEBEN alles auf eine Fläche, Sterne, Sonne und Mond bleiben darunter stehen
+  const NEU = /*NEU*/['Reise', 'Kyoto'];
+  const lebendig = name => `<div class="himmel"></div><div class="bild" data-szene="${name}" data-gemalt="1" data-leben="1" aria-hidden="true">${sterne(zufall(8), 26)}<img class="milchstr" alt="" src="${MAL}sterne.webp">${HIMMELSKOERPER}<canvas class="leben"></canvas><div class="truebe"></div><div class="heute"></div><div class="gestirn warm"><div class="schein"></div></div></div><div class="dunst"></div><div class="regen"></div><div class="schnee"></div><div class="blitz"></div>`;
+  const bild = name => LEBEN.moeglich && NEU.includes(name) ? lebendig(name) : `<div class="himmel"></div><div class="bild" data-szene="${name}"${GEMALT.includes(name) ? ' data-gemalt="1"' : ''} aria-hidden="true">${fertig[name] || (fertig[name] = A[name]())}<div class="truebe">${GEMALT.includes(name) ? GRAUWOLKEN : [[-34, 210, 420, 30], [6, 150, 310, 250], [-20, 180, 360, 130], [44, 120, 270, 90], [26, 170, 390, 330]].map(([y, b, d, v]) => `<svg class="m zieh" viewBox="0 0 86 29" style="left:-20%;top:${r1(y / 4.8)}%;width:${r1(b / 3.9)}%;--d:${d}s;--v:${v}s">${WOLKE.replace('#fdf6f2', '#5f7087').replace('#eadbe0', '#536379')}</svg>`).join('')}</div><div class="heute"></div><div class="gestirn warm"><div class="schein"></div></div>${NASS[name] ? ringe(NASS[name]) : ''}</div><div class="dunst"></div><div class="regen"></div><div class="schnee"></div><div class="blitz"></div>`;
+  bild.licht = (ms, code, ziel, schneeStunden) => { licht(ms, code, ziel, schneeStunden); if (ziel) return; const el = document.querySelector('dialog[open] .jetzt .bild') || document.querySelector('.jetzt .bild'); if (blick && el && el !== gesehen) { if (gesehen) blick.unobserve(gesehen); blick.observe(gesehen = el); } };
+  bild.leben = LEBEN;
+  // Spuren des Wetters: aus den letzten Stunden (älteste zuerst, je { code, temp, tag }) wird berechnet, wie hoch der Schnee liegt und wie nass der Boden ist (0 bis 1)
+  bild.spuren = stunden => { let schnee = 0, nass = 0; for (const { code, temp = 8, tag = true } of stunden) { const fl = [71, 73, 75, 77, 85, 86].includes(code), re = code >= 51 && !fl, stark = [55, 63, 65, 67, 81, 82, 95, 96, 99].includes(code) ? .30 : code < 58 ? .10 : .18; if (fl) schnee = Math.min(1, schnee + ([71, 77, 85].includes(code) ? .09 : .14)); else if (schnee > 0) { const weg = Math.min(schnee, Math.max(0, temp) * .018 + (tag && code < 3 ? .06 : .015) + (re ? .06 : 0)); schnee -= weg; nass = Math.min(1, nass + weg * .8); } if (re) nass = Math.min(1, nass + stark); else if (!fl) nass = Math.max(0, nass - (tag ? code < 3 ? .16 : .09 : .05)); } return { schnee: schnee < .02 ? 0 : schnee, nass: nass < .04 ? 0 : nass }; };
+   bild.dateien = (name, wetter) => LEBEN.moeglich && NEU.includes(name) ? [MAL + 'sterne.webp', ...LEBEN.dateien(name, wetter)] : [...new Set(bild(name).match(/gemalt[\w-]*\/[\w-]+\.webp/g) || [])];
   return bild;
 })();
 const szene = h => !h ? 'Reise' : /Haneda/.test(h.ort + Object.values(unterkunft(h.name) || {}).join()) ? 'Haneda' : farbe(h.ort);
@@ -1037,11 +1516,17 @@ function live(j) {
   if (j.rest != null && $('l-rest')) { const r = restText(j.rest); setz('l-rest', r[0]); $('l-rest').className = 'rest ' + r[1]; }
   if (j.anteil != null) $('l-balken').style.width = j.anteil + '%';
 }
+// Spuren des Wetters im Bild: Pfützen und liegender Schnee aus den letzten Stunden
+function wetterSpuren(w) {
+  if (!w || !w.h) return undefined;
+  const teil = bis => w.h.slice(0, bis).map((code, i) => ({ code: +code || 0, temp: w.g && w.g[i] != null ? +w.g[i] : 8, tag: i > 5 && i < 18 }));
+  return SZENE.spuren(teil(Math.floor(jetzt().min / 60) + 1));
+}
 // Wetter für das Bild: Regen erst ab der Stunde, ab der er vorhergesagt ist
 function bildLicht() {
   const blattBild = document.querySelector('dialog[open] [data-wetter]:not(.mini)'), h = heuteTag();
   const w = blattBild ? wetterIn(blattBild.dataset.wetter, jetzt().tag) : h && jetztMs() >= abflug() ? wetterAm(h.name) : null;
-  SZENE.licht(jetztMs(), codeJetzt(w) || 0);
+  SZENE.licht(jetztMs(), codeJetzt(w) || 0, undefined, wetterSpuren(w));
   document.querySelectorAll('dialog[open] .mini .bild').forEach(el => SZENE.licht(jetztMs(), codeJetzt(wetterIn(el.parentNode.dataset.wetter, jetzt().tag)) || 0, el));
   randFarbe();
 }
@@ -1581,6 +2066,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['3.1', '02.01.2027', ['Die ersten zwei Ortsbilder sind jetzt richtig lebendig: Wind, Licht, Leute und kleine Überraschungen', 'Pfützen und Schnee im Bild folgen dem Wetter der letzten Stunden']],
   ['3.0.1', '02.01.2027', ['Wolken ziehen ruhig durch und springen nicht mehr']],
   ['3.0', '02.01.2027', ['Alle Ortsbilder neu gemalt, mit eigenem Licht für Morgen, Tag, Abend und Nacht', 'Die Bilder für heute und morgen liegen auch ohne Internet bereit']],
   ['2.15', '02.01.2027', ['Aufgeklappte Wege zeigen klar, wo man umsteigt und aussteigt', 'Aufgaben und Notizen sind ruhiger gestaltet']],
@@ -1632,7 +2118,7 @@ async function vorratZeigen() {
   const o = await vorratStand(), e = $('vorrat'); if (!e) return;
   const z = (gut, t, s) => `<li class="${gut ? 'da' : ''}">${ic(gut ? 'haken' : 'wolke')}<span><b>${t}</b><small>${s}</small></span></li>`;
   const plan = o.tage >= o.alle, karte = o.k >= TEILE, fotos = o.f >= o.fotos.length, fertig = plan && karte && fotos && o.wege >= o.alle;
-  e.innerHTML = `<p class="mut">${fertig ? 'Alles ist auf diesem Handy. Plan, Karte und Fotos gehen auch im Flugzeug und in der U-Bahn.' : 'Ladet das am besten zu Hause im WLAN, etwa 75 MB. Danach geht alles auch ohne Internet.'}</p>
+  e.innerHTML = `<p class="mut">${fertig ? 'Alles ist auf diesem Handy. Plan, Karte und Fotos gehen auch im Flugzeug und in der U-Bahn.' : 'Ladet das am besten zu Hause im WLAN, etwa 85 MB. Danach geht alles auch ohne Internet.'}</p>
     <ul class="neuliste vorrat">${z(plan, 'Plan und Buchungen', plan ? 'Alle ' + o.alle + ' Tage' : o.tage + ' von ' + o.alle + ' Tagen')}${z(karte && o.wege >= o.alle, 'Karte', karte ? 'Alle eure Städte' : Math.round(o.k / TEILE * 100) + ' % geladen')}${o.fotos.length ? z(fotos, 'Fotos und Bilder der Orte', o.f + ' von ' + o.fotos.length) : ''}</ul>
     ${fertig ? '' : `<button class="k voll" data-tu="vorratLaden"${vorratLauf ? ' disabled' : ''}>${vorratLauf ? 'Wird geladen …' : 'Alles laden'}</button>`}<p class="mut">Ohne Internet fehlen nur Google Maps und neues Wetter. Änderungen merkt sich das Handy und trägt sie nach, sobald ihr wieder Netz habt.</p>`;
 }
@@ -1741,7 +2227,7 @@ const foto = (b, was) => b && /^(https:|bilder\/)/.test(b.u) ? `<figure class="f
 // Fotos von heute und morgen vorab holen, damit sie ohne Internet da sind
 let fotosGeholt = '';
 // Gemalte Ebenen eines Orts in allen vier Lichtern
-const gemaltVon = s => [...new Set(SZENE(s).match(/gemalt[\w-]*\/[\w-]+\.webp/g) || [])].map(x => new URL(x, document.baseURI).href);
+const gemaltVon = s => [...new Set([...SZENE.dateien(s), ...SZENE.dateien(s, 'regen')])].map(x => new URL(x, document.baseURI).href);
 // Die Bilder für heute und morgen vorab holen, vor der Reise nur das mit dem Flugzeug
 let bilderGeholt = '';
 async function bilderVorladen() {
@@ -2866,7 +3352,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='2f22219595de';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='14528a151907';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
