@@ -24,11 +24,12 @@
 [data-ort=Hakone]{--c:#0b6f6a;--ct:light-dark(#0b6f6a,#6fd0c9)}[data-ort=Kyoto]{--c:#76288a;--ct:light-dark(#76288a,#dfa2ef)}
 [data-ort=Osaka]{--c:#a94d00;--ct:light-dark(#a94d00,#ffb069)}[data-ort=Hiroshima]{--c:#1c57b0;--ct:light-dark(#1c57b0,#98c0ff)}
 [data-ort=Tokyo]{--c:#c8281a;--ct:light-dark(#c8281a,#ff9a8c)}[data-ort=Flug]{--c:#3a4650;--ct:light-dark(#3a4650,#bccad6)}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html{overscroll-behavior-y:contain}
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:500 17px/1.4 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit}
+button,.k,#nav{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;touch-action:manipulation}
 a{color:var(--ct)}
 :focus-visible{outline:3px solid var(--ct);outline-offset:2px}
@@ -108,7 +109,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .pt button>i{position:relative}.pt button>i:before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border:6px solid var(--c);border-radius:50%;background:var(--card);z-index:1}.pt button>i:after{content:"";position:absolute;left:8px;top:24px;bottom:0;border-left:6px solid color-mix(in srgb,var(--c) 26%,var(--card))}.pt:has(+.pt) button>i:after{bottom:-14px}.bein:not(.auf) .schiene{margin-bottom:-14px}.pt.ende button>i:after{display:none}.ab .fertig b{display:inline;font-size:inherit;color:var(--ink)}.bein time small{font-size:12.5px;white-space:nowrap}
 .bein button>time{font-weight:500;color:var(--mut);font-size:16px}.schiene{display:flex;flex-direction:column;position:relative;z-index:1}.schiene i{display:block;margin-left:8px;border-left:6px solid var(--l);min-height:8px}.schiene i.geh{border-left:5px dotted var(--l);margin-left:9px;opacity:.75}
 .marken{display:flex;flex-wrap:wrap;align-items:center;gap:5px 3px}.marken>svg{width:13px;height:13px;color:var(--mut)}.marken em,.geh{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:700}.marken em{background:var(--l);color:var(--s);border-radius:6px;padding:3px 8px 3px 6px}.marken em svg,.geh svg{width:17px;height:17px;flex:none}.geh{color:var(--mut);gap:2px}.schiene .geh{display:block}
-.bein>button>svg{transform:rotate(90deg)}.bein.auf>button>svg{transform:rotate(-90deg)}.bein .offen{font-size:17px;color:var(--mut)}.bein .innen{padding:2px 20px 16px;display:grid;gap:12px;position:relative}.bein .innen>p:not(.fjetzt),.bein .innen>.k{margin-left:86px}.bein .innen>p.fjetzt{margin:0;border-radius:10px;padding:10px 12px;position:relative;z-index:2;background:color-mix(in srgb,var(--c) 15%,var(--card))}.bein .innen>.k{min-height:48px;font-size:16px;padding-inline:10px;background:var(--soft)}
+.bein>button>svg{transform:rotate(90deg)}.bein.auf>button>svg{transform:rotate(-90deg)}.bein .offen{font-size:17px;color:var(--mut)}.bein .innen{padding:2px 20px 16px;display:grid;gap:12px;position:relative}.bein .innen>p:not(.fjetzt),.bein .innen>.k{margin-left:86px}.bein .innen>p.fjetzt{margin:0 0 0 82px;border-radius:10px;padding:10px 12px;position:relative;z-index:2;background:color-mix(in srgb,var(--c) 15%,var(--card))}.bein .innen>.k{min-height:48px;font-size:16px;padding-inline:10px;background:var(--soft)}
 .bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:-14px;border-left:4px dotted var(--line)}.innen.kommt{animation:auf .22s ease-out}@keyframes auf{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.innen.kommt{animation:none}}.bein .schritte{position:relative;background:var(--card)}.ab .pt.hier{background:none}.faehrt>button,.ab .pt.hier>button{background:linear-gradient(color-mix(in srgb,var(--c) 13%,var(--card)) 0 0) 98px 0/calc(100% - 98px) 100% no-repeat}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
 .ab .vorbei .marken{opacity:.5}.ab.lauf{position:relative}.ab .war{position:absolute;left:72px;top:0;width:22px;z-index:2;background:color-mix(in srgb,var(--card) 62%,transparent)}.ab .lp{position:absolute;left:71px;top:-12px;width:24px;height:24px;z-index:3;pointer-events:none}.lp:before,.lp:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c)}.lp:after{border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45)}.lp:before{animation:puls 2.4s ease-out infinite}@keyframes puls{from{transform:scale(1);opacity:.5}to{transform:scale(2.1);opacity:0}}@media(prefers-reduced-motion:reduce){.lp:before{display:none}}.ab .vorbei small{color:var(--mut)}.unter{display:grid;gap:10px}.oben0{margin-top:-8px!important}
 .vorbei b,.vorbei time{color:var(--mut);font-weight:500}
@@ -152,13 +153,21 @@ input{height:54px;border:1px solid var(--line);border-radius:12px;background:var
 /* Blatt */
 dialog{border:0;padding:0;width:100%;max-width:600px;max-height:90dvh;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .pt.start button>i:after{border-left-color:var(--c)!important}.fltext{display:flex;gap:10px;align-items:center;margin:16px 0 14px;color:var(--mut)}.fltext svg{width:24px;height:24px;flex:none;color:var(--ct)}.ab .fltext b{font-size:16px;color:var(--ink)}.flstatus{padding:4px 12px 14px 106px}
+.bluete{position:fixed;z-index:25;width:var(--g);height:calc(var(--g)*.8);margin:-4px;border-radius:80% 10% 80% 30%;pointer-events:none}
+.tauscher{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tauscher input{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;width:100%}
+.zahlen{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zahlen div{background:var(--soft);border-radius:14px;padding:14px 16px 16px;display:grid;align-content:start}.zahlen svg{color:var(--ct);margin-bottom:10px}.zahlen b{font-size:36px;line-height:1;font-variant-numeric:tabular-nums}.zahlen em{font-style:normal;font-size:18px;margin-left:5px}.zahlen span{margin-top:6px;font-size:16px;line-height:1.25}.zahlen small{color:var(--mut);font-size:15px}.zahlen i{height:5px;margin-top:10px;border-radius:3px;background:linear-gradient(var(--c) 0 0) 0/var(--w) 100% no-repeat color-mix(in srgb,var(--mut) 30%,transparent);align-self:end}
 dialog::backdrop{background:rgba(8,12,14,.55)}
-dialog .in{padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
+@media(max-width:899px){#blatt{position:fixed;inset:auto 0 0;transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.3,1),display .26s allow-discrete,overlay .26s allow-discrete;z-index:40}#blatt[open]{transform:none}#blatt:not([open]){pointer-events:none}#blatt.zieht{transition:none}@starting-style{#blatt[open]{transform:translateY(100%)}}#blatt::backdrop{transition:background .26s,display .26s allow-discrete,overlay .26s allow-discrete;background:transparent}#blatt[open]::backdrop{background:rgba(8,12,14,.55)}@starting-style{#blatt[open]::backdrop{background:transparent}}#blatt .in:before{content:"";position:absolute;z-index:3;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:color-mix(in srgb,var(--mut) 60%,transparent)}}
+@media(prefers-reduced-motion:reduce){#blatt,#blatt::backdrop{transition:none}}
+/* Antippen spürbar machen */
+button,.k,a.k,.kachel{transition:transform .12s,background-color .12s,filter .12s}.k:active,.kachel:active,.rund:active,.kmaps:active,#nav button:active,.tage button:active,.chips button:active,.knapp:active,.vorschau:active{transform:scale(.96)}.k:active,.kachel:active{filter:brightness(1.12)}.r:active,.ab button:active{background-color:color-mix(in srgb,var(--mut) 14%,transparent)}
+#ziehen{position:fixed;z-index:20;top:calc(14px + env(safe-area-inset-top,0px));left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.35);display:grid;place-items:center;opacity:var(--z);transform:translateY(calc(var(--z)*26px - 20px))}#ziehen[hidden]{display:none}#ziehen i{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ct);transform:rotate(calc(var(--z)*300deg))}#ziehen.reif i{border-color:var(--ct);border-right-color:transparent}#ziehen.laedt i{animation:dreh .8s linear infinite}@keyframes dreh{to{transform:rotate(360deg)}}
+dialog .in{position:relative;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
 dialog h2{font-size:25px;font-weight:900;line-height:1.2;padding-right:52px;overflow-wrap:anywhere}
 dialog .in>p.mut{margin-top:-10px}.foto{margin:-22px -20px 0}.foto button{display:block;width:100%;background:var(--soft)}.foto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.foto.ganz img{aspect-ratio:auto;max-height:80dvh;object-fit:contain}.foto figcaption{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:8px 20px 0;font-size:14px;line-height:1.35;color:var(--mut)}.foto figcaption b{color:var(--ink);font-weight:700}.foto a{color:inherit}.foto~h2{padding-right:0}.foto~.zu{background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.35)}
 .zu{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
 dialog .z{margin:0 -20px;border-block:1px solid var(--line)}
-dl{margin:0;display:grid;gap:10px;font-size:16px}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+dl{margin:0;display:grid;gap:10px;font-size:16px}dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
 .code{font-size:26px;font-weight:900;overflow-wrap:anywhere}.gross{font-size:34px;font-weight:900;line-height:1.35}
 .zeit{font-size:56px;font-weight:900;text-align:center;line-height:1;height:auto;padding:16px 0;font-variant-numeric:tabular-nums}
 input[type=time]{-webkit-appearance:none;appearance:none}input.zeit::-webkit-date-and-time-value{text-align:center}
@@ -276,7 +285,7 @@ dialog .in>h3{font-size:17px;font-weight:800;margin:6px 0 -6px}.wstd{list-style:
 <symbol id="schnee" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6.500 3.800 3.800 0 0 0 7 14zM8 18h.01M12 20h.01M16 18h.01"/></symbol><symbol id="gewitter" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6.500 3.800 3.800 0 0 0 7 14zM13 12l-3 5h4l-3 5"/></symbol><symbol id="nebel" viewBox="0 0 24 24"><path d="M5 8h14M3 12h12M18 12h3M6 16h13"/></symbol><symbol id="mond" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol><symbol id="heiter" viewBox="0 0 24 24"><path d="M9 19h8a3.500 3.500 0 0 0 .4-7A5 5 0 0 0 8 12.500 3.300 3.300 0 0 0 9 19zM5.500 11A4 4 0 0 1 12 6.500M9 2v1.500M3.300 4.300l1 1M2 10h1.500"/></symbol><symbol id="uhrq" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.800c-.7.3-1 .8-1 1.700M12 17v.100M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></symbol><symbol id="telefon" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></symbol><symbol id="zurueck_" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></symbol><symbol id="wolke" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 10.500 3.800 3.800 0 0 0 7 18z"/></symbol>
 <symbol id="regen" viewBox="0 0 24 24"><path d="M7 14h10a3.800 3.800 0 0 0 .5-7.500A6 6 0 0 0 6 7 3.600 3.600 0 0 0 7 14zM8 18l-1 3M12.500 18l-1 3M17 18l-1 3"/></symbol>
 <symbol id="lupe" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></symbol>
-<symbol id="sprache" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></symbol>
+<symbol id="ton" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="senden" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M7 11H5.5v9h13v-9H17"/></symbol><symbol id="zahlen" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol><symbol id="sprache" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></symbol>
 <symbol id="geld" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M12 12v8M7 13h10M7 16.500h10"/></symbol>
 <symbol id="sos" viewBox="0 0 24 24"><path d="M6 3h4l1.500 5L9 10a12 12 0 0 0 5 5l2-2.500 5 1.500v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
 <symbol id="ziel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.500"/></symbol>
@@ -296,7 +305,7 @@ dialog .in>h3{font-size:17px;font-weight:800;margin:6px 0 -6px}.wstd{list-style:
 <main id="inhalt"><p class="laden">Reiseplan wird geladen …</p></main>
 <nav id="nav" aria-label="Bereiche" hidden></nav>
 <div id="toast" role="status" hidden></div>
-<dialog id="blatt"></dialog>
+<div id="ziehen" hidden aria-hidden="true"><i></i></div><dialog id="blatt"></dialog>
 <script>
 {
 'use strict';
@@ -795,7 +804,7 @@ function jetztBild() {
   // Bis zum Abflug in dem Startflughafen zählt die deutsche Abflugzeit, auch wenn in Japan schon der nächste Tag ist
   if (!h || jetztMs() < abflug()) {
     const s = Math.round((abflug() - jetztMs()) / 1000);
-    if (s <= 0) return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Die Reise ist vorbei</h1></div>`, uhr: uhr(n.min) };
+    if (s <= 0) return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Die Reise ist vorbei</h1></div><ul class="z"><li>${zeile('zahlen', '', '<b>Eure Reise in Zahlen</b>', '', ic('zahlen'))}</li></ul>`, uhr: uhr(n.min) };
     const t = offeneTickets().slice(0, 3);
     return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Bis zum Abflug</h1><div class="rest" id="l-rest"></div><p class="um" id="l-um"></p></div>
       ${t.length ? `<h2 class="titel">Als Nächstes buchen</h2><ul class="z">${t.map(x => `<li>${zTicket(x)}</li>`).join('')}</ul>` : ''}`,
@@ -824,7 +833,7 @@ function jetztBild() {
   const hinweis = [b && b.status === 'gebucht' ? `<p class="gut">${ic('ticket')}<span>Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}${frueh >= 5 ? ', ihr seid ' + lang(frueh) + ' vorher da' : ''}</span></p>` : b && b.status === 'offen' ? `<p class="warn">${ic('ticket')}<span>Noch nicht gebucht</span></p>` : '', zahl === 'bar' ? `<p>${ic('geld')}<span>Bargeld mitnehmen</span></p>` : zahl === 'karte' ? `<p>${ic('geld')}<span>Dort geht nur Zahlen ohne Bargeld</span></p>` : '', rueckfahrt(ziel, l, n.min)].join('');
   const ticket = hinweis && `<div class="hinweis">${hinweis}</div>`, rot = fehlt ? `<button class="knapp" data-tu="loesung" data-w="${fehlt[0].p.zeile}">${ic('heute')}<span><b>${esc(name1(fehlt[0].p))}</b>${esc(fehlt[1])}. Antippen für Hilfe.</span></button>` : zTipp(t, l, ziel, n.min, spaet);
   return { html: `${feld}${kopf(datumText, 'Uhr')}
-      <h1 class="${name1(l.unterwegs || !hier ? p : l.letzter.p).length > (l.unterwegs ? 14 : 26) && !/^Zurück/.test(p.was) ? 'eng' : ''}">${l.unterwegs ? flugVon(p.was) ? 'Im Flug nach ' + esc(flugVon(p.was).nach.split(',')[0]) : (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : 'Guten Morgen'}</h1>
+      <h1 class="${name1(l.unterwegs || !hier ? p : l.letzter.p).length > (l.unterwegs ? 14 : 26) && !/^Zurück/.test(p.was) ? 'eng' : ''}">${l.unterwegs ? flugVon(p.was) ? 'Im Flug nach ' + esc(flugVon(p.was).nach.split(',')[0]) : (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : n.min < 240 ? 'Gute Nacht' : 'Guten Morgen'}</h1>
       <p class="sagt">${l.unterwegs ? (flugVon(p.was) ? 'Landung in' : 'Ankunft in') : puf ? (ziel.l - fertig > 30 ? 'Freie Zeit, noch' : 'Puffer läuft, noch') : hier ? 'Ihr habt hier noch' : 'Ihr habt noch'}</p><div class="rest" id="l-rest"></div>
       <div class="balken"><i id="l-balken"></i></div><p class="um">${l.unterwegs ? (flugVon(p.was) ? 'Landung um ' : 'Ankunft um ') + uhr(ziel.a) : (da ? `Fertig um ${uhr(fertig)}<small>Losgehen um ${uhr(ziel.l)}${ziel.l - ziel.sl >= 3 ? ', ' + lang(ziel.l - ziel.sl) + ' später' : ''}</small>` : (puf ? 'Spätestens los um ' : 'Losgehen um ') + uhr(ziel.l))}${!(da && !l.unterwegs) && ziel.l - ziel.sl >= 3 ? `<small>${lang(ziel.l - ziel.sl)} später als geplant</small>` : ''}</p></div>${rot}
     <div class="karte">${!l.unterwegs && (D.ziele[p.ziel] || {}).bild && /^(https:|bilder\/)/.test(D.ziele[p.ziel].bild.u) ? `<button class="vorschau" data-tu="detail" data-w="${p.zeile}" aria-label="Foto von ${esc(name1(p))} und alle Infos">${klein(D.ziele[p.ziel].bild, 'karte')}</button>` : ''}<p class="mut">${l.unterwegs ? 'So kommt ihr hin' : 'Als Nächstes'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${(l.unterwegs && fahrtBlock(p)) || weg(p, n.min)}${woZeile(p)}${ticket}
@@ -1208,8 +1217,9 @@ function wetterBlatt(name) {
 // Hotels und Orte auf Japanisch kommen mit den Reisedaten, gesucht über einen Teil der Adresse
 const japanisch = ort => ((D.reise.japanisch || []).find(x => ort.includes(x[0])) || [])[1] || '';
 const SAETZE = [['Im Restaurant', [['Wir haben reserviert', '予約しています', 'Yoyaku shite imasu'], ['Zwei Personen, bitte', '二人です', 'Futari desu'], ['Gibt es eine englische Karte?', '英語のメニューはありますか？', 'Eigo no menyū wa arimasu ka?'], ['Das hier, bitte', 'これをお願いします', 'Kore o onegai shimasu'], ['Ohne Pilze, bitte', 'きのこ抜きでお願いします', 'Kinoko nuki de onegai shimasu'], ['Sind da Pilze drin?', 'きのこは入っていますか？', 'Kinoko wa haitte imasu ka?'], ['Zahlen, bitte', 'お会計をお願いします', 'O-kaikei o onegai shimasu'], ['Geht Kartenzahlung?', 'カードは使えますか？', 'Kādo wa tsukaemasu ka?']]],
-  ['Unterwegs', [['Wo ist die Toilette?', 'トイレはどこですか？', 'Toire wa doko desu ka?'], ['Könnt ihr das Gepäck aufbewahren?', '荷物を預かってもらえますか？', 'Nimotsu o azukatte moraemasu ka?'], ['Darf ich ein Foto machen?', '写真を撮ってもいいですか？', 'Shashin o totte mo ii desu ka?'], ['Bitte helfen Sie mir', '助けてください', 'Tasukete kudasai']]]];
-const grossBlatt = (titel, ja, sprich, mehr) => blatt(`<h2>${esc(titel)}</h2><p class="gross" lang="ja">${esc(ja).replace(/[\d-]{4,}/g, '<span style="white-space:nowrap">$&</span>')}</p>${sprich ? `<p>Gesprochen: ${esc(sprich)}</p>` : ''}${mehr || ''}`);
+  ['Unterwegs', [['Wo ist die Toilette?', 'トイレはどこですか？', 'Toire wa doko desu ka?'], ['Könnt ihr das Gepäck aufbewahren?', '荷物を預かってもらえますか？', 'Nimotsu o azukatte moraemasu ka?'], ['Darf ich ein Foto machen?', '写真を撮ってもいいですか？', 'Shashin o totte mo ii desu ka?'], ['Bitte helfen Sie mir', '助けてください', 'Tasukete kudasai'], ['Ich habe etwas verloren', '忘れ物をしました', 'Wasuremono o shimashita'], ['Mir geht es nicht gut', '具合が悪いです', 'Guai ga warui desu']]],
+  ['Beim Einkaufen', [['Steuerfrei, bitte', '免税でお願いします', 'Menzei de onegai shimasu'], ['Keine Tüte, bitte', '袋はいりません', 'Fukuro wa irimasen'], ['Was kostet das?', 'これはいくらですか？', 'Kore wa ikura desu ka?']]]];
+const grossBlatt = (titel, ja, sprich, mehr) => blatt(`<h2>${esc(titel)}</h2><p class="gross" lang="ja">${esc(ja).replace(/[\d-]{4,}/g, '<span style="white-space:nowrap">$&</span>').replace(/ までお願いします$/, '<br>までお願いします').replace(/(まで)?お願いします/, '<span style="white-space:nowrap">$&</span>')}</p>${sprich ? `<p>Gesprochen: ${esc(sprich)}</p>` : ''}${'speechSynthesis' in window ? `<button class="k" data-tu="vorlesen" data-w="${esc(ja)}">${ic('ton')}Laut vorlesen</button>` : ''}${mehr || ''}`);
 function zeigen(w) {
   const p = punkt(w), ja = japanisch(p.nach);
   blatt(`<h2>${esc(name1(p))}</h2>${ja ? `<p class="gross" lang="ja">${esc(ja)}<br>までお願いします</p><p class="mut">Das heißt: Bitte zu ${esc(name1(p))}</p>` : '<p class="gross" lang="ja">ここまでお願いします</p><p class="mut">Das heißt: Bitte hierhin</p>'}<p class="${ja ? '' : 'gross'}">${esc(p.nach)}</p>${link(p.ort || (D.ziele[p.ziel] || {}).karte, 'Ort ansehen', '', 'karte')}`);
@@ -1429,31 +1439,43 @@ function zMehr() {
   const heim = heimweg(), kachel = (w, icon, text) => `<button class="kachel" data-tu="mehr" data-w="${w}">${ic(icon)}<b>${text}</b></button>`;
   return `${band('Mehr', '', `<button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button>`)}
     ${heim ? `<div class="heim"><a class="k voll" target="_blank" rel="noopener" href="${esc(heim.url)}">${ic('hotel')}Zurück zum Hotel</a></div>` : ''}
-    <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen je Stadt</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen in Euro')}${kachel('notruf', 'sos', 'Notfall')}</div>
+    <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen je Stadt</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen und Euro')}${kachel('notruf', 'sos', 'Notfall')}<button class="kachel" data-tu="standortBlatt">${ic('senden')}<b>Standort schicken</b></button><button class="kachel" data-tu="zahlen">${ic('zahlen')}<b>Reise in Zahlen</b></button></div>
     <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
     <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${m('kosten', 'Kosten')}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
-    <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an. Nur für Gehzeiten geht er gerundet an OpenStreetMap.' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} kopieren</b>`)}</li></ul>
+    <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an. Nur für Gehzeiten geht er gerundet an OpenStreetMap.' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} ${kannTeilen() ? 'schicken' : 'kopieren'}</b>`)}</li></ul>
     <h2 class="titel">Konto</h2><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc('Angemeldet als ' + (D.ich || merken.lies('handy-konto')))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b><small>Ersetzt die gemeinsame PIN</small>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`;
 }
 function mehrBlatt(w) {
   const dl = z => `<dl>${z.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`, not = x => /^(110|119)$/.test(x[1]);
   blattAuf = () => mehrBlatt(w);
-  if (w === 'yen') { blatt(`<h2>Yen in Euro</h2><label for="yen">Betrag in Yen<input id="yen" inputmode="numeric" value="1000"></label><p class="rest" id="euro" style="font-size:52px"></p><p class="mut">1 € = ${esc(String(D.reise.kurs).replace('.', ','))} ¥, Kurs aus der Tabelle</p>`); rechneEuro(); }
+  if (w === 'yen') {
+    blatt(`<h2>Yen und Euro</h2><div class="tauscher"><label for="yen">Yen<input id="yen" inputmode="numeric" autocomplete="off" value="1000"></label><label for="euro">Euro<input id="euro" inputmode="decimal" autocomplete="off"></label></div><div class="chips">${[500, 1000, 3000, 5000, 10000].map(x => `<button data-tu="yenWahl" data-w="${x}">${x.toLocaleString('de-DE')} ¥</button>`).join('')}</div>${GELD ? '<button class="k" data-tu="yenAusgabe">Als Ausgabe eintragen</button>' : ''}<p class="mut">1 € = ${esc(String(D.reise.kurs).replace('.', ','))} ¥, Kurs aus der Tabelle</p>`);
+    rechneEuro(); $('euro').oninput = e => { e.stopPropagation(); const n = parseFloat(e.target.value.replace(/\./g, '').replace(',', '.')) || 0; $('yen').value = Math.round(n * (D.reise.kurs || 172)); };
+  }
   if (w === 'taxi') {
     const h = heuteTag(), us = D.buchungen.unterkuenfte, u = h && unterkunft(h.name), ja = u && japanisch(u.adresse);
-    if (ja) grossBlatt('Taxi zum Hotel', ja + ' までお願いします', '', `<p class="mut">Das heißt: Bitte zu dieser Adresse. Dem Fahrer zeigen.</p><p>${esc(u.adresse)}</p>`);
+    if (ja) grossBlatt('Taxi zum Hotel', ja + ' までお願いします', '', `<p class="mut">Das heißt: Bitte zu dieser Adresse. Beim Einsteigen zeigen.</p><p>${esc(u.adresse)}</p>`);
     else blatt(`<h2>Taxi zum Hotel</h2><p class="mut">Auf der Reise steht hier gleich euer Hotel auf Japanisch.</p><dl>${us.map(x => `<div><dt>${esc(x.was.split(':')[0])}</dt><dd lang="ja">${esc(japanisch(x.adresse) || x.adresse)}</dd></div>`).join('')}</dl>`);
   }
-  if (w === 'zeigen') blatt(`<h2>Japanisch zeigen</h2><p class="mut">Antippen und das Handy hinhalten</p>${SAETZE.map((g, i) => `<h3 class="mut">${g[0]}</h3><ul class="z">${g[1].map((x, k) => `<li>${zeile('satz', i + '|' + k, `<b>${esc(x[0])}</b>`)}</li>`).join('')}</ul>`).join('')}`);
+  if (w === 'zeigen') blatt(`<h2>Japanisch zeigen</h2><p class="mut">Antippen und das Handy hinhalten</p>${link('https://translate.google.com/?sl=ja&tl=de&op=images', 'Speisekarte oder Schild übersetzen', '', 'sprache')}${SAETZE.map((g, i) => `<h3 class="mut">${g[0]}</h3><ul class="z">${g[1].map((x, k) => `<li>${zeile('satz', i + '|' + k, `<b>${esc(x[0])}</b>`)}</li>`).join('')}</ul>`).join('')}`);
   if (w === 'notruf') blatt(`<h2>Notfall</h2>${D.reise.wissen.filter(not).map(x => `<a class="k voll" href="tel:${esc(x[1])}">${esc(x[0])}: ${esc(x[1])}</a>`).join('')}<a class="k" href="tel:05038162787">Hilfe auf Englisch: 050-3816-2787</a><p class="mut">Die Hotline der Tourismuszentrale hilft rund um die Uhr bei Unfall, Krankheit und Erdbeben.</p><ul class="z"><li>${zeile('satz', '1|3', '<b>„Bitte helfen Sie mir“ zeigen</b>')}</li></ul>`);
   if (w === 'wissen') blatt(`<h2>Gut zu wissen</h2>${dl(D.reise.wissen.filter(x => !not(x)))}`);
   if (w === 'kosten') blatt(`<h2>Kosten pro Person</h2>${dl(D.reise.kosten.map(x => [x[0], x[2] + ', ' + x[1]]))}`);
   if (w === 'aufgaben') blatt(`<h2>Vor der Reise erledigen</h2><ul class="z">${D.buchungen.aufgaben.map(a => `<li>${zHaken('a' + a.zeile, a.haken, a.was, 'aufgabe', a.zeile, a.bis.replace(/\.$/, '') + ': ' + a.wie.replace('Name links antippen, um das Formular zu öffnen.', 'Formular ausfüllen.'))}${a.url ? `<div style="padding:0 20px 14px">${link(a.url, 'Seite öffnen')}</div>` : ''}</li>`).join('')}</ul>`);
 }
-function rechneEuro() { const f = $('yen'); if (f) $('euro').textContent = (Number(f.value.replace(/\D/g, '')) / (D.reise.kurs || 172)).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' }); }
+function rechneEuro() { const f = $('yen'); if (f) $('euro').value = (Number(f.value.replace(/\D/g, '')) / (D.reise.kurs || 172)).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
 // ---- Blätter von unten ----
-function blatt(html) { const neu = !$('blatt').open, y = $('blatt').scrollTop; $('blatt').innerHTML = `<div class="in">${html}<button class="zu" data-tu="zu" aria-label="Schließen">${ic('kreuz')}</button></div>`; if (neu) $('blatt').showModal(); $('blatt').scrollTop = neu ? 0 : y; }
+let wachHalter = null;
+// Zeigt ihr jemandem einen Satz oder ein Ticket, geht der Bildschirm nicht aus
+async function wachBleiben(an) {
+  if (!an) { const w = wachHalter; wachHalter = null; if (w) w.release().catch(() => {}); return; }
+  if (wachHalter || !navigator.wakeLock) return;
+  try { const w = await navigator.wakeLock.request('screen'); if (!$('blatt').open) return w.release(); wachHalter = w; w.addEventListener('release', () => { if (wachHalter === w) wachHalter = null; }); } catch (e) { /* Stromsparen, dann eben nicht */ }
+}
+$('blatt').addEventListener('close', () => { wachBleiben(false); if (window.speechSynthesis) speechSynthesis.cancel(); document.body.append($('toast')); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('blatt').open && $('blatt').querySelector('.gross,.code')) wachBleiben(true); });
+function blatt(html) { const meldung = $('blatt').contains($('toast')) && $('toast'); if (meldung) document.body.append(meldung); const neu = !$('blatt').open, y = $('blatt').scrollTop; $('blatt').innerHTML = `<div class="in">${html}<button class="zu" data-tu="zu" aria-label="Schließen">${ic('kreuz')}</button></div>`; delete $('blatt').dataset.neu; if (neu) { $('blatt').style.transform = ''; $('blatt').showModal(); } $('blatt').scrollTop = neu ? 0 : y; if (meldung) $('blatt').append(meldung); wachBleiben(!!$('blatt').querySelector('.gross,.code')); }
 // w ist "So 28.03|12" oder nur die Zeile, dann gilt der heutige Tag
 const waehle = w => { const t = String(w).split('|'); if (t[1]) punktTag = t[0]; else if (ansicht === 'jetzt' && heuteTag() && !$('blatt').open) punktTag = heuteTag().name; return +t[t.length - 1]; };
 const punkt = z => D.tage[punktTag].punkte.find(p => p.zeile === +z);
@@ -1481,7 +1503,7 @@ function detail(w) {
     ${p.weg && p.von !== p.nach ? `<div><p class="mut" style="margin-bottom:6px">So kommt ihr hin</p>${weg(p)}${p.los ? `<p style="margin:-6px 0 14px">Losgehen um <b>${esc(p.los)}</b>${p.wirklich ? ' (von euch geändert)' : ''}</p>` : ''}${vorAus ? '<p class="warn" style="margin-bottom:12px">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}<div class="unter">${steps ? fahrtKnopf(p, 'voll') : '<span id="fahrtstelle"></span>'}${link(mapsUrl, flug ? 'Flugstatus' : 'Weg in Google Maps öffnen', steps ? '' : 'voll', flug ? 'flug' : 'route')}</div></div>` : ''}
     <dl>${fakten.map(x => `<div><dt>${x[0]}</dt><dd>${x[0] === 'Telefon' ? `<a href="tel:${esc(x[1].replace(/[^\d+]/g, ''))}">${esc(x[1])}</a>` : esc(x[1])}</dd></div>`).join('')}</dl>
     <div class="paar">${link(p.ort || z.karte, 'Ort ansehen', '', 'karte')}${link(z.infos, 'Webseite')}${b ? '' : link(z.tickets, 'Tickets')}</div>
-    <h3 class="mut">Etwas ändern</h3><ul class="z oben0"><li>${zeile('losBlatt', p.zeile, '<b>Später losgehen</b>')}</li>${p.dauer ? `<li>${zeile('dauerBlatt', p.zeile, '<b>Länger bleiben</b>')}</li>` : ''}${fest(p) || /^(Zurück|Check)/.test(p.was) || !(IDEEN || []).length ? '' : `<li>${zeile('planB', p.zeile, `<b>${istEssen(p) ? 'Woanders essen' : 'Etwas anderes machen'}</b><small>${istEssen(p) ? 'Lokale in der Nähe' : 'Zum Beispiel bei Regen'}</small>`)}</li>`}${p.eigen ? `<li>${zeile('entfernen', p.zeile, '<b class="warn">Entfernen</b>')}</li>` : fest(p) ? '' : `<li>${zeile('streichen', p.zeile, '<b class="warn">Weglassen</b>')}</li>`}<li>${zeile('zeigen', p.zeile, '<b>Adresse fürs Taxi zeigen</b>')}</li></ul>`);
+    <h3 class="mut">Etwas ändern</h3><ul class="z oben0"><li>${zeile('losBlatt', p.zeile, '<b>Später losgehen</b>')}</li>${p.dauer ? `<li>${zeile('dauerBlatt', p.zeile, '<b>Länger bleiben</b>')}</li>` : ''}${fest(p) || /^(Zurück|Check)/.test(p.was) || !(IDEEN || []).length ? '' : `<li>${zeile('planB', p.zeile, `<b>${istEssen(p) ? 'Woanders essen' : 'Etwas anderes machen'}</b><small>${istEssen(p) ? 'Lokale in der Nähe' : 'Zum Beispiel bei Regen'}</small>`)}</li>`}${p.eigen ? `<li>${zeile('entfernen', p.zeile, '<b class="warn">Entfernen</b>')}</li>` : fest(p) ? '' : `<li>${zeile('streichen', p.zeile, '<b class="warn">Weglassen</b>')}</li>`}<li>${zeile('zeigen', p.zeile, '<b>Adresse fürs Taxi zeigen</b>')}</li><li>${zeile('ortSchicken', p.zeile, '<b>Ort jemandem schicken</b>')}</li></ul>`);
   fahrtNachladen(p, punktTag);
 }
 function losBlatt(w) {
@@ -1513,7 +1535,7 @@ function buchBlatt(w) {
 
 // ---- Ändern ----
 function toast(text, knopf, tu) {
-  clearTimeout(toastUhr);
+  clearTimeout(toastUhr); ($('blatt').open ? $('blatt') : document.body).append($('toast'));
   $('toast').innerHTML = `<span>${esc(text)}</span>${knopf ? `<button id="toastknopf">${esc(knopf)}</button>` : ''}`;
   if (knopf) $('toastknopf').onclick = () => { $('toast').hidden = true; tu(); };
   $('toast').hidden = false;
@@ -1545,14 +1567,59 @@ function aendern(auftrag, sofort, text, rueck, danach) {
 }
 const tagAuftrag = (art, zeile, was, wert) => ({ art, tag: punktTag, zeile, was, wert });
 
+// Über das Teilen-Menü des Handys, sonst in die Zwischenablage
+const kannTeilen = () => typeof navigator.share === 'function';
+async function schicken(titel, url) {
+  if (kannTeilen()) { try { await navigator.share({ title: titel, text: titel, url }); } catch (e) { if (e.name !== 'AbortError') toast('Das hat nicht geklappt. Bitte noch einmal antippen.'); } return; }
+  try { await navigator.clipboard.writeText(titel + '\n' + url); toast('Kopiert, jetzt in eine Nachricht einfügen'); } catch (e) { blatt(`<h2>${esc(titel)}</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>`); }
+}
+// Was schon geschafft ist und was noch kommt, alles aus dem Plan gezählt
+function reiseZahlen() {
+  const n = jetzt(), vor = jetztMs() < abflug(), z = { tage: [0, 0], orte: [new Set(), new Set()], essen: [0, 0], bahn: [0, 0], fuss: [0, 0], staedte: [new Set(), new Set()] };
+  for (const r of D.reise.tage) {
+    const t = D.tage[r.name], tag = datum(r.name), war = !vor && tag < n.tag, heute = !vor && tag === n.tag, reise = /^(An|Ab)reise$/.test(r.ort), dazu = (k, x, da) => { for (const i of da ? [0, 1] : [1]) if (z[k][i].add) z[k][i].add(x); else z[k][i] += x; };
+    dazu('tage', 1, war || heute); if (!reise) dazu('staedte', r.ort, war || heute);
+    if (t) for (const q of lage(t).zeiten) {
+      const da = war || heute && q.a <= n.min, s = q.p, m = mittel(s.weg), f = wegMarken(s);
+      if (flugVon(s.was)) continue;
+      if (s.von !== s.nach) { const l = f.f.length ? f.f.filter(x => x.linie && !x.bus).length : m === 'bahn' ? Math.max(1, f.namen1.length) : 0; if (l) dazu('bahn', l, da); dazu('fuss', f.f.length ? f.f.filter(x => !x.linie).reduce((a, x) => a + x.an - x.ab, 0) : m === 'fuss' ? +wegMin(s.weg) || 0 : 0, da); }
+      if (/^(Zurück|Check|Fahrt|Koffer|Bounce|Hotel|Pause)/i.test(s.was)) continue;
+      if (istEssen(s)) dazu('essen', 1, da); else dazu('orte', name1(s), da);
+    }
+  }
+  return { vor, nach: n.tag > datum(D.reise.tage[D.reise.tage.length - 1].name), z };
+}
+function zahlenBlatt() {
+  const { vor, nach, z } = reiseZahlen(), w = (k, i) => z[k][i].size ?? z[k][i], std = m => m < 60 ? [m, 'Min'] : [Math.round(m / 60), 'Std'];
+  const feld = (k, text, icon) => { const s = k === 'fuss', g = s ? std(w(k, 1)) : [w(k, 1), ''], a = s ? std(w(k, 0)) : [w(k, 0), ''], alles = vor || nach; return `<div>${ic(icon)}<b>${alles ? g[0] : a[0]}${s ? `<em>${alles ? g[1] : a[1]}</em>` : ''}</b><span>${text}</span>${alles ? '' : `<small>von ${g[0]}${s ? ' ' + g[1] : ''}</small><i style="--w:${w(k, 1) ? Math.round(w(k, 0) / w(k, 1) * 100) : 0}%"></i>`}</div>`; };
+  blatt(`<h2>Eure Reise in Zahlen</h2><p class="mut">${vor ? 'Das steht bisher im Plan. Leere Tage zählen erst mit, wenn sie geplant sind.' : nach ? 'Das habt ihr zusammen erlebt' : 'So weit seid ihr laut Plan'}</p><div class="zahlen">${feld('tage', 'Tage', 'heute')}${feld('staedte', !vor && !nach && w('staedte', 0) === 1 ? 'Stadt' : 'Städte', 'haus')}${feld('orte', 'Orte und Erlebnisse', 'stern')}${feld('essen', 'Mal essen gehen', 'essen')}${feld('bahn', 'Bahnfahrten', 'bahn')}${feld('fuss', 'zu Fuß unterwegs', 'fuss')}</div>`);
+}
+// Kleine Freude: aufs Bild tippen lässt Kirschblüten fliegen
+function blueten(x, y) {
+  if (ruhig()) return;
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('i'), w = Math.random() * Math.PI * 2, s = 30 + Math.random() * 70; b.className = 'bluete'; b.style.cssText = `left:${x}px;top:${y}px;--g:${7 + Math.random() * 7}px;background:${['#ffd6e0', '#ffb7c9', '#fff0f4'][i % 3]}`; document.body.append(b);
+    b.animate([{ transform: 'translate(0,0) rotate(0) scale(.3)', opacity: 1 }, { transform: `translate(${Math.cos(w) * s}px,${Math.sin(w) * s - 30}px) rotate(160deg) scale(1)`, opacity: 1, offset: .35, easing: 'ease-in' }, { transform: `translate(${Math.cos(w) * s * 1.5 + 30}px,${Math.sin(w) * s + 190}px) rotate(520deg) scale(.9)`, opacity: 0 }], { duration: 1700 + Math.random() * 900, easing: 'ease-out' }).onfinish = () => b.remove();
+  }
+}
+document.addEventListener('click', e => { if (e.target.closest('.jetzt') && !e.target.closest('button,a')) blueten(e.clientX, e.clientY); });
+const gehakt = id => { const s = $(id) && $(id).querySelector('.hak'); if (s && !ruhig()) s.animate([{ transform: 'scale(.7)' }, { transform: 'scale(1.25)' }, { transform: 'none' }], { duration: 280, easing: 'ease-out' }); };
+
 const TU = {
-  ansicht: w => { ansicht = w; $('blatt').close(); if (w === 'plan') { teil = 'ablauf'; const h = heuteTag(); if (h) tagName = h.name; } zeichne(); zumPunkt(); },
+  vorlesen: w => { const s = speechSynthesis, u = new SpeechSynthesisUtterance(w), v = s.getVoices().filter(x => /^ja/i.test(x.lang)); u.lang = 'ja-JP'; u.rate = .85; if (v.length) u.voice = v[0]; else if (s.getVoices().length) return toast('Auf diesem Gerät fehlt die japanische Stimme.'); s.cancel(); s.speak(u); },
+  zahlen: zahlenBlatt,
+  standortBlatt: () => { toast('Standort wird gesucht …'); einmalOrt().then(p => { $('toast').hidden = true; blatt(`<h2>Standort schicken</h2><p>Das schickt einen Link zu Google Maps mit der Stelle, an der du gerade bist. Die Stelle wandert nicht mit.</p><button class="k voll" data-tu="standortSchicken" data-w="${p[0].toFixed(5)},${p[1].toFixed(5)}">${ic('senden')}${kannTeilen() ? 'Schicken' : 'Link kopieren'}</button>`); }, () => toast('Dein Standort ist gerade nicht zu finden.')); },
+  standortSchicken: w => schicken('Ich bin gerade hier', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(w)),
+  ortSchicken: w => { const p = punkt(w); schicken(name1(p) + (p.an ? ', ' + punktTag + '. um ' + p.an.slice(0, 5) + ' Uhr' : ''), 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(zielText(p.nach))); },
+  yenWahl: w => { $('yen').value = w; rechneEuro(); },
+  yenAusgabe: () => { const n = +$('yen').value.replace(/\D/g, ''); if (!n) return toast('Bitte einen Betrag eintippen.'); geldBlatt(null, n); },
+  ansicht: w => { if (w === ansicht && !$('blatt').open && (w !== 'plan' || teil === 'ablauf' && (!heuteTag() || tagName === heuteTag().name))) { const p = w === 'plan' && laufpunkt(), y = p ? Math.max(0, p.getBoundingClientRect().top + scrollY - innerHeight * .4) : 0; return scrollTo({ top: Math.abs(scrollY - y) < 40 ? 0 : y, behavior: ruhig() ? 'auto' : 'smooth' }); } ansicht = w; $('blatt').close(); if (w === 'plan') { teil = 'ablauf'; const h = heuteTag(); if (h) tagName = h.name; } zeichne(); zumPunkt(); },
   foto: (w, k) => { const f = document.querySelector('#blatt .foto'); if (f) f.classList.toggle('ganz'); },
   tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; if (teil !== 'karte') teil = 'ablauf'; $('blatt').close(); zeichne(); zumPunkt(); tagLaden(w); },
   teil: w => { teil = w; zeichne(); }, bein: w => { const [tag, z, auf] = w.split('|'), p = D.tage[tag].punkte.find(x => x.zeile === +z); beinAuf[tag + '|' + z] = auf === '1'; beinNeu = auf === '1' ? tag + '|' + z : ''; zeichne(); beinNeu = ''; if (auf === '1' && p) { punktTag = tag; fahrtNachladen(p, tag); } }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
   notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
   neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
-  zu: () => $('blatt').close(),
+  zu: () => blattZu(),
   streichen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, false), () => p.mit = 'FALSE', 'Weggelassen, auch in der Tabelle', () => { punktTag = t; TU.zurueck(w); }); },
   zurueck: w => { const p = punkt(w); $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, true), () => p.mit = 'TRUE', 'Wieder im Plan'); },
   detail, fahrt: fahrtBlatt, losBlatt, dauerBlatt, buchBlatt, ticket: ticketBlatt,
@@ -1576,8 +1643,8 @@ const TU = {
   strecken: w => { const f = $('dauerfeld'), n = Math.min(720, Math.max(5, +f.dataset.min + +w)); f.dataset.min = n; f.textContent = lang(n); folgen({ dauer: n }); },
   dauerSpeichern: w => { const p = punkt(w), alt = dauerMin(p.dauer), n = +$('dauerfeld').dataset.min, t = punktTag; dauerMerken(t, p); $('blatt').close();
     aendern(tagAuftrag('dauer', +w, p.was, n), null, 'Ihr bleibt jetzt ' + lang(n), () => aendern({ art: 'dauer', tag: t, zeile: +w, was: p.was, wert: alt }, null, 'Wieder ' + lang(alt))); },
-  notiz: w => { punktTag = tagName; const n = D.tage[tagName].notizen.find(x => x.zeile === +w), an = !n.haken; aendern(tagAuftrag('notiz', +w, n.text, an), () => n.haken = an, an ? 'Abgehakt' : 'Wieder offen'); },
-  aufgabe: w => { const a = D.buchungen.aufgaben.find(x => x.zeile === +w), an = !a.haken; aendern({ art: 'aufgabe', zeile: +w, was: a.was, wert: an }, () => { a.haken = an; if ($('blatt').open) mehrBlatt('aufgaben'); }, an ? 'Abgehakt' : 'Wieder offen'); },
+  notiz: w => { punktTag = tagName; const n = D.tage[tagName].notizen.find(x => x.zeile === +w), an = !n.haken; aendern(tagAuftrag('notiz', +w, n.text, an), () => n.haken = an, an ? (D.tage[tagName].notizen.some(x => x !== n && x.haken === false) ? 'Abgehakt' : 'Alles für diesen Tag erledigt') : 'Wieder offen'); if (an) gehakt('n' + w); },
+  aufgabe: w => { const a = D.buchungen.aufgaben.find(x => x.zeile === +w), an = !a.haken; aendern({ art: 'aufgabe', zeile: +w, was: a.was, wert: an }, () => { a.haken = an; if ($('blatt').open) mehrBlatt('aufgaben'); }, an ? (D.buchungen.aufgaben.some(x => x !== a && !x.haken) ? 'Abgehakt' : 'Alles erledigt, ihr seid startklar') : 'Wieder offen'); if (an) gehakt('a' + w); },
   status: w => [...$('status').children].forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)),
   ticketSpeichern: w => { const t = D.buchungen.tickets.find(x => x.zeile === +w), alt = { status: t.status, uhr: t.uhr, code: t.code };
     const wert = { status: $('status').querySelector('[aria-pressed=true]').dataset.w, uhr: $('b-uhr').value, code: $('b-code').value.trim() }; $('blatt').close();
@@ -1589,8 +1656,9 @@ const TU = {
     blatt(`<h2>Flug ${esc(p ? flugVon(p.was).name : f.was)}</h2><dl>${z('Abflug', `<b>${esc(f.wann)}, ${esc(f.ab)} Uhr</b><br>${esc(fl.von)}`)}${z('Ankunft', `<b>${fl.am ? fl.am + '., ' : ''}${esc(f.an)} Uhr</b> Ortszeit<br>${esc(fl.nach)}`)}${z('Dauer', p && flugDauer(p.weg))}${z('Code', esc(f.code))}</dl>${f.hinweis ? `<p>${esc(f.hinweis)}</p>` : ''}${link(p && p.karte && p.karte.url, 'Flugstatus ansehen', 'voll', 'flug')}`);
   },
   zeigen,
-  linkKopieren: () => { const url = echt || window.PROBE ? D.karte + '?seite=plan' : location.origin + location.pathname + '#a=' + zugang; navigator.clipboard.writeText(url).then(() => toast('Link kopiert'), () => blatt(`<h2>Link zum Weitergeben</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>`)); },
-  abmelden: () => { const s = schluessel; abraeumen(); if (s) ruf('handyKontoAbmelden', s).catch(() => {}); },
+  linkKopieren: () => { const url = echt || window.PROBE ? D.karte + '?seite=plan' : location.origin + location.pathname + '#a=' + zugang; schicken('Unsere Japan-Reise', url); },
+  abmelden: () => blatt(`<h2>Wirklich abmelden?</h2><p>Danach braucht ihr auf diesem Gerät wieder E-Mail und Passwort. Ohne Internet ist der Plan dann nicht mehr zu sehen.</p><button class="k voll" data-tu="abmeldenJa">Abmelden</button><button class="k" data-tu="zu">Angemeldet bleiben</button>`),
+  abmeldenJa: () => { $('blatt').close(); const s = schluessel; abraeumen(); if (s) ruf('handyKontoAbmelden', s).catch(() => {}); },
   kontoAnlegen: () => kontoZeigen('neu'),
   kontoArt: w => kontoZeigen(w),
   kontoSpaeter: () => { $('pin').hidden = true; clearTimeout(kontoUhr); los(true); },
@@ -1598,7 +1666,7 @@ const TU = {
   kontoVerwerfen: () => { const s = merken.lies('handy-wartet'); merken.setz('handy-wartet', null); clearTimeout(kontoUhr); if (s) ruf('handyKontoAbmelden', s).catch(() => {}); kontoZeigen('an'); },
   kontoPasswort: () => blatt(`<h2>Passwort ändern</h2><p>Alle anderen Geräte werden dabei abgemeldet. Das hilft auch, wenn ein Handy verloren geht.</p><form class="kform" data-konto="wechsel"><input type="email" name="email" autocomplete="username" value="${esc(merken.lies('handy-email'))}" hidden>${feld('alt', 'Bisheriges Passwort', 'password', 'current-password')}${feld('pw', NEUPW, 'password', 'new-password')}<p class="warn" role="alert"></p><button class="k voll">Passwort ändern</button></form>`)
 };
-document.addEventListener('click', e => { const k = e.target.closest('[data-tu]'); if (k && !k.disabled) TU[k.dataset.tu](k.dataset.w); else if (e.target === $('blatt')) $('blatt').close(); });
+document.addEventListener('click', e => { const k = e.target.closest('[data-tu]'); if (k && !k.disabled) TU[k.dataset.tu](k.dataset.w); else if (e.target === $('blatt')) blattZu(); });
 document.addEventListener('input', e => { if (e.target.id === 'yen') rechneEuro(); if (e.target.id === 'suchfeld') sucheZeigen(); if (e.target.id === 'zeitfeld') folgenLos(); if (e.target.id === 'ortfeld') ortSuchen(); if (e.target.id === 'g-betrag') geldTeil(); if (e.target.id === 'n-nach') { neuLesen(); neuFolgen(); } });
 document.addEventListener('submit', e => {
   e.preventDefault();
@@ -2138,9 +2206,9 @@ function geldDetail(x) {
     ${!s ? '' : ok === 'alles' ? '<p class="mut">Beglichen, als ihr alles ausgeglichen habt.</p>' : ok ? `<button class="k" data-tu="anteilOffen" data-w="${esc(x.kennung)}">Doch noch nicht bezahlt</button>` : `<button class="k voll" data-tu="anteilBezahlt" data-w="${esc(x.kennung)}">${ic('haken')}${esc(s)} hat ${euro(anteilCent(x))} bezahlt</button>`}
     <div class="paar">${aus ? '' : `<button class="k" data-tu="geldAendern" data-w="${esc(x.kennung)}">Bearbeiten</button>`}<button class="k warn" data-tu="geldWeg" data-w="${esc(x.kennung)}">Löschen</button></div>`);
 }
-function geldBlatt(x) {
+function geldBlatt(x, vorab) {
   const t = jetzt().tag, r = D.reise.tage;
-  A = x ? { ...x, kategorie: x.art } : { kennung: (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)), datum: t >= datum(r[0].name) ? t : new Date().toLocaleDateString('sv'), was: '', betrag: '', geld: heuteTag() ? '¥' : '€', von: wer(), fuer: 'beide', kategorie: 'Essen' };
+  A = x ? { ...x, kategorie: x.art } : { kennung: (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)), datum: t >= datum(r[0].name) ? t : new Date().toLocaleDateString('sv'), was: '', betrag: vorab || '', geld: vorab || heuteTag() ? '¥' : '€', von: wer(), fuer: 'beide', kategorie: 'Essen' };
   const w = (feld, werte) => werte.map(v => `<button data-tu="geldWahl" data-w="${feld}|${esc(v[0])}" aria-pressed="${A[feld] === v[0]}">${v[1]}</button>`).join(''), P = GELD.personen;
   blatt(`<h2>${x ? 'Ausgabe bearbeiten' : 'Neue Ausgabe'}</h2><div class="gbetrag"><label><input id="g-betrag" inputmode="${A.geld === '¥' ? 'numeric' : 'decimal'}" autocomplete="off" placeholder="0" aria-label="Ganzer Betrag" value="${esc(String(A.betrag).replace('.', ','))}"><span id="g-geld">${A.geld}</span></label><p id="g-teil" aria-live="polite"></p><div class="seg" data-feld="geld">${w('geld', [['¥', 'Yen'], ['€', 'Euro']])}</div></div>
     <label for="g-was">Wofür?<input id="g-was" maxlength="100" autocomplete="off" value="${esc(A.was)}" placeholder="Zum Beispiel Ramen"></label><div class="garten" data-feld="kategorie">${w('kategorie', Object.keys(GARTEN).slice(0, 6).map(v => [v, gart(v) + v]))}</div>
@@ -2187,14 +2255,73 @@ Object.assign(TU, {
   geldQuitt: w => { const [g, n, s] = w.split('|'); geldMerken({ kennung: crypto.randomUUID ? crypto.randomUUID() : 'a' + Date.now(), datum: new Date().toLocaleDateString('sv'), was: 'Zurückgezahlt', betrag: +s, geld: '€', kurs: 0, von: g, fuer: n, kategorie: 'Ausgleich' }, 'Alles ausgeglichen'); }
 });
 
-// Wischen zum nächsten Tag
-let wx = 0, wy = 0;
-document.addEventListener('touchstart', e => { wx = e.touches[0].clientX; wy = e.touches[0].clientY; }, { passive: true });
-document.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - wx, dy = e.changedTouches[0].clientY - wy;
-  if (ansicht !== 'plan' || e.target.closest('#tage, #kartenplatz') || $('blatt').open || wx < 30 || Math.abs(dx) < 90 || Math.abs(dy) > 50) return;
-  const n = D.reise.tage[D.reise.tage.findIndex(t => t.name === tagName) + (dx < 0 ? 1 : -1)]; if (n) TU.tag(n.name);
+// ---- Gesten ----
+// Blatt nach unten ziehen schließt es, seitlich wischen wechselt den Tag oder geht zurück, oben ziehen lädt neu.
+let G = null, verworfen = null;
+const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches, oberhalb = { geld: 'mehr', ideen: 'mehr', reisekarte: 'mehr' };
+const eingabe = () => { const b = $('blatt'); return b.dataset.neu === '1' && b.querySelector('#g-betrag,#n-was,#zeitfeld,#b-code'); };
+// Aus Versehen geschlossen? Eingetipptes lässt sich zurückholen.
+function blattZu() {
+  const b = $('blatt'); if (!b.open) return;
+  const weg = eingabe() ? [...b.childNodes].filter(x => x !== $('toast')) : null, wohin = b.scrollTop; b.close();
+  if (!weg) return;
+  toast('Nicht gespeichert', 'Weiter eintragen', () => { b.replaceChildren(...weg); b.showModal(); b.dataset.neu = '1'; b.scrollTop = wohin; });
+}
+$('blatt').addEventListener('input', () => { $('blatt').dataset.neu = '1'; });
+$('blatt').addEventListener('cancel', e => { e.preventDefault(); blattZu(); });
+const zieht = (e, a) => { const t = e.touches[0]; return [t.clientX - a.x, t.clientY - a.y]; };
+document.addEventListener('touchstart', e => {
+  const t = e.touches[0], z = e.target.closest ? e.target : document.body; G = null;
+  if (e.touches.length > 1 || z.closest('#pin,#kartenplatz,#entwurf,input,textarea,select,[type=range]')) return;
+  const b = $('blatt');
+  if (b.open) { if (b.scrollTop <= 0 && innerWidth < 900 && z.closest('#blatt .in')) G = { art: 'blatt', x: t.clientX, y: t.clientY, zeit: Date.now() }; return; }
+  let q = z; while (q && q !== document.body) { if (q.scrollWidth > q.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(q).overflowX)) return; q = q.parentElement; }
+  G = { art: '', x: t.clientX, y: t.clientY, oben: scrollY <= 0, zeit: Date.now() };
 }, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (!G || !D) return; const [dx, dy] = zieht(e, G), b = $('blatt');
+  if (G.art === 'blatt') {
+    if (!G.fest) { if (Math.abs(dx) > Math.abs(dy) || dy < -4) { G = null; return; } if (dy < 7) return; G.fest = true; b.classList.add('zieht'); }
+    if (e.cancelable) e.preventDefault(); G.dy = Math.max(0, dy); b.style.transform = `translateY(${G.dy}px)`; return;
+  }
+  if (!G.art) {
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.6 && (ansicht === 'plan' || oberhalb[ansicht] && dx > 0)) { G.art = 'seite'; G.was = [...$('inhalt').children].filter(x => !x.matches('.oben')); }
+    else if (dy > 0 && G.oben && dy > Math.abs(dx) * 1.6) G.art = 'neu'; else { G = null; return; }
+  }
+  if (G.art === 'seite') { G.dx = dx; if (e.cancelable) e.preventDefault(); if (!ruhig()) G.was.forEach(x => { x.style.transition = 'none'; x.style.transform = `translateX(${dx * .45}px)`; x.style.opacity = 1 - Math.min(.5, Math.abs(dx) / 500); }); }
+  if (G.art === 'neu') { G.dy = dy; const z = $('ziehen'); z.hidden = dy < 24; z.style.setProperty('--z', Math.min(1, dy / 130)); z.classList.toggle('reif', dy > 130); }
+}, { passive: false });
+document.addEventListener('touchend', () => {
+  const g = G; G = null; if (!g) return; const schnell = Date.now() - g.zeit < 260;
+  if (g.art === 'blatt') { const b = $('blatt'); b.classList.remove('zieht'); b.style.transform = ''; if (g.fest && (g.dy > 120 || schnell && g.dy > 45)) blattZu(); return; }
+  if (g.art === 'seite') {
+    const weit = Math.abs(g.dx) > 90 || schnell && Math.abs(g.dx) > 45, rechts = g.dx > 0;
+    if (weit && oberhalb[ansicht]) { TU.ansicht(oberhalb[ansicht]); return hinein(true); }
+    const n = weit && ansicht === 'plan' && D.reise.tage[D.reise.tage.findIndex(t => t.name === tagName) + (rechts ? -1 : 1)];
+    if (n) { TU.tag(n.name); return hinein(rechts); }
+    g.was.forEach(x => { x.style.transition = 'transform .2s ease-out,opacity .2s'; x.style.transform = x.style.opacity = ''; }); return;
+  }
+  if (g.art === 'neu') {
+    const z = $('ziehen'); if (!(g.dy > 130)) { z.hidden = true; return; }
+    z.classList.add('laedt'); Promise.race([frisch(), new Promise(a => setTimeout(a, 12000))]).then(ok => { if (ok) toast('Neu aus der Tabelle geladen'); }).finally(() => { z.hidden = true; z.classList.remove('laedt', 'reif'); });
+  }
+}, { passive: true });
+document.addEventListener('touchcancel', () => { const g = G; G = null; $('ziehen').hidden = true; $('blatt').classList.remove('zieht'); $('blatt').style.transform = ''; if (g && g.was) g.was.forEach(x => { x.style.transform = x.style.opacity = ''; }); });
+// Der neue Tag kommt von der Seite herein, aus der gewischt wurde
+function hinein(links) { if (ruhig()) return; [...$('inhalt').children].filter(x => !x.matches('.oben')).forEach(x => x.animate([{ transform: `translateX(${links ? -60 : 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)' })); }
+// Tastatur offen: Das Blatt rückt darüber, damit „Speichern“ erreichbar bleibt
+if (window.visualViewport) {
+  const v = visualViewport, tastatur = () => { const b = $('blatt'), t = innerWidth < 900 && b.open && b.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) ? innerHeight - v.height - v.offsetTop : 0, an = t > 120; b.style.bottom = an ? t + 'px' : ''; b.style.maxHeight = an ? v.height - 12 + 'px' : ''; };
+  v.addEventListener('resize', tastatur); v.addEventListener('scroll', tastatur);
+  document.addEventListener('focusout', () => setTimeout(() => { tastatur(); if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) scrollTo(scrollX, scrollY); }, 120));
+}
+// Zurück-Taste (Android, Computer): schließt erst das Blatt, dann geht es eine Ebene hoch
+const iosApp = navigator.standalone === true; let wache = false;
+if (!iosApp && !window.PROBE) {
+  document.addEventListener('click', () => { if (!wache) { wache = true; history.pushState({ g: 1 }, ''); } });
+  addEventListener('popstate', () => { wache = false; if ($('blatt').open) blattZu(); else if (D && ansicht !== 'jetzt') TU.ansicht(oberhalb[ansicht] || 'jetzt'); else history.back(); });
+}
 
 // ---- Laden ----
 const ohneNetz = () => 'Keine Verbindung. Plan von ' + new Date(D.stand).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
@@ -2217,7 +2344,7 @@ function frisch() {
     D = neu;
     if (!tagName) tagName = Object.keys(JSON.parse(r).tage)[0];
     netz(''); sichern(); zeichne();
-    setTimeout(() => { kVorladen(); ideenLaden(); geldSenden(); fotosVorladen(); }, 1500);
+    setTimeout(() => { if (!D) return; kVorladen(); ideenLaden(); geldSenden(); fotosVorladen(); }, 1500);
     if (erst || D.reise.tage.some(t => !D.tage[t.name])) ruf('handyAlleTage', s).then(x => { if (arbeit || s !== schluessel || !D) return; Object.assign(D.tage, JSON.parse(x)); sichern(); zeichne(); }).catch(() => {});
     return true;
   }).catch(e => {
@@ -2321,7 +2448,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='da58628286fc';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='bd9484cf9b35';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
