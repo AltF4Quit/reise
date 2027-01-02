@@ -258,6 +258,9 @@ dialog .in>h3{font-size:17px;font-weight:800;margin:6px 0 -6px}.wstd{list-style:
 .wtage{list-style:none;padding:0;margin:0}.wtage li{display:grid;grid-template-columns:78px 76px 34px 1fr 34px;align-items:center;gap:8px;min-height:50px;border-top:1px solid var(--line);font-size:16px}.wtage li:first-child{border:0}.wtage b small{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.2}.wtage .mitort{min-height:56px;grid-template-columns:86px 72px 34px 1fr 34px}.wtage li>span:not(.wbalken){display:flex;align-items:center;gap:6px}.wtage em{font-style:normal;font-weight:700;text-align:right}.wtage em:first-of-type{color:var(--mut);font-weight:500}.wbalken{position:relative;height:6px;border-radius:3px;background:var(--soft)}.wbalken i{position:absolute;inset-block:0;min-height:0;border-radius:3px;background:linear-gradient(90deg,#5aa9e6,#f2b33d)}.jetzt.kb{position:absolute;inset:auto 0 -70px;padding:0;min-height:0;aspect-ratio:390/480;border-radius:0;z-index:0}.kopfbild:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,40,.72),rgba(12,10,40,.1) 75%);z-index:1}.kopfbild>div:not(.kb),.kopfbild>.rund{position:relative;z-index:2}.kopfbild h1{font-size:32px;font-weight:900;line-height:1.1}.kopfbild p{font-size:16px;font-weight:600;margin-top:2px}.kopfbild+.seg{position:relative;z-index:3;margin:-22px 12px 8px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.14)}.kopfbild+.seg [aria-pressed=true]{background:var(--c);color:#fff}.kopfbild+.heim,.kopfbild+.kacheln{position:relative;z-index:3;margin-top:-18px}
 #inhalt .z{margin-inline:12px;border-radius:16px;overflow:hidden}#inhalt .neu{margin-inline:12px;border-radius:16px}#inhalt .ab{margin-inline:12px;border-radius:16px}#inhalt .ab button{padding-right:14px}@media(min-width:900px){.kopfbild{border-radius:18px}.jetzt.kb{aspect-ratio:auto;height:530px}.kb .bild{left:auto;right:0;width:430px;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}}
 .r>.mini,.vorschau .mini{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft);color:var(--mut)}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r:has(>.mini){padding-left:14px}.r small .nb{white-space:nowrap}.r small .warn{color:var(--warn);font-weight:700}.mini svg{width:24px;height:24px}.vorschau{float:right;margin:0 0 6px 14px}.vorschau .mini{width:84px;height:84px;border-radius:14px}
+/* Am PC die Breite nutzen: Listen in zwei Spalten */
+@media(min-width:1100px){main.weit{max-width:1200px}.weit .kacheln{grid-template-columns:repeat(4,minmax(0,1fr))}.weit .naehe{grid-template-columns:repeat(6,minmax(0,1fr))}#inhalt.weit .z{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;background:none;border-radius:0}.weit .z>li{background:var(--card);border:0;border-radius:16px;overflow:hidden;display:grid}.weit .z>li:only-child{grid-column:1/-1}.weit .heim,.weit .seg{max-width:560px}}
+@media(hover:hover) and (pointer:fine){.r,.kachel,.k,.seg button,.tage button,nav button{transition:filter .15s}.kachel:hover,.weit .z>li:hover,.k:hover{filter:brightness(.96)}@media(prefers-color-scheme:dark){.kachel:hover,.weit .z>li:hover,.k:hover{filter:brightness(1.2)}}button,a{cursor:pointer}}
 </style>
 </head>
 <body>
@@ -535,7 +538,7 @@ function zeichne() {
     .map(n => `<button id="nav-${n[0]}" data-tu="ansicht" data-w="${n[0]}"${(ansicht === n[0] || n[0] === 'mehr' && /^(geld|ideen|reisekarte)$/.test(ansicht)) ? ' aria-current="page"' : ''}>${ic(n[2])}<span>${n[1]}</span></button>`).join('');
   const fokus = document.activeElement && document.activeElement.id, feld = $('neufeld') && $('neufeld').value, roll = $('tage') && $('tage').scrollLeft;
   const pc = ansicht === 'jetzt' && h;
-  $('inhalt').className = pc ? 'breit' : ansicht === 'reisekarte' ? 'mitkarte reise' : ansicht === 'plan' && teil === 'karte' ? 'mitkarte' : ansicht === 'plan' && BREIT.matches ? 'doppelt' : '';
+  $('inhalt').className = pc ? 'breit' : ansicht === 'reisekarte' ? 'mitkarte reise' : ansicht === 'plan' && teil === 'karte' ? 'mitkarte' : ansicht === 'plan' && BREIT.matches ? 'doppelt' : ['mehr', 'buchungen', 'ideen'].includes(ansicht) ? 'weit' : '';
   const j = ansicht === 'jetzt' && jetztBild();
   $('inhalt').innerHTML = j ? `<div class="links" id="jetzt">${j.html}</div>${pc ? `<div class="nurpc">${ablauf(h.name)}</div>` : ''}` : { plan: zPlan, buchungen: zBuchungen, mehr: zMehr, geld: zGeld, ideen: zIdeen, reisekarte: zReisekarte }[ansicht]();
   jetztSchluessel = j ? j.html : '';
@@ -827,7 +830,7 @@ function jetztBild() {
   // Bis zum Abflug in dem Startflughafen zählt die deutsche Abflugzeit, auch wenn in Japan schon der nächste Tag ist
   if (!h || jetztMs() < abflug()) {
     const s = Math.round((abflug() - jetztMs()) / 1000);
-    if (s <= 0) return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Die Reise ist vorbei</h1></div><ul class="z"><li>${zeile('zahlen', '', '<b>Eure Reise in Zahlen</b>', '', ic('zahlen'))}</li></ul>`, uhr: uhr(n.min) };
+    if (s <= 0) return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Willkommen zurück</h1><p class="um">Hoffentlich war es schön</p></div><ul class="z">${GELD && Math.abs(geldStand().s) >= 1 ? `<li>${zeile('geld', '', '<b>Ausgaben ausgleichen</b><small>Es ist noch etwas offen</small>', '', ic('muenze'))}</li>` : ''}<li>${zeile('zahlen', '', '<b>Eure Reise in Zahlen</b>', '', ic('zahlen'))}</li></ul>`, uhr: uhr(n.min) };
     const t = offeneTickets().slice(0, 3);
     return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Bis zum Abflug</h1><div class="rest" id="l-rest"></div><p class="um" id="l-um"></p></div>
       ${t.length ? `<h2 class="titel">Als Nächstes buchen</h2><ul class="z">${t.map(x => `<li>${zTicket(x)}</li>`).join('')}</ul>` : ''}`,
@@ -1486,8 +1489,8 @@ function schritt(t, frist) {
 function zTicket(t) {
   const n = t.status === 'offen' ? Math.round((Date.parse(bisTag(t.bis)) - jetztMs()) / 864e5) : 99;
   const frist = `<span class="nb ${n <= 7 ? 'warn' : ''}">bis ${esc(t.bis.slice(0, 6))}</span>`, punkt = Object.values(D.tage).flatMap(x => x.punkte).find(p => p.buchung && p.buchung === t.schluessel);
-  const art = /^Flug/.test(t.was) ? 'flug' : punkt && /essen|frühstück|dinner|sushi|yaki|udon/i.test(punkt.was + (D.ziele[punkt.ziel] || {}).art) ? 'essen' : 'ticket';
-  return zeile('ticket', t.zeile, `<b>${esc(t.was)}</b><small>${t.status === 'offen' && n < 0 ? `Für ${esc(t.wann)}` : t.status === 'offen' ? schritt(t, frist) : 'Für ' + esc(t.wann)}</small>`, t.status === 'gebucht' ? `<span class="gut">${esc(t.uhr || 'gebucht')}</span>` : '', klein(bildZu(t), art));
+  const faehrt = /^(Zug|Shinkansen|Bahn|Flug|Bus|Koffer)|Freepass/.test(t.was), art = /^Flug/.test(t.was) ? 'flug' : /^(Zug|Shinkansen|Bahn)|Freepass/.test(t.was) ? 'bahn' : /^Koffer/.test(t.was) ? 'tasche' : punkt && /essen|frühstück|dinner|sushi|yaki|udon/i.test(punkt.was + (D.ziele[punkt.ziel] || {}).art) ? 'essen' : 'ticket';
+  return zeile('ticket', t.zeile, `<b>${esc(t.was)}</b><small>${t.status === 'offen' && n < 0 ? `Für ${esc(t.wann)}` : t.status === 'offen' ? schritt(t, frist) : 'Für ' + esc(t.wann)}</small>`, t.status === 'gebucht' ? `<span class="gut">${esc(t.uhr || 'gebucht')}</span>` : '', klein(faehrt ? null : bildZu(t), art));
 }
 function zBuchungen() {
   const b = D.buchungen, alle = offeneTickets(), off = alle, zahl = alle.filter(t => reiseTag(t) >= jetzt().tag).length, da = b.tickets.filter(t => t.status !== 'offen');
@@ -1498,7 +1501,7 @@ function zBuchungen() {
   const liste = { offen: off.map(zTicket), gebucht: da.map(zTicket),
     wohnen: [...b.unterkuenfte.map(u => zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^([^:]+):\s*(.*)$/, '$1'))}</b><small>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</small>`, esc(u.von.slice(4)) + ' bis ' + esc(u.bis.slice(4)))),
       ...b.fluege.map(f => zeile('flug', f.zeile, `<b>Flug ${esc(f.was)}</b><small>${esc(f.strecke)}</small>`, esc(f.wann.slice(4))))] }[fach];
-  return `${band('Buchungen', zahl ? `Noch ${zahl} offen` : 'Alles gebucht')}<div class="seg">${[['offen', 'Offen (' + zahl + ')'], ['gebucht', 'Gebucht (' + da.length + ')'], ['wohnen', 'Hotel, Flug']].map(x => `<button data-tu="fach" data-w="${x[0]}" aria-pressed="${fach === x[0]}">${x[1]}</button>`).join('')}</div>
+  return `${band('Buchungen', zahl ? `Noch ${zahl} offen` : off.length ? 'Nichts mehr zu buchen' : 'Alles gebucht')}<div class="seg">${[['offen', 'Offen (' + zahl + ')'], ['gebucht', 'Gebucht (' + da.length + ')'], ['wohnen', 'Hotel, Flug']].map(x => `<button data-tu="fach" data-w="${x[0]}" aria-pressed="${fach === x[0]}">${x[1]}</button>`).join('')}</div>
     ${fach === 'offen' && off.length ? offenBild : `<ul class="z">${liste.map(x => `<li>${x}</li>`).join('') || '<li><p class="laden">Hier steht noch nichts.</p></li>'}</ul>`}`;
 }
 const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(u.code)}</p></div>` : '<p class="warn">Hier ist noch kein Buchungscode eingetragen.</p>'}
@@ -1508,6 +1511,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['2.6', '02.01.2027', ['Am Computer nutzen Buchungen, Ideen und Mehr die ganze Breite', 'Passende Zeichen für Züge und Gepäck bei den Buchungen', 'Nach der Reise: Erinnerung, wenn bei den Ausgaben noch etwas offen ist']],
   ['2.5', '02.01.2027', ['Tagesplan als kurze Nachricht schicken', 'Braucht weniger Akku und Datenvolumen, wenn das Handy nur daliegt']],
   ['2.4', '02.01.2027', ['Jeder Tag im Überblick: Fahrgeld, Fußwege, volle Züge und was mit muss', 'Stelle merken, zum Beispiel ein Schließfach, und wiederfinden']],
   ['2.3', '02.01.2027', ['Hinweise und Knöpfe überall einfacher beschrieben']],
@@ -2754,7 +2758,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='5ae2cf247ca7';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='4ee1c5f5c35d';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
