@@ -1485,7 +1485,7 @@ function zPlan() {
   const r = info(tagName), t = D.tage[tagName], offen = t ? t.notizen.filter(n => n.haken === false).length : 0;
   return `<div class="oben"><div class="tage" id="tage">${D.reise.tage.map(x => `<button data-ort="${farbe(x.ort)}" class="${istHeute(x.name) ? 'h' : ''}" data-tu="tag" data-w="${esc(x.name)}" aria-pressed="${x.name === tagName}" aria-label="${esc(x.name)}"><span>${esc(x.name.slice(0, 2))}</span><b>${+x.name.slice(3, 5)}</b></button>`).join('')}</div></div>
     <div class="tk kopfzeile"><div><h1>${esc(r.ort)}</h1><p>${esc(tagName)}.${istHeute(tagName) ? ', heute' : ''}</p></div><button class="rund" data-tu="alleTage" aria-label="Alle Tage">${ic('liste')}</button><button class="rund" data-tu="suche" aria-label="Suchen">${ic('lupe')}</button></div>
-    <div class="tk" style="padding-top:0;margin-top:-8px">${teil === 'karte' ? '' : (r.programm ? `<p style="margin:0">${esc(r.programm)}</p>` : '') + zWetter(tagName)}</div>
+    <div class="tk" style="padding-top:0;margin-top:-8px">${teil === 'karte' ? '' : (r.programm ? `<p style="margin:0">${esc(r.programm.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, ''))}</p>` : '') + zWetter(tagName)}</div>
     <div class="seg"><button data-tu="teil" data-w="ablauf" aria-pressed="${teil === 'ablauf'}">Ablauf</button>${BREIT.matches ? '' : `<button data-tu="teil" data-w="karte" aria-pressed="${teil === 'karte'}">Karte</button>`}<button data-tu="teil" data-w="notizen" aria-pressed="${teil === 'notizen'}">Notizen${offen ? ' (' + offen + ')' : ''}</button></div>
     ${!t ? '<p class="laden">Dieser Tag wird geladen …</p>' : (teil === 'notizen' ? zNotizen(t) : teil === 'karte' ? kPlatz() : ablauf(tagName)) + (BREIT.matches ? `<div class="pcseite">${kPlatz()}</div>` : '')}`;
 }
@@ -1834,7 +1834,7 @@ function detail(w) {
   if (aus(p)) return blatt(`<h2>${esc(n.gross)}</h2><p class="mut">Weggelassen. Der Punkt zählt nicht mit und lässt sich jederzeit zurückholen.</p><button class="k voll" data-tu="zurueck" data-w="${p.zeile}">Zurückholen</button>${p.eigen ? `<button class="k" data-tu="entfernen" data-w="${p.zeile}">Ganz entfernen</button>` : ''}`);
   const fakten = [['Geöffnet', z.offen], ['Preis', z.preis || p.kosten], ['Bezahlen', z.tickets ? '' : z.zahlen], ['Reservieren', b ? '' : z.reservieren], ['Adresse', p.nach], ['Telefon', tel]].filter(x => x[1] && !/^(–|0 ¥)$/.test(x[1]));
   const vorAus = !p.navi && i && aus(t.punkte[i - 1]) && p.von !== p.nach;
-  const mapsUrl = p.karte && p.karte.url, flug = mittel(p.weg) === 'flug', steps = fahrtZeiten(p) && !vorAus, was = z.darum || n.klein;
+  const mapsUrl = p.karte && p.karte.url, flug = mittel(p.weg) === 'flug', steps = fahrtZeiten(p) && !vorAus, was = (z.darum || n.klein).replace(/^[A-ZÄÖÜ ]{8,}: /, '');
   blatt(`${foto(z.bild, n.gross)}<h2>${esc(n.gross)}</h2><p>${p.an ? `<b>${esc(p.an)}${d ? ' bis ' + uhr(minuten(p.an) + d) : ''} Uhr</b>` : ''}${was ? `<span class="mut" style="display:block">${esc(was)}</span>` : ''}</p>
     ${b ? `<ul class="z"><li>${zeile('ticket', b.zeile, `<b>${b.status === 'gebucht' ? 'Ticket' : 'Buchung'}</b><small class="${b.status === 'gebucht' ? 'gut' : 'warn'}">${b.status === 'gebucht' ? 'Gebucht' + (b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : '') : b.status === 'offen' ? 'Noch nicht gebucht' : 'Nicht nötig'}</small>`, '', ic('ticket'))}</li></ul>` : ''}
     ${p.weg && p.von !== p.nach ? `<div><p class="mut" style="margin-bottom:6px">So kommt ihr hin</p>${weg(p)}${p.los ? `<p style="margin:-6px 0 14px">Losgehen um <b>${esc(p.los)}</b>${p.wirklich ? ' (von euch geändert)' : ''}</p>` : ''}${vorAus ? '<p class="warn" style="margin-bottom:12px">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}<div class="unter">${steps ? fahrtKnopf(p, 'voll') : '<span id="fahrtstelle"></span>'}${link(mapsUrl, flug ? 'Flugstatus' : 'Weg in Google Maps öffnen', steps ? '' : 'voll', flug ? 'flug' : 'route')}</div></div>` : ''}
@@ -2938,7 +2938,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='38fc7c1008ee';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='fab9f5234926';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
