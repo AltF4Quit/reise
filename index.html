@@ -1478,13 +1478,14 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
   <dl><div><dt>Adresse</dt><dd>${esc(u.adresse)}</dd></div><div><dt>Check-in</dt><dd>${esc(u.checkin)}</dd></div><div><dt>Check-out</dt><dd>${esc(u.checkout)}</dd></div><div><dt>Zugang</dt><dd>${esc(u.zugang)}</dd></div>${u.storno ? `<div><dt>Stornierbar</dt><dd>bis ${esc(u.storno)} Uhr</dd></div>` : ''}</dl>`;
 
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
+// Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
-  ['2.2', '02.01.2027', ['Osaka durchgespielt: U-Bahn und Umstiege klarer', 'Bei Bounce steht gleich, dass ihr dort die Koffer abstellt']],
-  ['2.1', '02.01.2027', ['Wege kürzer und klarer beschrieben', 'Kein Weg mehr, wenn ihr im Hotel bleibt', 'Hinweis zum Home-Bildschirm bei der ersten Anmeldung am iPhone']],
+  ['2.2', '02.01.2027', ['U-Bahn und Umstiege klarer beschrieben', 'Bei der Gepäckaufbewahrung steht gleich, was dort zu tun ist']],
+  ['2.1', '02.01.2027', ['Wege kürzer und klarer beschrieben', 'Kein Weg mehr zwischen zwei Punkten im selben Hotel', 'Hinweis zum Home-Bildschirm bei der ersten Anmeldung am iPhone']],
   ['2.0', '02.01.2027', ['Was tun bei einem Erdbeben, unter „Notfall“', 'Namen der Bahnlinien besser lesbar']],
-  ['1.9', '02.01.2027', ['Im Flugzeug zeigt das Bild das Flugzeug', 'Restaurants in eurer Nähe finden']],
-  ['1.8', '02.01.2027', ['Am Computer steht die Karte neben dem Tagesplan', 'Neue Ausgabe: der Ort, an dem ihr gerade seid, steht schon zum Antippen da']],
-  ['1.7', '02.01.2027', ['App-Version mit allem, was neu ist', 'Alles für unterwegs ohne Internet auf einmal laden', 'Koffer und Wäsche der ganzen Reise auf einer Seite', 'Steuer zurückholen und deutsche Botschaft', '„Verspätet?“ und „Für heute reicht es“', 'Ohne Netz merkt sich das Handy eure Änderungen und trägt sie später ein', 'Die Karte zeigt unterwegs, wo ihr aussteigt, und springt von selbst zum nächsten Weg', 'Wetter für eure nächsten Tage, abends schon das von morgen', '„Mehr“ ist kürzer, Konto und Standort sind jetzt unter „Einstellungen“']],
+  ['1.9', '02.01.2027', ['Im Flugzeug zeigt das Bild das Flugzeug', 'Restaurants in der Nähe finden']],
+  ['1.8', '02.01.2027', ['Am Computer steht die Karte neben dem Tagesplan', 'Neue Ausgabe: Der aktuelle Ort steht schon zum Antippen da']],
+  ['1.7', '02.01.2027', ['App-Version mit allem, was neu ist', 'Alles für unterwegs ohne Internet auf einmal laden', 'Koffer und Wäsche der ganzen Reise auf einer Seite', 'Hilfe zur Steuererstattung und Kontakt zur Botschaft', '„Verspätet?“ und „Für heute reicht es“', 'Änderungen ohne Netz werden gemerkt und später gespeichert', 'Die Karte zeigt unterwegs den Ausstieg und springt von selbst zum nächsten Weg', 'Wetter für die nächsten Tage, abends schon das von morgen', '„Mehr“ ist kürzer, Konto und Standort sind jetzt unter „Einstellungen“']],
   ['1.6', '02.01.2027', ['Linienfarben auf der Karte wechseln am richtigen Umstieg', 'Neuladen ruckelt und flackert nicht mehr']],
   ['1.5', '02.01.2027', ['Wischen wechselt den Tag, Fenster lassen sich wegziehen', 'Japanisch laut vorlesen', 'Standort schicken', 'Yen und Euro in beide Richtungen', 'Reise in Zahlen', 'Flüge als ein Eintrag mit Abflug und Ankunft']],
   ['1.4', '02.01.2027', ['Neue Streckenansicht und neue Karte mit Linienfarben']],
@@ -2696,7 +2697,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='61e220b1ce95';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='ea53971f2930';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
