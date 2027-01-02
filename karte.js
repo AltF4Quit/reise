@@ -63,14 +63,14 @@ return maplibregl$1;
 // Aussehen der Karte in den Farben der Seite. Grundlage: OpenStreetMap über Protomaps (eigene Kartenstücke im Ordner karte/)
 window.KARTENSTIL = dunkel => {
   const f = dunkel
-    ? { land: '#1b2023', stadt: '#1e2427', park: '#1d3029', wald: '#1b2b26', wasser: '#15303d', haus: '#252c30', rand: '#15191b', klein: '#2d3539', strasse: '#394348', gross: '#47535a', bahn: '#55626a', fuss: '#333d41', text: '#b9c4c8', leise: '#8b989d', hof: '#171c1e', blau: '#7fb3cc', gruen: '#8fb89e', grenze: '#4a555a' }
-    : { land: '#f1f1ec', stadt: '#ecece7', park: '#d3e6cb', wald: '#d9e8d2', wasser: '#b2d6e6', haus: '#e2e1db', rand: '#dcdbd4', klein: '#ffffff', strasse: '#ffffff', gross: '#fbe9c6', bahn: '#b4b9bb', fuss: '#ffffff', text: '#3a4447', leise: '#6d787c', hof: '#f8f8f5', blau: '#3f7f9c', gruen: '#4f7d58', grenze: '#b7bcbd' };
+    ? { land: '#1b2023', stadt: '#1e2427', park: '#1d3029', wald: '#1b2b26', wasser: '#15303d', haus: '#252c30', rand: '#15191b', klein: '#262d31', strasse: '#2f383c', gross: '#3a454b', bahn: '#3f4a50', fuss: '#333d41', text: '#a3afb4', leise: '#7f8c91', hof: '#171c1e', blau: '#7fb3cc', gruen: '#8fb89e', grenze: '#4a555a' }
+    : { land: '#f1f1ec', stadt: '#ecece7', park: '#d3e6cb', wald: '#d9e8d2', wasser: '#b2d6e6', haus: '#e2e1db', rand: '#dcdbd4', klein: '#ffffff', strasse: '#ffffff', gross: '#f8ecd2', bahn: '#c6cacb', fuss: '#ffffff', text: '#566165', leise: '#7b868a', hof: '#f8f8f5', blau: '#3f7f9c', gruen: '#4f7d58', grenze: '#b7bcbd' };
   const z = (...s) => ['interpolate', ['exponential', 1.5], ['zoom'], ...s], k = (...w) => ['match', ['get', 'kind'], w, true, false];
   const name = ['coalesce', ['get', 'name:en'], ['get', 'name']], zwei = ['case', ['all', ['has', 'name:en'], ['has', 'name'], ['!=', ['get', 'name'], ['get', 'name:en']]], ['format', ['get', 'name:en'], {}, '\n', {}, ['get', 'name'], { 'font-scale': .85 }], ['format', name, {}]];
   const M = ['Noto_Sans_Medium'], R = ['Noto_Sans_Regular'], hof = { 'text-halo-color': f.hof, 'text-halo-width': 1.6 };
   const linie = (id, filter, farbe, breite) => ({ id, type: 'line', source: 'k', 'source-layer': 'roads', filter, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': farbe, 'line-width': breite } });
   const text = (id, quelle, filter, groesse, farbe, layout, min) => ({ id, type: 'symbol', source: 'k', 'source-layer': quelle, filter, minzoom: min || 0, layout: { 'text-field': zwei, 'text-font': M, 'text-size': groesse, 'text-max-width': 8, 'text-padding': 4, ...layout }, paint: { 'text-color': farbe, ...hof } });
-  return [
+  const ebenen = [
     { id: 'grund', type: 'background', paint: { 'background-color': f.wasser } },
     // g = grobe Karte bis Stufe 8. Liegt darunter, damit es zwischen den Städten nicht leer ist.
     { id: 'land-g', type: 'fill', source: 'g', 'source-layer': 'earth', minzoom: 8.9, paint: { 'fill-color': f.land } },
@@ -98,9 +98,12 @@ window.KARTENSTIL = dunkel => {
     { ...text('ausgang', 'pois', k('subway_entrance', 'station_entrance'), 11, f.leise, { 'text-field': ['coalesce', ['get', 'ref'], ''], 'text-offset': [0, .6], 'text-anchor': 'top', 'icon-image': 'ausgang', 'icon-size': 1, 'text-optional': true }, 16.3) },
     text('viertel', 'places', k('neighbourhood'), 12, f.leise, { 'text-font': R, 'text-field': name, 'text-padding': 24 }, 14.2),
     text('bezirk', 'places', k('macrohood'), 13, f.leise, { 'text-font': R, 'text-field': name, 'text-padding': 16 }, 11.5),
-    { ...text('orte-g', 'places', k('locality'), 14, f.text, { 'symbol-sort-key': ['+', 1000, ['coalesce', ['get', 'sort_rank'], 0]] }, 8.9), source: 'g', maxzoom: 13.5 },
-    { ...text('orte', 'places', k('locality'), ['interpolate', ['linear'], ['zoom'], 5, 13, 11, 18], f.text, { 'symbol-sort-key': ['coalesce', ['get', 'sort_rank'], 0] }, 4), maxzoom: 13.5 }
+    { ...text('orte-g', 'places', k('locality'), 13, f.text, { 'text-font': R, 'text-field': name, 'text-padding': 10, 'symbol-sort-key': ['+', 1000, ['coalesce', ['get', 'sort_rank'], 0]] }, 8.9), source: 'g', maxzoom: 13.5 },
+    { ...text('orte', 'places', k('locality'), 13, f.text, { 'text-font': R, 'text-field': name, 'text-padding': 10, 'symbol-sort-key': ['coalesce', ['get', 'sort_rank'], 0] }, 4), maxzoom: 13.5 }
   ];
+  // Die feinste Stufe gibt es nur in den Stadtkernen. Überall sonst liegt Stufe 14 vergrößert darunter, damit es nie leer wird.
+  const unter = ebenen.filter(e => ['land', 'wald', 'stadt', 'park', 'wasser', 'bach', 'bahn', 'klein', 'strassen', 'gross'].includes(e.id)).map(e => ({ ...e, id: e.id + '-m', source: 'm', minzoom: 14.9 })), i = ebenen.findIndex(e => e.id === 'land');
+  return [...ebenen.slice(0, i), ...unter, ...ebenen.slice(i)];
 };
 // Kartenquelle aus einzelnen Stücken von 256 KB
 window.KARTENSTUECKE = class {

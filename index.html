@@ -108,8 +108,8 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .pt button>i{position:relative}.pt button>i:before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border:6px solid var(--c);border-radius:50%;background:var(--card);z-index:1}.pt button>i:after{content:"";position:absolute;left:8px;top:24px;bottom:0;border-left:6px solid color-mix(in srgb,var(--c) 26%,var(--card))}.pt:has(+.pt) button>i:after{bottom:-14px}.bein:not(.auf) .schiene{margin-bottom:-14px}.pt.ende button>i:after{display:none}.ab .fertig b{display:inline;font-size:inherit;color:var(--ink)}.bein time small{font-size:12.5px;white-space:nowrap}
 .bein button>time{font-weight:500;color:var(--mut);font-size:16px}.schiene{display:flex;flex-direction:column;position:relative;z-index:1}.schiene i{display:block;margin-left:8px;border-left:6px solid var(--l);min-height:8px}.schiene i.geh{border-left:5px dotted var(--l);margin-left:9px;opacity:.75}
 .marken{display:flex;flex-wrap:wrap;align-items:center;gap:5px 3px}.marken>svg{width:13px;height:13px;color:var(--mut)}.marken em,.geh{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:700}.marken em{background:var(--l);color:var(--s);border-radius:6px;padding:3px 8px 3px 6px}.marken em svg,.geh svg{width:17px;height:17px;flex:none}.geh{color:var(--mut);gap:2px}.schiene .geh{display:block}
-.bein>button>svg{transform:rotate(90deg)}.bein.auf>button>svg{transform:rotate(-90deg)}.bein .offen{font-size:17px;color:var(--mut)}.bein.auf .schritte>.fuss:first-child>time{visibility:hidden}.bein .innen{padding:2px 20px 16px;display:grid;gap:12px;position:relative}.bein .innen>p:not(.fjetzt),.bein .innen>.k{margin-left:86px}.bein .innen>p.fjetzt{margin:0;border-radius:10px;padding:10px 12px;position:relative;z-index:2;background:color-mix(in srgb,var(--c) 15%,var(--card))}.bein .innen>.k{min-height:48px;font-size:16px;padding-inline:10px;background:var(--soft)}
-.bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:-14px;border-left:4px dotted var(--line)}.innen.kommt{animation:auf .22s ease-out}@keyframes auf{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.innen.kommt{animation:none}}.schritte .mit{display:flex;align-items:center;gap:8px;font-size:18px}.schritte .mit svg{flex:none;width:20px;height:20px;color:var(--l)}.bein .schritte{position:relative;background:var(--card)}.bein .schritte time{font-size:16px}.bein .schritte>li>div{padding-left:34px}.ab .pt.hier{background:none}.faehrt>button,.ab .pt.hier>button{background:linear-gradient(color-mix(in srgb,var(--c) 13%,var(--card)) 0 0) 98px 0/calc(100% - 98px) 100% no-repeat}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
+.bein>button>svg{transform:rotate(90deg)}.bein.auf>button>svg{transform:rotate(-90deg)}.bein .offen{font-size:17px;color:var(--mut)}.bein .innen{padding:2px 20px 16px;display:grid;gap:12px;position:relative}.bein .innen>p:not(.fjetzt),.bein .innen>.k{margin-left:86px}.bein .innen>p.fjetzt{margin:0;border-radius:10px;padding:10px 12px;position:relative;z-index:2;background:color-mix(in srgb,var(--c) 15%,var(--card))}.bein .innen>.k{min-height:48px;font-size:16px;padding-inline:10px;background:var(--soft)}
+.bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:-14px;border-left:4px dotted var(--line)}.innen.kommt{animation:auf .22s ease-out}@keyframes auf{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.innen.kommt{animation:none}}.bein .schritte{position:relative;background:var(--card)}.ab .pt.hier{background:none}.faehrt>button,.ab .pt.hier>button{background:linear-gradient(color-mix(in srgb,var(--c) 13%,var(--card)) 0 0) 98px 0/calc(100% - 98px) 100% no-repeat}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
 .ab .vorbei .marken{opacity:.5}.ab.lauf{position:relative}.ab .war{position:absolute;left:72px;top:0;width:22px;z-index:2;background:color-mix(in srgb,var(--card) 62%,transparent)}.ab .lp{position:absolute;left:71px;top:-12px;width:24px;height:24px;z-index:3;pointer-events:none}.lp:before,.lp:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c)}.lp:after{border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45)}.lp:before{animation:puls 2.4s ease-out infinite}@keyframes puls{from{transform:scale(1);opacity:.5}to{transform:scale(2.1);opacity:0}}@media(prefers-reduced-motion:reduce){.lp:before{display:none}}.ab .vorbei small{color:var(--mut)}.unter{display:grid;gap:10px}.oben0{margin-top:-8px!important}
 .vorbei b,.vorbei time{color:var(--mut);font-weight:500}
 .hier{background:color-mix(in srgb,var(--c) 13%,var(--card))}.hier time{color:var(--ct)}
@@ -130,12 +130,13 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .folgen{display:grid;gap:8px;font-size:16px}.ortkopf{color:var(--ct);font-size:19px;font-weight:900;margin:0 0 -8px}.leer{color:var(--mut);font-weight:500!important}.r time.breit2{width:74px;font-size:16px;color:var(--mut)}
 #treffer{min-height:40vh}#treffer .z{margin-top:0}dialog .r{text-align:left}
 /* Bahnfahrt */
-.schritte{list-style:none;margin:0;padding:0}.schritte>li{display:grid;grid-template-columns:52px minmax(0,1fr);position:relative;padding-bottom:16px}.schritte>li>div{padding-left:26px;position:relative;display:grid;gap:4px}
-.schritte time{font-weight:700;font-variant-numeric:tabular-nums;font-size:16px;padding-top:1px}.schritte b{display:block;font-size:19px;line-height:1.25}.schritte small{display:block;font-size:15px;color:var(--mut);font-weight:500}.schritte p{font-size:14px;line-height:1.3}
-.schritte>li>div:before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;border:4px solid var(--l,var(--mut));background:var(--card);z-index:1}
-.schritte>li>div:after{content:"";position:absolute;left:8px;top:10px;bottom:-20px;border-left:6px solid var(--l)}.schritte .bahn>div:after{left:8px}.schritte .fuss>div:before,.schritte .raus>div:after{display:none}.schritte .fuss>div:after{border-left:4px dotted var(--line);left:9px;top:0;bottom:-4px}.schritte>li:last-child>div:after{bottom:16px}
-.schritte .linie{display:grid;gap:2px;border-left:0;font-size:16px;margin:6px 0 2px}.linie b{font-size:17px}.nr{font-style:normal;font-size:13px;border:2px solid var(--mut);border-radius:6px;padding:0 5px;vertical-align:2px;white-space:nowrap}
-.schritte .dran b{color:var(--ct)}.schritte details{font-size:16px}.schritte summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ct);font-weight:700}.schritte summary:after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 10px}.schritte details ul{list-style:none;margin:0;padding:0 0 8px}.schritte details li{display:flex;gap:10px;padding:4px 0}.schritte details li>span:first-child{flex:none;min-width:48px;color:var(--mut);font-variant-numeric:tabular-nums}.schritte details li>span:first-child:empty{display:none}.schritte details small{display:inline}
+.schritte{list-style:none;margin:0;padding:0}.schritte>li{display:grid;grid-template-columns:52px minmax(0,1fr);position:relative;padding-bottom:22px}.schritte>li>div{padding-left:34px;position:relative;display:grid;gap:3px;justify-items:start;min-width:0}
+.schritte time{font-weight:700;font-variant-numeric:tabular-nums;font-size:17px;line-height:1.3}.schritte b{display:block;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.schritte small{display:block;font-size:15px;line-height:1.35;color:var(--mut);font-weight:500}.schritte small span{margin-right:9px;white-space:nowrap}.schritte small span:last-child{margin:0}
+.schritte>li>div:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;border:5px solid var(--l,var(--mut));background:var(--card);z-index:1;box-sizing:border-box;margin-left:2px}
+.schritte>li>div:after{content:"";position:absolute;left:8px;top:12px;bottom:-32px;border-left:6px solid var(--l)}.schritte .fuss>div:before{display:none}.schritte .fuss>div:after,.schritte .raus>div:after{border-left:4px dotted color-mix(in srgb,var(--mut) 55%,var(--card));left:9px}.schritte .fuss>div:after{top:-6px;bottom:-16px}.schritte .fuss:first-child>div:after{top:2px}.schritte .raus>div:after{top:22px;bottom:-20px}.schritte>li:last-child>div:after{display:none}.schritte>li.fuss:last-child>div:after{display:block;bottom:-4px}
+.schritte .fuss b{font-size:16px;font-weight:500;color:var(--mut)}.schritte .fuss>time{visibility:hidden}.schritte .wechsel>div{min-height:24px}
+.lschild{display:inline-flex;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;min-height:28px;padding:3px 10px;border-radius:8px;background:var(--l);color:var(--s,#fff);font-size:15px;font-weight:700;line-height:1.25;margin:6px 0 3px}.lschild svg{width:16px;height:16px;flex:none}.wechsel .lschild{margin-top:-1px}.nr{font-style:normal;white-space:nowrap}
+.schritte .dran b{color:var(--ct)}.schritte details{font-size:16px;width:100%}.schritte summary{min-height:44px;margin:-4px 0 -12px;display:flex;align-items:center;cursor:pointer;color:var(--ink);font-size:15px;font-weight:600}.schritte details[open] summary{margin-bottom:0}.schritte summary:after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 10px}.schritte details ul{list-style:none;margin:0;padding:0 0 8px}.schritte details li{display:flex;gap:10px;padding:4px 0}.schritte details li>span:first-child{flex:none;min-width:48px;color:var(--mut);font-variant-numeric:tabular-nums}.schritte details li>span:first-child:empty{display:none}.schritte details small{display:inline}
 .fjetzt{background:color-mix(in srgb,var(--c) 13%,var(--card));margin:0 -20px;padding:12px 20px;font-weight:700}
 /* Plan */
 .oben{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
@@ -183,16 +184,20 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
 #kartenplatz{position:relative;height:calc(100dvh - 296px - env(safe-area-inset-bottom,0px));min-height:330px;background:var(--soft);overflow:hidden}.reise #kartenplatz{height:calc(100dvh - 142px - env(safe-area-inset-bottom,0px))}
 .app #kartenplatz{height:calc(100dvh - 318px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.app .reise #kartenplatz{height:calc(100dvh - 164px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .mitkarte{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}.mitkarte .seg{margin-bottom:10px}.mitkarte .tk{padding:10px 20px 8px}.mitkarte .tk h1{font-size:24px}
+@media(max-width:899px){.mitkarte:not(.reise) .tk{display:none}.mitkarte .tage{padding-block:6px}.mitkarte .tage button{width:auto;min-width:46px;height:44px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px}.mitkarte .tage b{font-size:18px}.mitkarte:not(.reise) .seg{margin:2px 14px 8px}}
 #kkasten,#kmap{position:absolute;inset:0;z-index:0}#kmap{background:light-dark(#b2d6e6,#15303d);font:inherit}
 .kpin{--d:var(--kl);width:0;height:0;position:relative}.kpin i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--d)}.kpin u{position:absolute;left:0;top:0;height:2px;background:var(--d);transform-origin:0 50%;opacity:.9}
 .kpin b{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:28px;min-width:28px;justify-content:center;border-radius:14px;background:var(--d);color:light-dark(#fff,#101314);font-weight:800;font-size:15px;line-height:1;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4);padding:0 9px;cursor:pointer}.kpin b span{font-weight:600;font-size:14px}.kpin b svg{width:16px;height:16px}.kpin b:after{content:"";position:absolute;inset:-9px}
-.kpin.war{--d:light-dark(#737d81,#8b979c)}.kpin.leise{--d:light-dark(#5d686d,#a3afb4)}.kpin.hotel b{background:light-dark(#15191a,#e7ecee);color:light-dark(#fff,#15191a)}.kpin.hotel{--d:light-dark(#15191a,#e7ecee)}.kpin.dran i{width:20px;height:20px;left:-10px;top:-10px;border-width:6px}.kpin.dran b{height:34px;border-radius:17px;font-size:17px;padding:0 12px}.kpin.zu b,.kpin.zu u{display:none}.kpin.zu i:after{content:"";position:absolute;inset:-16px}
+.kpin.war{--d:light-dark(#737d81,#8b979c)}.kpin.leise{--d:light-dark(#5d686d,#a3afb4)}.kpin.hotel b{background:light-dark(#15191a,#e7ecee);color:light-dark(#fff,#15191a)}.kpin.hotel{--d:light-dark(#15191a,#e7ecee)}.kpin.dran i{width:22px;height:22px;left:-11px;top:-11px;border-width:6px;box-shadow:0 1px 5px rgba(0,0,0,.5)}.kpin.dran b{height:34px;border-radius:17px;font-size:17px;padding:0 13px 0 11px}.kpin.zu b,.kpin.zu u{display:none}.kpin.zu i:after{content:"";position:absolute;inset:-16px}
+.kpin.halt{pointer-events:none}.kpin.halt i{width:14px;height:14px;left:-7px;top:-7px;border:3px solid light-dark(#22292c,#0f1214);background:#fff}.kpin.halt u{display:none}.kpin.halt b{height:22px;min-width:0;padding:0;border-radius:0;background:none;box-shadow:none;cursor:default;font-weight:700;font-size:14px;color:light-dark(#22292c,#eef2f3);text-shadow:0 0 3px light-dark(#fff,#15191b),0 0 3px light-dark(#fff,#15191b),0 0 5px light-dark(#fff,#15191b),0 0 8px light-dark(#fff,#15191b)}.kpin.halt b span{font-weight:700}.kpin.halt b:after{display:none}
 .ich{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 5px rgba(0,0,0,.5)}
 .kknopf{position:absolute;z-index:3;right:12px;width:50px;height:50px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kknopf.an{color:light-dark(#1a73e8,#8ab8ff)}
 .kwahl{position:absolute;z-index:3;left:12px;top:12px;display:flex;background:var(--card);border-radius:25px;padding:4px;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kwahl button{min-height:42px;padding:0 15px;border-radius:21px;font-size:16px;font-weight:700;color:var(--mut)}.kwahl [aria-pressed=true]{background:var(--c);color:#fff}
 .kquelle{position:absolute;z-index:1;left:0;font-size:11px;line-height:1;padding:4px 8px;color:light-dark(#4b565a,#a5b0b4);background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:0 8px 0 0}.kquelle a{color:inherit}
 #kinfo{position:absolute;z-index:2;inset:auto 0 0;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -2px 12px rgba(0,0,0,.22);padding:12px 12px 14px;display:grid;gap:12px}#kinfo[hidden]{display:none}#kinfo .kopf{display:flex;align-items:center;gap:8px}
-#kinfo .mitte{flex:1;min-width:0;min-height:52px;display:grid;align-content:center;gap:2px;text-align:center}#kinfo b{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#kinfo small{font-size:15px;color:var(--mut)}#kinfo small s{margin-right:4px}#kinfo .rund{background:var(--soft)}#kinfo .rund[disabled]{opacity:.3}#kinfo .weg{display:flex;align-items:center;gap:12px;justify-content:space-between}#kinfo .weg>.marken{min-width:0;flex:1}#kinfo .weg .k{width:auto;min-height:46px;padding:0 18px;font-size:16px;flex:none;margin:0}#kinfo .nr{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--c);color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
+#kinfo .mitte{flex:1;min-width:0;min-height:52px;display:grid;align-content:center;gap:2px;text-align:center}#kinfo b{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#kinfo small{font-size:15px;color:var(--mut)}#kinfo small s{margin-right:4px}#kinfo .rund{background:var(--soft)}#kinfo .rund[disabled]{opacity:.3}.kmaps{position:absolute;z-index:2;right:12px;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:22px;background:var(--card);color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kmaps svg{width:20px;height:20px}.kmaps[hidden]{display:none}
+.kweg.klein{height:auto;flex-wrap:wrap;gap:4px;margin:5px 0 1px}.fahrt .kweg.klein{margin:8px 0 7px}.kweg.klein span{flex:1 1 auto;max-width:100%;box-sizing:border-box;height:26px;font-size:14px;padding:0 9px}.kweg.klein span:nth-child(n){border-radius:7px}.fahrt .lschild{margin:0 0 5px}.kweg.klein .geh{flex:0 0 28px;padding:0}.bein:not(.auf)>button>svg{align-self:start;margin-top:13px}.bein:not(.auf)>button>span:not(.schiene){padding-right:0}.bein:not(.auf) .kweg{margin-right:-18px}.ab .kurz b{display:inline;font-size:17px}.ab .kurz small{display:inline;margin-left:10px}.vorbei .kweg{opacity:.5}.kweg{display:flex;gap:3px;width:100%;height:30px}.kweg span{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--l);color:var(--s);font-size:14px;font-weight:700;line-height:1;padding:0 7px;white-space:nowrap}.kweg span>em{font-style:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.kweg span:first-child{border-radius:9px 0 0 9px}.kweg span:last-child{border-radius:0 9px 9px 0}.kweg span:only-child{border-radius:9px}.kweg svg{width:16px;height:16px;flex:none}.kweg .geh{flex:none;background:var(--soft);color:var(--mut);padding:0 8px;gap:2px}.kweg .geh:only-child{flex:1}
+#kinfo .nr{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--c);color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
 #kmeld{position:absolute;z-index:3;left:12px;top:12px;right:72px;justify-self:start;background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
 .ab time s,.stand s,time.zneu s{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.3}time.zneu s{display:inline;margin-right:4px}
 .stand{margin:0 12px 12px;background:var(--card);border-radius:16px;overflow:hidden}.stand>div{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px}.stand i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,#1f8a4c 16%,transparent);color:light-dark(#176b3a,#7bd6a0)}.stand span{flex:1;min-width:0}.stand b{display:block;font-size:17px;line-height:1.25}.stand small{display:block;font-size:15px;color:var(--mut);line-height:1.3;margin-top:1px}.stand .k{width:auto;min-height:44px;padding:0 16px;font-size:16px;margin:0}.stand.spaet i{background:color-mix(in srgb,#d98200 20%,transparent);color:light-dark(#8a4b00,#ffc470)}.stand.not i{background:color-mix(in srgb,#d3341f 20%,transparent);color:light-dark(#b02513,#ff9d8d)}
@@ -368,7 +373,7 @@ function weg(p, nun) {
   if (!p.weg) return '';
   const min = wegMin(p.weg), ab = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], m = mittel(p.weg);
   if (m === 'fuss') return `<div class="fahrt">${ic(m)}<div><b>${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</b></div></div>`;
-  return `<div class="fahrt">${ic(m)}<div>${ab && !(nun >= minuten(ab)) ? `<b>Bahn fährt um ${ab}</b>` : ''}<span class="marken">${wegMarken(p).marken}</span><small>${ab ? (min ? lang(+min) + ' insgesamt' : '') : esc(p.weg.replace(/ · /g, ', '))}</small></div></div>`;
+  return `<div class="fahrt">${ic(m)}<div>${ab && !(nun >= minuten(ab)) ? `<b>Bahn fährt um ${ab}</b>` : ''}${nurFuss(p, wegMarken(p).f) ? `<span class="marken">${wegMarken(p).marken}</span>` : kBalken(p, false, true)}<small>${ab ? (min ? lang(+min) + ' insgesamt' : '') : esc(p.weg.replace(/ · /g, ', '))}</small></div></div>`;
 }
 
 // ---- Bahnfahrt Schritt für Schritt ----
@@ -380,7 +385,10 @@ function fahrtZeiten(p) {
   const null0 = ab ? minuten(ab) - erste.ab : los, ende = null0 + f[f.length - 1].an, an = minuten(p.an), passt = an == null || Math.abs(((ende - an + 2160) % 1440) - 720) <= 10;
   return { f, null0, passt, um: m => passt ? uhr(null0 + m) : '' };
 }
-const ortName = (h, sonst) => h.ja ? `${esc(h.n || h.ja)}${h.nr ? ` <i class="nr">${esc(h.nr)}</i>` : ''}<small lang="ja">${esc(h.ja)}</small>` : esc(sonst);
+const ortZeile = (h, was) => `<small><span>${was}</span>${h.ja ? `<span lang="ja">${esc(h.ja)}</span>` : ''}${h.nr ? `<span class="nr">${esc(h.nr)}</span>` : ''}</small>`, ortKurz = (h, sonst) => esc(h.n || h.ja || sonst);
+// Linie als farbiges Schild, daneben die Art des Zuges, denn nicht jeder hält überall
+const lSchild = t => `<span class="lschild" style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieName(t.linie))}</span>`;
+const zugArt = s => (s.match(/(Airport Rapid|Limited Express|Commuter Express|Semi Express|Rapid|Express|Local)(?: Service| Train)*\s*$/) || [])[1] || '', ZUG = { 'Airport Rapid': 'Schnellzug (Airport Rapid)', 'Limited Express': 'Schnellzug (Limited Express)', 'Commuter Express': 'Schnellzug (Commuter Express)', 'Semi Express': 'Schnellzug (Semi Express)', Rapid: 'Schnellzug (Rapid)', Express: 'Schnellzug (Express)', Local: 'Hält überall (Local)' };
 const tor = t => t.replace(/番?出?入?口$/, '');
 const wagen = v => { const o = [/前/.test(v) && 'vorn', /中/.test(v) && 'in der Mitte', /後/.test(v) && 'hinten'].filter(Boolean); return o.length && o.length < 3 ? o.join(' oder ') : ''; };
 // Was ist laut Zeitplan gerade dran? Nur für den heutigen Tag, mit Uhrzeiten und solange ihr unterwegs seid
@@ -391,7 +399,7 @@ function fahrtJetzt(p) {
 }
 function fahrtBlock(p) {
   const j = fahrtJetzt(p); if (!j || !fahrtSatz(p)) return '';
-  const { t, i, m, z } = j, n = z.f.slice(i + 1).find(x => x.linie), schild = x => `<span class="marken"><em style="--l:${x.farbe || 'var(--c)'};--s:${x.farbe && hell(x.farbe) ? '#15191a' : '#fff'}">${ic(x.bus ? 'bus' : 'bahn')}${esc(linieKurz(x.linie))}</em></span>`;
+  const { t, i, m, z } = j, n = z.f.slice(i + 1).find(x => x.linie), schild = lSchild;
   const rest = t.linie ? (t.halte || []).filter(x => x[2] > m).length + 1 : 0, teil = (b, s, x) => `<div class="fahrt">${ic(t.linie ? (t.bus ? 'bus' : 'bahn') : 'fuss')}<div>${x ? schild(x) : ''}<b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div></div>`;
   if (!t.linie) return n ? teil('Zu ' + n.von.n, `Abfahrt um ${z.um(n.ab)}`, n) : teil('Das letzte Stück zu Fuß', '');
   return m < t.ab ? teil('Warten in ' + t.von.n, `Abfahrt etwa ${z.um(t.ab)}`, t) : teil('Aussteigen in ' + t.nach.n, `Etwa ${z.um(t.an)}, ${rest === 1 ? 'nächster Halt' : 'noch ' + rest + ' Halte'}`, t);
@@ -405,17 +413,18 @@ function fahrtSatz(p) {
   return `Jetzt in ${t.linie}. Aussteigen in ${t.nach.n} um etwa ${z.um(t.an)}, ${rest === 1 ? 'das ist der nächste Halt' : 'noch ' + rest + ' Halte'}`;
 }
 function fahrtSchritte(z, j) {
-  const letzte = z.f.length - 1;
+  const letzte = z.f.length - 1, f = z.f;
   const schritt = (t, i) => {
-    const hier = j && j.i === i ? ' dran' : '', umst = i && t.linie && z.f.slice(0, i).some(x => x.linie), dauer = t.an - t.ab;
-    if (!t.linie) return dauer < 1 ? '' : `<li class="fuss${hier}"><time>${z.um(t.ab)}</time><div><b>${dauer} Min zu Fuß</b><small>${i === letzte ? (t.von.tor ? 'Nehmt Ausgang ' + esc(tor(t.von.tor)) + ', dann zum Ziel' : 'Zum Ziel') : i ? 'Umsteigen' : 'Zum Bahnhof' + (t.nach.tor ? ', Eingang ' + esc(tor(t.nach.tor)) : '')}</small></div></li>`;
-    const n = (t.halte || []).length + 1, vorn = wagen(t.vorn);
-    return `<li class="bahn${hier}" style="--l:${t.farbe || 'var(--c)'}"><time>${z.um(t.ab)}</time><div><p class="mut">${umst ? 'Umsteigen' : 'Einsteigen'}</p><b>${ortName(t.von, 'Haltestelle')}</b>
-      <div class="linie"><b>${esc(t.linie)}</b><span>Richtung ${esc(t.hin || t.hinJa)} <span lang="ja">${esc(t.hinJa)}</span></span>${vorn ? `<span>Am besten ${vorn} einsteigen</span>` : ''}</div>
-      ${t.halte && t.halte.length ? `<details><summary>${n === 1 ? '1 Halt' : n + ' Halte'}, ${dauer} Min</summary><ul>${t.halte.map(h => `<li><span>${z.um(h[2])}</span><span>${esc(h[0])} <small lang="ja">${esc(h[1])}</small></span></li>`).join('')}</ul></details>` : `<p class="mut">${n === 1 && t.halte ? 'Nächster Halt' : ''}${n === 1 && t.halte ? ', ' : ''}${dauer} Min</p>`}</div></li>
-      <li class="raus"><time>${z.um(t.an)}</time><div><p class="mut">Aussteigen</p><b>${ortName(t.nach, 'Haltestelle')}</b></div></li>`;
+    const hier = j && j.i === i ? ' dran' : '', dauer = t.an - t.ab, vorher = f.slice(0, i).reverse().find(x => x.linie), danach = f.slice(i + 1).find(x => x.linie);
+    const gleich = vorher && t.linie && vorher.nach.ja && vorher.nach.ja === t.von.ja;
+    if (!t.linie) return dauer < 1 || vorher && danach && vorher.nach.ja && vorher.nach.ja === danach.von.ja ? '' : `<li class="fuss${hier}"><time>${z.um(t.ab)}</time><div><b>${dauer} Min zu Fuß ${i === letzte ? 'zum Ziel' : i ? 'zum Umsteigen' : danach && danach.bus ? 'zur Haltestelle' : 'zum Bahnhof'}${i === letzte ? (t.von.tor ? ', Ausgang ' + esc(tor(t.von.tor)) : '') : !i && t.nach.tor ? ', Eingang ' + esc(tor(t.nach.tor)) : ''}</b></div></li>`;
+    const n = (t.halte || []).length + 1, vorn = wagen(t.vorn), art = zugArt(t.linie), um = danach && t.nach.ja && danach.von.ja === t.nach.ja ? danach.ab - t.an : 0, hin = t.hin || t.hinJa;
+    return `<li class="bahn${gleich ? ' wechsel' : ''}${hier}" style="--l:${t.farbe || 'var(--c)'}"><time>${z.um(t.ab)}</time><div>${gleich ? '' : `<b>${ortKurz(t.von, 'Haltestelle')}</b>${ortZeile(t.von, 'Einsteigen')}`}
+      ${lSchild(t)}${hin ? `<small><span>Richtung ${esc(hin)}</span>${t.hin && t.hinJa ? `<span lang="ja">${esc(t.hinJa)}</span>` : ''}</small>` : ''}${ZUG[art] ? `<small>${ZUG[art]}</small>` : ''}${vorn ? `<small>Am besten ${vorn} einsteigen</small>` : ''}
+      ${t.halte && t.halte.length ? `<details><summary>${n} Halte, ${lang(dauer)}</summary><ul>${t.halte.map(h => `<li><span>${z.um(h[2])}</span><span>${esc(h[0])} <small lang="ja">${esc(h[1])}</small></span></li>`).join('')}</ul></details>` : `<small>${t.halte ? 'Nächster Halt, ' : ''}${lang(dauer)}</small>`}</div></li>
+      <li class="raus"><time>${z.um(t.an)}</time><div><b>${ortKurz(t.nach, 'Haltestelle')}</b>${ortZeile(t.nach, um > 0 ? `Umsteigen, ${lang(um)} Zeit` : danach ? 'Umsteigen' : 'Aussteigen')}</div></li>`;
   };
-  return `<ol class="schritte">${z.f.map(schritt).join('')}</ol>`;
+  return `<ol class="schritte">${f.map(schritt).join('')}</ol>`;
 }
 function fahrtBlatt(w) {
   const p = punkt(waehle(w)), z = fahrtZeiten(p);
@@ -1238,24 +1247,34 @@ const linieKurz = s => s.replace(/\s*\(.*$/, '').replace(/ Line (Local|Rapid|Exp
 function textSchritte(p) {
   const los = minuten(p.los), bahn = p.weg.match(/^Bahn ab (\d\d:\d\d) · an (\d\d:\d\d)/), min = wegMin(p.weg), ziel = namen(p.was).gross.split(/, (?:danach|der|und) /)[0].replace(/^Zurück zum Hotel.*/, 'Hotel');
   const fuss = (zeit, b, s) => `<li class="fuss"><time>${zeit}</time><div><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div></li>`;
-  const fahrt = (zeit, art, b, s, farbe, icon) => `<li class="bahn" style="--l:${farbe || 'var(--c)'}"><time>${zeit}</time><div><p class="mut">${art}</p><b class="mit">${ic(icon)}${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div></li>`;
-  const ende = `<li class="raus"><time>${esc((p.an || '').slice(0, 5))}</time><div><p class="mut">Ankunft</p><b>${esc(ziel)}</b></div></li>`;
+  const fahrt = (zeit, art, b, s, farbe, icon) => `<li class="bahn" style="--l:${farbe || 'var(--c)'}"><time>${zeit}</time><div><b>${esc(b)}</b><small>${art}${s ? ', ' + esc(s) : ''}</small></div></li>`;
+  const ende = `<li class="raus"><time>${esc((p.an || '').slice(0, 5))}</time><div><b>${esc(ziel)}</b><small>Ankunft</small></div></li>`;
   let o;
   if (bahn) {
     const vor = los == null ? 0 : minuten(bahn[1]) - los, linien = ausText(p);
     o = (vor > 0 ? fuss(esc(p.los.slice(0, 5)), `${vor} Min bis zur Abfahrt`, 'Zu Fuß zum Bahnhof') : '') + linien.map((t, i) => fahrt(i ? '' : bahn[1], i ? 'Umsteigen' : 'Einsteigen', t.linie, '', t.farbe, 'bahn')).join('');
   } else if (mittel(p.weg) === 'fuss') {
     const art = (p.weg.match(/^(?:an \d\d:\d\d · )?zu Fuß ([^·]+?) ·/) || [])[1];
-    o = fuss(esc((p.los || '').slice(0, 5)), min ? `${min} Min zu Fuß` : 'Zu Fuß', `${art ? art.replace(/^./, c => c.toUpperCase()) + ', bis ' : 'Bis '}${ziel}`);
+    o = fuss(esc((p.los || '').slice(0, 5)), `${art ? art.replace(/^./, c => c.toUpperCase()) + ', bis ' : 'Bis '}${ziel}`, '');
   } else {
     const rest = [], teile = p.weg.split(/ · |, (?=\d+ (?:Min|h)\b(?! zu Fuß))/).filter(x => !/^(an \d\d:\d\d|\d+ (Min|h)\b.*)$/i.test(x) && !(/^(im Freepass|bis Odawara|dazu )/.test(x) && rest.push(x))).join(', ').split(/, (?:dann )?(?!vorher|Preis|Umstieg|mit )/);
     o = teile.map((t, i) => {
-      const zeit = (t.match(/ um (\d\d:\d\d)/) || [])[1] || (i ? '' : (p.los || '').slice(0, 5)), text = t.replace(/ um \d\d:\d\d/, '').replace(/^./, c => c.toUpperCase());
+      const zeit = (t.match(/ um (\d\d:\d\d)/) || [])[1] || '', text = t.replace(/ um \d\d:\d\d/, '').replace(/^./, c => c.toUpperCase());
       return /^(kurz |das letzte Stück |\d+ Min )?zu Fuß|^mit Fußwegen/i.test(t) ? fuss(zeit, text) : fahrt(zeit, i && !/^(kurz|zu Fuß)/i.test(teile[i - 1]) ? 'Weiter mit' : 'Einsteigen', text, '', '', mittel(text) === 'fuss' ? 'bahn' : mittel(text));
     }).join('') + (rest.length ? `<li class="fuss"><time></time><div><small>${esc(rest.join(', ').replace(/^./, c => c.toUpperCase()))}</small></div></li>` : '');
   }
   return `<ol class="schritte">${o}${mittel(p.weg) === 'fuss' && !bahn ? '' : ende}</ol>`;
 }
+// Der Weg als Balken: zu Fuß mit Minuten, jede Bahn in ihrer Farbe, breiter bei längerer Fahrt
+const linieName = s => linieKurz(s).replace(/ Line$/, '').replace(/^(JR|Keio|Tokyu|Tobu|Hankyu|Keihan)\s+(?=\S)/, '').replace(/^Odakyu .*/, 'Odakyu').replace(/^.*\bBus\b.*?(\d+).*$/, 'Bus $1').replace(/^Tokyo Monorail.*/, 'Monorail').replace(/^.*\b(Hikari|Kodama|Nozomi|Sakura|Mizuho)\b(?: No\.?)?( \d+)?.*/i, '$1$2').replace(/^(.*) (Airport Rapid|Limited Express|Commuter Express|Semi Express|Rapid|Express|Local)( Service| Train)*$/, '$1').replace(/^(.*\S) Line$/, '$1');
+function kBalken(p, vorAus, schmal) {
+  const { f, namen1 } = wegMarken(p, vorAus), min = wegMin(p.weg), m = mittel(p.weg), linien = f.length ? f : namen1;
+  const fuss = t => `<span class="geh">${ic('fuss')}${schmal ? '' : t + ' Min'}</span>`, bahn = t => `<span style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'};flex-grow:${schmal ? 1 : Math.max(6, Math.min(30, (t.an - t.ab) || 10))};min-width:${schmal ? 0 : Math.min(linien.length > 5 ? 64 : 92, 16 + linieName(t.linie).length * 8)}px">${t.bus ? ic('bus') : ''}<em>${esc(linieName(t.linie))}</em></span>`;
+  // mehr als zwei Fußwege passen nicht in eine Zeile, dann zählt der Umstieg nicht extra
+  const teile = linien.filter((t, i) => t.linie || !schmal && (i === 0 || i === linien.length - 1));
+  return `<div class="kweg${schmal ? ' klein' : ''}">${teile.length ? teile.map(t => t.linie ? bahn(t) : fuss(t.an - t.ab)).join('') : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<span style="--l:var(--c);--s:#fff">${ic(m)}<em>${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em></span>`}</div>`;
+}
+const nurFuss = (p, f) => mittel(p.weg) === 'fuss' && !f.length;
 // Linien als farbige Schilder, im Plan, unter „Jetzt“ und im Blatt gleich
 function wegMarken(p, vorAus) {
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
@@ -1267,10 +1286,9 @@ const altZeit = (neu, alt) => alt != null && Math.abs(neu - alt) >= 3 ? `<s>${uh
 function bein(p, w, heute, auf, vorbei, faehrt, vorAus, zeit, zt) {
   if (!p.weg || p.von === p.nach) return '';
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
-  const { namen1, marken } = wegMarken(p, vorAus);
-  const schiene = f.length ? f.map(t => `<i class="${t.linie ? '' : 'geh'}" style="flex:${Math.max(t.an - t.ab, 3)};--l:${t.linie ? t.farbe || 'var(--c)' : 'var(--mut)'}"></i>`).join('') : `<i class="${m === 'fuss' ? 'geh' : ''}" style="flex:1;--l:${m === 'fuss' ? 'var(--mut)' : (namen1[0] || {}).farbe || 'var(--c)'}"></i>`;
+  const { marken } = wegMarken(p, vorAus);
   const bahnAb = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
-  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${zt ? uhr(zt.l) + altZeit(zt.l, zt.sl) : esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene">${auf ? '<i class="geh" style="flex:1;--l:var(--line)"></i>' : schiene}</span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}${auf ? `<b class="offen">${m === 'fuss' && !f.length ? 'Zu Fuß' : min ? lang(+min) + ' unterwegs' : 'Unterwegs'}</b>` : `<span class="marken">${marken}</span>`}${!auf && min && !(m === 'fuss' && !f.length) ? `<small>${bahnAb && !vorAus ? `Bahn um ${zt ? uhr(zt.l + minuten(bahnAb) - minuten(p.los)) : bahnAb}, ` : ''}${lang(+min)} unterwegs</small>` : ''}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' kommt' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
+  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${zt ? uhr(zt.l) + altZeit(zt.l, zt.sl) : esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene"><i class="geh" style="flex:1;--l:var(--mut)"></i></span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}${auf ? `<b class="offen">${m === 'fuss' && !f.length ? (min ? min + ' Min zu Fuß' : 'Zu Fuß') : min ? lang(+min) + ' unterwegs' : 'Unterwegs'}</b>` : nurFuss(p, f) ? `<span class="marken">${marken}</span>` : `<span class="kurz"><b class="offen">${min ? lang(+min) : 'Unterwegs'}</b>${bahnAb && !vorAus ? `<small>Bahn um ${zt ? uhr(zt.l + minuten(bahnAb) - minuten(p.los)) : bahnAb}</small>` : ''}</span>${kBalken(p, vorAus, true)}`}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' kommt' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
 }
 // Zeit zwischen „fertig“ und „losgehen“, aus den Zeiten der Tabelle gerechnet
 const puffer = (z, folgt, d) => { const n = z && folgt && minuten(z.p.an) != null ? folgt.l - z.a - d : 0; return n > 0 ? `<small class="fertig"><b>Fertig um ${uhr(z.a + d)}</b>, ${lang(n)} ${n > 30 ? 'frei' : 'Puffer'}</small>` : ''; };
@@ -1587,26 +1605,56 @@ const ortVon = adresse => { for (const t of Object.values(kartenDaten)) { for (c
 // MapLibre zeichnet die Karte aus eigenen Kartenstücken im Ordner karte/. Kommt erst beim ersten Öffnen dazu.
 const kLaden = () => window.maplibregl ? Promise.resolve() : new Promise((gut, schlecht) => {
   const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'karte.css'; document.head.appendChild(c);
-  const s = document.createElement('script'); s.src = 'karte.js?9ed15dd0'; s.onload = gut; s.onerror = () => { s.remove(); schlecht(new Error('Karte')); }; document.head.appendChild(s);
+  const s = document.createElement('script'); s.src = 'karte.js?1ace59e7'; s.onload = gut; s.onerror = () => { s.remove(); schlecht(new Error('Karte')); }; document.head.appendChild(s);
 });
 const dunkel = () => matchMedia('(prefers-color-scheme: dark)').matches, LEER = { type: 'FeatureCollection', features: [] };
 const kFarbe = ort => (dunkel() ? { Tokyo: '#ff7566', Hakone: '#35c2b8', Kyoto: '#cf8be3', Osaka: '#ffa04d', Hiroshima: '#7fb0ff' } : { Tokyo: '#c8281a', Hakone: '#0b6f6a', Kyoto: '#76288a', Osaka: '#a94d00', Hiroshima: '#1c57b0' })[ort] || (dunkel() ? '#b4c0c5' : '#3a4650');
 function kZeichen(art) {
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 44; g.scale(2, 2); g.lineCap = g.lineJoin = 'round';
-  if (art === 'pfeil') { g.strokeStyle = dunkel() ? '#15191b' : '#fff'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(8.5, 7); g.lineTo(13, 11); g.lineTo(8.5, 15); g.stroke(); }
+  if (art === 'leer') return g.getImageData(0, 0, 44, 44);
   else if (art === 'station') { g.fillStyle = dunkel() ? '#8a979d' : '#5b676c'; g.beginPath(); g.roundRect(4, 4, 14, 14, 4); g.fill(); g.strokeStyle = g.fillStyle; g.fillStyle = dunkel() ? '#15191b' : '#fff'; g.beginPath(); g.roundRect(7, 6.500, 8, 7.500, 2); g.fill(); g.fillStyle = dunkel() ? '#8a979d' : '#5b676c'; g.fillRect(8, 8, 6, 2.500); g.fillRect(7.500, 15, 2, 1.500); g.fillRect(12.500, 15, 2, 1.500); }
   else { g.fillStyle = dunkel() ? '#6f7c82' : '#7c888d'; g.beginPath(); g.roundRect(7, 7, 8, 8, 2); g.fill(); }
   return g.getImageData(0, 0, 44, 44);
 }
 function kStil() {
-  const q = K.quelle, farbe = ['get', 'farbe'], breit = (a, b) => ['interpolate', ['linear'], ['zoom'], 9, ['*', ['get', 'dick'], a], 15, ['*', ['get', 'dick'], b]], rund = { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'hoch'] };
-  const wege = (id, filter, mehr) => ({ id, type: 'line', source: 'wege', filter, layout: rund, paint: { 'line-color': farbe, 'line-width': breit(3.5, 5.5), ...mehr } }), unten = KARTENSTIL(dunkel()), i = unten.findIndex(x => x.id === 'wassername');
-  return { version: 8, glyphs: K.ordner + 'f/{fontstack}/{range}.pbf', sources: { k: q, g: K.grob, wege: { type: 'geojson', data: LEER }, genau: { type: 'geojson', data: LEER } }, layers: [...unten.slice(0, i),
-    { ...wege('w-rand', ['!=', ['get', 'strich'], 'fuss']), paint: { 'line-color': dunkel() ? '#0f1214' : '#fff', 'line-width': breit(6.5, 9), 'line-opacity': .9 } },
-    { ...wege('w-randfuss', ['==', ['get', 'strich'], 'fuss']), paint: { 'line-color': dunkel() ? '#0f1214' : '#fff', 'line-width': breit(6, 9), 'line-opacity': .75 } },
-    wege('w-voll', ['==', ['get', 'strich'], 'voll']), wege('w-fuss', ['==', ['get', 'strich'], 'fuss'], { 'line-dasharray': [.01, 1.7] }), wege('w-strich', ['==', ['get', 'strich'], 'strich'], { 'line-dasharray': [1.6, 1.8] }),
-    { id: 'w-pfeil', type: 'symbol', source: 'wege', filter: ['all', ['==', ['get', 'dran'], 1], ['==', ['get', 'strich'], 'voll']], layout: { 'symbol-placement': 'line', 'symbol-spacing': 90, 'icon-image': 'pfeil', 'icon-size': .8, 'icon-allow-overlap': true, 'icon-ignore-placement': true } },
-    { id: 'genau', type: 'fill', source: 'genau', paint: { 'fill-color': '#1a73e8', 'fill-opacity': .14 } }, ...unten.slice(i)] };
+  const q = K.quelle, farbe = ['get', 'farbe'], breit = (a, b) => ['interpolate', ['linear'], ['zoom'], 9, ['*', ['get', 'dick'], a], 15, ['*', ['get', 'dick'], b]], mehr = (a, b, x) => ['interpolate', ['linear'], ['zoom'], 9, ['+', x, ['*', ['get', 'dick'], a]], 15, ['+', x, ['*', ['get', 'dick'], b]]], rund = { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'hoch'] };
+  const wege = (id, filter, paint) => ({ id, type: 'line', source: 'wege', filter, layout: rund, paint: { 'line-color': farbe, 'line-width': breit(4, 5.5), ...paint } }), unten = KARTENSTIL(dunkel()), i = unten.findIndex(x => x.id === 'wassername'), fuss = ['==', ['get', 'strich'], 'fuss'];
+  return { version: 8, glyphs: K.ordner + 'f/{fontstack}/{range}.pbf', sources: { k: q, g: K.grob, m: { type: 'vector', tiles: ['pmtiles://karte/{z}/{x}/{y}'], minzoom: 14, maxzoom: 14 }, wege: { type: 'geojson', data: LEER }, frei: { type: 'geojson', data: LEER }, genau: { type: 'geojson', data: LEER } }, layers: [...unten.slice(0, i),
+    wege('w-rand', ['!=', ['get', 'strich'], 'fuss'], { 'line-color': dunkel() ? '#0c0f10' : '#fff', 'line-width': mehr(4, 5.5, 3.5) }), wege('w-randfuss', fuss, { 'line-color': dunkel() ? '#0c0f10' : '#fff', 'line-width': mehr(3.6, 5, 3), 'line-opacity': .8 }),
+    wege('w-voll', ['==', ['get', 'strich'], 'voll']), wege('w-fuss', fuss, { 'line-width': breit(3.6, 5), 'line-dasharray': [.01, 1.75] }), wege('w-strich', ['==', ['get', 'strich'], 'strich'], { 'line-dasharray': [1.6, 1.8] }),
+    { id: 'genau', type: 'fill', source: 'genau', paint: { 'fill-color': '#1a73e8', 'fill-opacity': .14 } }, ...unten.slice(i),
+    // Unsichtbare Zeichen halten Strecke und Zahlen frei, damit kein Ortsname darauf oder darunter steht
+    { id: 'w-frei', type: 'symbol', source: 'wege', layout: { 'symbol-placement': 'line', 'symbol-spacing': 12, 'icon-image': 'leer', 'icon-size': .8, 'icon-allow-overlap': true, 'icon-padding': 0 } },
+    { id: 'z-frei', type: 'symbol', source: 'frei', layout: { 'icon-image': 'leer', 'icon-size': 1.3, 'icon-allow-overlap': true, 'icon-padding': 0 } }] };
+}
+// Bahnhöfe mit Koordinaten, damit jede Linie ihre eigene Farbe bekommt und Umstiege zu sehen sind
+const bahnhof = n => (K.bahnhof || {})[String(n || '').replace(/[〈（(〔\[].*/, '').replace(/ヶ/g, 'ケ').trim()] || [];
+// Teilt den Verlauf einer Fahrt an den Umstiegen. Fehlt ein Bahnhof, bleibt der Verlauf dort einfarbig.
+function kAbschnitte(p, plan) {
+  const schritte = ((plan && plan.fahrt && plan.fahrt.teile) || []).filter(t => t.linie), text = plan && !schritte.length ? ausText(plan) : [], halte = [], teile = [];
+  const nah = (l, name, ab) => { let b = null; bahnhof(name).forEach(o => { for (let i = ab; i < l.length; i++) { const m = meter(l[i], o); if (!b || m < b.m) b = { m, i, o }; } }); return b && b.m < 600 ? b : null; };
+  const halt = (o, h) => { const name = h.n || h.ja; if (!halte.some(x => meter(x.ort, o) < (x.name === name ? 700 : 100))) halte.push({ ort: o, name }); };
+  let n = 0;
+  (p.teile || []).forEach(t => {
+    const l = kLinie(t); if (!l || l.length < 2) return;
+    if (['fuss', 'flug', 'schiff', 'seil'].includes(t[0]) || !schritte.length) return teile.push({ art: t[0], l, farbe: text.length === 1 && t[0] !== 'fuss' ? text[0].farbe : '' });
+    let ab = 0; const start = schritte[n] && nah(l, schritte[n].von.ja, 0); if (start) halt(l[start.i], schritte[n].von);
+    while (n < schritte.length) {
+      const s = schritte[n], b = nah(l, s.nach.ja, ab), ende = !b || n === schritte.length - 1 || meter(l[l.length - 1], l[b.i]) < 250;
+      // passt der nächste Ausstieg nicht zu diesem Stück, gehört er zum folgenden
+      if (!b) { const spaeter = schritte.slice(n + 1).some(x => nah(l, x.nach.ja, ab)); teile.push({ art: t[0], l: l.slice(ab), farbe: spaeter ? '' : s.farbe }); n++; if (spaeter) n = schritte.length; ab = l.length; break; }
+      const bis = ende ? l.length - 1 : b.i; if (bis > ab) teile.push({ art: t[0], l: l.slice(ab, bis + 1), farbe: s.farbe });
+      halt(l[b.i], s.nach); ab = bis; n++; if (ende) break;
+    }
+    if (ab < l.length - 1) teile.push({ art: t[0], l: l.slice(ab), farbe: '' });
+  });
+  // kleine Lücke zwischen Adresse und Straße schließen
+  if (teile.length) {
+    const v = teile[0], h = teile[teile.length - 1], lueck = (o, x) => { const m = o ? meter(o, x) : 0; return m > 8 && m < 300; };
+    if (lueck(p.a, v.l[0])) v.art === 'fuss' ? v.l = [p.a, ...v.l] : teile.unshift({ art: 'fuss', l: [p.a, v.l[0]], farbe: '' });
+    if (lueck(p.z, h.l[h.l.length - 1])) h.art === 'fuss' ? h.l = [...h.l, p.z] : teile.push({ art: 'fuss', l: [h.l[h.l.length - 1], p.z], farbe: '' });
+  }
+  return { teile, halte };
 }
 // wohin: 'tag' (im Plan) oder 'reise' (ganze Reise). Nach jedem Zeichnen der Seite aufgerufen.
 function karteEinsetzen() {
@@ -1617,17 +1665,18 @@ function karteEinsetzen() {
     K = { kasten: document.createElement('div') }; K.kasten.id = 'kkasten';
     K.kasten.innerHTML = '<div id="kmap"></div>'; K.pins = []; K.gruppen = []; K.linien = [];
     kLaden().then(() => {
-      K.ordner = new URL('karte/', document.baseURI).href;
+      K.ordner = new URL('karte-2/', document.baseURI).href;
+      fetch(K.ordner + 'bahnhoefe.json').then(a => a.json()).then(b => { K.bahnhof = b; K.bild = ''; if (K.da && $('kartenplatz')) kMalen(false); }).catch(() => {});
       const pm = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', pm.tile); pm.add(new pmtiles.PMTiles(new KARTENSTUECKE(K.ordner)));
       K.quelle = { type: 'vector', url: 'pmtiles://karte' }; K.grob = { type: 'vector', tiles: ['pmtiles://karte/{z}/{x}/{y}'], minzoom: 0, maxzoom: 8 };
       K.map = new maplibregl.Map({ container: K.kasten.firstChild, style: kStil(), center: [139.76, 35.68], zoom: 11, minZoom: 3.5, maxZoom: 18.5, maxBounds: [[117, 20], [155, 50]], attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 120, localIdeographFontFamily: '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif' });
       K.map.touchZoomRotate.disableRotation();
-      K.map.on('styleimagemissing', e => { if (['pfeil', 'station', 'ausgang'].includes(e.id) && !K.map.hasImage(e.id)) K.map.addImage(e.id, kZeichen(e.id), { pixelRatio: 2 }); });
+      K.map.on('styleimagemissing', e => { if (['leer', 'station', 'ausgang'].includes(e.id) && !K.map.hasImage(e.id)) K.map.addImage(e.id, kZeichen(e.id), { pixelRatio: 2 }); });
       let drueck = 0; const los = () => clearTimeout(drueck), neu = p => { if (ansicht === 'plan' && !$('blatt').open) neuBlatt({ p: [p.lat, p.lng] }); };
       K.map.on('contextmenu', e => neu(e.lngLat));
       K.map.on('touchstart', e => { los(); if (e.points.length === 1) drueck = setTimeout(() => neu(e.lngLat), 650); }); ['touchend', 'touchmove', 'touchcancel', 'movestart'].forEach(x => K.map.on(x, los));
       K.map.on('dragstart', () => { folgeMir = false; kOrtKnopf(); });
-      let uhrwerk = 0; K.map.on('move', () => { if (!uhrwerk) uhrwerk = setTimeout(() => { uhrwerk = 0; kZahlen(); }, 140); }); K.map.on('moveend', kZahlen);
+      let uhrwerk = 0; K.map.on('move', () => { if (!uhrwerk) uhrwerk = setTimeout(() => { uhrwerk = 0; kZahlen(); }, 140); }); K.map.on('moveend', () => { kZahlen(); kFrei(); });
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { K.map.setStyle(kStil()); K.bild = ''; K.map.once('styledata', () => kMalen(false)); });
       K.map.once('load', () => { K.da = true; K.bild = ''; karteEinsetzen(); });
       K.zeigt = ''; karteEinsetzen();
@@ -1672,13 +1721,13 @@ function kMalen(passend) {
   const reise = K.zeigt === 'reise', bild = K.zeigt + kAuswahl + (reise ? Object.values(kartenDaten) : [kartenDaten[K.zeigt]]).map(t => t ? t.punkte.map(p => p.was + p.genau + (p.teile || []).length).join() : '').join('|') + (reise || !istHeute(K.zeigt) ? '' : Math.floor(jetzt().min / 5));
   if (bild === K.bild) return;
   K.bild = bild; const f = [], g = [], grenze = [];
-  const weg = (p, farbe, art) => (p.teile || []).forEach(t => {
-    const l = kLinie(t); if (!l || l.length < 2) return;
-    f.push({ type: 'Feature', properties: { farbe: art === 'war' ? (dunkel() ? '#66737a' : '#98a2a6') : art === 'leise' ? (dunkel() ? '#7c8a91' : '#87939a') : farbe, dick: art === 'dran' ? 1.25 : art === 'leise' || art === 'war' ? .75 : 1, hoch: art === 'dran' ? 3 : art === 'war' ? 0 : 1, dran: art === 'dran' || !art && !reise ? 1 : 0, strich: t[0] === 'fuss' ? 'fuss' : ['schiff', 'seil', 'flug', 'offen', 'zahn'].includes(t[0]) || !p.genau ? 'strich' : 'voll' }, geometry: { type: 'LineString', coordinates: l.map(x => [x[1], x[0]]) } });
-    K.linien.push(l); grenze.push(...l);
-  });
+  const weg = (p, farbe, art, plan) => { const x = kAbschnitte(p, plan); x.teile.forEach(t => {
+    const fuss = t.art === 'fuss', hellfuss = dunkel() ? '#e9eef0' : '#2b3437';
+    f.push({ type: 'Feature', properties: { farbe: art === 'war' ? (dunkel() ? '#66737a' : '#98a2a6') : art === 'dran' && fuss ? hellfuss : t.farbe && art === 'dran' ? t.farbe : farbe, dick: art === 'dran' ? 1.25 : art === 'war' ? .8 : 1, hoch: art === 'dran' ? 3 : art === 'war' ? 0 : 1, strich: fuss ? 'fuss' : ['schiff', 'seil', 'flug', 'offen', 'zahn'].includes(t.art) || !p.genau ? 'strich' : 'voll' }, geometry: { type: 'LineString', coordinates: t.l.map(x => [x[1], x[0]]) } });
+    K.linien.push(t.l); grenze.push(...t.l);
+  }); return x.halte; };
   K.linien = [];
-  const punkt_ = (ort, x) => { const da = g.find(y => meter(y.ort, ort) < 20); if (da) { da.teile.push(x); if (x.klasse === 'dran') da.klasse = 'dran'; if (x.hotel) { da.hotel = true; da.name = x.name; } } else g.push({ ort, teile: [x], klasse: x.klasse, hotel: x.hotel, name: x.name }); grenze.push(ort); };
+  const punkt_ = (ort, x) => { const da = g.find(y => !y.halt && !x.halt && meter(y.ort, ort) < 20); if (da) { da.teile.push(x); if (x.klasse === 'dran') da.klasse = 'dran'; if (x.hotel) { da.hotel = true; da.name = x.name; } } else g.push({ ort, teile: [x], klasse: x.klasse, hotel: x.hotel, halt: x.halt, name: x.name }); grenze.push(ort); };
   if (reise) {
     D.reise.tage.forEach(r => (kartenDaten[r.name] || { punkte: [] }).punkte.forEach(p => { if (p.art !== 'flug' || !/Frankfurt/.test(p.von + p.nach)) weg(p, kFarbe(r.ort)); }));
     D.buchungen.unterkuenfte.forEach(u => { const o = ortVon(u.adresse); if (o) punkt_(o, { hotel: true, name: u.was.split(':')[0], tu: () => TU.hotel(u.zeile) }); });
@@ -1686,19 +1735,35 @@ function kMalen(passend) {
     const t = kartenDaten[K.zeigt], farbe = kFarbe(info(K.zeigt).ort);
     if (t) {
       const h = istHeute(K.zeigt), l = D.tage[K.zeigt] && lage(D.tage[K.zeigt]), nun = jetzt().min, war = p => h && l && l.zeiten.some(z => z.p.was === p.was && z.a + z.d < nun);
-      t.punkte.forEach((p, i) => weg(p, farbe, i === kAuswahl ? 'dran' : war(p) ? 'war' : kAuswahl >= 0 ? 'leise' : ''));
-      if (t.basis && t.basis.ort) punkt_(t.basis.ort, { hotel: t.basis.hotel, name: t.basis.hotel ? 'Hotel' : 'Start', klasse: '', tu: () => kWaehlen(0) });
-      t.punkte.forEach((p, i) => { if (p.z) punkt_(p.z, { nr: i + 1, hotel: p.hotelZ, name: p.hotelZ ? 'Hotel' : name1(p), klasse: i === kAuswahl ? 'dran' : war(p) ? 'war' : kAuswahl >= 0 && i !== kAuswahl - 1 ? 'leise' : '', tu: () => kWaehlen(i) }); });
+      const p = t.punkte[kAuswahl], name = x => x.hotelZ ? 'Hotel' : name1(x);
+      if (p) {
+        // Ein Weg: nur Start, Ziel und Umstiege, damit nichts ablenkt
+        const plan = ((D.tage[K.zeigt] || {}).punkte || []).find(x => x.was === p.was && x.nach === p.nach), davor = t.punkte[kAuswahl - 1], halte = weg(p, farbe, 'dran', plan), i = kAuswahl;
+        if (p.z) punkt_(p.z, { nr: i + 1, name: name(p), hotel: p.hotelZ, klasse: 'dran', tu: () => kWaehlen(i) });
+        if (p.a && !(p.z && meter(p.a, p.z) < 20)) punkt_(p.a, { nr: p.hotelA || !davor ? 0 : i, hotel: p.hotelA, name: p.hotelA ? 'Hotel' : davor && davor.z && meter(davor.z, p.a) < 400 ? name1(davor) : 'Start', klasse: 'leise', tu: () => kWaehlen(Math.max(0, i - 1)) });
+        halte.forEach(x => punkt_(x.ort, { halt: true, name: x.name, klasse: 'halt' }));
+      } else {
+        t.punkte.forEach(p => weg(p, farbe, war(p) ? 'war' : ''));
+        if (t.basis && t.basis.ort) punkt_(t.basis.ort, { hotel: t.basis.hotel, name: t.basis.hotel ? 'Hotel' : 'Start', klasse: '', tu: () => kWaehlen(0) });
+        t.punkte.forEach((p, i) => { if (p.z) punkt_(p.z, { nr: i + 1, hotel: p.hotelZ, name: name(p), klasse: war(p) ? 'war' : '', tu: () => kWaehlen(i) }); });
+      }
     }
   }
   K.map.getSource('wege').setData({ type: 'FeatureCollection', features: f });
   K.pins.forEach(m => m.remove()); K.gruppen = g; $('kmap').style.setProperty('--kl', kFarbe(reise ? '' : info(K.zeigt).ort));
   K.pins = g.map((x, i) => {
-    const e = document.createElement('div'); e.className = 'kpin zu'; e.addEventListener('click', ev => { ev.stopPropagation(); kTipp(i); });
+    const e = document.createElement('div'); e.className = 'kpin zu'; if (!x.halt) e.addEventListener('click', ev => { ev.stopPropagation(); kTipp(i); });
     return new maplibregl.Marker({ element: e, anchor: 'top-left' }).setLngLat([x.ort[1], x.ort[0]]).addTo(K.map);
   });
   K.grenze = grenze; if (passend || K.passt) { kPassend(grenze); K.passt = false; }
-  kZahlen();
+  kZahlen(); kFrei();
+}
+// Plätze der Zahlen an die Karte melden, Ortsnamen weichen dann aus
+function kFrei() {
+  if (!K || !K.da || !K.probe || !K.map.getSource('frei')) return;
+  const o = []; K.probe.voll.forEach(v => { for (let x = v[0] + 12; x < v[2] + 8; x += 22) o.push([Math.min(x, v[2] - 10), (v[1] + v[3]) / 2]); });
+  const f = o.map(p => { const c = K.map.unproject(p); return { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [c.lng, c.lat] } }; }), t = JSON.stringify(f);
+  if (t !== K.freiText) { K.freiText = t; K.map.getSource('frei').setData({ type: 'FeatureCollection', features: f }); }
 }
 // Tippen auf einen Punkt: mehrere übereinander erst auseinanderziehen
 function kTipp(i) {
@@ -1713,24 +1778,24 @@ function kZahlen() {
   for (const l of K.linien) { let v = null; for (const o of l) { const p = pr(o); if (v) { if (Math.hypot(p[0] - v[0], p[1] - v[1]) < 3) continue; if (Math.max(v[0], p[0]) > -rand && Math.min(v[0], p[0]) < W + rand && Math.max(v[1], p[1]) > -rand && Math.min(v[1], p[1]) < H + rand) seg.push([v[0], v[1], p[0], p[1]]); } v = p; } }
   // trifft eine Strecke das Rechteck?
   const trifft = (s, x0, y0, x1, y1) => { if (Math.max(s[0], s[2]) < x0 || Math.min(s[0], s[2]) > x1 || Math.max(s[1], s[3]) < y0 || Math.min(s[1], s[3]) > y1) return false; let a = 0, b = 1; const dx = s[2] - s[0], dy = s[3] - s[1]; for (const [p, q] of [[-dx, s[0] - x0], [dx, x1 - s[0]], [-dy, s[1] - y0], [dy, y1 - s[1]]]) { if (!p) { if (q < 0) return false; continue; } const t = q / p; if (p < 0) a = Math.max(a, t); else b = Math.min(b, t); if (a > b) return false; } return true; };
-  const g = K.gruppen.map((x, i) => ({ x, i, p: pr(x.ort) })).sort((a, b) => (b.x.klasse === 'dran') - (a.x.klasse === 'dran') || (b.x.hotel ? 1 : 0) - (a.x.hotel ? 1 : 0) || (a.x.klasse === 'leise') - (b.x.klasse === 'leise')), weg = new Set(), voll = [];
+  const g = K.gruppen.map((x, i) => ({ x, i, p: pr(x.ort) })).sort((a, b) => (a.x.halt ? 1 : 0) - (b.x.halt ? 1 : 0) || (b.x.klasse === 'dran') - (a.x.klasse === 'dran') || (b.x.hotel ? 1 : 0) - (a.x.hotel ? 1 : 0) || (a.x.klasse === 'leise') - (b.x.klasse === 'leise')), weg = new Set(), voll = [];
   // Punkte, die aufeinander liegen, zusammenfassen
-  g.forEach(a => { if (weg.has(a.i)) return; a.mit = [a.x]; g.forEach(b => { if (b !== a && !weg.has(b.i) && !b.mit && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < 15) { weg.add(b.i); a.mit.push(b.x); } }); });
-  const sicht = g.filter(a => !weg.has(a.i)), oben = 64, unten = H - kUnten() - 20, mess = kZahlen.c || (kZahlen.c = document.createElement('canvas').getContext('2d'));
+  g.forEach(a => { if (weg.has(a.i)) return; a.mit = [a.x]; g.forEach(b => { if (b !== a && !weg.has(b.i) && !b.mit && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < (b.x.halt ? 13 : 15)) { weg.add(b.i); if (!b.x.halt) a.mit.push(b.x); } }); });
+  const sicht = g.filter(a => !weg.has(a.i)), oben = 64, unten = H - kUnten() - 20, knopf = $('kmaps') && !$('kmaps').hidden ? W - 20 - $('kmaps').offsetWidth : W, mess = kZahlen.c || (kZahlen.c = document.createElement('canvas').getContext('2d'));
   const punkte = sicht.map(a => [a.p[0] - 9, a.p[1] - 9, a.p[0] + 9, a.p[1] + 9, a.i]);
   weg.forEach(i => { K.pins[i].getElement().style.display = 'none'; K.gruppen[i].mit = null; });
   for (const a of sicht) {
-    const e = K.pins[a.i].getElement(), t = a.mit.flatMap(x => x.teile), nr = [...new Set(t.map(x => x.nr).filter(Boolean))].sort((x, y) => x - y), dran = a.mit.some(x => x.klasse === 'dran'), hotel = a.mit.some(x => x.hotel);
+    const e = K.pins[a.i].getElement(), t = a.mit.flatMap(x => x.teile), nr = [...new Set(t.map(x => x.nr).filter(Boolean))].sort((x, y) => x - y), dran = a.mit.some(x => x.klasse === 'dran'), hotel = a.mit.some(x => x.hotel), halt = !!a.x.halt;
     a.x.mit = a.mit; e.style.display = ''; e.style.zIndex = dran ? 3 : 1;
-    const zahl = dran && nr.includes(kAuswahl + 1) && nr.length > 1 ? String(kAuswahl + 1) : nr.length > 3 ? nr[0] + '–' + nr[nr.length - 1] : nr.join(' · '), nurHotel = hotel && a.mit.length === 1, name = a.mit.length > 1 && !dran ? '' : dran && !nurHotel ? name1(kPunkte(K.zeigt)[kAuswahl]) : a.x.name || '', kurz = name.length > 24 ? name.slice(0, 22).trim() + '…' : name;
-    const klasse = 'kpin' + (dran ? ' dran' : '') + (nurHotel ? ' hotel' : a.mit.every(x => x.teile.every(y => y.klasse === 'war')) ? ' war' : a.mit.every(x => x.klasse === 'leise') ? ' leise' : ''), hoehe = dran ? 34 : 28;
-    mess.font = '600 14px ' + getComputedStyle(document.body).fontFamily; const bName = mess.measureText(kurz).width + 2, bZahl = nurHotel ? 16 : mess.measureText(zahl).width * 1.25;
+    const zahl = dran && nr.includes(kAuswahl + 1) && nr.length > 1 ? String(kAuswahl + 1) : nr.length > 3 ? nr[0] + '–' + nr[nr.length - 1] : nr.join(' · '), nurHotel = hotel && a.mit.length === 1, name = halt ? a.x.name : a.mit.length > 1 && !dran ? '' : dran && !nurHotel ? name1(kPunkte(K.zeigt)[kAuswahl]) : a.x.name || '', kurz = name.length > 24 ? name.slice(0, 22).trim() + '…' : name;
+    const klasse = 'kpin' + (halt ? ' halt' : '') + (dran ? ' dran' : '') + (nurHotel ? ' hotel' : a.mit.every(x => x.teile.every(y => y.klasse === 'war')) ? ' war' : a.mit.every(x => x.klasse === 'leise') ? ' leise' : ''), hoehe = dran ? 34 : halt ? 22 : 28;
+    mess.font = (halt ? '700' : '600') + ' 14px ' + getComputedStyle(document.body).fontFamily; const bName = mess.measureText(kurz).width + 2, bZahl = halt ? 0 : nurHotel ? 16 : mess.measureText(zahl).width * 1.25;
     const sichtbar = a.p[0] > 4 && a.p[0] < W - 4 && a.p[1] > 4 && a.p[1] < unten; let best = null;
-    if (sichtbar) for (const mitName of (kurz && (zoom >= 13.5 || dran || K.zeigt === 'reise') ? [1, 0] : [0])) {
-      const b = Math.max(hoehe, bZahl + (dran ? 24 : 18) + (mitName ? bName + 6 : 0));
-      for (const r of [16, 24, 34, 46, 60, 78]) { for (let w = 0; w < 16; w++) {
+    if (sichtbar) for (const mitName of (kurz && (zoom >= 13.5 || kAuswahl >= 0 || K.zeigt === 'reise') ? halt ? [1] : [1, 0] : [0])) {
+      const b = halt ? bName + 2 : Math.max(hoehe, bZahl + (dran ? 24 : 18) + (mitName ? bName + (bZahl ? 6 : 0) : 0));
+      for (const r of halt ? [12, 17, 23, 30] : [16, 24, 34, 46, 60, 78]) { for (let w = 0; w < 16; w++) {
         const c = Math.cos(w * Math.PI / 8 - .4), s = Math.sin(w * Math.PI / 8 - .4), x0 = a.p[0] + c * r + (c > .35 ? 0 : c < -.35 ? -b : -b / 2), y0 = a.p[1] + s * r + (Math.abs(c) > .35 ? -hoehe / 2 : s > 0 ? 0 : -hoehe), x1 = x0 + b, y1 = y0 + hoehe;
-        if (x0 < 6 || x1 > W - 6 || y0 < 6 || y1 > unten - 4 || y0 < oben && (x0 < 262 || x1 > W - 70) || x1 > W - 70 && y0 < 128) continue;
+        if (x0 < 6 || x1 > W - 6 || y0 < 6 || y1 > unten - 4 || y0 < oben && (x0 < 262 || x1 > W - 70) || x1 > W - 70 && y0 < 128 || x1 > knopf && y1 > unten - 48) continue;
         if (voll.some(v => x0 < v[2] + 4 && x1 > v[0] - 4 && y0 < v[3] + 4 && y1 > v[1] - 4) || punkte.some(v => x0 < v[2] && x1 > v[0] && y0 < v[3] && y1 > v[1]) || seg.some(q => trifft(q, x0 - 6, y0 - 6, x1 + 6, y1 + 6))) continue;
         const wert = r + (mitName ? 0 : 0) + (s > .2 ? 4 : 0) + (e.w === w && e.r === r ? -12 : 0); if (!best || wert < best.wert) best = { wert, x0, y0, x1, y1, w, r, mitName };
       } if (best) break; }
@@ -1739,18 +1804,18 @@ function kZahlen() {
     e.className = klasse + (best ? '' : ' zu'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', (zahl ? 'Punkt ' + zahl + ', ' : '') + (name || t.map(x => x.name).join(', ')));
     if (!best) { if (e.h !== '0') { e.innerHTML = '<i></i>'; e.h = '0'; } continue; }
     e.w = best.w; e.r = best.r; voll.push([best.x0, best.y0, best.x1, best.y1]);
-    const bx = best.x0 - a.p[0], by = best.y0 - a.p[1], nx = Math.max(bx, Math.min(0, best.x1 - a.p[0])), ny = Math.max(by + hoehe * .3, Math.min(0, by + hoehe * .7)), lang_ = Math.hypot(nx, ny), html = `<u style="width:${lang_.toFixed(0)}px;transform:rotate(${Math.atan2(ny, nx).toFixed(3)}rad)"></u><i></i><b style="transform:translate(${bx.toFixed(0)}px,${by.toFixed(0)}px);width:${(best.x1 - best.x0).toFixed(0)}px">${nurHotel ? ic('hotel') : zahl}${best.mitName ? `<span>${esc(kurz)}</span>` : ''}</b>`;
+    const bx = best.x0 - a.p[0], by = best.y0 - a.p[1], nx = Math.max(bx, Math.min(0, best.x1 - a.p[0])), ny = Math.max(by + hoehe * .3, Math.min(0, by + hoehe * .7)), lang_ = Math.hypot(nx, ny), html = `<u style="width:${lang_.toFixed(0)}px;transform:rotate(${Math.atan2(ny, nx).toFixed(3)}rad)"></u><i></i><b style="transform:translate(${bx.toFixed(0)}px,${by.toFixed(0)}px);width:${(best.x1 - best.x0).toFixed(0)}px">${nurHotel ? ic('hotel') : halt ? '' : zahl}${best.mitName ? `<span>${esc(kurz)}</span>` : ''}</b>`;
     if (e.h !== html) { e.innerHTML = html; e.h = html; }
   }
   K.probe = { seg, voll, sicht: sicht.length };
 }
-const kUnten = () => { const k = $('kinfo'); return k && !k.hidden ? k.offsetHeight : 0; }, kRand = () => ({ top: 78, left: 48, right: 72, bottom: kUnten() + 48 });
+const kUnten = () => { const k = $('kinfo'); return k && !k.hidden ? k.offsetHeight : 0; }, kRand = () => ({ top: 78, left: 48, right: 72, bottom: kUnten() + ($('kmaps') && !$('kmaps').hidden ? 76 : 48) });
 // Kartenstücke gibt es nur für Japan. Der Flug aus Frankfurt zählt darum nicht für den Ausschnitt, sonst läge er mitten über Sibirien.
 const inJapan = x => x && x[0] > 24 && x[0] < 46.5 && x[1] > 122 && x[1] < 150;
 function kPassend(grenze) {
   const p = !/reise/.test(K.zeigt) && kPunkte(K.zeigt)[kAuswahl], alle = (p ? [p.a, p.z].filter(Boolean).concat((p.teile || []).flatMap(t => t[0] === 'flug' && ![p.a, p.z].every(inJapan) ? [] : kLinie(t) || [])) : grenze).filter(inJapan), punkte = p ? alle : alle.concat(K.gruppen.map(g => g.ort).filter(inJapan));
   const fern = !p && K.zeigt !== 'reise' && kPunkte(K.zeigt).some(x => x.art === 'flug' && ![x.a, x.z].every(inJapan)), nah = fern ? K.gruppen.map(g => g.ort).filter(inJapan).concat(kPunkte(K.zeigt).filter(x => x.art !== 'flug').flatMap(x => (x.teile || []).flatMap(t => kLinie(t) || [])).filter(inJapan)) : punkte;
-  const b = new maplibregl.LngLatBounds(); nah.forEach(x => b.extend([x[1], x[0]]));
+  const b = new maplibregl.LngLatBounds(), rest = nah.length || K.zeigt === 'reise' ? nah : kPunkte(K.zeigt).flatMap(x => [x.a, x.z]).concat([((kartenDaten[K.zeigt] || {}).basis || {}).ort]).filter(inJapan); rest.forEach(x => b.extend([x[1], x[0]]));
   if (b.isEmpty()) { K.map.jumpTo({ center: [138, 36.5], zoom: 4.6 }); return; }
   K.map.fitBounds(b, { padding: kRand(), maxZoom: p && p.art === 'flug' ? 9 : 16.8, animate: false });
 }
@@ -1758,20 +1823,21 @@ function kWaehlen(i) { kAuswahl = i; folgeMir = false; kOrtKnopf(); K.passt = tr
 function kNaechster() { const l = istHeute(K.zeigt) && D.tage[K.zeigt] && lage(D.tage[K.zeigt]), z = l && (l.unterwegs ? l.letzter : l.naechster), i = z ? kPunkte(K.zeigt).findIndex(x => x.was === z.p.was) : -1; return Math.max(0, i); }
 function kInfo() {
   const k = $('kinfo'), q = document.querySelector('.kquelle'), wahl = $('kwahl'); if (!k || !K) return;
-  if (K.zeigt === 'reise') { k.hidden = true; wahl.hidden = true; if (q) q.style.bottom = 0; return; }
+  if (K.zeigt === 'reise') { k.hidden = true; $('kmaps').hidden = true; wahl.hidden = true; if (q) q.style.bottom = 0; return; }
   const l = kPunkte(K.zeigt), p = l[kAuswahl], t = D.tage[K.zeigt], plan = p && (t || { punkte: [] }).punkte.find(x => x.was === p.was && x.nach === p.nach), heute = istHeute(K.zeigt);
   const pf = (r, aus) => `<button class="rund" data-tu="kGeh" data-w="${r}"${aus ? ' disabled' : ''} aria-label="${r < 0 ? 'Vorheriger' : 'Nächster'} Weg">${ic(r < 0 ? 'links' : 'rechts')}</button>`;
-  let mitte, unten = '';
+  let mitte, unten = '', maps = '';
   if (!l.length) mitte = '<span class="mitte"><b>Noch nichts geplant</b><small>Lange auf die Karte drücken, um einen Punkt einzutragen</small></span>';
   else if (!p) mitte = `<span class="mitte"><b>${l.length === 1 ? '1 Weg' : l.length + ' Wege'} an diesem Tag</b><small>Zahl antippen oder durchblättern</small></span>`;
   else {
     const fern = hier && p.z ? meter(hier, p.z) : null, z = plan && lage(t).zeiten.find(x => x.p === plan), vor = plan && !aus(plan) && t.punkte.slice(0, t.punkte.indexOf(plan)).some(x => aus(x) && x.nach === plan.von);
-    mitte = `<button class="mitte" data-tu="${plan ? 'detail' : ''}" data-w="${plan ? esc(K.zeigt + '|' + plan.zeile) : ''}"><b><i class="nr" style="font-style:normal">${kAuswahl + 1}</i>${esc(name1(p))}</b><small>${z ? `Los ${altZeit(z.l, z.sl)}${uhr(z.l)}, da ${altZeit(z.a, z.sa)}${uhr(z.a)}` : esc(p.an ? 'da ' + p.an.slice(0, 5) : '')}${fern != null && fern < 80000 ? ', ' + weit(fern) + ' von euch' : ''}</small></button>`;
-    if (plan && plan.von !== plan.nach) unten = `<div class="weg"><span class="marken">${wegMarken(plan, vor).marken}</span>${link(heute ? abHier(plan) : plan.karte && plan.karte.url || abHier(plan), 'Google Maps', 'voll', 'route')}</div>${p.genau ? '' : '<small>Der Verlauf ist hier nur ungefähr.</small>'}`;
+    mitte = `<button class="mitte" data-tu="${plan ? 'detail' : ''}" data-w="${plan ? esc(K.zeigt + '|' + plan.zeile) : ''}"><b><i class="nr" style="font-style:normal">${kAuswahl + 1}</i>${esc(name1(p))}</b><small>${z ? `Los ${altZeit(z.l, z.sl)}${uhr(z.l)}, da ${altZeit(z.a, z.sa)}${uhr(z.a)}${plan.von !== plan.nach && z.a > z.l ? ', ' + lang(z.a - z.l) : ''}` : esc(p.an ? 'da ' + p.an.slice(0, 5) : '')}${fern != null && fern < 80000 ? ', ' + weit(fern) + ' von euch' : ''}</small></button>`;
+    if (plan && plan.von !== plan.nach) { unten = kBalken(plan, vor) + (p.genau ? '' : '<small>Der Verlauf ist hier nur ungefähr.</small>'); maps = heute ? abHier(plan) : plan.karte && plan.karte.url || abHier(plan); }
   }
   k.hidden = false; wahl.hidden = l.length < 2; wahl.innerHTML = `<button data-tu="kTeil" data-w="weg" aria-pressed="${kAuswahl >= 0}">${heute ? 'Nächster Weg' : 'Ein Weg'}</button><button data-tu="kTeil" data-w="tag" aria-pressed="${kAuswahl < 0}">Ganzer Tag</button>`;
   const h = `<div class="kopf">${pf(-1, kAuswahl < 0)}${mitte}${pf(1, kAuswahl >= l.length - 1)}</div>${unten}`;
   if (k.innerHTML !== h) k.innerHTML = h; if (q) q.style.bottom = k.offsetHeight + 'px';
+  const g = $('kmaps'); g.hidden = !maps; if (maps) { g.href = maps; g.style.bottom = k.offsetHeight + 12 + 'px'; }
 }
 // Standort: nur auf Wunsch, bleibt auf dem Handy
 const ORTZU = 'Der Standort ist für diese Seite gesperrt. Am iPhone: Einstellungen, Datenschutz, Ortungsdienste, Safari.';
@@ -1806,7 +1872,7 @@ function kZuMir() {
 }
 function kOrtKnopf() { const k = $('kort'); if (k) k.classList.toggle('an', ortUhr != null && folgeMir); }
 const einmalOrt = () => hier && ortUhr != null ? Promise.resolve(hier) : new Promise((g, s) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(o => { hier = [o.coords.latitude, o.coords.longitude]; ortStand = Date.now(); ortGenau = o.coords.accuracy; merken.setz('handy-standort', '1'); g(hier); }, s, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }) : s());
-const kPlatz = () => `<div id="kartenplatz"><div id="kmeld" role="status" hidden></div><div class="kwahl" id="kwahl" hidden></div><button class="kknopf" id="kort" style="top:12px" data-tu="kOrt" aria-label="Mein Standort">${ic('ziel')}</button><small class="kquelle">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Protomaps, NAVITIME, FOSSGIS</small><div id="kinfo" hidden></div></div>`;
+const kPlatz = () => `<div id="kartenplatz"><div id="kmeld" role="status" hidden></div><div class="kwahl" id="kwahl" hidden></div><button class="kknopf" id="kort" style="top:12px" data-tu="kOrt" aria-label="Mein Standort">${ic('ziel')}</button><small class="kquelle">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Protomaps, NAVITIME, FOSSGIS</small><a class="kmaps" id="kmaps" target="_blank" rel="noopener" hidden>${ic('route')}Google Maps</a><div id="kinfo" hidden></div></div>`;
 const zurueckKnopf = (w, text) => `<button class="zurueck" data-tu="ansicht" data-w="${w}">${ic('links')}${text}</button>`;
 const zReisekarte = () => `<div class="tk kopfzeile"><div>${zurueckKnopf('mehr', 'Mehr')}<h1>Ganze Reise</h1></div></div>${kPlatz()}`;
 
@@ -2223,7 +2289,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='4ac5e34b8d98';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='303ef99e96ce';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
