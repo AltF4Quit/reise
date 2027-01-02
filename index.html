@@ -176,7 +176,7 @@ dialog{border:0;padding:0;width:100%;max-width:600px;max-height:90dvh;margin:aut
 .pt.start button>i:after{border-left-color:var(--c)!important}.fltext{display:flex;gap:10px;align-items:center;margin:16px 0 14px;color:var(--mut)}.fltext svg{width:24px;height:24px;flex:none;color:var(--ct)}.ab .fltext b{font-size:16px;color:var(--ink)}.flstatus{padding:4px 12px 14px 106px}
 .bluete{position:fixed;z-index:25;width:var(--g);height:calc(var(--g)*.8);margin:-4px;border-radius:80% 10% 80% 30%;pointer-events:none}
 .neuliste{list-style:none;margin:0 0 14px;padding:0}.neuliste li{display:flex;gap:10px;padding:7px 0;align-items:flex-start}.neuliste svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--ct)}.vorrat li{opacity:.9}#vorrat .k{width:100%;margin:4px 0 14px}.vorrat li.da{opacity:1}.vorrat small{display:block;color:var(--mut)}.alt summary{padding:12px 0;min-height:44px;box-sizing:border-box;color:var(--mut);font-weight:600;cursor:pointer}.version{display:block;margin:18px auto 8px;padding:12px 18px;min-height:44px;background:none;border:0;color:var(--mut);font:inherit;font-size:15px}.ktag{padding:14px 20px 2px;color:var(--mut);font-weight:700;font-size:15px}.schritte1{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}.schritte1 li{counter-increment:s;position:relative;padding:8px 0 8px 42px}.schritte1 li:before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700}.schritte1 b,.schritte1 span{display:block}.schritte1 span{color:var(--mut)}
-.punkte{list-style:none;margin:0;padding:0;display:grid;gap:10px}.punkte li{position:relative;padding-left:18px}.punkte li::before{content:'';position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:3px;background:var(--ct)}.punkte a{color:inherit;white-space:nowrap}.fahrt small.wegteile{display:grid;gap:3px}.tauscher{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tauscher input{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;width:100%}
+.punkte{list-style:none;margin:0;padding:0;display:grid;gap:10px}.punkte li{position:relative;padding-left:18px}.punkte li::before{content:'';position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:3px;background:var(--ct)}.punkte a{color:inherit;white-space:nowrap}.bein .extra{display:block;margin:-6px 0 0 86px;color:var(--mut);font-size:15px}.fahrt small.wegteile{display:grid;gap:3px}.tauscher{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tauscher input{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;width:100%}
 .zahlen{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zahlen div{background:var(--soft);border-radius:14px;padding:14px 16px 16px;display:grid;align-content:start}.zahlen svg{color:var(--ct);margin-bottom:10px}.zahlen b{font-size:36px;line-height:1;font-variant-numeric:tabular-nums}.zahlen em{font-style:normal;font-size:18px;margin-left:5px}.zahlen span{margin-top:6px;font-size:16px;line-height:1.25}.zahlen small{color:var(--mut);font-size:15px}.zahlen i{height:5px;margin-top:10px;border-radius:3px;background:linear-gradient(var(--c) 0 0) 0/var(--w) 100% no-repeat color-mix(in srgb,var(--mut) 30%,transparent);align-self:end}
 dialog::backdrop{background:rgba(8,12,14,.55)}
 @media(max-width:899px){#blatt{position:fixed;inset:auto 0 0;transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.3,1),display .26s allow-discrete,overlay .26s allow-discrete;z-index:40}#blatt[open]{transform:none}#blatt:not([open]){pointer-events:none}#blatt.zieht{transition:none}@starting-style{#blatt[open]{transform:translateY(100%)}}#blatt::backdrop{transition:background .26s,display .26s allow-discrete,overlay .26s allow-discrete;background:transparent}#blatt[open]::backdrop{background:rgba(8,12,14,.55)}@starting-style{#blatt[open]::backdrop{background:transparent}}#blatt .in:before{content:"";position:absolute;z-index:3;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:color-mix(in srgb,var(--mut) 60%,transparent)}}
@@ -444,7 +444,13 @@ const ARTEN = { bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 
 const artWort = p => (p.weg.match(/^(U-Bahn|Standseilbahn)(?= )/) || [])[1] || ARTEN[mittel(p.weg)] || 'Fahrt';
 const WEGART = [[/Standseilbahn/, 'Standseilbahn', 'seil'], [/Ropeway|Seilbahn/, 'Seilbahn', 'seil'], [/schiff|Fähre/i, 'Schiff', 'schiff'], [/Straßenbahn/, 'Straßenbahn', 'bahn'], [/^Flughafenbus|[Bb]us(?![a-zäöü])/, 'Bus', 'bus'], [/^Flug /, 'Flug', 'flug'], [/^Taxi/, 'Taxi', 'taxi'], [/U-Bahn \S+-Linie/, t => t.match(/U-Bahn (\S+)-Linie/)[1], 'bahn'], [/U-Bahn/, 'U-Bahn', 'bahn'], [/^JR \S+-Linie/, t => t.match(/^(JR \S+)-Linie/)[1], 'bahn'], [/^JR/, 'JR', 'bahn'], [/^(?:Zug )?[A-ZÄÖÜ]\S*?(?:-Bahn|-Express)|^Zug \S+/, t => t.replace(/^Zug /, '').match(/^[^\s-]+/)[0], 'bahn'], [/^(Hikari|Nozomi|Kodama)/, t => t.match(/^\w+/)[0], 'bahn'], [/^Bahn/, 'Bahn', 'bahn']];
 const wegArten = p => p.weg.split(/, (?:dann )?| · |(?<=U-Bahn) und (?=JR)|(?<=JR|Fuß) und (?=U-Bahn)/).filter(t => !/^(Umstieg|an \d|dazu |vorher|Preis)|zu Fuß|Fußweg|Burgpark/.test(t)).map(t => { const a = WEGART.find(x => x[0].test(t)); return a && [typeof a[1] === 'string' ? a[1] : a[1](t), a[2]]; }).filter(Boolean);
-const wegTeile = p => { const t = wegRest(p).split(', ').filter(x => !/^(an \d\d:\d\d|im Freepass|(\d+ Std ?)?(\d+ Min)?)$/.test(x)); return t.length > 2 ? `<small class="wegteile">${t.map(x => `<span>${esc(x.replace(/^[a-zäöü]/, c => c.toUpperCase()))}</span>`).join('')}${wegMin(p.weg) ? `<span>${lang(+wegMin(p.weg))} insgesamt</span>` : ''}</small>` : `<small>${esc(wegRest(p))}</small>`; };
+const wegExtra = p => (p.weg.match(/(?:^| · |, )((?:bis \S+ )?im Freepass)/) || [, ''])[1].replace(/^(.*)im Freepass$/, (x, v) => (v ? v.replace(/^b/, 'B') + 'im' : 'Im') + ' Freepass enthalten');
+const wegTeile = p => {
+  const t = wegRest(p).split(', ').filter(x => !/^(an \d\d:\d\d|(bis \S+ )?im Freepass|(\d+ Std ?)?(\d+ Min)?)$/i.test(x)), min = wegMin(p.weg), extra = wegExtra(p);
+  const z = t.length > 2 ? t.map(x => x.replace(/^[a-zäöü]/, c => c.toUpperCase())) : t.length ? [t.join(', ')] : [];
+  if (min) z.push(lang(+min) + ' insgesamt' + (extra ? ', ' + extra.replace(/^[BI]/, c => c.toLowerCase()) : ''));
+  return `<small class="wegteile">${z.map(x => `<span>${esc(x)}</span>`).join('')}</small>`;
+};
 const wegRest = p => p.weg.replace(/^(Taxi(?=$|,| ·)|(U-Bahn|Standseilbahn)(?= (?!und |um )))[,·\s]*/, '').replace(/ · /g, ', ').replace(/\b(\d{2,3}) Min\b/g, (x, m) => lang(+m)).replace(/^[a-zäöü](?!u Fuß)/, c => c.toUpperCase()).replace(/^zu Fuß/, 'Zu Fuß');
 // Der Weg kurz: wann es losgeht und womit
 function weg(p, nun) {
@@ -1418,7 +1424,7 @@ function treffer(frage) {
   if (!woerter.length) return o;
   D.reise.tage.forEach(r => { const t = D.tage[r.name]; if (!t) return;
     t.punkte.forEach(p => { if (!/^Zurück/.test(p.was) && passt([p.was, p.nach, (D.ziele[p.ziel] || {}).name, r.ort, r.name].join(' '))) o.push(zeile('detail', r.name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>${esc(r.name)}., ${esc(r.ort)}${aus(p) ? ', weggelassen' : p.an ? ', ' + esc(p.an.slice(0, 5)) + ' Uhr' : ''}</small>`)); });
-    t.notizen.forEach(n => { if (passt(n.text)) notizen.push(zeile('notizen', r.name, `<b>${esc(n.text.length > 70 ? n.text.slice(0, 68) + ' …' : n.text)}</b><small>Notiz, ${esc(r.name)}.</small>`)); }); });
+    t.notizen.forEach(n => { if (passt(n.text)) notizen.push(zeile('notizen', r.name, `<b>${esc(notizText(n.text).replace(/^(.{68}).{3,}$/s, '$1 …'))}</b><small>Notiz, ${esc(r.name)}.</small>`)); }); });
   const b = D.buchungen;
   const extra = [...b.unterkuenfte.filter(u => passt('hotel unterkunft ' + u.was + ' ' + u.adresse)).map(u => zeile('hotel', u.zeile, `<b>${esc(u.was)}</b><small>Unterkunft</small>`)), ...b.fluege.filter(f => passt('flug ' + f.was + ' ' + f.strecke)).map(f => zeile('flug', f.zeile, `<b>Flug ${esc(f.was)}</b><small>${esc(f.wann)}</small>`)),
     ...b.tickets.filter(x => passt('ticket buchung ' + x.was)).map(x => zeile('ticket', x.zeile, `<b>${esc(x.was)}</b><small class="${x.status === 'gebucht' ? 'gut' : ''}">Buchung, ${esc(x.status)}</small>`))];
@@ -1508,10 +1514,13 @@ function textSchritte(p) {
     const rest = [], teile = p.weg.split(/ · |, (?=\d+ (?:Min|h)\b(?! zu Fuß))/).filter(x => !/^(an \d\d:\d\d|\d+ (Min|h)\b.*)$/i.test(x) && !(/^(im Freepass|bis Odawara|dazu )/.test(x) && rest.push(x))).join(', ').split(/, (?:dann )?(?!vorher|Preis|Umstieg|mit )/);
     o = teile.map((t, i) => {
       const zeit = (t.match(/ um (\d\d:\d\d)/) || [])[1] || '', [, text, um] = t.replace(/ um \d\d:\d\d/, '').replace(/^./, c => c.toUpperCase()).match(/^(.*?)(?:, (Umstieg .*))?$/s);
-      return /^(kurz |das letzte Stück |\d+ Min )?zu Fuß|^mit Fußwegen/i.test(t) ? fuss(zeit, text) : fahrt(zeit, i && !/^(kurz|zu Fuß)/i.test(teile[i - 1]) ? 'Weiter mit' : 'Einsteigen', text, um, '', mittel(text) === 'fuss' ? 'bahn' : mittel(text));
-    }).join('') + (rest.length ? `<li class="fuss"><time></time><div><small>${esc(rest.join(', ').replace(/^./, c => c.toUpperCase()))}</small></div></li>` : '');
+      const aus = t.match(/^in (\S+) um \d\d:\d\d$/);
+      if (aus) return `<li class="raus"><time>${esc(zeit)}</time><div><b>${esc(aus[1])}</b><small>Aussteigen</small></div></li>`;
+      return /^(kurz |das letzte Stück |\d+ Min )?zu Fuß|^mit Fußwegen/i.test(t) ? fuss(zeit, text) : fahrt(zeit, i && !/^(kurz|zu Fuß)/i.test(teile[i - 1]) ? 'Umsteigen' : 'Einsteigen', text, um, '', mittel(text) === 'fuss' ? 'bahn' : mittel(text));
+    }).join('') + '';
   }
-  return `<ol class="schritte">${o}${mittel(p.weg) === 'fuss' && !bahn ? '' : ende}</ol>`;
+  const extra = wegExtra(p);
+  return `<ol class="schritte">${o}${mittel(p.weg) === 'fuss' && !bahn ? '' : ende}</ol>${extra ? `<small class="extra">${esc(extra)}</small>` : ''}`;
 }
 // Der Weg als Balken: zu Fuß mit Minuten, jede Bahn in ihrer Farbe, breiter bei längerer Fahrt
 const linieName = s => linieKurz(s).replace(/ Line$/, '').replace(/^(JR|Keio|Tokyu|Tobu|Hankyu|Keihan)\s+(?=\S)/, '').replace(/^Odakyu .*/, 'Odakyu').replace(/^.*\bBus\b.*?(\d+).*$/, 'Bus $1').replace(/^Tokyo Monorail.*/, 'Monorail').replace(/^Hiroshima Electric Railway\b(?: Line)?( \d+)?.*/, 'Straßenbahn$1').replace(/^.*\b(Hikari|Kodama|Nozomi|Sakura|Mizuho)\b(?: No\.?)?( \d+)?.*/i, '$1$2').replace(/^(.*) (Airport Rapid|Limited Express|Commuter Express|Semi Express|Rapid|Express|Local)( Service| Train)*$/, '$1').replace(/^(.*\S) Line$/, '$1');
@@ -1595,7 +1604,9 @@ function ablauf(name) {
     <ul class="z">${t.punkte.length ? zUeberblick(t) : ''}${u ? `<li>${zeile('hotel', u.zeile, `<b>${esc(u.was.replace(/^[^:]+:\s*/, ''))}</b><small>Hier schlaft ihr</small>`, '', ic('hotel'))}</li>` : ''}<li>${zeile('neu', name, '<b>Neuen Punkt eintragen</b>', '', ic('plus'))}</li></ul>`;
 }
 
-const zHaken = (id, an, text, tu, w, klein) => `<button class="r lang" id="${id}" role="checkbox" aria-checked="${an}" data-tu="${tu}" data-w="${w}"><i class="hak">${ic('haken')}</i><span><b>${esc(text)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</span></button>`;
+// Nur für die Anzeige: ohne Bildzeichen vorn und Bedienhilfen, Preisspannen brechen nicht um. Gespeichert und verglichen wird immer der echte Text
+const notizText = t => String(t).replace(/^(?:\p{Extended_Pictographic}[\uFE0F\u200D]*|ℹ️)+\s*/u, '').replace(/ \(hier antippen\)|, hier antippen(?=\))/g, '').replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060');
+const zHaken = (id, an, text, tu, w, klein) => `<button class="r lang" id="${id}" role="checkbox" aria-checked="${an}" data-tu="${tu}" data-w="${w}"><i class="hak">${ic('haken')}</i><span><b>${esc(notizText(text))}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</span></button>`;
 
 function zNotizen(t) {
   const h = t.notizen.filter(n => n.haken !== null), rest = t.notizen.filter(n => n.haken === null);
@@ -1606,7 +1617,7 @@ function zNotizen(t) {
   }).join('');
   return `${h.length ? `<ul class="z">${h.map(n => `<li>${zHaken('n' + n.zeile, n.haken, n.text, 'notiz', n.zeile)}${links(n)}</li>`).join('')}</ul>` : ''}
     <form class="neu" data-form="notizNeu"><input id="neufeld" maxlength="300" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe für diesen Tag" enterkeyhint="done"><button class="k">Eintragen</button></form>
-    ${rest.length ? `<h2 class="titel">Gut zu wissen</h2><ul class="z">${rest.map(n => `<li><p class="r lang"><span>${esc(n.text.replace(' (hier antippen)', '').replace(/^ℹ️\s*/, ''))}</span></p>${links(n)}</li>`).join('')}</ul>` : ''}`;
+    ${rest.length ? `<h2 class="titel">Gut zu wissen</h2><ul class="z">${rest.map(n => `<li><p class="r lang"><span>${esc(notizText(n.text))}</span></p>${links(n)}</li>`).join('')}</ul>` : ''}`;
 }
 
 function unterkunft(name) {
@@ -1653,6 +1664,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['2.15', '02.01.2027', ['Aufgeklappte Wege zeigen klar, wo man umsteigt und aussteigt', 'Aufgaben und Notizen sind ruhiger gestaltet']],
   ['2.14', '02.01.2027', ['Hinweise zu Buchungen stehen jetzt Satz für Satz untereinander, Telefonnummern lassen sich antippen', 'Bei Wegen mit mehreren Verkehrsmitteln steht jedes einzeln da', 'Linien haben an allen Tagen dieselbe Farbe']],
   ['2.13', '02.01.2027', ['Aufgeräumt: Das Tagebuch ist wieder weg']],
   ['2.12', '02.01.2027', ['Ortsbilder mit viel mehr Details und Leben. Wer aufs Bild tippt, lässt Blüten oder Funken fliegen', 'Behoben: „Woanders essen“ konnte die Seite einfrieren, wenn ihr weit weg vom Plan wart']],
@@ -2926,7 +2938,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='1cd30490683b';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='38fc7c1008ee';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
