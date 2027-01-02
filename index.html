@@ -91,7 +91,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .rest{font-size:76px;line-height:1;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0 14px -3px;white-space:nowrap}
 .rest small{font-size:34px;letter-spacing:0;margin-left:8px}.rest.lang{font-size:54px}.rest.lang small{font-size:28px}
 .balken{height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}.balken i{display:block;height:100%;background:#fff;border-radius:4px}
-.jetzt .um{font-size:20px;font-weight:700;margin-top:12px}
+.jetzt .um{font-size:20px;font-weight:700;margin-top:12px;white-space:pre-line}#jetzt>.jetzt+ul.z{margin-top:14px}
 .karte{background:var(--card);padding:20px;margin-bottom:10px}
 .karte h2{font-size:25px;line-height:1.2;font-weight:900;margin:2px 0 8px;overflow-wrap:anywhere}
 .fahrt{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px}.fahrt b{display:block;font-size:18px}.fahrt .marken{margin:5px 0 6px}.fahrt small{display:block;font-size:15px;color:var(--mut)}
@@ -819,7 +819,7 @@ function jetztBild() {
     const t = offeneTickets().slice(0, 3);
     return { html: `${feld}${kopf(D.reise.titel, 'Uhr in Japan')}<h1>Bis zum Abflug</h1><div class="rest" id="l-rest"></div><p class="um" id="l-um"></p></div>
       ${t.length ? `<h2 class="titel">Als Nächstes buchen</h2><ul class="z">${t.map(x => `<li>${zTicket(x)}</li>`).join('')}</ul>` : ''}`,
-      uhr: uhr(n.min), tage: s >= 86400 ? Math.floor(s / 86400) : null, rest: s < 86400 ? s : null, um: s < 86400 ? D.reise.abflugText : `und ${Math.floor(s % 86400 / 3600)} Std ${Math.floor(s % 3600 / 60)} Min` };
+      uhr: uhr(n.min), tage: s >= 86400 ? Math.floor(s / 86400) : null, rest: s < 86400 ? s : null, um: s < 86400 ? D.reise.abflugText.replace(/ (in|ab) /, '\n$1 ') : `und ${Math.floor(s % 86400 / 3600)} Std ${Math.floor(s % 3600 / 60)} Min` };
   }
   const t = D.tage[h.name], datumText = h.name + '., ' + h.ort;
   if (!t) return { html: `${feld}${kopf(datumText, 'Uhr')}<h1>Wird geladen …</h1></div>`, uhr: uhr(n.min) };
@@ -830,7 +830,7 @@ function jetztBild() {
   if (!ziel && flug) {
     const ab = minuten(flug.ab);
     return { html: `${feld}${kopf(datumText, 'Uhr')}<h1>${n.min < ab ? 'Bis zum Abflug' : 'Guten Heimflug'}</h1>${n.min < ab ? '<div class="rest" id="l-rest"></div>' : ''}<p class="um">${esc(flug.was)}, ${n.min < ab ? 'Abflug um ' + esc(flug.ab) : 'Landung um ' + esc(flug.an) + ' Ortszeit'}</p></div>
-      <div class="karte"><p>${esc(flug.hinweis)}</p><button class="k" style="margin-top:14px" data-tu="flug" data-w="${flug.zeile}">${ic('flug')}Flugdaten</button></div>${zettel}`, uhr: uhr(n.min), rest: n.min < ab ? ab * 60 - sek : null };
+      <div class="karte">${n.min < ab ? `<p style="margin-bottom:14px">${esc(flug.hinweis)}</p>` : ''}<button class="k" data-tu="flug" data-w="${flug.zeile}">${ic('flug')}Flugdaten</button>${n.min < ab ? '' : `<button class="k" style="margin-top:10px" data-tu="zahlen">${ic('zahlen')}Eure Reise in Zahlen</button>`}</div>${n.min < ab ? zettel : ''}`, uhr: uhr(n.min), rest: n.min < ab ? ab * 60 - sek : null };
   }
   if (!ziel) {
     const m = D.reise.tage[D.reise.tage.indexOf(h) + 1], mt = m && D.tage[m.name], erster = mt && lage(mt).zeiten[0], frei = l.zeiten.length && n.min < 1140;
@@ -1219,7 +1219,9 @@ const wetterIn = (ort, tag) => ((D.wetter || {})[ort] || {})[tag];
 const staedte = () => [...new Set(D.reise.tage.map(t => t.ort))].filter(o => (D.wetter || {})[o]);
 const ersteStadt = () => staedte()[0] || (D.reise.tage.find(t => t.ort !== 'Flug') || {}).ort;
 // Vor dem Abflug bleibt das Flugzeug, die Städte erscheinen nur im Wetter-Blatt
-const szeneJetzt = h => szene(jetztMs() < abflug() ? null : h);
+// Sitzt ihr im Flugzeug, zeigt das Bild das Flugzeug
+const imFlug = h => { const t = h && D.tage[h.name], l = t && lage(t); return !!(l && l.unterwegs && flugVon(l.letzter.p.was)); };
+const szeneJetzt = h => jetztMs() >= abflug() && imFlug(h) ? 'Flug' : szene(jetztMs() < abflug() ? null : h);
 const zWetterVor = () => { const o = jetztMs() < abflug() && ersteStadt(), w = o && wetterIn(o, jetzt().tag); return w ? `<button class="wetter" data-tu="wetterVor" data-w="${esc(o)}">${ic(wetterBild(w))}<span>${esc(o)} heute: ${esc(wetterText(w))}</span></button>` : jetztMs() < abflug() ? `<p class="wetter">${ic('wolke')}<span>Wetter in ${esc(o || 'Japan')} ist gerade nicht abrufbar</span></p>` : ''; };
 // Tage untereinander, die Balken haben alle denselben Maßstab
 function wetterTage(l) {
@@ -1290,7 +1292,7 @@ function alleTageBlatt() {
 
 // ---- Hilfe unterwegs ----
 const sucheMaps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-const NAEHE = [['Konbini', 'convenience store'], ['Geldautomat', '7-Eleven ATM'], ['Toilette', 'public toilet'], ['Schließfach', 'coin locker'], ['Apotheke', 'drugstore'], ['Café', 'cafe']];
+const NAEHE = [['Konbini', 'convenience store'], ['Geldautomat', '7-Eleven ATM'], ['Toilette', 'public toilet'], ['Schließfach', 'coin locker'], ['Apotheke', 'drugstore'], ['Restaurant', 'restaurant open now']];
 const heimweg = () => { const h = heuteTag(), u = h && unterkunft(h.name); return u && { u, url: 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + encodeURIComponent(zielText(u.adresse)) }; };
 
 function zPlan() {
@@ -1469,6 +1471,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 const VERSIONEN = [
+  ['1.9', '02.01.2027', ['Im Flugzeug zeigt das Bild das Flugzeug', 'Restaurants in eurer Nähe finden']],
   ['1.8', '02.01.2027', ['Am Computer steht die Karte neben dem Tagesplan', 'Neue Ausgabe: der Ort, an dem ihr gerade seid, steht schon zum Antippen da']],
   ['1.7', '02.01.2027', ['App-Version mit allem, was neu ist', 'Alles für unterwegs ohne Internet auf einmal laden', 'Koffer und Wäsche der ganzen Reise auf einer Seite', 'Steuer zurückholen und deutsche Botschaft', '„Verspätet?“ und „Für heute reicht es“', 'Ohne Netz merkt sich das Handy eure Änderungen und trägt sie später ein', 'Die Karte zeigt unterwegs, wo ihr aussteigt, und springt von selbst zum nächsten Weg', 'Wetter für eure nächsten Tage, abends schon das von morgen', '„Mehr“ ist kürzer, Konto und Standort sind jetzt unter „Einstellungen“']],
   ['1.6', '02.01.2027', ['Linienfarben auf der Karte wechseln am richtigen Umstieg', 'Neuladen ruckelt und flackert nicht mehr']],
@@ -2671,7 +2674,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='c581e22b6acd';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='4f8c0baf35e6';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
