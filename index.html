@@ -161,7 +161,7 @@ dialog::backdrop{background:rgba(8,12,14,.55)}
 @media(prefers-reduced-motion:reduce){#blatt,#blatt::backdrop{transition:none}}
 /* Antippen spürbar machen */
 button,.k,a.k,.kachel{transition:transform .12s,background-color .12s,filter .12s}.k:active,.kachel:active,.rund:active,.kmaps:active,#nav button:active,.tage button:active,.chips button:active,.knapp:active,.vorschau:active{transform:scale(.96)}.k:active,.kachel:active{filter:brightness(1.12)}.r:active,.ab button:active{background-color:color-mix(in srgb,var(--mut) 14%,transparent)}
-#ziehen{position:fixed;z-index:20;top:calc(14px + env(safe-area-inset-top,0px));left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.35);display:grid;place-items:center;opacity:var(--z);transform:translateY(calc(var(--z)*26px - 20px))}#ziehen[hidden]{display:none}#ziehen i{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ct);transform:rotate(calc(var(--z)*300deg))}#ziehen.reif i{border-color:var(--ct);border-right-color:transparent}#ziehen.laedt i{animation:dreh .8s linear infinite}@keyframes dreh{to{transform:rotate(360deg)}}
+#ziehen{position:fixed;z-index:20;top:calc(14px + env(safe-area-inset-top,0px));left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.35);display:grid;place-items:center;opacity:var(--z);transform:translateY(calc(var(--z)*26px - 20px))}#ziehen[hidden]{display:none}#ziehen.weg{transition:opacity .2s,transform .2s}#ziehen i{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ct);transform:rotate(calc(var(--z)*300deg))}#ziehen.reif i{border-color:var(--ct);border-right-color:transparent}#ziehen.laedt i{animation:dreh .8s linear infinite}@keyframes dreh{to{transform:rotate(360deg)}}
 dialog .in{position:relative;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
 dialog h2{font-size:25px;font-weight:900;line-height:1.2;padding-right:52px;overflow-wrap:anywhere}
 dialog .in>p.mut{margin-top:-10px}.foto{margin:-22px -20px 0}.foto button{display:block;width:100%;background:var(--soft)}.foto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.foto.ganz img{aspect-ratio:auto;max-height:80dvh;object-fit:contain}.foto figcaption{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:8px 20px 0;font-size:14px;line-height:1.35;color:var(--mut)}.foto figcaption b{color:var(--ink);font-weight:700}.foto a{color:inherit}.foto~h2{padding-right:0}.foto~.zu{background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.35)}
@@ -206,7 +206,7 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
 .kquelle{position:absolute;z-index:1;left:0;font-size:11px;line-height:1;padding:4px 8px;color:light-dark(#4b565a,#a5b0b4);background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:0 8px 0 0}.kquelle a{color:inherit}
 #kinfo{position:absolute;z-index:2;inset:auto 0 0;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -2px 12px rgba(0,0,0,.22);padding:12px 12px 14px;display:grid;gap:12px}#kinfo[hidden]{display:none}#kinfo .kopf{display:flex;align-items:center;gap:8px}
 #kinfo .mitte{flex:1;min-width:0;min-height:52px;display:grid;align-content:center;gap:2px;text-align:center}#kinfo b{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#kinfo small{font-size:15px;color:var(--mut)}#kinfo small s{margin-right:4px}#kinfo .rund{background:var(--soft)}#kinfo .rund[disabled]{opacity:.3}.kmaps{position:absolute;z-index:2;right:12px;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:22px;background:var(--card);color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kmaps svg{width:20px;height:20px}.kmaps[hidden]{display:none}
-.kweg.klein{height:auto;flex-wrap:wrap;gap:4px;margin:5px 0 1px}.fahrt .kweg.klein{margin:8px 0 7px}.kweg.klein span{flex:1 1 auto;max-width:100%;box-sizing:border-box;height:26px;font-size:14px;padding:0 9px}.kweg.klein span:nth-child(n){border-radius:7px}.fahrt .lschild{margin:0 0 5px}.kweg.klein .geh{flex:0 0 28px;padding:0}.bein:not(.auf)>button>svg{align-self:start;margin-top:13px}.bein:not(.auf)>button>span:not(.schiene){padding-right:0}.bein:not(.auf) .kweg{margin-right:-18px}.ab .kurz b{display:inline;font-size:17px}.ab .kurz small{display:inline;margin-left:10px}.vorbei .kweg{opacity:.5}.kweg{display:flex;gap:3px;width:100%;height:30px}.kweg span{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--l);color:var(--s);font-size:14px;font-weight:700;line-height:1;padding:0 7px;white-space:nowrap}.kweg span>em{font-style:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.kweg span:first-child{border-radius:9px 0 0 9px}.kweg span:last-child{border-radius:0 9px 9px 0}.kweg span:only-child{border-radius:9px}.kweg svg{width:16px;height:16px;flex:none}.kweg .geh{flex:none;background:var(--soft);color:var(--mut);padding:0 8px;gap:2px}.kweg .geh:only-child{flex:1}
+.kweg.klein{height:auto;flex-wrap:wrap;gap:4px;margin:5px 0 1px}.fahrt .kweg.klein{margin:8px 0 7px}.kweg.klein span{flex:1 1 auto;max-width:100%;box-sizing:border-box;height:26px;font-size:14px;padding:0 9px}.kweg.klein span:nth-child(n){border-radius:7px}.fahrt .lschild{margin:0 0 5px}.kweg.klein .geh{flex:0 0 28px;padding:0}.bein:not(.auf)>button>svg{align-self:start;margin-top:13px}.bein:not(.auf)>button>span:not(.schiene){padding-right:0}.bein:not(.auf) .kweg{margin-right:-18px}.ab .kurz b{display:inline;font-size:17px}.ab .kurz small{display:inline;margin-left:10px}.vorbei .kweg{opacity:.5}.kweg{display:flex;gap:3px;width:100%;height:30px}.kweg span{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--l);color:var(--s);font-size:14px;font-weight:700;line-height:1;padding:0 6px;white-space:nowrap}.kweg span>em{min-width:0;font-style:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.kweg span:first-child{border-radius:9px 0 0 9px}.kweg span:last-child{border-radius:0 9px 9px 0}.kweg span:only-child{border-radius:9px}.kweg.eng span{font-size:12.5px;padding:0 4px;min-width:0!important}.kweg.eng .geh{padding:0 5px}.kweg svg{width:16px;height:16px;flex:none}.kweg .geh{flex:none;background:var(--soft);color:var(--mut);padding:0 8px;gap:2px}.kweg .geh:only-child{flex:1}
 #kinfo .nr{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--c);color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
 #kmeld{position:absolute;z-index:3;left:12px;top:12px;right:72px;justify-self:start;background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
 .ab time s,.stand s,time.zneu s{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.3}time.zneu s{display:inline;margin-right:4px}
@@ -1307,7 +1307,8 @@ function kBalken(p, vorAus, schmal) {
   const fuss = t => `<span class="geh">${ic('fuss')}${schmal ? '' : t + ' Min'}</span>`, bahn = t => `<span style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'};flex-grow:${schmal ? 1 : Math.max(6, Math.min(30, (t.an - t.ab) || 10))};min-width:${schmal ? 0 : Math.min(linien.length > 5 ? 64 : 92, 16 + linieName(t.linie).length * 8)}px">${t.bus ? ic('bus') : ''}<em>${esc(linieName(t.linie))}</em></span>`;
   // mehr als zwei Fußwege passen nicht in eine Zeile, dann zählt der Umstieg nicht extra
   const teile = linien.filter((t, i) => t.linie || !schmal && (i === 0 || i === linien.length - 1));
-  return `<div class="kweg${schmal ? ' klein' : ''}">${teile.length ? teile.map(t => t.linie ? bahn(t) : fuss(t.an - t.ab)).join('') : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<span style="--l:var(--c);--s:#fff">${ic(m)}<em>${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em></span>`}</div>`;
+  const eng = !schmal && teile.filter(t => t.linie).map(t => linieKurz(t.linie).replace(/ Line$/, '')).join('').length + teile.length * 3 > 36;
+  return `<div class="kweg${schmal ? ' klein' : ''}${eng ? ' eng' : ''}">${teile.length ? teile.map(t => t.linie ? bahn(t) : fuss(t.an - t.ab)).join('') : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<span style="--l:var(--c);--s:#fff">${ic(m)}<em>${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em></span>`}</div>`;
 }
 const nurFuss = (p, f) => mittel(p.weg) === 'fuss' && !f.length;
 // Linien als farbige Schilder, im Plan, unter „Jetzt“ und im Blatt gleich
@@ -1728,26 +1729,38 @@ function kStil() {
     { id: 'z-frei', type: 'symbol', source: 'frei', layout: { 'icon-image': 'leer', 'icon-size': 1.3, 'icon-allow-overlap': true, 'icon-padding': 0 } }] };
 }
 // Bahnhöfe mit Koordinaten, damit jede Linie ihre eigene Farbe bekommt und Umstiege zu sehen sind
-const bahnhof = n => (K.bahnhof || {})[String(n || '').replace(/[〈（(〔\[].*/, '').replace(/ヶ/g, 'ケ').trim()] || [];
-// Teilt den Verlauf einer Fahrt an den Umstiegen. Fehlt ein Bahnhof, bleibt der Verlauf dort einfarbig.
+const bahnhof = n => (K.bahnhof || {})[String(n || '').normalize('NFKC').replace(/[〈（(〔\[].*/, '').replace(/ヶ/g, 'ケ').trim()] || [];
+// Teilt den Verlauf einer Fahrt an den Umstiegen. Der gespeicherte Verlauf kommt in vielen kleinen Stücken, darum erst
+// zusammenfügen und dann alle Umstiege gemeinsam in der richtigen Reihenfolge suchen. Ist etwas unsicher, bleibt es einfarbig.
 function kAbschnitte(p, plan) {
   const schritte = ((plan && plan.fahrt && plan.fahrt.teile) || []).filter(t => t.linie), text = plan && !schritte.length ? ausText(plan) : [], halte = [], teile = [];
-  const nah = (l, name, ab) => { let b = null; bahnhof(name).forEach(o => { for (let i = ab; i < l.length; i++) { const m = meter(l[i], o); if (!b || m < b.m) b = { m, i, o }; } }); return b && b.m < 600 ? b : null; };
+  const ohne = t => ['fuss', 'flug', 'schiff', 'seil', 'zahn'].includes(t.art);
   const halt = (o, h) => { const name = h.n || h.ja; if (!halte.some(x => meter(x.ort, o) < (x.name === name ? 700 : 100))) halte.push({ ort: o, name }); };
-  let n = 0;
-  (p.teile || []).forEach(t => {
-    const l = kLinie(t); if (!l || l.length < 2) return;
-    if (['fuss', 'flug', 'schiff', 'seil'].includes(t[0]) || !schritte.length) return teile.push({ art: t[0], l, farbe: text.length === 1 && t[0] !== 'fuss' ? text[0].farbe : '' });
-    let ab = 0; const start = schritte[n] && nah(l, schritte[n].von.ja, 0); if (start) halt(l[start.i], schritte[n].von);
-    while (n < schritte.length) {
-      const s = schritte[n], b = nah(l, s.nach.ja, ab), ende = !b || n === schritte.length - 1 || meter(l[l.length - 1], l[b.i]) < 250;
-      // passt der nächste Ausstieg nicht zu diesem Stück, gehört er zum folgenden
-      if (!b) { const spaeter = schritte.slice(n + 1).some(x => nah(l, x.nach.ja, ab)); teile.push({ art: t[0], l: l.slice(ab), farbe: spaeter ? '' : s.farbe }); n++; if (spaeter) n = schritte.length; ab = l.length; break; }
-      const bis = ende ? l.length - 1 : b.i; if (bis > ab) teile.push({ art: t[0], l: l.slice(ab, bis + 1), farbe: s.farbe });
-      halt(l[b.i], s.nach); ab = bis; n++; if (ende) break;
-    }
-    if (ab < l.length - 1) teile.push({ art: t[0], l: l.slice(ab), farbe: '' });
-  });
+  const roh = (p.teile || []).map(t => ({ art: t[0], l: kLinie(t), farbe: '' })).filter(t => t.l && t.l.length > 1), fahrten = roh.filter(t => !ohne(t));
+  // Von Hand eingetragene Strecken: ein Stück je Linie
+  if (text.length && (text.length === 1 || text.length === fahrten.length && !(p.teile || []).some(t => typeof t[1] === 'string'))) fahrten.forEach((t, i) => t.farbe = (text[i] || text[0]).farbe);
+  const bloecke = [];
+  roh.forEach(t => { const v = bloecke[bloecke.length - 1]; if (v && v.art === t.art && v.farbe === t.farbe && !(text.length > 1 && t.farbe) && meter(v.l[v.l.length - 1], t.l[0]) < 400) v.l = v.l.concat(t.l); else bloecke.push({ ...t }); });
+  const schnitte = schritte.length ? kUmstiege(bloecke.filter(t => !ohne(t)), schritte) : null;
+  if (!schnitte) teile.push(...bloecke);
+  else {
+    let n = 0, nr = 0;
+    bloecke.forEach(b => {
+      if (ohne(b)) return teile.push(b);
+      // b.l umfasst die Punkte nr bis nr + Länge der ganzen Fahrt
+      let ab = 0; const ende = nr + b.l.length - 1;
+      while (n < schnitte.length && schnitte[n] <= ende) {
+        const bis = schnitte[n] - nr; if (bis > ab) teile.push({ art: b.art, l: b.l.slice(ab, bis + 1), farbe: schritte[n].farbe });
+        ab = Math.max(ab, bis); n++;
+      }
+      if (ab < b.l.length - 1) teile.push({ art: b.art, l: b.l.slice(ab), farbe: schritte[n].farbe });
+      nr = ende + 1;
+    });
+    const alle = bloecke.filter(t => !ohne(t)).flatMap(t => t.l);
+    // Der Name kommt nur hin, wenn der Bahnhof wirklich dort liegt
+    const an = (o, ...b) => { if (b.some(x => bahnhof(x.ja).some(y => meter(o, y) < 350))) halt(o, b[0]); };
+    an(alle[0], schritte[0].von); schnitte.forEach((s, i) => an(alle[s], schritte[i].nach, schritte[i + 1].von)); an(alle[alle.length - 1], schritte[schritte.length - 1].nach);
+  }
   // kleine Lücke zwischen Adresse und Straße schließen
   if (teile.length) {
     const v = teile[0], h = teile[teile.length - 1], lueck = (o, x) => { const m = o ? meter(o, x) : 0; return m > 8 && m < 300; };
@@ -1797,6 +1810,29 @@ const kVorwahl = () => { kAuswahl = K.zeigt !== 'reise' && istHeute(K.zeigt) && 
 const kPunkte = tag => ((kartenDaten[tag] || {}).punkte || []);
 const kMeld = t => { const m = $('kmeld'); if (m) { m.textContent = t; m.hidden = !t; } };
 
+// Stellen im Verlauf, an denen umgestiegen wird (Nummer des Punkts), oder null, wenn Verlauf und Linien nicht sicher zusammenpassen
+function kUmstiege(bloecke, schritte) {
+  const l = bloecke.flatMap(t => t.l), grenzen = new Set(); let nr = 0; bloecke.forEach(t => { nr += t.l.length; grenzen.add(nr - 1); });
+  const weit = (x, name) => { const o = bahnhof(name); return o.length ? Math.min(...o.map(y => meter(x, y))) : null; };
+  if (l.length < 2) return null;
+  const a = weit(l[0], schritte[0].von.ja), z = weit(l[l.length - 1], schritte[schritte.length - 1].nach.ja);
+  if (a > 1200 || z > 1200) return null;
+  // je Umstieg und Punkt: wie weit weg, Grenzen zwischen zwei Stücken mit Fußweg dazwischen zählen bevorzugt
+  let vor = l.map(() => 0); const spur = [];
+  for (let k = 0; k < schritte.length - 1; k++) {
+    const von = schritte[k].nach.ja, zu = schritte[k + 1].von.ja, jetzt = [], woher = []; let best = k ? Infinity : 0, wo = -1;
+    for (let i = 0; i < l.length; i++) {
+      const m = [weit(l[i], von), weit(l[i], zu)].filter(x => x != null), d = m.length ? Math.min(...m) : Infinity;
+      jetzt[i] = d < 700 ? best + d - (grenzen.has(i) && i < l.length - 1 ? 400 : 0) : Infinity; woher[i] = wo;
+      if (k && vor[i] < best) { best = vor[i]; wo = i; }
+    }
+    spur.push(woher); vor = jetzt;
+  }
+  if (schritte.length === 1) return [];
+  let i = vor.indexOf(Math.min(...vor)); if (vor[i] === Infinity) return null;
+  const s = []; for (let k = schritte.length - 2; k >= 0; k--) { s.unshift(i); i = spur[k][i]; }
+  return s;
+}
 function kHolen(art) {
   const tag = art === 'reise' ? '' : art;
   if (kLaedt === art) return;
@@ -2257,7 +2293,7 @@ Object.assign(TU, {
 
 // ---- Gesten ----
 // Blatt nach unten ziehen schließt es, seitlich wischen wechselt den Tag oder geht zurück, oben ziehen lädt neu.
-let G = null, verworfen = null;
+let verworfen = null;
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches, oberhalb = { geld: 'mehr', ideen: 'mehr', reisekarte: 'mehr' };
 const eingabe = () => { const b = $('blatt'); return b.dataset.neu === '1' && b.querySelector('#g-betrag,#n-was,#zeitfeld,#b-code'); };
 // Aus Versehen geschlossen? Eingetipptes lässt sich zurückholen.
@@ -2269,6 +2305,15 @@ function blattZu() {
 }
 $('blatt').addEventListener('input', () => { $('blatt').dataset.neu = '1'; });
 $('blatt').addEventListener('cancel', e => { e.preventDefault(); blattZu(); });
+let laedt = false;
+function ziehWeg() { const z = $('ziehen'); if (z.hidden) return; z.classList.add('weg'); z.style.setProperty('--z', 0); setTimeout(() => { if (!z.classList.contains('weg')) return; z.hidden = true; z.classList.remove('weg', 'laedt', 'reif'); }, 220); }
+async function neuLaden() {
+  if (laedt) return; laedt = true;
+  const z = $('ziehen'), vorher = inhaltVon(D); z.style.setProperty('--z', 1); z.classList.add('laedt');
+  const [ok] = await Promise.all([Promise.race([frisch(), new Promise(a => setTimeout(a, 12000, 'lang'))]), new Promise(a => setTimeout(a, 600))]);
+  laedt = false; ziehWeg(); if (!D) return;
+  toast(ok === 'lang' ? 'Das Netz ist gerade langsam. Ihr seht den letzten Stand.' : !ok ? 'Keine Verbindung. Ihr seht den letzten Stand.' : vorher === inhaltVon(D) ? 'Alles aktuell' : 'Neu aus der Tabelle geladen');
+}
 const zieht = (e, a) => { const t = e.touches[0]; return [t.clientX - a.x, t.clientY - a.y]; };
 document.addEventListener('touchstart', e => {
   const t = e.touches[0], z = e.target.closest ? e.target : document.body; G = null;
@@ -2276,7 +2321,7 @@ document.addEventListener('touchstart', e => {
   const b = $('blatt');
   if (b.open) { if (b.scrollTop <= 0 && innerWidth < 900 && z.closest('#blatt .in')) G = { art: 'blatt', x: t.clientX, y: t.clientY, zeit: Date.now() }; return; }
   let q = z; while (q && q !== document.body) { if (q.scrollWidth > q.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(q).overflowX)) return; q = q.parentElement; }
-  G = { art: '', x: t.clientX, y: t.clientY, oben: scrollY <= 0, zeit: Date.now() };
+  G = { art: '', x: t.clientX, y: t.clientY, oben: Math.abs(scrollY) < 1 && !laedt && !$('kartenplatz'), zeit: Date.now() };
 }, { passive: true });
 document.addEventListener('touchmove', e => {
   if (!G || !D) return; const [dx, dy] = zieht(e, G), b = $('blatt');
@@ -2285,12 +2330,16 @@ document.addEventListener('touchmove', e => {
     if (e.cancelable) e.preventDefault(); G.dy = Math.max(0, dy); b.style.transform = `translateY(${G.dy}px)`; return;
   }
   if (!G.art) {
+    if (G.oben && dy > 3 && dy > Math.abs(dx) && e.cancelable) e.preventDefault();
     if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
     if (Math.abs(dx) > Math.abs(dy) * 1.6 && (ansicht === 'plan' || oberhalb[ansicht] && dx > 0)) { G.art = 'seite'; G.was = [...$('inhalt').children].filter(x => !x.matches('.oben')); }
     else if (dy > 0 && G.oben && dy > Math.abs(dx) * 1.6) G.art = 'neu'; else { G = null; return; }
   }
   if (G.art === 'seite') { G.dx = dx; if (e.cancelable) e.preventDefault(); if (!ruhig()) G.was.forEach(x => { x.style.transition = 'none'; x.style.transform = `translateX(${dx * .45}px)`; x.style.opacity = 1 - Math.min(.5, Math.abs(dx) / 500); }); }
-  if (G.art === 'neu') { G.dy = dy; const z = $('ziehen'); z.hidden = dy < 24; z.style.setProperty('--z', Math.min(1, dy / 130)); z.classList.toggle('reif', dy > 130); }
+  if (G.art === 'neu') {
+    if (!e.cancelable) { G = null; return ziehWeg(); }
+    e.preventDefault(); G.dy = dy; const z = $('ziehen'); z.hidden = dy < 24; z.classList.remove('weg'); z.style.setProperty('--z', Math.max(0, Math.min(1, dy / 130))); z.classList.toggle('reif', dy > 130);
+  }
 }, { passive: false });
 document.addEventListener('touchend', () => {
   const g = G; G = null; if (!g) return; const schnell = Date.now() - g.zeit < 260;
@@ -2303,11 +2352,10 @@ document.addEventListener('touchend', () => {
     g.was.forEach(x => { x.style.transition = 'transform .2s ease-out,opacity .2s'; x.style.transform = x.style.opacity = ''; }); return;
   }
   if (g.art === 'neu') {
-    const z = $('ziehen'); if (!(g.dy > 130)) { z.hidden = true; return; }
-    z.classList.add('laedt'); Promise.race([frisch(), new Promise(a => setTimeout(a, 12000))]).then(ok => { if (ok) toast('Neu aus der Tabelle geladen'); }).finally(() => { z.hidden = true; z.classList.remove('laedt', 'reif'); });
+    if (g.dy > 130) neuLaden(); else ziehWeg();
   }
 }, { passive: true });
-document.addEventListener('touchcancel', () => { const g = G; G = null; $('ziehen').hidden = true; $('blatt').classList.remove('zieht'); $('blatt').style.transform = ''; if (g && g.was) g.was.forEach(x => { x.style.transform = x.style.opacity = ''; }); });
+document.addEventListener('touchcancel', () => { const g = G; G = null; if (!laedt) ziehWeg(); $('blatt').classList.remove('zieht'); $('blatt').style.transform = ''; if (g && g.was) g.was.forEach(x => { x.style.transform = x.style.opacity = ''; }); });
 // Der neue Tag kommt von der Seite herein, aus der gewischt wurde
 function hinein(links) { if (ruhig()) return; [...$('inhalt').children].filter(x => !x.matches('.oben')).forEach(x => x.animate([{ transform: `translateX(${links ? -60 : 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)' })); }
 // Tastatur offen: Das Blatt rückt darüber, damit „Speichern“ erreichbar bleibt
@@ -2332,20 +2380,25 @@ function sichern() { merken.setz('handy-daten', JSON.stringify(D)); }
 // Mehrere Anfragen gleichzeitig: es zählt nur, was nicht älter ist als die letzte Änderung
 function tagLaden(name) {
   const s = schluessel;
-  return ruf('handyTagLaden', s, name).then(r => { if (s !== schluessel || !D) return; if (arbeit && name === tagName) return; D.tage[name] = JSON.parse(r); D.stand = Date.now(); netz(''); sichern(); if (name === tagName || ansicht === 'jetzt') zeichne(); })
+  return ruf('handyTagLaden', s, name).then(r => { if (s !== schluessel || !D) return; if (arbeit && name === tagName) return; const alt = inhaltVon({ tage: { [name]: D.tage[name] } }); D.tage[name] = JSON.parse(r); D.stand = Date.now(); netz(''); sichern(); if (alt !== inhaltVon({ tage: { [name]: D.tage[name] } }) && (name === tagName || ansicht === 'jetzt')) nachzeichnen(); })
     .catch(e => { if (!abgemeldet(e)) netz(ohneNetz()); });
 }
+let G = null;
+const inhaltVon = d => d ? JSON.stringify({ ...d, stand: 0, tage: Object.keys(d.tage || {}).sort().map(k => [k, { ...d.tage[k], stand: 0 }]) }) : '';
+// Ruhig nachzeichnen: nicht mitten in einer Geste, und die Stelle auf der Seite bleibt
+function nachzeichnen() { if (G && G.art) return setTimeout(nachzeichnen, 300); const y = scrollY; zeichne(); if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y); }
 function frisch() {
   const s = schluessel;
   return ruf('handyLaden', s, tagName).then(r => {
     if (s !== schluessel) return false;
     const neu = JSON.parse(r), erst = !D;
     neu.tage = Object.assign({}, D && D.tage, neu.tage);
+    const gleich = !erst && ansicht !== 'mehr' && inhaltVon(D) === inhaltVon(neu);
     D = neu;
     if (!tagName) tagName = Object.keys(JSON.parse(r).tage)[0];
-    netz(''); sichern(); zeichne();
+    netz(''); sichern(); if (!gleich) nachzeichnen();
     setTimeout(() => { if (!D) return; kVorladen(); ideenLaden(); geldSenden(); fotosVorladen(); }, 1500);
-    if (erst || D.reise.tage.some(t => !D.tage[t.name])) ruf('handyAlleTage', s).then(x => { if (arbeit || s !== schluessel || !D) return; Object.assign(D.tage, JSON.parse(x)); sichern(); zeichne(); }).catch(() => {});
+    if (erst || D.reise.tage.some(t => !D.tage[t.name])) ruf('handyAlleTage', s).then(x => { if (arbeit || s !== schluessel || !D) return; Object.assign(D.tage, JSON.parse(x)); sichern(); nachzeichnen(); }).catch(() => {});
     return true;
   }).catch(e => {
     if (abgemeldet(e)) return false;
@@ -2429,10 +2482,13 @@ function los(spaeter) {
   const wartet = merken.lies('handy-wartet');
   if (!window.PROBE && spaeter !== true && (wartet || !schluessel || !merken.lies('handy-konto'))) return kontoZeigen(wartet ? 'wartet' : schluessel ? 'neu' : 'an');
   if (!window.PROBE) try { D = JSON.parse(merken.lies('handy-daten')); } catch (e) { D = null; }
-  if (D) { const h = D.reise.tage.find(t => istHeute(t.name)); tagName = (h || D.reise.tage[0]).name; zeichne(); }
+  if (D) { const h = D.reise.tage.find(t => istHeute(t.name)); tagName = (h || D.reise.tage[0]).name;
+    let st = null; try { st = JSON.parse(sessionStorage.getItem('stelle')); sessionStorage.removeItem('stelle'); } catch (e) { }
+    if (st && D.reise.tage.some(t => t.name === st.tagName)) { ansicht = st.ansicht; tagName = st.tagName; teil = st.teil; }
+    zeichne(); if (st) scrollTo(0, st.y); }
   frisch();
 }
-window.HANDY = { ruhig: () => !arbeit && !$('blatt').open && $('pin').hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName), zeichne, takt, tag: n => TU.tag(n) };
+window.HANDY = { stelle: () => JSON.stringify({ ansicht, tagName, teil, y: scrollY }), ruhig: () => !G && !laedt && !arbeit && !$('blatt').open && $('pin').hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName), zeichne, takt, tag: n => TU.tag(n) };
 {
   zugang = (location.hash.match(/a=([\w-]{40,120})/) || [])[1] || merken.lies('handy-zugang') || '';
   if (zugang) merken.setz('handy-zugang', zugang);
@@ -2448,12 +2504,12 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='bd9484cf9b35';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='452410bc2e22';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
   if(a.ok&&(await a.text()).includes("S='"+n+"'")){if(self.caches)await(await caches.open('reise-1')).put(location.pathname,b);
-   if(window.HANDY&&HANDY.ruhig()){sessionStorage.setItem('neu',n);location.reload()}}}
+   if(window.HANDY&&HANDY.ruhig()){sessionStorage.setItem('neu',n);sessionStorage.setItem('stelle',HANDY.stelle());location.reload()}}}
 }catch(e){}lauf=false};
 addEventListener('load',()=>setTimeout(pruef,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)pruef()});
 setInterval(()=>{if(Date.now()-tipp>60000)pruef()},120000)}</script>
