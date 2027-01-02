@@ -12,5 +12,5 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
  // Die Seite selbst immer beim Server nachfragen, sonst bleibt bis zu zehn Minuten die alte Fassung
  const was=e.request.mode==='navigate'?u.pathname:e.request;
  const holen=(was===u.pathname?fetch(was,{cache:'no-cache'}):fetch(was)).then(a=>{if(a.ok||a.type==='opaque'){const k=a.clone();caches.open(LAGER).then(c=>c.put(was,k))}return a});
- if(u.origin===location.origin)e.respondWith(Promise.race([holen,new Promise((g,s)=>setTimeout(s,3000))]).catch(()=>caches.match(was,{ignoreSearch:true}).then(a=>a||holen)));
+ if(u.origin===location.origin)e.respondWith(Promise.race([holen,new Promise((g,s)=>setTimeout(s,1200))]).catch(()=>caches.match(was,{ignoreSearch:true}).then(a=>a||holen)));
  else{holen.catch(()=>{});e.respondWith(caches.match(e.request).then(a=>a||holen))}});

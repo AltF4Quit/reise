@@ -32,7 +32,7 @@ button,input{font:inherit;color:inherit}
 button,.k,#nav{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;touch-action:manipulation}
 a{color:var(--ct)}
-:focus-visible{outline:3px solid var(--ct);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ct);outline-offset:2px}.in:focus{outline:0}
 h1,h2,h3,p{margin:0}b,h1,h2,h3{font-weight:700}
 svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:600px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -43,7 +43,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .k.voll{background:var(--c);color:#fff}.paar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
 .mut{color:var(--mut)}.warn{color:var(--warn)!important;font-weight:700}.gut{color:var(--ok)!important;font-weight:700}
 /* Jetzt */
-.jetzt{background:linear-gradient(var(--himmel));color:#fff;padding:16px 20px max(32%,126px);min-height:clamp(460px,118vw,560px);text-shadow:0 1px 8px rgb(0 0 0/.3)}
+.jetzt{background:linear-gradient(var(--himmel));color:#fff;padding:16px 20px max(32%,126px);min-height:clamp(460px,118vw,560px);text-shadow:0 1px 8px rgb(0 0 0/.3)}.jetzt p,.jetzt .kopf{text-shadow:0 1px 3px rgb(0 0 0/.55),0 0 12px rgb(0 0 0/.4)}
 .jetzt .balken{max-width:52%}.jetzt .um small{display:block;font-size:17px;font-weight:600;margin:2px 0 -14px}.jetzt h1.eng{font-size:21px;margin-top:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.jetzt h1.eng+.sagt{margin-top:12px}
 .jetzt .himmel,.jetzt .regen{position:absolute;inset:0}
 .jetzt .bild{position:absolute;inset:auto 0 0;width:100%;aspect-ratio:390/480;container-type:inline-size;--u:calc(100cqw/390);pointer-events:none}
@@ -106,12 +106,12 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .r em{flex:none;font-style:normal;font-size:15px;color:var(--mut);text-align:right}.r>svg:last-child{width:18px;height:18px;color:var(--mut);margin-right:-4px}
 .ab{list-style:none;margin:0 0 10px;padding:8px 0;background:var(--card)}.ab li{position:relative}.ab button{display:grid;grid-template-columns:52px 22px minmax(0,1fr) 18px;width:100%;text-align:left;padding:0 20px;align-items:stretch;color:var(--ink);line-height:1.3}
 .ab button>time{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;padding-top:12px}.ab button>span:not(.schiene){padding:11px 8px 13px 12px;min-width:0}.ab b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.ab small{display:block;font-size:15px;color:var(--mut)}.ab small.warn{color:var(--warn)}.ab small.gut{color:var(--ok)}.ab button>svg{width:18px;height:18px;align-self:center;color:var(--mut)}.ab small.jz{color:var(--ct);font-weight:700}
-.pt button>i{position:relative}.pt button>i:before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border:6px solid var(--c);border-radius:50%;background:var(--card);z-index:1}.pt button>i:after{content:"";position:absolute;left:8px;top:24px;bottom:0;border-left:6px solid color-mix(in srgb,var(--c) 26%,var(--card))}.pt:has(+.pt) button>i:after{bottom:-14px}.bein:not(.auf) .schiene{margin-bottom:-14px}.pt.ende button>i:after{display:none}.ab .fertig b{display:inline;font-size:inherit;color:var(--ink)}.bein time small{font-size:12.5px;white-space:nowrap}
+.pt button>i{position:relative}.pt button>i:before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border:6px solid var(--c);border-radius:50%;background:var(--card);z-index:1}.pt button>i:after{content:"";position:absolute;left:8px;top:24px;bottom:0;border-left:6px solid color-mix(in srgb,var(--c) 26%,var(--card))}.pt:has(+.pt) button>i:after{bottom:-14px}.bein:not(.auf) .schiene{margin-bottom:-14px}.pt.ende button>i:after{display:none}.ab .fertig b{display:inline;font-size:inherit;color:var(--ink)}.bein time small{font-size:13px;white-space:nowrap}
 .bein button>time{font-weight:500;color:var(--mut);font-size:16px}.schiene{display:flex;flex-direction:column;position:relative;z-index:1}.schiene i{display:block;margin-left:8px;border-left:6px solid var(--l);min-height:8px}.schiene i.geh{border-left:5px dotted var(--l);margin-left:9px;opacity:.75}
 .marken{display:flex;flex-wrap:wrap;align-items:center;gap:5px 3px}.marken>svg{width:13px;height:13px;color:var(--mut)}.marken em,.geh{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:700}.marken em{background:var(--l);color:var(--s);border-radius:6px;padding:3px 8px 3px 6px}.marken em svg,.geh svg{width:17px;height:17px;flex:none}.geh{color:var(--mut);gap:2px}.schiene .geh{display:block}
 .bein>button>svg{transform:rotate(90deg)}.bein.auf>button>svg{transform:rotate(-90deg)}.bein .offen{font-size:17px;color:var(--mut)}.bein .innen{padding:2px 20px 16px;display:grid;gap:12px;position:relative}.bein .innen>p:not(.fjetzt),.bein .innen>.k{margin-left:86px}.bein .innen>p.fjetzt{margin:0 0 0 82px;border-radius:10px;padding:10px 12px;position:relative;z-index:2;background:color-mix(in srgb,var(--c) 15%,var(--card))}.bein .innen>.k{min-height:48px;font-size:16px;padding-inline:10px;background:var(--soft)}
 .bein.auf .innen:before{content:"";position:absolute;left:81px;top:0;bottom:-14px;border-left:4px dotted var(--line)}.innen.kommt{animation:auf .22s ease-out}@keyframes auf{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.innen.kommt{animation:none}}.bein .schritte{position:relative;background:var(--card)}.ab .pt.hier{background:none}.faehrt>button,.ab .pt.hier>button{background:linear-gradient(color-mix(in srgb,var(--c) 13%,var(--card)) 0 0) 98px 0/calc(100% - 98px) 100% no-repeat}.ab .hier .pt,.pt.hier button>time{color:var(--ct)}
-.ab .vorbei .marken{opacity:.5}.ab.lauf{position:relative}.ab .war{position:absolute;left:72px;top:0;width:22px;z-index:2;background:color-mix(in srgb,var(--card) 62%,transparent)}.ab .lp{position:absolute;left:71px;top:-12px;width:24px;height:24px;z-index:3;pointer-events:none}.lp:before,.lp:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c)}.lp:after{border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45)}.lp:before{animation:puls 2.4s ease-out infinite}@keyframes puls{from{transform:scale(1);opacity:.5}to{transform:scale(2.1);opacity:0}}@media(prefers-reduced-motion:reduce){.lp:before{display:none}}.ab .vorbei small{color:var(--mut)}.unter{display:grid;gap:10px}.oben0{margin-top:-8px!important}
+.ab .vorbei .marken{opacity:.8}.ab.lauf{position:relative}.ab .war{position:absolute;left:72px;top:0;width:22px;z-index:2;background:color-mix(in srgb,var(--card) 62%,transparent)}.ab .lp{position:absolute;left:71px;top:-12px;width:24px;height:24px;z-index:3;pointer-events:none}.lp:before,.lp:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c)}.lp:after{border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45)}.lp:before{animation:puls 2.4s ease-out infinite}@keyframes puls{from{transform:scale(1);opacity:.5}to{transform:scale(2.1);opacity:0}}@media(prefers-reduced-motion:reduce){.lp:before{display:none}}.ab .vorbei small{color:var(--mut)}.unter{display:grid;gap:10px}.oben0{margin-top:-8px!important}
 .vorbei b,.vorbei time{color:var(--mut);font-weight:500}
 .hier{background:color-mix(in srgb,var(--c) 13%,var(--card))}.hier time{color:var(--ct)}
 .weg-da b{text-decoration:line-through;color:var(--mut);font-weight:500}
@@ -121,7 +121,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 /* Neu in Entwurf 3 */
 .jetzt{position:relative;overflow:hidden}.jetzt>*{position:relative}.jetzt>:is(.himmel,.bild,.regen,.schnee,.dunst,.blitz){position:absolute}
 .wetter{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;color:var(--mut)}.wetter svg{width:22px;height:22px}.jetzt .wetter{color:#fff;margin:2px 0 -18px}
-.wo{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-weight:700;font-size:16px;line-height:1.35;color:inherit;text-decoration:none}.wo[hidden]{display:none}.wo.eng{color:var(--warn)}.wo svg{flex:none}button.wo{background:none;border:0;padding:6px 0;text-align:left;font-family:inherit;width:100%}
+.wo{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-weight:700;font-size:16px;line-height:1.35;color:inherit;text-decoration:none}.wo[hidden]{display:none}.wo.eng{color:var(--warn)}.wo svg{flex:none}button.wo{background:none;border:0;padding:6px 0;min-height:44px;text-align:left;font-family:inherit;width:100%}
 .tipp{display:flex;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line)}.tipp>.r{flex:1}.tipp .weg{flex:none;width:52px;border:0;background:none;color:var(--mut);display:grid;place-items:center}.tipp .weg svg{width:18px;height:18px}
 .hinweis{display:grid;gap:14px;margin:0 0 14px;font-weight:700;font-size:16px;line-height:1.35}.hinweis p{display:flex;gap:12px;align-items:center}#jetzt .karte>p.mut{margin-bottom:6px}#jetzt .fahrt{margin-bottom:14px}#jetzt .fahrt .marken{margin-top:0}#jetzt .fahrt b+.marken{margin-top:5px}#jetzt .wo{gap:12px}#jetzt .karte h2{margin-bottom:10px}#jetzt .karte>.k{width:100%;margin-top:20px}#jetzt .karte .k{font-size:16px}#jetzt .paar .k{padding-inline:8px;gap:8px}#jetzt .paar svg{width:20px;height:20px}
 .knapp{display:flex;gap:12px;align-items:center;width:100%;padding:14px 20px;background:var(--warn);color:var(--bg);font-size:16px;line-height:1.35}.knapp b{display:block;font-size:18px}
@@ -154,6 +154,7 @@ input{height:54px;border:1px solid var(--line);border-radius:12px;background:var
 dialog{border:0;padding:0;width:100%;max-width:600px;max-height:90dvh;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .pt.start button>i:after{border-left-color:var(--c)!important}.fltext{display:flex;gap:10px;align-items:center;margin:16px 0 14px;color:var(--mut)}.fltext svg{width:24px;height:24px;flex:none;color:var(--ct)}.ab .fltext b{font-size:16px;color:var(--ink)}.flstatus{padding:4px 12px 14px 106px}
 .bluete{position:fixed;z-index:25;width:var(--g);height:calc(var(--g)*.8);margin:-4px;border-radius:80% 10% 80% 30%;pointer-events:none}
+.neuliste{list-style:none;margin:0 0 14px;padding:0}.neuliste li{display:flex;gap:10px;padding:7px 0;align-items:flex-start}.neuliste svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--ct)}.vorrat li{opacity:.9}#vorrat .k{width:100%;margin:4px 0 14px}.vorrat li.da{opacity:1}.vorrat small{display:block;color:var(--mut)}.alt summary{padding:12px 0;min-height:44px;box-sizing:border-box;color:var(--mut);font-weight:600;cursor:pointer}.version{display:block;margin:18px auto 8px;padding:12px 18px;min-height:44px;background:none;border:0;color:var(--mut);font:inherit;font-size:15px}.ktag{padding:14px 20px 2px;color:var(--mut);font-weight:700;font-size:15px}.schritte1{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}.schritte1 li{counter-increment:s;position:relative;padding:8px 0 8px 42px}.schritte1 li:before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700}.schritte1 b,.schritte1 span{display:block}.schritte1 span{color:var(--mut)}
 .tauscher{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tauscher input{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;width:100%}
 .zahlen{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zahlen div{background:var(--soft);border-radius:14px;padding:14px 16px 16px;display:grid;align-content:start}.zahlen svg{color:var(--ct);margin-bottom:10px}.zahlen b{font-size:36px;line-height:1;font-variant-numeric:tabular-nums}.zahlen em{font-style:normal;font-size:18px;margin-left:5px}.zahlen span{margin-top:6px;font-size:16px;line-height:1.25}.zahlen small{color:var(--mut);font-size:15px}.zahlen i{height:5px;margin-top:10px;border-radius:3px;background:linear-gradient(var(--c) 0 0) 0/var(--w) 100% no-repeat color-mix(in srgb,var(--mut) 30%,transparent);align-self:end}
 dialog::backdrop{background:rgba(8,12,14,.55)}
@@ -200,13 +201,13 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
 .kpin b{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:28px;min-width:28px;justify-content:center;border-radius:14px;background:var(--d);color:light-dark(#fff,#101314);font-weight:800;font-size:15px;line-height:1;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4);padding:0 9px;cursor:pointer}.kpin b span{font-weight:600;font-size:14px}.kpin b svg{width:16px;height:16px}.kpin b:after{content:"";position:absolute;inset:-9px}
 .kpin.war{--d:light-dark(#737d81,#8b979c)}.kpin.leise{--d:light-dark(#5d686d,#a3afb4)}.kpin.hotel b{background:light-dark(#15191a,#e7ecee);color:light-dark(#fff,#15191a)}.kpin.hotel{--d:light-dark(#15191a,#e7ecee)}.kpin.dran i{width:22px;height:22px;left:-11px;top:-11px;border-width:6px;box-shadow:0 1px 5px rgba(0,0,0,.5)}.kpin.dran b{height:34px;border-radius:17px;font-size:17px;padding:0 13px 0 11px}.kpin.zu b,.kpin.zu u{display:none}.kpin.zu i:after{content:"";position:absolute;inset:-16px}
 .kpin.halt{pointer-events:none}.kpin.halt i{width:14px;height:14px;left:-7px;top:-7px;border:3px solid light-dark(#22292c,#0f1214);background:#fff}.kpin.halt u{display:none}.kpin.halt b{height:22px;min-width:0;padding:0;border-radius:0;background:none;box-shadow:none;cursor:default;font-weight:700;font-size:14px;color:light-dark(#22292c,#eef2f3);text-shadow:0 0 3px light-dark(#fff,#15191b),0 0 3px light-dark(#fff,#15191b),0 0 5px light-dark(#fff,#15191b),0 0 8px light-dark(#fff,#15191b)}.kpin.halt b span{font-weight:700}.kpin.halt b:after{display:none}
-.ich{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 5px rgba(0,0,0,.5)}
+.ich{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 5px rgba(0,0,0,.5)}.ich.kurs::before{content:'';position:absolute;left:50%;top:-15px;transform:translateX(-50%);border:7px solid transparent;border-bottom:11px solid #1a73e8;border-top:0}#kinfo .fahrt{margin:0}
 .kknopf{position:absolute;z-index:3;right:12px;width:50px;height:50px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kknopf.an{color:light-dark(#1a73e8,#8ab8ff)}
 .kwahl{position:absolute;z-index:3;left:12px;top:12px;display:flex;background:var(--card);border-radius:25px;padding:4px;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kwahl button{min-height:42px;padding:0 15px;border-radius:21px;font-size:16px;font-weight:700;color:var(--mut)}.kwahl [aria-pressed=true]{background:var(--c);color:#fff}
 .kquelle{position:absolute;z-index:1;left:0;font-size:11px;line-height:1;padding:4px 8px;color:light-dark(#4b565a,#a5b0b4);background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:0 8px 0 0}.kquelle a{color:inherit}
 #kinfo{position:absolute;z-index:2;inset:auto 0 0;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -2px 12px rgba(0,0,0,.22);padding:12px 12px 14px;display:grid;gap:12px}#kinfo[hidden]{display:none}#kinfo .kopf{display:flex;align-items:center;gap:8px}
 #kinfo .mitte{flex:1;min-width:0;min-height:52px;display:grid;align-content:center;gap:2px;text-align:center}#kinfo b{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#kinfo small{font-size:15px;color:var(--mut)}#kinfo small s{margin-right:4px}#kinfo .rund{background:var(--soft)}#kinfo .rund[disabled]{opacity:.3}.kmaps{position:absolute;z-index:2;right:12px;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:22px;background:var(--card);color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35)}.kmaps svg{width:20px;height:20px}.kmaps[hidden]{display:none}
-.kweg.klein{height:auto;flex-wrap:wrap;gap:4px;margin:5px 0 1px}.fahrt .kweg.klein{margin:8px 0 7px}.kweg.klein span{flex:1 1 auto;max-width:100%;box-sizing:border-box;height:26px;font-size:14px;padding:0 9px}.kweg.klein span:nth-child(n){border-radius:7px}.fahrt .lschild{margin:0 0 5px}.kweg.klein .geh{flex:0 0 28px;padding:0}.bein:not(.auf)>button>svg{align-self:start;margin-top:13px}.bein:not(.auf)>button>span:not(.schiene){padding-right:0}.bein:not(.auf) .kweg{margin-right:-18px}.ab .kurz b{display:inline;font-size:17px}.ab .kurz small{display:inline;margin-left:10px}.vorbei .kweg{opacity:.5}.kweg{display:flex;gap:3px;width:100%;height:30px}.kweg span{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--l);color:var(--s);font-size:14px;font-weight:700;line-height:1;padding:0 6px;white-space:nowrap}.kweg span>em{min-width:0;font-style:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.kweg span:first-child{border-radius:9px 0 0 9px}.kweg span:last-child{border-radius:0 9px 9px 0}.kweg span:only-child{border-radius:9px}.kweg.eng span{font-size:12.5px;padding:0 4px;min-width:0!important}.kweg.eng .geh{padding:0 5px}.kweg svg{width:16px;height:16px;flex:none}.kweg .geh{flex:none;background:var(--soft);color:var(--mut);padding:0 8px;gap:2px}.kweg .geh:only-child{flex:1}
+.kweg.klein{height:auto;flex-wrap:wrap;gap:4px;margin:5px 0 1px}.fahrt .kweg.klein{margin:8px 0 7px}.kweg.klein span{flex:1 1 auto;max-width:100%;box-sizing:border-box;height:26px;font-size:14px;padding:0 9px}.kweg.klein span:nth-child(n){border-radius:7px}.fahrt .lschild{margin:0 0 5px}.kweg.klein .geh{flex:0 0 28px;padding:0}.bein:not(.auf)>button>svg{align-self:start;margin-top:13px}.bein:not(.auf)>button>span:not(.schiene){padding-right:0}.bein:not(.auf) .kweg{margin-right:-18px}.ab .kurz b{display:inline;font-size:17px}.ab .kurz small{display:inline;margin-left:10px}.vorbei .kweg{opacity:.7}.kweg{display:flex;gap:3px;width:100%;height:30px}.kweg span{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--l);color:var(--s);font-size:14px;font-weight:700;line-height:1;padding:0 6px;white-space:nowrap}.kweg span>em{min-width:0;font-style:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.kweg span:first-child{border-radius:9px 0 0 9px}.kweg span:last-child{border-radius:0 9px 9px 0}.kweg span:only-child{border-radius:9px}.kweg.eng span{font-size:12.5px;padding:0 4px;min-width:0!important}.kweg.eng .geh{padding:0 5px}.kweg svg{width:16px;height:16px;flex:none}.kweg .geh{flex:none;background:var(--soft);color:var(--mut);padding:0 8px;gap:2px}.kweg .geh:only-child{flex:1}
 #kinfo .nr{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--c);color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
 #kmeld{position:absolute;z-index:3;left:12px;top:12px;right:72px;justify-self:start;background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
 .ab time s,.stand s,time.zneu s{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.3}time.zneu s{display:inline;margin-right:4px}
@@ -250,11 +251,11 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;
 .app .oben{top:calc(env(safe-area-inset-top,0px) + 22px)}
 .app #pin{min-height:80dvh}
 
-.kopfbild .rund{color:var(--ink);margin-bottom:-4px}.kopfbild .zurueck{color:#fff;min-height:36px}.kopfbild+.gkarte{position:relative;z-index:3;margin-top:-20px}.kopfbild~.heim,.kopfbild~.kacheln{padding-inline:12px}.kopfbild~.naehe{padding-inline:12px}
+.kopfbild .rund{color:var(--ink);margin-bottom:-4px}.kopfbild .zurueck{color:#fff;min-height:44px}.kopfbild+.gkarte{position:relative;z-index:3;margin-top:-20px}.kopfbild~.heim,.kopfbild~.kacheln{padding-inline:12px}.kopfbild~.naehe{padding-inline:12px}
 .kopfbild{position:relative;height:calc(150px + env(safe-area-inset-top,0px));overflow:hidden;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 34px;}.wkopf{position:relative;height:310px;margin:-22px -20px 0;overflow:hidden;color:#fff}.wkopf .jetzt.kb{bottom:0}.wkopf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(8 14 40/.62),rgb(8 14 40/.3) 48%,transparent 80%)}.wtext{position:absolute;z-index:1;left:20px;top:22px;text-shadow:0 1px 8px rgb(0 0 0/.45);font-size:16px;font-weight:600;line-height:1.35}.wtext h2{padding:0;font-size:28px}.wtext strong{display:block;font-size:76px;font-weight:800;line-height:1;margin:18px 0 8px;letter-spacing:-.03em}.wtext p b{font-size:20px}.wkopf~.zu{background:rgb(10 16 30/.5);color:#fff}
 .worte{display:flex;gap:10px;margin:0 -20px;padding:6px 20px;overflow-x:auto;scrollbar-width:none}.worte button{position:relative;flex:0 0 104px;height:124px;border-radius:16px;overflow:hidden;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;background:#223}.worte button:after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(rgb(8 14 40/.5),transparent 45%,rgb(8 14 40/.55))}.worte [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}.worte b,.worte em{position:relative;z-index:1;font-style:normal;text-shadow:0 1px 5px rgb(0 0 0/.6)}.worte b{font-size:15px}.worte em{font-size:24px;font-weight:800;line-height:1}.worte .jetzt.mini{position:absolute;inset:0;padding:0;min-height:0;border-radius:0;display:block}.mini .bild{inset:auto -8px 0 -58px;width:auto}.mini :is(.regen,.schnee):before{animation:none!important}
 dialog .in>h3{font-size:17px;font-weight:800;margin:6px 0 -6px}.wstd{list-style:none;display:flex;gap:2px;margin:0 -20px;padding:0 14px;overflow-x:auto;scrollbar-width:none}.wstd li{flex:0 0 58px;display:grid;justify-items:center;gap:6px;font-size:17px}.wstd small{font-size:13px;color:var(--mut)}.wstd svg,.wtage svg{width:26px;height:26px}.wstd i,.wtage i{font-style:normal;font-size:13px;font-weight:700;color:light-dark(#1763a6,#7fc0f5);min-height:17px}
-.wtage{list-style:none;padding:0;margin:0}.wtage li{display:grid;grid-template-columns:78px 76px 34px 1fr 34px;align-items:center;gap:8px;min-height:50px;border-top:1px solid var(--line);font-size:16px}.wtage li:first-child{border:0}.wtage li>span:not(.wbalken){display:flex;align-items:center;gap:6px}.wtage em{font-style:normal;font-weight:700;text-align:right}.wtage em:first-of-type{color:var(--mut);font-weight:500}.wbalken{position:relative;height:6px;border-radius:3px;background:var(--soft)}.wbalken i{position:absolute;inset-block:0;min-height:0;border-radius:3px;background:linear-gradient(90deg,#5aa9e6,#f2b33d)}.jetzt.kb{position:absolute;inset:auto 0 -70px;padding:0;min-height:0;aspect-ratio:390/480;border-radius:0;z-index:0}.kopfbild:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,40,.72),rgba(12,10,40,.1) 75%);z-index:1}.kopfbild>div:not(.kb),.kopfbild>.rund{position:relative;z-index:2}.kopfbild h1{font-size:32px;font-weight:900;line-height:1.1}.kopfbild p{font-size:16px;font-weight:600;margin-top:2px}.kopfbild+.seg{position:relative;z-index:3;margin:-22px 12px 8px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.14)}.kopfbild+.seg [aria-pressed=true]{background:var(--c);color:#fff}.kopfbild+.heim,.kopfbild+.kacheln{position:relative;z-index:3;margin-top:-18px}
+.wtage{list-style:none;padding:0;margin:0}.wtage li{display:grid;grid-template-columns:78px 76px 34px 1fr 34px;align-items:center;gap:8px;min-height:50px;border-top:1px solid var(--line);font-size:16px}.wtage li:first-child{border:0}.wtage b small{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.2}.wtage .mitort{min-height:56px;grid-template-columns:86px 72px 34px 1fr 34px}.wtage li>span:not(.wbalken){display:flex;align-items:center;gap:6px}.wtage em{font-style:normal;font-weight:700;text-align:right}.wtage em:first-of-type{color:var(--mut);font-weight:500}.wbalken{position:relative;height:6px;border-radius:3px;background:var(--soft)}.wbalken i{position:absolute;inset-block:0;min-height:0;border-radius:3px;background:linear-gradient(90deg,#5aa9e6,#f2b33d)}.jetzt.kb{position:absolute;inset:auto 0 -70px;padding:0;min-height:0;aspect-ratio:390/480;border-radius:0;z-index:0}.kopfbild:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,40,.72),rgba(12,10,40,.1) 75%);z-index:1}.kopfbild>div:not(.kb),.kopfbild>.rund{position:relative;z-index:2}.kopfbild h1{font-size:32px;font-weight:900;line-height:1.1}.kopfbild p{font-size:16px;font-weight:600;margin-top:2px}.kopfbild+.seg{position:relative;z-index:3;margin:-22px 12px 8px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.14)}.kopfbild+.seg [aria-pressed=true]{background:var(--c);color:#fff}.kopfbild+.heim,.kopfbild+.kacheln{position:relative;z-index:3;margin-top:-18px}
 #inhalt .z{margin-inline:12px;border-radius:16px;overflow:hidden}#inhalt .neu{margin-inline:12px;border-radius:16px}#inhalt .ab{margin-inline:12px;border-radius:16px}#inhalt .ab button{padding-right:14px}@media(min-width:900px){.kopfbild{border-radius:18px}.jetzt.kb{aspect-ratio:auto;height:530px}.kb .bild{left:auto;right:0;width:430px;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}}
 .r>.mini,.vorschau .mini{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft);color:var(--mut)}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r:has(>.mini){padding-left:14px}.r small .nb{white-space:nowrap}.r small .warn{color:var(--warn);font-weight:700}.mini svg{width:24px;height:24px}.vorschau{float:right;margin:0 0 6px 14px}.vorschau .mini{width:84px;height:84px;border-radius:14px}
 </style>
@@ -323,7 +324,7 @@ const merken = { lies: k => { try { return localStorage.getItem(k); } catch (e) 
 // Im Entwurf gibt es window.PROBE, das dieselben Funktionen an einer Kopie ausführt.
 const ruf = (name, ...werte) => new Promise((gut, schlecht) => {
   if (window.PROBE) return window.PROBE(name, werte).then(gut, schlecht);
-  if (!echt) return fetch('https://script.google.com/macros/s/' + zugang + '/exec', { method: 'POST', body: JSON.stringify({ f: name, w: werte }) })
+  if (!echt) return fetch('https://script.google.com/macros/s/' + zugang + '/exec', { method: 'POST', body: JSON.stringify({ f: name, w: werte }), ...(AbortSignal.timeout ? { signal: AbortSignal.timeout(45000) } : {}) })
     .then(a => a.json()).then(a => a.fehler ? schlecht(new Error(a.fehler)) : gut(a.wert)).catch(schlecht);
   google.script.run.withSuccessHandler(gut).withFailureHandler(schlecht)[name](...werte);
 });
@@ -376,12 +377,18 @@ function flugZeilen(p, fl, heute, z, da, nun, w) {
 function namen(was) {
   const fl = flugVon(was);
   if (fl) return fl.landung ? { gross: 'Landung in ' + fl.nach.split(',')[0], klein: [fl.nach.split(', ')[1], was.split(/Landung,\s*/)[1]].filter(Boolean).join(', ') } : fl.schalter ? { gross: 'Zum Schalter am Flughafen', klein: `Spätestens um ${fl.schalter} Uhr` } : { gross: 'Flug nach ' + fl.nach.split(',')[0], klein: fl.name };
+  const essen = was.match(/^Fahrt nach (\S+?)(?: \(([^)]*)\))? \+ (spätes )?(Mittagessen|Abendessen|Frühstück): (.+?)(?: \(([^()]*)\))?$/), fahrt = was.match(/^Fahrt nach (\S+?), (Check-in .+)$/), rein = was.match(/^Einchecken im (Hotel \S+)(?: \(([^)]*)\))?(?: und (.+))?$/);
+  if (essen) return { gross: essen[5], klein: [(essen[3] ? 'Spätes ' : '') + essen[4] + ' in ' + essen[1], essen[2], essen[6]].filter(Boolean).join(', ') };
+  if (fahrt) return { gross: 'Unterkunft in ' + fahrt[1], klein: fahrt[2] };
+  if (rein) return { gross: rein[1], klein: ['Einchecken' + (rein[2] ? ' ' + rein[2] : ''), rein[3]].filter(Boolean).join(', ') };
+  if (/^Fahrt zur Unterkunft$/.test(was)) return { gross: 'Unterkunft', klein: 'Ankommen und Koffer abstellen' };
   const hotel = was.match(/^Check-out (.+?), Check-in (.+)$/);
   if (hotel) return { gross: 'Hotel', klein: 'Check-in ' + hotel[2] };
   let t = sauber(was), klein = [], m = t.match(/^([^:(]{2,40}):\s+(.+)$/);
   const k = t.match(/^(.*\S)\s*\(([^()]+)\)$/);
   if (k) { t = k[1]; m = t.match(/^([^:(]{2,40}):\s+(.+)$/); }
   if (m) { if (/^(Mittagessen|Frühstück|Abendessen|Snack|Kaffeepause|BESONDERER)/.test(m[1])) { t = m[2]; klein.push(m[1].replace('BESONDERER ABEND', 'Besonderer Abend')); } else { t = m[1]; klein.push(m[2]); } }
+  const komma = t.indexOf(', '); if (komma > 2) { klein.push(t.slice(komma + 2)); t = t.slice(0, komma); }
   if (k) klein.push(k[2]);
   return { gross: t, klein: klein.join(', ') };
 }
@@ -389,7 +396,7 @@ const name1 = p => namen(p.was).gross;
 // Gesamtdauer eines Wegs: erst die allein stehende Angabe, sonst die erste
 const wegMin = t => (t.match(/(?:^| · )(\d+) Min(?= ·|$)/) || t.match(/(\d+) Min/) || [])[1];
 const mittel = t => /zu Fuß/i.test(t) && !/Bahn|bahn|Bus|Zug|ropeway|Seil|Schiff|Taxi/i.test(t) ? 'fuss' : /^Taxi/.test(t) ? 'taxi' : /Flug|flug\b/.test(t) ? 'flug' : /schiff/i.test(t) ? 'schiff' :
-  /Ropeway/.test(t) ? 'seil' : /^im Hotel/.test(t) ? 'hotel' : /Bahn|bahn|Zug|Line|Hikari/.test(t) ? 'bahn' : /Bus/.test(t) ? 'bus' : 'route';
+  /Ropeway/.test(t) ? 'seil' : /^im Hotel/.test(t) ? 'hotel' : /Bahn|bahn|Zug|Line|Linie|Express|\bJR\b|Hikari/.test(t) ? 'bahn' : /Bus/.test(t) ? 'bus' : 'route';
 // Hotels mit japanischer Adresse suchen: mit dem englischen Hotelnamen landet Google Maps in Tokyo beim falschen Haus
 const zielText = a => (D.buchungen.unterkuenfte.some(u => u.adresse === a) && japanisch(a)) || a;
 const abHier = p => 'https://www.google.com/maps/dir/?api=1&travelmode=' + (mittel(p.weg) === 'fuss' ? 'walking' : 'transit') + '&destination=' + encodeURIComponent(zielText(p.nach));
@@ -405,7 +412,7 @@ function weg(p, nun) {
   if (!p.weg) return '';
   const min = wegMin(p.weg), ab = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], m = mittel(p.weg);
   if (m === 'fuss') return `<div class="fahrt">${ic(m)}<div><b>${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</b></div></div>`;
-  return `<div class="fahrt">${ic(m)}<div>${ab && !(nun >= minuten(ab)) ? `<b>Bahn fährt um ${ab}</b>` : ''}${nurFuss(p, wegMarken(p).f) ? `<span class="marken">${wegMarken(p).marken}</span>` : kBalken(p, false, true)}<small>${ab ? (min ? lang(+min) + ' insgesamt' : '') : esc(p.weg.replace(/ · /g, ', '))}</small></div></div>`;
+  return `<div class="fahrt">${ic(m)}<div>${ab && !(nun >= minuten(ab)) ? `<b>Bahn fährt um ${ab}</b>` : ''}${nurFuss(p, wegMarken(p).f) ? `<span class="marken">${wegMarken(p).marken}</span>` : kBalken(p, false, true)}<small>${ab ? (min ? lang(+min) + ' insgesamt' : '') : esc(p.weg.replace(/ · /g, ', ').replace(/\b(\d{2,3}) Min\b/g, (x, m) => lang(+m)))}</small></div></div>`;
 }
 
 // ---- Bahnfahrt Schritt für Schritt ----
@@ -433,8 +440,9 @@ function fahrtBlock(p) {
   const j = fahrtJetzt(p); if (!j || !fahrtSatz(p)) return '';
   const { t, i, m, z } = j, n = z.f.slice(i + 1).find(x => x.linie), schild = lSchild;
   const rest = t.linie ? (t.halte || []).filter(x => x[2] > m).length + 1 : 0, teil = (b, s, x) => `<div class="fahrt">${ic(t.linie ? (t.bus ? 'bus' : 'bahn') : 'fuss')}<div>${x ? schild(x) : ''}<b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div></div>`;
-  if (!t.linie) return n ? teil('Zu ' + n.von.n, `Abfahrt um ${z.um(n.ab)}`, n) : teil('Das letzte Stück zu Fuß', '');
-  return m < t.ab ? teil('Warten in ' + t.von.n, `Abfahrt etwa ${z.um(t.ab)}`, t) : teil('Aussteigen in ' + t.nach.n, `Etwa ${z.um(t.an)}, ${rest === 1 ? 'nächster Halt' : 'noch ' + rest + ' Halte'}`, t);
+  if (!t.linie) return n ? teil('Zu ' + n.von.n, `Abfahrt um ${z.um(n.ab)}`, n) : teil(t.von.tor ? 'Ausgang ' + tor(t.von.tor) : 'Das letzte Stück zu Fuß', `${t.von.tor ? 'Dann zu Fuß, da' : 'Da'} um etwa ${z.um(t.an)}`);
+  const weiter = z.f.slice(i + 1).find(x => !x.linie && x.an > x.ab), raus = !n && weiter && weiter.von.tor ? `, Ausgang ${tor(weiter.von.tor)}` : '', platz = wagen(t.vorn);
+  return m < t.ab ? teil('Warten in ' + t.von.n, `Abfahrt etwa ${z.um(t.ab)}${platz ? ', am besten ' + platz + ' einsteigen' : ''}`, t) : teil('Aussteigen in ' + t.nach.n, `Etwa ${z.um(t.an)}, ${rest === 1 ? 'nächster Halt' : 'noch ' + rest + ' Halte'}${raus}`, t);
 }
 function fahrtSatz(p) {
   const j = fahrtJetzt(p); if (!j) return '';
@@ -799,7 +807,7 @@ const szene = h => !h ? 'Reise' : /Haneda/.test(h.ort + Object.values(unterkunft
 function jetztBild() {
   const n = jetzt(), sek = n.min * 60 + n.sek, h = heuteTag();
   const bei = szeneJetzt(h), feld = `<div class="jetzt ${bei}">`;
-  const kopf = (links, uhrText) => `${SZENE(bei)}<div class="kopf"><span>${esc(links)}</span><span><b id="l-uhr"></b> ${uhrText}</span></div>${h && jetztMs() >= abflug() ? zWetter(h.name) : zWetterVor()}`;
+  const kopf = (links, uhrText, morgen) => `${SZENE(bei)}<div class="kopf"><span>${esc(links)}</span><span><b id="l-uhr"></b> ${uhrText}</span></div>${h && jetztMs() >= abflug() ? zWetterNun(h, morgen) : zWetterVor()}`;
   const danach = (titel, zz) => zz.length ? `<div id="spaeter"><h2 class="titel">${titel}</h2><ul class="z">${zz.map(z => `<li>${zeile('detail', z.p.zeile, `<b>${esc(name1(z.p))}</b>`, '', zeitNeu(z.a, z.sa))}</li>`).join('')}</ul></div>` : '';
   // Bis zum Abflug in dem Startflughafen zählt die deutsche Abflugzeit, auch wenn in Japan schon der nächste Tag ist
   if (!h || jetztMs() < abflug()) {
@@ -822,9 +830,9 @@ function jetztBild() {
       <div class="karte"><p>${esc(flug.hinweis)}</p><button class="k" style="margin-top:14px" data-tu="flug" data-w="${flug.zeile}">${ic('flug')}Flugdaten</button></div>${zettel}`, uhr: uhr(n.min), rest: n.min < ab ? ab * 60 - sek : null };
   }
   if (!ziel) {
-    const m = D.reise.tage[D.reise.tage.indexOf(h) + 1], mt = m && D.tage[m.name], erster = mt && lage(mt).zeiten[0];
-    return { html: `${feld}${kopf(datumText, 'Uhr')}<h1>${l.zeiten.length ? 'Für heute ist alles geschafft' : 'Heute ist noch nichts geplant'}</h1>${erster ? `<p class="sagt">Morgen geht es los in</p><div class="rest" id="l-rest"></div><p class="um">um ${uhr(erster.l)} Uhr</p>` : ''}</div>
-      ${erster ? `<div class="karte"><p class="mut">Morgen zuerst</p><h2>${esc(name1(erster.p))}</h2>${weg(erster.p)}<button class="k" data-tu="tag" data-w="${esc(m.name)}">Plan für morgen</button></div>${zDabei(mt, 'Morgen dabei haben')}` : ''}${!l.zeiten.length && (IDEEN || []).some(x => x.ort === h.ort) ? `<ul class="z"><li>${zeile('ideen', '', `<b>Ideen für ${esc(h.ort)}</b><small>Sehen und Essen</small>`, '', ic('stern'))}</li></ul>` : ''}${zettel}`,
+    const m = D.reise.tage[D.reise.tage.indexOf(h) + 1], mt = m && D.tage[m.name], erster = mt && lage(mt).zeiten[0], frei = l.zeiten.length && n.min < 1140;
+    return { html: `${feld}${kopf(datumText, 'Uhr', !frei && l.zeiten.length && m)}<h1>${frei ? 'Der Rest des Tages ist frei' : l.zeiten.length ? 'Für heute ist alles geschafft' : 'Heute ist noch nichts geplant'}</h1>${erster ? `<p class="sagt">Morgen geht es los in</p><div class="rest" id="l-rest"></div><p class="um">um ${uhr(erster.l)} Uhr</p>` : m && mt && !/reise$/.test(m.ort) ? '<p class="sagt">Morgen ist noch nichts geplant</p>' : ''}</div>
+      ${erster ? `<div class="karte"><p class="mut">Morgen zuerst</p><h2>${esc(name1(erster.p))}</h2>${weg(erster.p)}<button class="k" data-tu="tag" data-w="${esc(m.name)}">Plan für morgen</button></div>${zDabei(mt, 'Morgen dabei haben')}` : ''}${(!l.zeiten.length || frei) && (IDEEN || []).some(x => x.ort === h.ort) ? `<ul class="z"><li>${zeile('ideen', '', `<b>Ideen für ${esc(h.ort)}</b><small>Sehen und Essen</small>`, '', ic('stern'))}</li></ul>` : ''}${zettel}`,
       uhr: uhr(n.min), rest: erster ? (erster.l + 1440) * 60 - sek : null };
   }
   const p = ziel.p, hier = !l.unterwegs && l.letzter, b = buchungVon(p), fertig = hier && dauerMin(hier.p.dauer) && hier.a + dauerMin(hier.p.dauer) < ziel.l ? hier.a + dauerMin(hier.p.dauer) : null, puf = fertig != null && n.min >= fertig, da = fertig != null && !puf;
@@ -833,12 +841,12 @@ function jetztBild() {
   const hinweis = [b && b.status === 'gebucht' ? `<p class="gut">${ic('ticket')}<span>Gebucht${b.uhr ? ' für ' + esc(b.uhr) + ' Uhr' : ''}${frueh >= 5 ? ', ihr seid ' + lang(frueh) + ' vorher da' : ''}</span></p>` : b && b.status === 'offen' ? `<p class="warn">${ic('ticket')}<span>Noch nicht gebucht</span></p>` : '', zahl === 'bar' ? `<p>${ic('geld')}<span>Bargeld mitnehmen</span></p>` : zahl === 'karte' ? `<p>${ic('geld')}<span>Dort geht nur Zahlen ohne Bargeld</span></p>` : '', rueckfahrt(ziel, l, n.min)].join('');
   const ticket = hinweis && `<div class="hinweis">${hinweis}</div>`, rot = fehlt ? `<button class="knapp" data-tu="loesung" data-w="${fehlt[0].p.zeile}">${ic('heute')}<span><b>${esc(name1(fehlt[0].p))}</b>${esc(fehlt[1])}. Antippen für Hilfe.</span></button>` : zTipp(t, l, ziel, n.min, spaet);
   return { html: `${feld}${kopf(datumText, 'Uhr')}
-      <h1 class="${name1(l.unterwegs || !hier ? p : l.letzter.p).length > (l.unterwegs ? 14 : 26) && !/^Zurück/.test(p.was) ? 'eng' : ''}">${l.unterwegs ? flugVon(p.was) ? 'Im Flug nach ' + esc(flugVon(p.was).nach.split(',')[0]) : (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : n.min < 240 ? 'Gute Nacht' : 'Guten Morgen'}</h1>
+      <h1 class="${name1(l.unterwegs || !hier ? p : l.letzter.p).length > (l.unterwegs ? 14 : 26) && !/^Zurück/.test(p.was) ? 'eng' : ''}">${l.unterwegs ? flugVon(p.was) ? 'Im Flug nach ' + esc(flugVon(p.was).nach.split(',')[0]) : (/^Zurück/.test(p.was) ? 'Unterwegs ' + esc(name1(p).replace(/^Z/, 'z')) : /^Unterkunft/.test(name1(p)) ? 'Unterwegs zur ' + esc(name1(p)) : /^Hotel$/.test(name1(p)) ? 'Unterwegs zum Hotel' : /^(Koffer|Freier|Abendspaziergang|Frühstück|Onsen)\b/.test(name1(p)) ? 'Unterwegs, dann: ' + esc(name1(p)) : 'Unterwegs zu: ' + esc(name1(p))) : hier ? esc(name1(l.letzter.p)) : n.min < 240 ? 'Gute Nacht' : 'Guten Morgen'}</h1>
       <p class="sagt">${l.unterwegs ? (flugVon(p.was) ? 'Landung in' : 'Ankunft in') : puf ? (ziel.l - fertig > 30 ? 'Freie Zeit, noch' : 'Puffer läuft, noch') : hier ? 'Ihr habt hier noch' : 'Ihr habt noch'}</p><div class="rest" id="l-rest"></div>
       <div class="balken"><i id="l-balken"></i></div><p class="um">${l.unterwegs ? (flugVon(p.was) ? 'Landung um ' : 'Ankunft um ') + uhr(ziel.a) : (da ? `Fertig um ${uhr(fertig)}<small>Losgehen um ${uhr(ziel.l)}${ziel.l - ziel.sl >= 3 ? ', ' + lang(ziel.l - ziel.sl) + ' später' : ''}</small>` : (puf ? 'Spätestens los um ' : 'Losgehen um ') + uhr(ziel.l))}${!(da && !l.unterwegs) && ziel.l - ziel.sl >= 3 ? `<small>${lang(ziel.l - ziel.sl)} später als geplant</small>` : ''}</p></div>${rot}
     <div class="karte">${!l.unterwegs && (D.ziele[p.ziel] || {}).bild && /^(https:|bilder\/)/.test(D.ziele[p.ziel].bild.u) ? `<button class="vorschau" data-tu="detail" data-w="${p.zeile}" aria-label="Foto von ${esc(name1(p))} und alle Infos">${klein(D.ziele[p.ziel].bild, 'karte')}</button>` : ''}<p class="mut">${l.unterwegs ? 'So kommt ihr hin' : 'Als Nächstes'}</p>${l.unterwegs ? '' : `<h2>${esc(name1(p))}</h2>`}${(l.unterwegs && fahrtBlock(p)) || weg(p, n.min)}${woZeile(p)}${ticket}
       ${flugVon(p.was) ? link(p.karte && p.karte.url, 'Flugstatus', 'voll', 'flug') : p.von !== p.nach ? fahrtKnopf(p, 'voll') || link(abHier(p), 'Weg in Google Maps öffnen', 'voll', 'route') : ''}
-      <div class="${flugVon(p.was) ? 'unter' : 'paar'}" style="margin-top:10px">${flugVon(p.was) ? '' : `<button class="k" data-tu="losBlatt" data-w="${p.zeile}">Später losgehen</button>`}${b && b.status === 'gebucht' ? `<button class="k" data-tu="ticket" data-w="${b.zeile}">Ticket zeigen</button>` : `<button class="k" data-tu="detail" data-w="${p.zeile}">Alle Infos</button>`}</div></div>
+      <div class="${flugVon(p.was) ? 'unter' : 'paar'}" style="margin-top:10px">${flugVon(p.was) ? '' : l.unterwegs ? '<button class="k" data-tu="passiert">Verspätet?</button>' : `<button class="k" data-tu="losBlatt" data-w="${p.zeile}">Später losgehen</button>`}${b && b.status === 'gebucht' ? `<button class="k" data-tu="ticket" data-w="${b.zeile}">Ticket zeigen</button>` : `<button class="k" data-tu="detail" data-w="${p.zeile}">Alle Infos</button>`}</div></div>
     ${danach('Später heute', l.zeiten.slice(i + 1, i + 4))}${!hier && !l.unterwegs ? zDabei(t, 'Heute dabei haben') : ''}${zettel}`,
     uhr: uhr(n.min), wo: woText(ziel, l, sek), rest: ende - sek, anteil: Math.min(100, Math.max(0, (sek - start) / (ende - start) * 100)) };
 }
@@ -866,11 +874,12 @@ function woText(ziel, l, sek) {
   if (vom > 500 && gehMin(vom) > ziel.l - sek / 60) return [`Ihr seid ${weit(vom)} vom Startpunkt weg, ${fahrtZeiten(p) ? 'hier antippen für den Weg ab euch' : 'öffnet den Weg in Google Maps'}`, true];
   return [`Noch ${weit(m)}${fuss || m < 1500 ? `, etwa ${g} Min zu Fuß` : ' entfernt'}`, false];
 }
+const ortGeschaltet = () => { zeichne(); if ($('einst')) einstellungen(); };
 function ortSchalten() {
-  if (ortAn()) { merken.setz('handy-standort', null); ortAus(); hier = null; zeichne(); return toast('Standort ist aus.'); }
+  if (ortAn()) { merken.setz('handy-standort', null); ortAus(); hier = null; ortGeschaltet(); return toast('Standort ist aus.'); }
   toast('Standort wird gesucht …');
-  einmalOrt().then(() => { merken.setz('handy-standort-nein', null); zeichne(); toast(heuteTag() ? 'Standort ist an.' : 'Standort ist an. Auf der Reise seht ihr unter „Jetzt“, wie weit es noch ist.'); },
-    e => { if (e && e.code === 1) { merken.setz('handy-standort-nein', '1'); zeichne(); } toast(e && e.code === 1 ? ORTZU : 'Euer Standort ist gerade nicht zu finden.'); });
+  einmalOrt().then(() => { merken.setz('handy-standort-nein', null); ortGeschaltet(); toast(heuteTag() ? 'Standort ist an.' : 'Standort ist an. Auf der Reise seht ihr unter „Jetzt“, wie weit es noch ist.'); },
+    e => { if (e && e.code === 1) { merken.setz('handy-standort-nein', '1'); ortGeschaltet(); } toast(e && e.code === 1 ? ORTZU : 'Euer Standort ist gerade nicht zu finden.'); });
 }
 
 // ---- Mitdenken: höchstens ein Hinweis zur Zeit, der wichtigste zuerst. Ändert nie von selbst etwas. ----
@@ -985,6 +994,7 @@ function takt() {
   if (!D || document.hidden) return;
   const ab = document.querySelector('.ab.lauf');
   if (ansicht === 'plan' && ab && D.tage[ab.dataset.tag] && !$('blatt').open && (!istHeute(ab.dataset.tag) || ab.dataset.stand !== standVon(lage(D.tage[ab.dataset.tag])))) zeichne(); else if (ab) laufpunkt();
+  if (ansicht === 'plan' && teil === 'karte') return kTakt();
   if (ansicht !== 'jetzt') return;
   const j = jetztBild();
   if (j.html !== jetztSchluessel) zeichne(); else live(j);
@@ -1101,6 +1111,13 @@ function zStand(tag) {
   const spaet = s.d >= 3, frueh = s.d <= -3, e = s.ende, um = e && Math.abs(e.a - e.sa) >= 3 ? `${/^Zurück/.test(e.p.was) ? 'Im Hotel' : 'Ende'} um ${uhr(e.a)} statt ${uhr(e.sa)}` : '';
   return `<div class="stand ${s.schlecht ? 'not' : spaet ? 'spaet' : 'gut_'}"><div><i>${ic(s.schlecht || spaet ? 'heute' : 'haken')}</i><span><b>${spaet ? lang(s.d) + ' später als geplant' : frueh ? lang(-s.d) + ' früher als geplant' : 'Ihr liegt im Plan'}</b><small>${s.ruhe && !s.v ? `Ab ${esc(name1(s.ruhe.p))} wieder pünktlich` : um || (s.l.unterwegs ? `Ankunft um ${uhr(s.z.a)}` : `Losgehen um ${uhr(s.z.l)}`)}</small></span><button class="k" data-tu="passiert">Ändern</button></div>${s.schlecht ? `<button class="hilf" data-tu="loesung" data-w="${s.schlecht[0].p.zeile}"><span><b>${esc(name1(s.schlecht[0].p))}</b>${esc(s.schlecht[1])}</span><em>Lösung</em></button>` : ''}</div>`;
 }
+// Müde? Alles Offene fällt weg, Gebuchtes bleibt, der Rückweg rückt vor
+function feierabend(t) {
+  const nun = jetzt().min, l = lage(t), dann = l.zeiten.filter(x => x.l > nun), heim = dann.find(x => /^Zurück/.test(x.p.was)), da = x => (buchungVon(x.p) || {}).status === 'gebucht' || fest(x.p);
+  const weg = dann.filter(x => !/^(Zurück|Check)/.test(x.p.was) && !da(x)); if (!heim || !weg.length) return null;
+  const bleibt = dann.filter(x => x !== heim && da(x)), los = Math.ceil((nun + 5) / 5) * 5, hier_ = l.unterwegs && l.letzter ? l.letzter.a : 0;
+  return { weg, bleibt, heim, neu: { weg: weg.map(x => x.p.zeile), los: bleibt.length ? {} : { [heim.p.zeile]: Math.max(los, hier_) } } };
+}
 function passiert() {
   const h = heuteTag(); punktTag = h.name; const t = D.tage[h.name], s = tagesstand(t), nun = jetzt().min; if (!s) return;
   const { l, z } = s, da = !l.unterwegs && l.letzter && dauerMin(l.letzter.p.dauer) ? l.letzter : null, bahn = mittel(z.p.weg) === 'bahn' && nun >= z.l - 15;
@@ -1113,6 +1130,7 @@ function passiert() {
     ${bahn ? punkt_('bahnWeg', z.p.zeile, 'Bahn verpasst', `Zu: ${esc(name1(z.p))}`, 'bahn') : ''}
     ${jetztDort ? punkt_('verpasst', jetztDort.p.zeile, 'Termin verpasst', `${esc(name1(jetztDort.p))} um ${uhr(frist(jetztDort.p).um)}`, 'ticket') : ''}
     ${l.zeiten.filter(x => x.l > nun && x !== jetztDort && frist(x.p)).slice(0, 2).map(x => punkt_('schaffen', x.p.zeile, `Schaffen wir ${uhr(frist(x.p).um)} Uhr?`, esc(name1(x.p)), 'uhrq')).join('')}
+    ${feierabend(t) ? punkt_('feierabend', '', 'Für heute reicht es', 'Rest weglassen und zurück zum Hotel', 'hotel') : ''}
     ${s.geaendert ? punkt_('planZurueck', '', 'Wieder wie geplant', 'Alle geänderten Startzeiten ab jetzt zurücksetzen', 'zurueck_') : ''}</ul>`);
 }
 // Bahn verpasst: nächste nehmen, Folgen sehen
@@ -1181,6 +1199,12 @@ function codeJetzt(w) {
   return w.regen < 50 ? 2 : w.ab == null || jetzt().min < w.ab * 60 ? 3 : +w.code;
 }
 const wetterBild = w => w.regen < 50 && nass(w.code) ? 'wolke' : himmel(w.code)[0];
+// Auf „Jetzt“: läuft der Regen schon, zählt das Wetter dieser Stunde. Ist der Tag geschafft, zählt morgen.
+const zWetterNun = (h, morgen) => {
+  const w = wetterAm((morgen || h).name), std = Math.floor(jetzt().min / 60); if (!w) return zWetter(h.name);
+  const g = w.g && w.g[std], text = morgen ? 'Morgen: ' + wetterText(w) : w.ab != null && std >= w.ab && g != null ? `Gerade ${himmel(codeJetzt(w))[1]}, ${g}°` : wetterText(w);
+  return `<button class="wetter" data-tu="wetter" data-w="${esc((morgen || h).name)}">${ic(wetterBild(w))}<span>${esc(text)}</span></button>`;
+};
 const zWetter = (name, klasse) => { const w = wetterAm(name); return w ? `<button class="wetter ${klasse || ''}" data-tu="wetter" data-w="${esc(name)}">${ic(wetterBild(w))}<span>${esc(wetterText(w))}</span></button>` : ''; };
 // Bei Regen: welche Punkte draußen sind und einen Ersatz haben
 function regenTipps(name, w) {
@@ -1194,23 +1218,29 @@ const ersteStadt = () => staedte()[0] || (D.reise.tage.find(t => t.ort !== 'Flug
 // Vor dem Abflug bleibt das Flugzeug, die Städte erscheinen nur im Wetter-Blatt
 const szeneJetzt = h => szene(jetztMs() < abflug() ? null : h);
 const zWetterVor = () => { const o = jetztMs() < abflug() && ersteStadt(), w = o && wetterIn(o, jetzt().tag); return w ? `<button class="wetter" data-tu="wetterVor" data-w="${esc(o)}">${ic(wetterBild(w))}<span>${esc(o)} heute: ${esc(wetterText(w))}</span></button>` : jetztMs() < abflug() ? `<p class="wetter">${ic('wolke')}<span>Wetter in ${esc(o || 'Japan')} ist gerade nicht abrufbar</span></p>` : ''; };
+// Tage untereinander, die Balken haben alle denselben Maßstab
+function wetterTage(l) {
+  const tief = Math.min(...l.map(x => x[2].min)), hoch = Math.max(...l.map(x => x[2].max), tief + 1), stelle = g => ((g - tief) / (hoch - tief) * 100).toFixed(1);
+  return `<ul class="wtage">${l.map(([t, ort, x]) => `<li${ort ? ' class="mitort"' : ''}><b>${esc(t)}${ort ? `<small>${esc(ort)}</small>` : ''}</b><span>${ic(wetterBild(x))}<i>${x.regen >= 10 ? x.regen + ' %' : ''}</i></span><em>${x.min}°</em><span class="wbalken" aria-hidden="true"><i style="left:${stelle(x.min)}%;right:${(100 - stelle(x.max)).toFixed(1)}%"></i></span><em>${x.max}°</em></li>`).join('')}</ul>`;
+}
+const wetterFolge = name => D.reise.tage.slice(Math.max(0, D.reise.tage.findIndex(t => t.name === name))).filter(t => wetterAm(t.name)).slice(0, 10);
 function wetterVorBlatt(ort) {
   const bild = szene({ ort, name: '' }), heute = jetzt().tag, std = Math.floor(jetzt().min / 60), tage = Object.keys(D.wetter[ort]).filter(t => t >= heute).sort().slice(0, 10), w = wetterIn(ort, heute);
   const name = (t, i) => i === 0 ? 'Heute' : i === 1 ? 'Morgen' : new Date(t + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.,', '');
   const grad = (x, s) => x.g && x.g[s] != null ? x.g[s] : null, code = codeJetzt(w), nachts = s => s < 6 || s >= +String(w && w.sonne || '18').slice(0, 2) + 1;
   const symbol = (c, s) => ic(c != null && c < 3 && nachts(s) ? 'mond' : himmel(c)[0]), wort = (c, s) => c != null && c < 2 && nachts(s) ? 'klar' : himmel(c)[1];
-  const alle = tage.map(t => wetterIn(ort, t)), tief = Math.min(...alle.map(x => x.min)), hoch = Math.max(...alle.map(x => x.max), tief + 1), stelle = g => ((g - tief) / (hoch - tief) * 100).toFixed(1);
+  const alle = tage.map(t => wetterIn(ort, t)), hier = heuteTag(), unterwegs = hier && jetztMs() >= abflug(), reise = unterwegs && hier.ort === ort ? wetterFolge(hier.name) : null;
   const stunden = []; for (let i = 0; i < 24; i++) { const s = (std + i) % 24, x = wetterIn(ort, tage[std + i < 24 ? 0 : 1]); if (x && x.h && x.h[s] != null) stunden.push(`<li><small>${i ? s + ' Uhr' : 'Jetzt'}</small>${symbol(x.h[s], s)}<b>${grad(x, s)}°</b><i>${x.p && x.p[s] >= 20 ? x.p[s] + ' %' : ''}</i></li>`); }
   const karte = o => { const x = wetterIn(o, heute), g = x && grad(x, std), b = szene({ ort: o, name: '' }); return `<button data-tu="wetterVor" data-w="${esc(o)}" aria-pressed="${o === ort}"><span class="jetzt mini ${b}" data-wetter="${esc(o)}" aria-hidden="true">${SZENE(b)}</span><b>${esc(o)}</b>${x ? `<em>${g != null ? g : x.max}°</em>` : ''}</button>`; };
   const leiste = document.querySelector('.worte'), links = leiste ? leiste.scrollLeft : 0;
-  blatt(`<div class="wkopf"><div class="jetzt kb ${bild}" data-wetter="${esc(ort)}" aria-hidden="true">${SZENE(bild)}</div><div class="wtext"><h2>${esc(ort)}</h2><p>Dort ist es ${uhr(jetzt().min)} Uhr</p>${w ? `<strong>${grad(w, std) != null ? grad(w, std) : w.max}°</strong><p><b>${esc(gross(wort(code, std)))}</b></p><p>Heute ${w.min} bis ${w.max}°</p>` : ''}</div></div><div class="worte">${staedte().map(karte).join('')}</div>${stunden.length ? `<h3>Nächste 24 Stunden</h3><ol class="wstd">${stunden.join('')}</ol>` : ''}<h3>Nächste Tage</h3><ul class="wtage">${tage.map((t, i) => { const x = alle[i]; return `<li><b>${esc(name(t, i))}</b><span>${ic(wetterBild(x))}<i>${x.regen >= 10 ? x.regen + ' %' : ''}</i></span><em>${x.min}°</em><span class="wbalken" aria-hidden="true"><i style="left:${stelle(x.min)}%;right:${(100 - stelle(x.max)).toFixed(1)}%"></i></span><em>${x.max}°</em></li>`; }).join('')}</ul><p class="mut">Die Prozente sagen, wie wahrscheinlich es nass wird. Das Wetter für eure Reise kommt etwa zwei Wochen vorher. Vorhersage: Open-Meteo.com</p>`);
+  blatt(`<div class="wkopf"><div class="jetzt kb ${bild}" data-wetter="${esc(ort)}" aria-hidden="true">${SZENE(bild)}</div><div class="wtext"><h2>${esc(ort)}</h2><p>${reise ? w && w.sonne ? 'Sonnenuntergang ' + esc(w.sonne) : 'Heute' : 'Dort ist es ' + uhr(jetzt().min) + ' Uhr'}</p>${w ? `<strong>${grad(w, std) != null ? grad(w, std) : w.max}°</strong><p><b>${esc(gross(wort(code, std)))}</b></p><p>Heute ${w.min} bis ${w.max}°</p>` : ''}</div></div>${reise && w ? regenTipps(hier.name, w) : ''}<div class="worte">${staedte().map(karte).join('')}</div>${stunden.length ? `<h3>Nächste 24 Stunden</h3><ol class="wstd">${stunden.join('')}</ol>` : ''}<h3>${reise ? 'Eure nächsten Tage' : 'Nächste Tage'}</h3>${wetterTage(reise ? reise.map((t, i) => [name(datum(t.name), i), t.ort, wetterAm(t.name)]) : tage.map((t, i) => [name(t, i), '', alle[i]]))}<p class="mut">Die Prozente sagen, wie wahrscheinlich es nass wird. ${unterwegs ? '' : 'Das Wetter für eure Reise kommt etwa zwei Wochen vorher. '}Vorhersage: Open-Meteo.com</p>`);
   const neu = document.querySelector('.worte'); neu.scrollLeft = links; const an = neu.querySelector('[aria-pressed=true]'); if (an.offsetLeft < links || an.offsetLeft + an.offsetWidth > links + neu.clientWidth) neu.scrollLeft = an.offsetLeft - 20;
   neu.querySelectorAll('.bild').forEach(b => b.classList.add('still'));
   bildLicht();
 }
 function wetterBlatt(name) {
-  const i = D.reise.tage.findIndex(t => t.name === name), tage = D.reise.tage.slice(Math.max(0, i)).filter(t => wetterAm(t.name)).slice(0, 7), w = wetterAm(name);
-  blatt(`<h2>Wetter</h2><p class="mut">${esc(name)}., ${esc(info(name).ort)}${w.sonne ? ' · Sonnenuntergang ' + esc(w.sonne) : ''}</p>${regenTipps(name, w)}<ul class="z">${tage.map(t => { const x = wetterAm(t.name); return `<li><p class="r">${ic(wetterBild(x))}<span><b>${esc(t.name)}. ${esc(t.ort)}</b><small>${esc(wetterText(x))}</small></span><em>${x.min}° bis ${x.max}°<br>${x.regen} % Regen</em></p></li>`; }).join('')}</ul><p class="mut">Vorhersage von Open-Meteo.com, höchstens 16 Tage im Voraus</p>`);
+  const w = wetterAm(name), ort = info(name).ort; if (istHeute(name) && staedte().includes(ort)) return wetterVorBlatt(ort);
+  blatt(`<h2>Wetter</h2><p class="mut">${esc(name)}., ${esc(ort)}: ${esc(wetterText(w))}${w.sonne ? ', Sonnenuntergang ' + esc(w.sonne) : ''}</p>${regenTipps(name, w)}${wetterTage(wetterFolge(name).map(t => [t.name + '.', t.ort, wetterAm(t.name)]))}<p class="mut">Die Prozente sagen, wie wahrscheinlich es nass wird. Vorhersage: Open-Meteo.com, höchstens 16 Tage im Voraus</p>`);
 }
 
 // ---- Auf Japanisch ----
@@ -1324,7 +1354,7 @@ function bein(p, w, heute, auf, vorbei, faehrt, vorAus, zeit, zt) {
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
   const { marken } = wegMarken(p, vorAus);
   const bahnAb = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
-  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${zt ? uhr(zt.l) + altZeit(zt.l, zt.sl) : esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene"><i class="geh" style="flex:1;--l:var(--mut)"></i></span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}${auf ? `<b class="offen">${m === 'fuss' && !f.length ? (min ? min + ' Min zu Fuß' : 'Zu Fuß') : min ? lang(+min) + ' unterwegs' : 'Unterwegs'}</b>` : nurFuss(p, f) ? `<span class="marken">${marken}</span>` : `<span class="kurz"><b class="offen">${min ? lang(+min) : 'Unterwegs'}</b>${bahnAb && !vorAus ? `<small>Bahn um ${zt ? uhr(zt.l + minuten(bahnAb) - minuten(p.los)) : bahnAb}</small>` : ''}</span>${kBalken(p, vorAus, true)}`}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' kommt' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
+  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${zt ? uhr(zt.l) + altZeit(zt.l, zt.sl) : esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene"><i class="geh" style="flex:1;--l:var(--mut)"></i></span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}${auf ? `<b class="offen">${m === 'fuss' && !f.length ? (min ? min + ' Min zu Fuß' : 'Zu Fuß') : min ? lang(+min) + ' unterwegs' : 'Unterwegs'}</b>` : nurFuss(p, f) ? `<span class="marken">${marken}</span>` : `<span class="kurz"><b class="offen">${min ? lang(+min) : 'Unterwegs'}</b>${bahnAb && !vorAus ? `<small>Bahn um ${zt ? uhr(zt.l + minuten(bahnAb) - minuten(p.los)) : bahnAb}</small>` : ''}</span>${kBalken(p, vorAus, true)}`}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' kommt' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : nurFuss(p, f) && p.weg.length < 24 ? '' : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
 }
 // Zeit zwischen „fertig“ und „losgehen“, aus den Zeiten der Tabelle gerechnet
 const puffer = (z, folgt, d) => { const n = z && folgt && minuten(z.p.an) != null ? folgt.l - z.a - d : 0; return n > 0 ? `<small class="fertig"><b>Fertig um ${uhr(z.a + d)}</b>, ${lang(n)} ${n > 30 ? 'frei' : 'Puffer'}</small>` : ''; };
@@ -1434,6 +1464,73 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
   <a class="k voll" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=${encodeURIComponent(zielText(u.adresse))}">${ic('route')}Weg zum Hotel in Google Maps</a>
   <dl><div><dt>Adresse</dt><dd>${esc(u.adresse)}</dd></div><div><dt>Check-in</dt><dd>${esc(u.checkin)}</dd></div><div><dt>Check-out</dt><dd>${esc(u.checkout)}</dd></div><div><dt>Zugang</dt><dd>${esc(u.zugang)}</dd></div>${u.storno ? `<div><dt>Stornierbar</dt><dd>bis ${esc(u.storno)} Uhr</dd></div>` : ''}</dl>`;
 
+// Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
+const VERSIONEN = [
+  ['1.7', '02.01.2027', ['App-Version mit allem, was neu ist', 'Alles für unterwegs ohne Internet auf einmal laden', 'Koffer und Wäsche der ganzen Reise auf einer Seite', 'Steuer zurückholen und deutsche Botschaft', '„Verspätet?“ und „Für heute reicht es“', 'Ohne Netz merkt sich das Handy eure Änderungen und trägt sie später ein', 'Die Karte zeigt unterwegs, wo ihr aussteigt, und springt von selbst zum nächsten Weg', 'Wetter für eure nächsten Tage, abends schon das von morgen', '„Mehr“ ist kürzer, Konto und Standort sind jetzt unter „Einstellungen“']],
+  ['1.6', '02.01.2027', ['Linienfarben auf der Karte wechseln am richtigen Umstieg', 'Neuladen ruckelt und flackert nicht mehr']],
+  ['1.5', '02.01.2027', ['Wischen wechselt den Tag, Fenster lassen sich wegziehen', 'Japanisch laut vorlesen', 'Standort schicken', 'Yen und Euro in beide Richtungen', 'Reise in Zahlen', 'Flüge als ein Eintrag mit Abflug und Ankunft']],
+  ['1.4', '02.01.2027', ['Neue Streckenansicht und neue Karte mit Linienfarben']],
+  ['1.3', '01.01.2027', ['Plan rechnet bei Verspätung mit und macht Vorschläge', 'Eigene Karte, auch ohne Internet']],
+  ['1.2', '01.01.2027', ['Lebendige Ortsbilder und echtes Wetter', 'Fotos zu den Orten']],
+  ['1.1', '01.01.2027', ['Ausgaben, Ideen und eigene Konten']],
+  ['1.0', '01.01.2027', ['Die erste Fassung']]
+];
+function versionBlatt() {
+  const [nr, am, neu] = VERSIONEN[0];
+  blatt(`<h2>Version ${nr}</h2><p class="mut" id="vstand">Vom ${am}${window.FASSUNG ? '. Ich sehe nach, ob es eine neuere gibt …' : ''}</p><h3 class="mut">Neu in dieser Version</h3><ul class="neuliste">${neu.map(x => `<li>${ic('haken')}<span>${x}</span></li>`).join('')}</ul>
+    <details class="alt"><summary>Frühere Versionen</summary>${VERSIONEN.slice(1).map(v => `<h3 class="mut">${v[0]} vom ${v[1]}</h3><ul class="neuliste">${v[2].map(x => `<li>${ic('haken')}<span>${x}</span></li>`).join('')}</ul>`).join('')}</details>`);
+  if (!window.FASSUNG) return;
+  const sag = (text, knopf) => { const e = $('vstand'); if (e) e.innerHTML = `Vom ${am}. ${text}${knopf ? '<br><button class="k voll" data-tu="versionLaden">Neue Version jetzt laden</button>' : ''}`; };
+  FASSUNG.neueste().then(da => sag(da ? '<b class="gut">Das ist die neueste Version.</b>' : '<b>Es gibt eine neuere Version.</b>', !da), () => sag('Ohne Internet kann ich nicht nachsehen, ob es eine neuere gibt.'));
+}
+// ---- Ohne Internet ----
+const TEILE = 254;
+async function vorratStand() {
+  const fotos = [...new Set(Object.values(D.ziele).map(z => (z.bild || {}).u).filter(x => /^https:/.test(x || '')))], o = { fotos, tage: Object.keys(D.tage).length, alle: D.reise.tage.length, wege: Object.keys(kartenDaten).length, f: 0, k: 0 };
+  if (window.caches) { const f = await caches.open('fotos-1'), k = await caches.open('karte-3'); const fk = new Set((await f.keys()).map(x => x.url)); o.f = fotos.filter(x => fk.has(x)).length; o.k = (await k.keys()).filter(x => /\.bin$/.test(x.url)).length; }
+  return o;
+}
+async function vorratBlatt() {
+  blatt('<h2>Ohne Internet</h2><div id="vorrat"><p class="mut">Ich sehe nach …</p></div>');
+  vorratZeigen();
+}
+async function vorratZeigen() {
+  const o = await vorratStand(), e = $('vorrat'); if (!e) return;
+  const z = (gut, t, s) => `<li class="${gut ? 'da' : ''}">${ic(gut ? 'haken' : 'wolke')}<span><b>${t}</b><small>${s}</small></span></li>`;
+  const plan = o.tage >= o.alle, karte = o.k >= TEILE, fotos = o.f >= o.fotos.length, fertig = plan && karte && fotos && o.wege >= o.alle;
+  e.innerHTML = `<p class="mut">${fertig ? 'Alles ist auf diesem Handy. Plan, Karte und Fotos gehen auch im Flugzeug und in der U-Bahn.' : 'Ladet das am besten zu Hause im WLAN, etwa 65 MB. Danach geht alles auch ohne Internet.'}</p>
+    <ul class="neuliste vorrat">${z(plan, 'Plan und Buchungen', plan ? 'Alle ' + o.alle + ' Tage' : o.tage + ' von ' + o.alle + ' Tagen')}${z(karte && o.wege >= o.alle, 'Karte', karte ? 'Alle eure Städte' : Math.round(o.k / TEILE * 100) + ' % geladen')}${o.fotos.length ? z(fotos, 'Fotos der Orte', o.f + ' von ' + o.fotos.length) : ''}</ul>
+    ${fertig ? '' : `<button class="k voll" data-tu="vorratLaden"${vorratLauf ? ' disabled' : ''}>${vorratLauf ? 'Wird geladen …' : 'Alles laden'}</button>`}<p class="mut">Ohne Internet fehlen nur Google Maps und neues Wetter. Änderungen merkt sich das Handy und trägt sie nach, sobald ihr wieder Netz habt.</p>`;
+}
+let vorratLauf = false;
+async function vorratLaden() {
+  if (vorratLauf) return; vorratLauf = true; vorratZeigen();
+  const basis = new URL('karte-2/', document.baseURI).href, o = await vorratStand(), liste = [...o.fotos]; let fehler = 0;
+  for (let i = 0; i < TEILE; i++) liste.push(basis + String(i).padStart(3, '0') + '.bin');
+  liste.push(...['f/Noto_Sans_Medium/0-255.pbf', 'f/Noto_Sans_Medium/256-511.pbf', 'f/Noto_Sans_Medium/7680-7935.pbf', 'f/Noto_Sans_Medium/8192-8447.pbf', 'f/Noto_Sans_Medium/9472-9727.pbf', 'f/Noto_Sans_Regular/0-255.pbf', 'f/Noto_Sans_Regular/256-511.pbf', 'f/Noto_Sans_Regular/7680-7935.pbf', 'f/Noto_Sans_Regular/8192-8447.pbf', 'bahnhoefe.json'].map(x => basis + encodeURI(x)), new URL('karte.js', document.baseURI).href);
+  const da = new Set(window.caches ? (await Promise.all(['fotos-1', 'karte-3'].map(async n => (await (await caches.open(n)).keys()).map(x => x.url)))).flat() : []), offen = liste.filter(x => !da.has(x));
+  if (o.tage < o.alle || o.wege < o.alle) await Promise.all([ruf('handyAlleTage', schluessel).then(x => { Object.assign(D.tage, JSON.parse(x)); sichern(); }), ruf('handyKarte', schluessel, '').then(r => { JSON.parse(r).forEach(t => kartenDaten[t.tag] = t); kSichern(); })]).catch(() => fehler++);
+  let uhrwerk = 0; const arbeiter = async () => { for (let x; (x = offen.shift()) && fehler < 4;) { await fetch(x).then(a => { if (!a.ok) throw 0; return a.arrayBuffer(); }).catch(() => fehler++); if (!uhrwerk) uhrwerk = setTimeout(() => { uhrwerk = 0; vorratZeigen(); }, 700); } };
+  await Promise.all([1, 2, 3, 4].map(arbeiter)); vorratLauf = false; clearTimeout(uhrwerk); await vorratZeigen();
+  toast(fehler ? 'Ein Teil fehlt noch. Tippt später noch einmal auf „Alles laden“.' : 'Fertig. Jetzt geht alles auch ohne Internet.');
+}
+// Alles zu Koffern und Wäsche aus den Notizen aller Tage
+const KOFFER = /Koffer|Yamato|Wasch|Wäsche|Versand/;
+const kofferListe = () => D.reise.tage.flatMap(r => ((D.tage[r.name] || {}).notizen || []).filter(n => n.haken !== null && KOFFER.test(n.text)).map(n => ({ tag: r.name, n })));
+const kofferNext = () => { const h = heuteTag(), i = h ? D.reise.tage.findIndex(t => t.name === h.name) : 0, k = kofferListe().find(x => !x.n.haken && D.reise.tage.findIndex(t => t.name === x.tag) >= i); return k ? 'Als Nächstes am ' + k.tag + '.' : 'Alles erledigt'; };
+function kofferBlatt() {
+  const l = kofferListe(), h = heuteTag(), i = x => D.reise.tage.findIndex(t => t.name === x), vorbei = h ? l.filter(x => i(x.tag) < i(h.name)) : [], rest = l.filter(x => !vorbei.includes(x));
+  const teil = x => { let tag = ''; return `<ul class="z">${x.map(k => { const kopf = k.tag !== tag ? `<li class="ktag">${esc(k.tag)}.</li>` : ''; tag = k.tag; return kopf + `<li>${zHaken('k' + k.tag + k.n.zeile, k.n.haken, k.n.text, 'kofferHaken', k.tag + '|' + k.n.zeile)}</li>`; }).join('')}</ul>`; };
+  blattAuf = kofferBlatt;
+  blatt(`<h2>Koffer und Wäsche</h2><p class="mut">Die Häkchen gelten auch im Plan und in der Tabelle.</p>${rest.length ? teil(rest) : ''}${vorbei.length ? `<details class="alt"><summary>Schon vorbei</summary>${teil(vorbei)}</details>` : ''}`);
+}
+const steuerBlatt = () => blatt(`<h2>Steuer zurückholen</h2><p class="mut">Seit November 2026 zahlt ihr im Laden den vollen Preis und bekommt die Steuer bei der Ausreise zurück. Ab 5.000 ¥ ohne Steuer je Laden und Tag.</p>
+    <ol class="schritte1"><li><b>Im Laden</b><span>Reisepass zeigen und „Steuerfrei, bitte“ sagen. Kassenzettel behalten.</span></li><li><b>Nichts davon in den Koffer schließen</b><span>Alle Sachen vom selben Kassenzettel müssen am Flughafen dabei sein, sonst gilt der ganze Zettel nicht.</span></li><li><b>In Haneda zuerst zum Automaten</b><span>In der Abflughalle, 3. Stock, vor der Gepäckabgabe. Jeder scannt seinen eigenen Pass.</span></li><li><b>Grün oder Rot</b><span>Bei Grün seid ihr fertig. Bei Rot zeigt ihr die Sachen nebenan beim Zoll.</span></li><li><b>Erst danach Koffer aufgeben</b><span>Plant dafür etwas mehr Zeit ein.</span></li></ol>
+    <ul class="z"><li>${zeile('satz', '2|0', '<b>„Steuerfrei, bitte“ zeigen</b>')}</li></ul>${link('https://www.japan.travel/en/us/blog/everything-you-need-to-know-japans-new-tax-free-shopping-system/', 'Mehr dazu (Englisch)')}`);
+// Selten gebraucht, darum nicht auf der Seite „Mehr“ selbst
+const einstellungen = () => blatt(`<h2 id="einst">Einstellungen</h2>
+    <ul class="z oben0"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an. Nur für Gehzeiten geht er gerundet an OpenStreetMap.' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} ${kannTeilen() ? 'schicken' : 'kopieren'}</b>`)}</li></ul>
+    <h3 class="mut">Konto</h3><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc('Angemeldet als ' + (D.ich || merken.lies('handy-konto')))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b><small>Ersetzt die gemeinsame PIN</small>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`);
 function zMehr() {
   const offen = D.buchungen.aufgaben.filter(a => !a.haken).length;
   const m = (w, text, klein) => `<li>${zeile('mehr', w, `<b>${text}</b>${klein ? `<small>${klein}</small>` : ''}`)}</li>`;
@@ -1442,9 +1539,9 @@ function zMehr() {
     ${heim ? `<div class="heim"><a class="k voll" target="_blank" rel="noopener" href="${esc(heim.url)}">${ic('hotel')}Zurück zum Hotel</a></div>` : ''}
     <div class="kacheln"><button class="kachel" data-tu="geld">${ic('muenze')}<b>Ausgaben</b></button><button class="kachel" data-tu="ideen">${ic('stern')}<b>Ideen je Stadt</b></button>${kachel('taxi', 'taxi', 'Taxi zum Hotel')}${kachel('zeigen', 'sprache', 'Japanisch zeigen')}${kachel('yen', 'geld', 'Yen und Euro')}${kachel('notruf', 'sos', 'Notfall')}<button class="kachel" data-tu="standortBlatt">${ic('senden')}<b>Standort schicken</b></button><button class="kachel" data-tu="zahlen">${ic('zahlen')}<b>Reise in Zahlen</b></button></div>
     <h2 class="titel">In eurer Nähe finden</h2><div class="naehe">${NAEHE.map(x => `<a class="k" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}">${x[0]}</a>`).join('')}</div>
-    <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${m('kosten', 'Kosten')}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
-    <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an. Nur für Gehzeiten geht er gerundet an OpenStreetMap.' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Neu aus der Tabelle laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} ${kannTeilen() ? 'schicken' : 'kopieren'}</b>`)}</li></ul>
-    <h2 class="titel">Konto</h2><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc('Angemeldet als ' + (D.ich || merken.lies('handy-konto')))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b><small>Ersetzt die gemeinsame PIN</small>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`;
+    <h2 class="titel">Planung</h2><ul class="z">${m('aufgaben', 'Vor der Reise erledigen', offen + ' offen')}${kofferListe().length ? `<li>${zeile('koffer', '', `<b>Koffer und Wäsche</b><small>${esc(kofferNext())}</small>`)}</li>` : ''}${m('wissen', 'Gut zu wissen')}<li>${zeile('ansicht', 'reisekarte', '<b>Karte der ganzen Reise</b>')}</li><li>${zeileLink(D.tabelle, 'Tabelle öffnen')}</li></ul>
+    <h2 class="titel">Seite</h2><ul class="z"><li>${zeile('vorrat', '', '<b>Ohne Internet</b><small>Plan, Karte und Fotos aufs Handy laden</small>')}</li><li>${zeile('einstellungen', '', `<b>Einstellungen</b><small>Standort ${ortAn() ? 'an' : 'aus'}, Konto, Link zum Schicken</small>`)}</li></ul>
+    <button class="version" data-tu="version">Version ${VERSIONEN[0][0]} vom ${VERSIONEN[0][1]}</button>`;
 }
 function mehrBlatt(w) {
   const dl = z => `<dl>${z.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`, not = x => /^(110|119)$/.test(x[1]);
@@ -1459,8 +1556,8 @@ function mehrBlatt(w) {
     else blatt(`<h2>Taxi zum Hotel</h2><p class="mut">Auf der Reise steht hier gleich euer Hotel auf Japanisch.</p><dl>${us.map(x => `<div><dt>${esc(x.was.split(':')[0])}</dt><dd lang="ja">${esc(japanisch(x.adresse) || x.adresse)}</dd></div>`).join('')}</dl>`);
   }
   if (w === 'zeigen') blatt(`<h2>Japanisch zeigen</h2><p class="mut">Antippen und das Handy hinhalten</p>${link('https://translate.google.com/?sl=ja&tl=de&op=images', 'Speisekarte oder Schild übersetzen', '', 'sprache')}${SAETZE.map((g, i) => `<h3 class="mut">${g[0]}</h3><ul class="z">${g[1].map((x, k) => `<li>${zeile('satz', i + '|' + k, `<b>${esc(x[0])}</b>`)}</li>`).join('')}</ul>`).join('')}`);
-  if (w === 'notruf') blatt(`<h2>Notfall</h2>${D.reise.wissen.filter(not).map(x => `<a class="k voll" href="tel:${esc(x[1])}">${esc(x[0])}: ${esc(x[1])}</a>`).join('')}<a class="k" href="tel:05038162787">Hilfe auf Englisch: 050-3816-2787</a><p class="mut">Die Hotline der Tourismuszentrale hilft rund um die Uhr bei Unfall, Krankheit und Erdbeben.</p><ul class="z"><li>${zeile('satz', '1|3', '<b>„Bitte helfen Sie mir“ zeigen</b>')}</li></ul>`);
-  if (w === 'wissen') blatt(`<h2>Gut zu wissen</h2>${dl(D.reise.wissen.filter(x => !not(x)))}`);
+  if (w === 'notruf') blatt(`<h2>Notfall</h2>${D.reise.wissen.filter(not).map(x => `<a class="k voll" href="tel:${esc(x[1])}">${esc(x[0])}: ${esc(x[1])}</a>`).join('')}<a class="k" href="tel:05038162787">Hilfe auf Englisch: 050-3816-2787</a><p class="mut">Die Hotline der Tourismuszentrale hilft rund um die Uhr bei Unfall, Krankheit und Erdbeben.</p><a class="k" href="tel:+81357917700">Deutsche Botschaft Tokyo</a><a class="k" href="tel:+81664405070">Konsulat Osaka</a><a class="k" href="tel:+819017084823">Botschaft nachts und am Wochenende</a><p class="mut">Die Botschaft hilft zum Beispiel, wenn ein Reisepass weg ist. Meldet den Verlust zuerst bei der Polizei.</p><ul class="z"><li>${zeile('satz', '1|3', '<b>„Bitte helfen Sie mir“ zeigen</b>')}</li></ul>`);
+  if (w === 'wissen') blatt(`<h2>Gut zu wissen</h2><ul class="z oben0"><li>${zeile('steuer', '', '<b>Steuer zurückholen</b>')}</li></ul>${dl(D.reise.wissen.filter(x => !not(x)))}`);
   if (w === 'kosten') blatt(`<h2>Kosten pro Person</h2>${dl(D.reise.kosten.map(x => [x[0], x[2] + ', ' + x[1]]))}`);
   if (w === 'aufgaben') blatt(`<h2>Vor der Reise erledigen</h2><ul class="z">${D.buchungen.aufgaben.map(a => `<li>${zHaken('a' + a.zeile, a.haken, a.was, 'aufgabe', a.zeile, a.bis.replace(/\.$/, '') + ': ' + a.wie.replace('Name links antippen, um das Formular zu öffnen.', 'Formular ausfüllen.'))}${a.url ? `<div style="padding:0 20px 14px">${link(a.url, 'Seite öffnen')}</div>` : ''}</li>`).join('')}</ul>`);
 }
@@ -1476,7 +1573,7 @@ async function wachBleiben(an) {
 }
 $('blatt').addEventListener('close', () => { wachBleiben(false); if (window.speechSynthesis) speechSynthesis.cancel(); document.body.append($('toast')); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('blatt').open && $('blatt').querySelector('.gross,.code')) wachBleiben(true); });
-function blatt(html) { const meldung = $('blatt').contains($('toast')) && $('toast'); if (meldung) document.body.append(meldung); const neu = !$('blatt').open, y = $('blatt').scrollTop; $('blatt').innerHTML = `<div class="in">${html}<button class="zu" data-tu="zu" aria-label="Schließen">${ic('kreuz')}</button></div>`; delete $('blatt').dataset.neu; if (neu) { $('blatt').style.transform = ''; $('blatt').showModal(); } $('blatt').scrollTop = neu ? 0 : y; if (meldung) $('blatt').append(meldung); wachBleiben(!!$('blatt').querySelector('.gross,.code')); }
+function blatt(html) { const meldung = $('blatt').contains($('toast')) && $('toast'); if (meldung) document.body.append(meldung); const neu = !$('blatt').open, y = $('blatt').scrollTop; $('blatt').innerHTML = `<div class="in" tabindex="-1" autofocus>${html}<button class="zu" data-tu="zu" aria-label="Schließen">${ic('kreuz')}</button></div>`; delete $('blatt').dataset.neu; if (neu) { $('blatt').style.transform = ''; $('blatt').showModal(); } $('blatt').scrollTop = neu ? 0 : y; if (meldung) $('blatt').append(meldung); wachBleiben(!!$('blatt').querySelector('.gross,.code')); }
 // w ist "So 28.03|12" oder nur die Zeile, dann gilt der heutige Tag
 const waehle = w => { const t = String(w).split('|'); if (t[1]) punktTag = t[0]; else if (ansicht === 'jetzt' && heuteTag() && !$('blatt').open) punktTag = heuteTag().name; return +t[t.length - 1]; };
 const punkt = z => D.tage[punktTag].punkte.find(p => p.zeile === +z);
@@ -1521,11 +1618,12 @@ function dauerBlatt(w) {
     <div class="drei">${[-30, -15, 15, 30].map(n => `<button class="k" data-tu="strecken" data-w="${n}">${n > 0 ? '+' : '−'}${Math.abs(n)} Min</button>`).join('')}</div><div class="folgen" id="folgen" data-z="${p.zeile}" aria-live="polite"></div><button class="k voll" data-tu="dauerSpeichern" data-w="${p.zeile}">Speichern</button>`);
   folgen({ dauer: d });
 }
+const buchenText = t => { const s = t.schritt.replace(/^🛒\s*/, ''), m = s.match(/bis (\d\d)\.(\d\d)\./); return m && D.reise.jahr + '-' + m[2] + '-' + m[1] < jetzt().tag ? 'So bald wie möglich' : s; };
 function ticketBlatt(w) {
   const t = D.buchungen.tickets.find(x => x.zeile === +w), da = t.status === 'gebucht';
   blatt(`<h2>${esc(t.was)}</h2><p class="mut">${esc(t.wann)}${t.uhr ? ', ' + esc(t.uhr) + ' Uhr' : t.wunsch ? ', am besten ' + esc(t.wunsch) + ' Uhr' : ''}</p>${t.code ? `<div><p class="mut">Buchungscode</p><p class="code">${esc(t.code)}</p></div>` : ''}
     ${link(t.url, da ? 'Ticket öffnen' : 'Zur Buchungsseite', 'voll', 'ticket')}<button class="k" data-tu="buchBlatt" data-w="${t.zeile}">${da ? 'Ändern' : 'Ist gebucht? Hier eintragen'}</button>
-    ${t.status === 'offen' ? `<dl><div><dt>Wann buchen</dt><dd><b>${esc(t.schritt.replace(/^🛒\s*/, ''))}</b></dd></div>${t.schnell ? '<div><dt>Andrang</dt><dd class="warn">Schnell ausgebucht</dd></div>' : ''}</dl>` : ''}<p>${esc(t.hinweis.replace(/^🎫 Tickets öffnen\s*/, ''))}</p>`);
+    ${t.status === 'offen' ? `<dl><div><dt>Wann buchen</dt><dd><b>${esc(buchenText(t))}</b></dd></div>${t.schnell ? '<div><dt>Andrang</dt><dd class="warn">Schnell ausgebucht</dd></div>' : ''}</dl>` : ''}<p>${esc(t.hinweis.replace(/^🎫 Tickets öffnen\s*/, ''))}</p>`);
 }
 function buchBlatt(w) {
   const t = D.buchungen.tickets.find(x => x.zeile === +w), wahl = t.status === 'offen' ? 'gebucht' : t.status;
@@ -1546,12 +1644,44 @@ function toast(text, knopf, tu) {
 // Zeigt die Änderung sofort, schreibt sie in die Tabelle und übernimmt dann deren Stand.
 // Mehrere Änderungen auf einmal. Kennt der Zugang das noch nicht (vor Version 15), gehen sie nacheinander hin und die erste Ablehnung stoppt.
 const senden = a => a.art !== 'paket' || D.reise.puffer != null ? ruf('handyAendern', schluessel, a) : a.liste.reduce((v, x) => v.then(roh => roh && JSON.parse(roh).fehler ? roh : ruf('handyAendern', schluessel, { ...x, tag: a.tag })), Promise.resolve(''));
+// ---- Ohne Netz ändern ----
+// Was nur einen Wert setzt, darf warten: Es gilt sofort auf dem Handy und geht an die Tabelle, sobald wieder Netz da ist.
+let warte = [], warteLauf = null;
+try { warte = JSON.parse(merken.lies('handy-warte')) || []; } catch (e) { warte = []; }
+const WARTBAR = ['mitmachen', 'los', 'dauer', 'notiz', 'aufgabe', 'buchung', 'paket'], netzFehler = e => e instanceof TypeError || /^(TimeoutError|AbortError)$/.test(e && e.name) || navigator.onLine === false;
+const warteMerken = () => merken.setz('handy-warte', warte.length ? JSON.stringify(warte) : null);
+const warteText = () => !warte.length ? '' : warte.length === 1 ? ' Eine Änderung wartet und wird von selbst gespeichert.' : ' ' + warte.length + ' Änderungen warten und werden von selbst gespeichert.';
+// Dieselbe Änderung auf dem Handy, die Zeiten danach rechnet rechne() wie die Tabelle
+function vorOrt(a) {
+  if (a.art === 'aufgabe') { const x = D.buchungen.aufgaben.find(y => y.zeile === a.zeile && y.was === a.was); if (x) x.haken = a.wert; return; }
+  if (a.art === 'buchung') { const x = D.buchungen.tickets.find(y => y.zeile === a.zeile && y.was === a.was); if (x) Object.assign(x, { status: a.wert.status, uhr: a.wert.uhr, code: a.wert.code }); return; }
+  const t = D.tage[a.tag]; if (!t) return;
+  if (a.art === 'notiz') { const n = t.notizen.find(x => x.zeile === a.zeile && x.text === a.was); if (n) n.haken = a.wert; return; }
+  const neu = { los: {}, dauer: {}, weg: [] }, l = (a.liste || [a]).map(x => [x, t.punkte.find(p => p.zeile === x.zeile && p.was === x.was)]).filter(x => x[1]);
+  l.forEach(([x, p]) => { if (x.art === 'los' && x.wert) { let m = minuten(x.wert); const alt = minuten(p.los); if (alt != null && m < alt - 720) m += 1440; neu.los[p.zeile] = m; } if (x.art === 'dauer') neu.dauer[p.zeile] = x.wert; if (x.art === 'mitmachen' && !x.wert) neu.weg.push(p.zeile); });
+  const z = rechne(t, neu);
+  l.forEach(([x, p]) => { if (x.art === 'los') p.wirklich = x.wert || ''; if (x.art === 'dauer') p.dauer = Math.floor(x.wert / 60) + ':' + String(Math.round(x.wert % 60)).padStart(2, '0') + ' h'; if (x.art === 'mitmachen') p.mit = x.wert ? 'TRUE' : 'FALSE'; });
+  z.forEach(x => { x.p.los = uhr(x.l); if (x.p.an) x.p.an = uhr(x.a); });
+}
+function warteSenden() {
+  if (warteLauf) return warteLauf;
+  return warteLauf = (async () => {
+    let fehler = '', n = 0;
+    while (warte.length) {
+      try { const roh = await senden(warte[0]), a = roh && JSON.parse(roh); if (a && a.fehler) fehler = a.fehler; else n++; }
+      catch (e) { if (abgemeldet(e) || netzFehler(e)) break; fehler = 'Eine Änderung ließ sich nicht speichern.'; }
+      warte.shift(); warteMerken();
+    }
+    if (!warte.length && (n || fehler)) toast(fehler || (n === 1 ? 'Eure Änderung ist jetzt in der Tabelle' : 'Eure Änderungen sind jetzt in der Tabelle'));
+  })().finally(() => { warteLauf = null; });
+}
+addEventListener('online', () => { if (D && schluessel && warte.length && !arbeit) frisch(); });
 function aendern(auftrag, sofort, text, rueck, danach) {
   const tag = auftrag.tag;
   arbeit++;
-  if (sofort) sofort();
+  if (sofort) sofort(); else if (['los', 'dauer', 'paket'].includes(auftrag.art)) vorOrt(auftrag);
   zeichne();
-  kette = kette.then(() => senden(auftrag)).then(roh => {
+  kette = kette.then(() => warte.length && warteSenden()).then(() => { if (warte.length) throw new TypeError('kein Netz'); return senden(auftrag); }).then(roh => {
     const a = JSON.parse(roh);
     let nachher = false;
     if (a.tag) { D.tage[tag] = a.tag; }
@@ -1562,6 +1692,12 @@ function aendern(auftrag, sofort, text, rueck, danach) {
     if (nachher) return ruf('handyTagLaden', schluessel, punktTag || tagName).then(x => { const t = JSON.parse(x); D.tage[t.name] = t; }).catch(() => {});
   }).catch(e => {
     if (abgemeldet(e)) return;
+    if (D && netzFehler(e) && WARTBAR.includes(auftrag.art)) {
+      // ein neuer Wert für dieselbe Zeile ersetzt den wartenden
+      warte = warte.filter(w => w.art === 'paket' || !(w.art === auftrag.art && w.tag === auftrag.tag && w.zeile === auftrag.zeile)).concat(auftrag); warteMerken();
+      if (sofort) { if (auftrag.art === 'mitmachen') vorOrt(auftrag); } else if (!['los', 'dauer', 'paket'].includes(auftrag.art)) vorOrt(auftrag);
+      sichern(); netz(ohneNetz()); return toast('Gemerkt. Kommt in die Tabelle, sobald ihr Netz habt.', rueck && 'Rückgängig', rueck);
+    }
     toast('Nicht gespeichert. Habt ihr Internet?', 'Nochmal', () => aendern(auftrag, sofort, text, rueck, danach));
     return frisch();
   }).then(() => { arbeit--; zeichne(); });
@@ -1619,6 +1755,10 @@ const TU = {
   tag: w => { if (!w) return; tagName = w; ansicht = 'plan'; if (teil !== 'karte') teil = 'ablauf'; $('blatt').close(); zeichne(); zumPunkt(); tagLaden(w); },
   teil: w => { teil = w; zeichne(); }, bein: w => { const [tag, z, auf] = w.split('|'), p = D.tage[tag].punkte.find(x => x.zeile === +z); beinAuf[tag + '|' + z] = auf === '1'; beinNeu = auf === '1' ? tag + '|' + z : ''; zeichne(); beinNeu = ''; if (auf === '1' && p) { punktTag = tag; fahrtNachladen(p, tag); } }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
   notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
+  version: versionBlatt, versionLaden: () => { const k = $('blatt').querySelector('[data-tu=versionLaden]'); if (k) { k.disabled = true; k.textContent = 'Wird geladen …'; } FASSUNG.laden().catch(() => { toast('Keine Verbindung. Bitte später noch einmal.'); versionBlatt(); }); },
+  vorrat: vorratBlatt, vorratLaden, koffer: kofferBlatt, steuer: steuerBlatt,
+  kofferHaken: w => { const [tag, z] = w.split('|'); punktTag = tag; const n = D.tage[tag].notizen.find(x => x.zeile === +z), an = !n.haken; aendern(tagAuftrag('notiz', +z, n.text, an), () => { n.haken = an; if ($('blatt').open) kofferBlatt(); }, an ? 'Abgehakt' : 'Wieder offen'); if (an) gehakt('k' + tag + z); },
+  einstellungen: () => einstellungen(),
   neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
   zu: () => blattZu(),
   streichen: w => { const p = punkt(w), t = punktTag; $('blatt').close(); aendern(tagAuftrag('mitmachen', +w, p.was, false), () => p.mit = 'FALSE', 'Weggelassen, auch in der Tabelle', () => { punktTag = t; TU.zurueck(w); }); },
@@ -1628,6 +1768,11 @@ const TU = {
   jetztLos: w => { $('zeitfeld').value = w; TU.losSpeichern($('folgen').dataset.z); },
   loesung, passiert, bahnWeg,
   loesungWahl: w => { LOES.i = +w; loesungZeigen(); },
+  feierabend: () => {
+    const t = D.tage[punktTag], f = feierabend(t); if (!f) return; const z = rechne(t, f.neu).find(x => x.p === f.heim.p);
+    blatt(`<h2>Für heute reicht es</h2><p>Das lasst ihr heute weg:</p><ul class="z">${f.weg.map(x => `<li><div class="r"><span><b>${esc(name1(x.p))}</b>${(buchungVon(x.p) || {}).status === 'offen' ? '<small>War noch nicht gebucht</small>' : ''}</span><time>${uhr(x.a)}</time></div></li>`).join('')}</ul>${f.bleibt.length ? `<p class="warn">Gebucht ist noch: ${f.bleibt.map(x => esc(name1(x.p)) + ' um ' + uhr(x.a)).join(', ')}. Das bleibt im Plan.</p>` : ''}${z ? `<p>Ihr seid etwa um <b>${uhr(z.a)}</b> im Hotel statt um ${uhr(f.heim.a)}.</p>` : ''}<button class="k voll" data-tu="feierabendJa">So eintragen</button><p class="mut">Ihr könnt es danach wieder rückgängig machen.</p>`);
+  },
+  feierabendJa: () => { const f = feierabend(D.tage[punktTag]), t = punktTag; $('blatt').close(); if (f) paket(t, f.neu, 'Eingetragen. Kommt gut zurück!'); },
   loesungNehmen: () => { const x = LOES.l[LOES.i]; $('blatt').close(); paket(LOES.t, x.neu, 'Eingetragen, auch in der Tabelle'); },
   spaeterSatz: w => grossBlatt(`Wir kommen etwa ${w} Minuten später`, `予約しています。${w}分ほど遅れます。すみません。`, 'Yoyaku shite imasu. Sukoshi okuremasu. Sumimasen.'),
   frueher: w => { losBlatt(w); $('zeitfeld').value = uhr(jetzt().min); folgenLos(); },
@@ -1658,7 +1803,7 @@ const TU = {
   },
   zeigen,
   linkKopieren: () => { const url = echt || window.PROBE ? D.karte + '?seite=plan' : location.origin + location.pathname + '#a=' + zugang; schicken('Unsere Japan-Reise', url); },
-  abmelden: () => blatt(`<h2>Wirklich abmelden?</h2><p>Danach braucht ihr auf diesem Gerät wieder E-Mail und Passwort. Ohne Internet ist der Plan dann nicht mehr zu sehen.</p><button class="k voll" data-tu="abmeldenJa">Abmelden</button><button class="k" data-tu="zu">Angemeldet bleiben</button>`),
+  abmelden: () => blatt(`<h2>Wirklich abmelden?</h2><p>Danach braucht ihr auf diesem Gerät wieder E-Mail und Passwort. Ohne Internet ist der Plan dann nicht mehr zu sehen.</p>${warte.length || geldWarte.length ? '<p class="warn">Achtung: Es warten noch Änderungen, die nicht in der Tabelle sind. Sie gehen beim Abmelden verloren.</p>' : ''}<button class="k voll" data-tu="abmeldenJa">Abmelden</button><button class="k" data-tu="zu">Angemeldet bleiben</button>`),
   abmeldenJa: () => { $('blatt').close(); const s = schluessel; abraeumen(); if (s) ruf('handyKontoAbmelden', s).catch(() => {}); },
   kontoAnlegen: () => kontoZeigen('neu'),
   kontoArt: w => kontoZeigen(w),
@@ -1684,7 +1829,7 @@ document.addEventListener('submit', e => {
 });
 // ---- Karte in der Seite ----
 // Die Karte kommt erst beim ersten Öffnen dazu. Der Kasten bleibt bestehen, auch wenn die Seite neu gezeichnet wird.
-let K = null, kartenDaten = {}, kAuswahl = -1, kTag = '', kAnsicht = '', hier = null, ortUhr = null, ortStand = 0, ortGenau = 0, folgeMir = false, kLaedt = '', kartenGeholt = 0;
+let K = null, kartenDaten = {}, kAuswahl = -1, kTag = '', kAnsicht = '', hier = null, ortUhr = null, ortStand = 0, ortGenau = 0, ortKurs = null, folgeMir = false, kLaedt = '', kartenGeholt = 0;
 try { kartenDaten = JSON.parse(merken.lies('handy-karten')) || {}; } catch (e) {}
 const kSichern = () => merken.setz('handy-karten', JSON.stringify(kartenDaten));
 const meter = (a, b) => { const r = Math.PI / 180, s = (x, y) => Math.sin((y - x) * r / 2) ** 2; return 12742000 * Math.asin(Math.min(1, Math.sqrt(s(a[0], b[0]) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * s(a[1], b[1])))); };
@@ -1956,6 +2101,14 @@ function kPassend(grenze) {
   K.map.fitBounds(b, { padding: kRand(), maxZoom: p && p.art === 'flug' ? 9 : 16.8, animate: false });
 }
 function kWaehlen(i) { kAuswahl = i; folgeMir = false; kOrtKnopf(); K.passt = true; kMalen(true); }
+// Ist der Weg geschafft, zeigt die Karte von selbst den nächsten. Wer gerade blättert, wird nicht gestört
+let kVorher = -1;
+function kTakt() {
+  if (!K || !K.map || !K.da || !$('kartenplatz') || $('blatt').open || !istHeute(K.zeigt)) { kVorher = -1; return; }
+  const n = kNaechster();
+  if (kVorher >= 0 && n !== kVorher && kAuswahl === kVorher) { const f = folgeMir; kWaehlen(n); if (f && hier) { folgeMir = true; kZuMir(); kOrtKnopf(); } } else kInfo();
+  kVorher = n;
+}
 function kNaechster() { const l = istHeute(K.zeigt) && D.tage[K.zeigt] && lage(D.tage[K.zeigt]), z = l && (l.unterwegs ? l.letzter : l.naechster), i = z ? kPunkte(K.zeigt).findIndex(x => x.was === z.p.was) : -1; return Math.max(0, i); }
 function kInfo() {
   const k = $('kinfo'), q = document.querySelector('.kquelle'), wahl = $('kwahl'); if (!k || !K) return;
@@ -1968,7 +2121,7 @@ function kInfo() {
   else {
     const fern = hier && p.z ? meter(hier, p.z) : null, z = plan && lage(t).zeiten.find(x => x.p === plan), vor = plan && !aus(plan) && t.punkte.slice(0, t.punkte.indexOf(plan)).some(x => aus(x) && x.nach === plan.von);
     mitte = `<button class="mitte" data-tu="${plan ? 'detail' : ''}" data-w="${plan ? esc(K.zeigt + '|' + plan.zeile) : ''}"><b><i class="nr" style="font-style:normal">${kAuswahl + 1}</i>${esc(name1(p))}</b><small>${flugVon(p.was) ? `Ab ${esc(flugVon(p.was).f.ab)}, an ${esc(flugVon(p.was).f.an)} Ortszeit` : z ? `Los ${altZeit(z.l, z.sl)}${uhr(z.l)}, da ${altZeit(z.a, z.sa)}${uhr(z.a)}${plan.von !== plan.nach && z.a > z.l ? ', ' + lang(z.a - z.l) : ''}` : esc(p.an ? 'da ' + p.an.slice(0, 5) : '')}${fern != null && fern < 80000 ? ', ' + weit(fern) + ' von euch' : ''}</small></button>`;
-    if (plan && plan.von !== plan.nach) { unten = kBalken(plan, vor) + (p.genau || flugVon(p.was) ? '' : '<small>Der Verlauf ist hier nur ungefähr.</small>'); maps = flugVon(p.was) ? '' : heute ? abHier(plan) : plan.karte && plan.karte.url || abHier(plan); }
+    if (plan && plan.von !== plan.nach) { unten = (heute ? fahrtBlock(plan) : '') + kBalken(plan, vor) + (p.genau || flugVon(p.was) ? '' : '<small>Der Verlauf ist hier nur ungefähr.</small>'); maps = flugVon(p.was) ? '' : heute ? abHier(plan) : plan.karte && plan.karte.url || abHier(plan); }
   }
   k.hidden = false; wahl.hidden = l.length < 2; wahl.innerHTML = `<button data-tu="kTeil" data-w="weg" aria-pressed="${kAuswahl >= 0}">${heute ? 'Nächster Weg' : 'Ein Weg'}</button><button data-tu="kTeil" data-w="tag" aria-pressed="${kAuswahl < 0}">Ganzer Tag</button>`;
   const h = `<div class="kopf">${pf(-1, kAuswahl < 0)}${mitte}${pf(1, kAuswahl >= l.length - 1)}</div>${unten}`;
@@ -1983,7 +2136,7 @@ function ortStarten(zeigen) {
   folgeMir = zeigen;
   if (ortUhr != null) { if (hier) kZuMir(); return kOrtKnopf(); }
   ortUhr = navigator.geolocation.watchPosition(o => {
-    hier = [o.coords.latitude, o.coords.longitude]; ortStand = Date.now(); ortGenau = o.coords.accuracy; merken.setz('handy-standort', '1');
+    hier = [o.coords.latitude, o.coords.longitude]; ortStand = Date.now(); ortGenau = o.coords.accuracy; ortKurs = o.coords.speed > .6 && o.coords.heading >= 0 ? o.coords.heading : null; merken.setz('handy-standort', '1');
     if (ansicht === 'jetzt') return takt();
     if (!K || !K.map || !$('kartenplatz')) return;
     kIch(o.coords.accuracy);
@@ -1997,7 +2150,8 @@ function ortStarten(zeigen) {
   kOrtKnopf();
 }
 function kIch(genau) {
-  if (!K.ich) { const e = document.createElement('div'); e.className = 'ich'; e.style.zIndex = 4; K.ich = new maplibregl.Marker({ element: e }); }
+  if (!K.ich) { const e = document.createElement('div'); e.className = 'ich'; e.style.zIndex = 4; K.ich = new maplibregl.Marker({ element: e, rotationAlignment: 'map' }); }
+  K.ich.getElement().classList.toggle('kurs', ortKurs != null); K.ich.setRotation(ortKurs || 0);
   K.ich.setLngLat([hier[1], hier[0]]).addTo(K.map); if (!K.da) return;
   const r = genau > 25 ? genau / 111320 : 0; K.map.getSource('genau').setData(r ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[...Array(49)].map((x, i) => [hier[1] + Math.cos(i * Math.PI / 24) * r / Math.cos(hier[0] * Math.PI / 180), hier[0] + Math.sin(i * Math.PI / 24) * r])] } } : LEER);
 }
@@ -2007,7 +2161,7 @@ function kZuMir() {
   K.map.easeTo({ center: [hier[1], hier[0]], zoom: Math.max(15.5, K.map.getZoom()), padding: { bottom: kUnten() }, duration: 500 });
 }
 function kOrtKnopf() { const k = $('kort'); if (k) k.classList.toggle('an', ortUhr != null && folgeMir); }
-const einmalOrt = () => hier && ortUhr != null ? Promise.resolve(hier) : new Promise((g, s) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(o => { hier = [o.coords.latitude, o.coords.longitude]; ortStand = Date.now(); ortGenau = o.coords.accuracy; merken.setz('handy-standort', '1'); g(hier); }, s, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }) : s());
+const einmalOrt = () => hier && ortUhr != null ? Promise.resolve(hier) : new Promise((g, s) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(o => { hier = [o.coords.latitude, o.coords.longitude]; ortStand = Date.now(); ortGenau = o.coords.accuracy; ortKurs = o.coords.speed > .6 && o.coords.heading >= 0 ? o.coords.heading : null; merken.setz('handy-standort', '1'); g(hier); }, s, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }) : s());
 const kPlatz = () => `<div id="kartenplatz"><div id="kmeld" role="status" hidden></div><div class="kwahl" id="kwahl" hidden></div><button class="kknopf" id="kort" style="top:12px" data-tu="kOrt" aria-label="Mein Standort">${ic('ziel')}</button><small class="kquelle">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Protomaps, NAVITIME, FOSSGIS</small><a class="kmaps" id="kmaps" target="_blank" rel="noopener" hidden>${ic('route')}Google Maps</a><div id="kinfo" hidden></div></div>`;
 const zurueckKnopf = (w, text) => `<button class="zurueck" data-tu="ansicht" data-w="${w}">${ic('links')}${text}</button>`;
 const zReisekarte = () => `<div class="tk kopfzeile"><div>${zurueckKnopf('mehr', 'Mehr')}<h1>Ganze Reise</h1></div></div>${kPlatz()}`;
@@ -2229,7 +2383,7 @@ function zGeld() {
     <div class="gsumme"><div class="ganz"><span>Zusammen ausgegeben</span><b>${euro(st.summe)}</b></div>${[a, b].map(p => `<div>${pers(p, true)}<span>${esc(p)} hat bezahlt</span><b>${euro(zahlte(p))}</b></div>`).join('')}</div></section>
     ${geldWarte.length ? `<p class="gtag"><span>${geldWarte.length === 1 ? 'Ein Eintrag wird' : geldWarte.length + ' Einträge werden'} gespeichert, sobald Internet da ist</span></p>` : ''}
     ${gruppen.map(y => `<h2 class="gtag"><span>${esc(name(y.k))}</span><span>${euro(y.l.filter(x => x.art !== 'Ausgleich').reduce((s, x) => s + x.euro, 0))}</span></h2><ul class="glist">${y.l.map(eintrag).join('')}</ul>`).join('') || '<p class="laden">Noch keine Ausgaben eingetragen.</p>'}
-    ${new Set(l.map(x => x.art).filter(x => x !== 'Ausgleich')).size > 1 ? `<button class="gein" data-tu="geldArten"><span>Wofür ihr Geld ausgebt</span>${ic('rechts')}</button>` : ''}
+    ${new Set(l.map(x => x.art).filter(x => x !== 'Ausgleich')).size > 1 ? `<button class="gein" data-tu="geldArten"><span>Wofür ihr Geld ausgebt</span>${ic('rechts')}</button>` : ''}<button class="gein" data-tu="mehr" data-w="kosten"><span>Kosten der Reise pro Person</span>${ic('rechts')}</button>
 
     <div class="gneu"><button class="k voll" data-tu="geldNeu">${ic('plus')}Ausgabe hinzufügen</button></div>`;
 }
@@ -2372,7 +2526,7 @@ if (!iosApp && !window.PROBE) {
 }
 
 // ---- Laden ----
-const ohneNetz = () => 'Keine Verbindung. Plan von ' + new Date(D.stand).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+const ohneNetz = () => 'Keine Verbindung. Plan von ' + new Date(D.stand).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + ' Uhr.' + warteText();
 function netz(text) { $('netz').textContent = text; $('netz').hidden = !text; }
 function abgemeldet(e) { if (!/ANMELDEN/.test(e && e.message)) return false; abraeumen(); return true; }
 function sichern() { merken.setz('handy-daten', JSON.stringify(D)); }
@@ -2380,6 +2534,7 @@ function sichern() { merken.setz('handy-daten', JSON.stringify(D)); }
 // Mehrere Anfragen gleichzeitig: es zählt nur, was nicht älter ist als die letzte Änderung
 function tagLaden(name) {
   const s = schluessel;
+  if (warte.length) return frisch();
   return ruf('handyTagLaden', s, name).then(r => { if (s !== schluessel || !D) return; if (arbeit && name === tagName) return; const alt = inhaltVon({ tage: { [name]: D.tage[name] } }); D.tage[name] = JSON.parse(r); D.stand = Date.now(); netz(''); sichern(); if (alt !== inhaltVon({ tage: { [name]: D.tage[name] } }) && (name === tagName || ansicht === 'jetzt')) nachzeichnen(); })
     .catch(e => { if (!abgemeldet(e)) netz(ohneNetz()); });
 }
@@ -2389,10 +2544,11 @@ const inhaltVon = d => d ? JSON.stringify({ ...d, stand: 0, tage: Object.keys(d.
 function nachzeichnen() { if (G && G.art) return setTimeout(nachzeichnen, 300); const y = scrollY; zeichne(); if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y); }
 function frisch() {
   const s = schluessel;
-  return ruf('handyLaden', s, tagName).then(r => {
+  return Promise.resolve(warte.length && D && !arbeit ? warteSenden() : 0).then(() => ruf('handyLaden', s, tagName)).then(r => {
     if (s !== schluessel) return false;
     const neu = JSON.parse(r), erst = !D;
     neu.tage = Object.assign({}, D && D.tage, neu.tage);
+    if (warte.length) { const alt = D; D = neu; warte.forEach(vorOrt); D = alt; }
     const gleich = !erst && ansicht !== 'mehr' && inhaltVon(D) === inhaltVon(neu);
     D = neu;
     if (!tagName) tagName = Object.keys(JSON.parse(r).tage)[0];
@@ -2419,7 +2575,7 @@ async function abdruck(email, passwort) {
 const geraet = () => /iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(navigator.userAgent) ? 'iPad' : /Android/.test(navigator.userAgent) ? 'Android' : 'Computer';
 const feld = (name, text, typ, auto, mehr) => `<label>${text}<input name="${name}" type="${typ}" autocomplete="${auto}" ${name === 'pw' && auto === 'new-password' ? 'minlength="10"' : ''} maxlength="100" ${typ === 'email' ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ''} ${mehr || ''} required></label>`;
 function abraeumen() {
-  ['handy-schluessel', 'handy-konto', 'handy-email', 'handy-wer', 'handy-daten', 'handy-karten', 'handy-karten-am', 'handy-geld', 'handy-ideen'].forEach(k => merken.setz(k, null));
+  ['handy-schluessel', 'handy-konto', 'handy-email', 'handy-wer', 'handy-daten', 'handy-karten', 'handy-karten-am', 'handy-geld', 'handy-ideen', 'handy-warte'].forEach(k => merken.setz(k, null)); warte = [];
   schluessel = ''; kartenDaten = {}; GELD = IDEEN = null;
   if ($('blatt').open) $('blatt').close();
   netz('');
@@ -2427,6 +2583,7 @@ function abraeumen() {
 }
 // art: an (anmelden), neu (Konto erstellen), code (Passwort vergessen), wartet
 function kontoZeigen(art) {
+  if ($('blatt').open) $('blatt').close();
   D = null; $('inhalt').innerHTML = ''; $('nav').hidden = true; $('pin').hidden = false; clearTimeout(kontoUhr);
   const link = (w, text) => `<button type="button" data-tu="kontoArt" data-w="${w}">${text}</button>`, warn = '<p class="warn" role="alert"></p>', email = feld('email', 'E-Mail', 'email', 'username'),
     spaeter = schluessel ? '<button type="button" data-tu="kontoSpaeter">Später, erst einmal zum Plan</button>' : '';
@@ -2504,13 +2661,15 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='452410bc2e22';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='589d60699f1e';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
   if(a.ok&&(await a.text()).includes("S='"+n+"'")){if(self.caches)await(await caches.open('reise-1')).put(location.pathname,b);
    if(window.HANDY&&HANDY.ruhig()){sessionStorage.setItem('neu',n);sessionStorage.setItem('stelle',HANDY.stelle());location.reload()}}}
 }catch(e){}lauf=false};
+const holStand=async()=>{const a=await fetch('stand.txt?'+Date.now(),{cache:'no-store'});if(!a.ok)throw Error('stand');return(await a.text()).trim()};
+window.FASSUNG={neueste:async()=>await holStand()===S,laden:async()=>{const n=await holStand(),a=await fetch(location.pathname,{cache:'reload'});if(!a.ok)throw Error('seite');if(self.caches)await(await caches.open('reise-1')).put(location.pathname,a);sessionStorage.setItem('neu',n);sessionStorage.setItem('stelle',HANDY.stelle());location.reload()}};
 addEventListener('load',()=>setTimeout(pruef,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)pruef()});
 setInterval(()=>{if(Date.now()-tipp>60000)pruef()},120000)}</script>
 </body>
