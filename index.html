@@ -441,7 +441,7 @@ function fahrtZeiten(p) {
 }
 const ortZeile = (h, was) => `<small><span>${was}</span>${h.ja ? `<span lang="ja">${esc(h.ja)}</span>` : ''}${h.nr ? `<span class="nr">${esc(h.nr)}</span>` : ''}</small>`, ortKurz = (h, sonst) => esc(h.n || h.ja || sonst);
 // Linie als farbiges Schild, daneben die Art des Zuges, denn nicht jeder hält überall
-const lSchild = t => `<span class="lschild" style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieName(t.linie))}</span>`;
+const lSchild = t => `<span class="lschild" style="--l:${kLesbar(t.farbe || '') || 'var(--c)'};--s:${t.farbe && hell(kLesbar(t.farbe)) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieName(t.linie))}</span>`;
 const zugArt = s => (s.match(/(Airport Rapid|Limited Express|Commuter Express|Semi Express|Rapid|Express|Local)(?: Service| Train)*\s*$/) || [])[1] || '', ZUG = { 'Airport Rapid': 'Schnellzug (Airport Rapid)', 'Limited Express': 'Schnellzug (Limited Express)', 'Commuter Express': 'Schnellzug (Commuter Express)', 'Semi Express': 'Schnellzug (Semi Express)', Rapid: 'Schnellzug (Rapid)', Express: 'Schnellzug (Express)', Local: 'Hält überall (Local)' };
 const tor = t => t.replace(/番?出?入?口$/, '');
 const wagen = v => { const o = [/前/.test(v) && 'vorn', /中/.test(v) && 'in der Mitte', /後/.test(v) && 'hinten'].filter(Boolean); return o.length && o.length < 3 ? o.join(' oder ') : ''; };
@@ -474,7 +474,7 @@ function fahrtSchritte(z, j) {
     const gleich = vorher && t.linie && vorher.nach.ja && vorher.nach.ja === t.von.ja;
     if (!t.linie) return dauer < 1 || vorher && danach && vorher.nach.ja && vorher.nach.ja === danach.von.ja ? '' : `<li class="fuss${hier}"><time>${z.um(t.ab)}</time><div><b>${dauer} Min zu Fuß ${i === letzte ? 'zum Ziel' : i ? 'zum Umsteigen' : danach && danach.bus ? 'zur Haltestelle' : 'zum Bahnhof'}${i === letzte ? (t.von.tor ? ', Ausgang ' + esc(tor(t.von.tor)) : '') : !i && t.nach.tor ? ', Eingang ' + esc(tor(t.nach.tor)) : ''}</b></div></li>`;
     const n = (t.halte || []).length + 1, vorn = wagen(t.vorn), art = zugArt(t.linie), um = danach && t.nach.ja && danach.von.ja === t.nach.ja ? danach.ab - t.an : 0, hin = t.hin || t.hinJa;
-    return `<li class="bahn${gleich ? ' wechsel' : ''}${hier}" style="--l:${t.farbe || 'var(--c)'}"><time>${z.um(t.ab)}</time><div>${gleich ? '' : `<b>${ortKurz(t.von, 'Haltestelle')}</b>${ortZeile(t.von, 'Einsteigen')}`}
+    return `<li class="bahn${gleich ? ' wechsel' : ''}${hier}" style="--l:${kLesbar(t.farbe || '') || 'var(--c)'}"><time>${z.um(t.ab)}</time><div>${gleich ? '' : `<b>${ortKurz(t.von, 'Haltestelle')}</b>${ortZeile(t.von, 'Einsteigen')}`}
       ${lSchild(t)}${hin ? `<small><span>Richtung ${esc(hin)}</span>${t.hin && t.hinJa ? `<span lang="ja">${esc(t.hinJa)}</span>` : ''}</small>` : ''}${ZUG[art] ? `<small>${ZUG[art]}</small>` : ''}${vorn ? `<small>Am besten ${vorn} einsteigen</small>` : ''}
       ${t.halte && t.halte.length ? `<details><summary>${n} Halte, ${lang(dauer)}</summary><ul>${t.halte.map(h => `<li><span>${z.um(h[2])}</span><span>${esc(h[0])} <small lang="ja">${esc(h[1])}</small></span></li>`).join('')}</ul></details>` : `<small>${t.halte ? 'Nächster Halt, ' : ''}${lang(dauer)}</small>`}</div></li>
       <li class="raus"><time>${z.um(t.an)}</time><div><b>${ortKurz(t.nach, 'Haltestelle')}</b>${ortZeile(t.nach, um > 0 ? `Umsteigen, ${lang(um)} Zeit` : danach ? 'Umsteigen' : 'Aussteigen')}</div></li>`;
@@ -527,7 +527,7 @@ function lage(t) {
 
 // ---- Anzeigen ----
 // Am breiten Bildschirm steht die Karte neben dem Ablauf
-const BREIT = matchMedia('(min-width:1100px)'); BREIT.addEventListener('change', () => zeichne());
+const BREIT = matchMedia('(min-width:1100px)'); BREIT.addEventListener('change', () => zeichne()); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (D && teil !== 'karte') zeichne(); }); // Linienfarben hängen davon ab
 function zeichne() {
   if (!D) return;
   if (BREIT.matches && teil === 'karte') teil = 'ablauf';
@@ -1354,7 +1354,7 @@ function zPlan() {
 
 // Der Weg zwischen zwei Punkten wie in einer Zug-App: links die Linie in ihrer Farbe, daneben die Verkehrsmittel, antippen klappt die Halte auf
 const beinAuf = {}; let beinNeu = '';
-const hell = f => { const n = parseInt(f.slice(1), 16), l = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * l(n >> 16) + .7152 * l(n >> 8 & 255) + .0722 * l(n & 255) > .26; };
+const hell = f => { const n = parseInt(f.slice(1), 16), l = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * l(n >> 16) + .7152 * l(n >> 8 & 255) + .0722 * l(n & 255) > .18; };
 // Farben der Linien, solange die Schritte einer Fahrt noch nicht geladen sind
 const LINIEN = { Ginza: '#ff9500', Marunouchi: '#f62e36', Hibiya: '#b5b5ac', Tozai: '#009bbf', Chiyoda: '#00bb85', Yurakucho: '#c1a470', Hanzomon: '#8f76d6', Namboku: '#00ac9b', Fukutoshin: '#9c5e31', Asakusa: '#e85298', Mita: '#0079c2', Shinjuku: '#6cbb5a', Oedo: '#b6007a', Yamanote: '#9acd32', 'Chuo-Sobu': '#ffd400', 'Keihin-Tohoku': '#00a7d8', Chuo: '#f15a22' };
 const ausText = p => { const m = p.weg.match(/^Bahn ab \d\d:\d\d · an \d\d:\d\d · (.*?)(?: · \d+ Min.*)?$/); return m ? m[1].split(/\s*(?:→|›|,|\+| und | dann )\s*/).filter(Boolean).slice(0, 4).map(linie => ({ linie, farbe: LINIEN[(Object.keys(LINIEN).find(k => new RegExp('(Metro|Toei|JR|^)\\b.*' + k + ' Line').test(linie)))] || '' })) : []; };
@@ -1363,7 +1363,7 @@ const linieKurz = s => s.replace(/\s*\(.*$/, '').replace(/ Line (Local|Rapid|Exp
 function textSchritte(p) {
   const los = minuten(p.los), bahn = p.weg.match(/^Bahn ab (\d\d:\d\d) · an (\d\d:\d\d)/), min = wegMin(p.weg), ziel = namen(p.was).gross.split(/, (?:danach|der|und) /)[0].replace(/^Zurück zum Hotel.*/, 'Hotel');
   const fuss = (zeit, b, s) => `<li class="fuss"><time>${zeit}</time><div><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div></li>`;
-  const fahrt = (zeit, art, b, s, farbe, icon) => `<li class="bahn" style="--l:${farbe || 'var(--c)'}"><time>${zeit}</time><div><b>${esc(b)}</b><small>${art}${s ? ', ' + esc(s) : ''}</small></div></li>`;
+  const fahrt = (zeit, art, b, s, farbe, icon) => `<li class="bahn" style="--l:${kLesbar(farbe || '') || 'var(--c)'}"><time>${zeit}</time><div><b>${esc(b)}</b><small>${art}${s ? ', ' + esc(s) : ''}</small></div></li>`;
   const ende = `<li class="raus"><time>${esc((p.an || '').slice(0, 5))}</time><div><b>${esc(ziel)}</b><small>Ankunft</small></div></li>`;
   let o;
   if (bahn) {
@@ -1387,7 +1387,7 @@ function kBalken(p, vorAus, schmal) {
   const nurFlug = flugVon(p.was), arten = mittel(p.weg) === 'flug' && !nurFlug ? p.weg.split(', ').map(x => /bus/i.test(x) ? 'bus' : mittel(x)).filter((x, i, a) => x !== a[i - 1]) : [];
   if (arten.length > 1) return `<div class="kweg${schmal ? ' klein' : ''}">${arten.map(x => `<span style="--l:var(--c);--s:#fff;flex-grow:1"><em>${{ bahn: 'Bahn', bus: 'Bus', flug: 'Flug', fuss: 'Zu Fuß' }[x] || 'Fahrt'}</em></span>`).join('')}</div>`;
   const { f, namen1 } = wegMarken(p, vorAus), min = wegMin(p.weg), m = nurFlug ? 'flug' : mittel(p.weg), linien = f.length ? f : namen1;
-  const fuss = t => `<span class="geh">${ic('fuss')}${schmal ? '' : t + ' Min'}</span>`, bahn = t => `<span style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'};flex-grow:${schmal ? 1 : Math.max(6, Math.min(30, (t.an - t.ab) || 10))};min-width:${schmal ? 0 : Math.min(linien.length > 5 ? 64 : 92, 16 + linieName(t.linie).length * 8)}px">${t.bus ? ic('bus') : ''}<em>${esc(linieName(t.linie))}</em></span>`;
+  const fuss = t => `<span class="geh">${ic('fuss')}${schmal ? '' : t + ' Min'}</span>`, bahn = t => `<span style="--l:${kLesbar(t.farbe || '') || 'var(--c)'};--s:${t.farbe && hell(kLesbar(t.farbe)) ? '#15191a' : '#fff'};flex-grow:${schmal ? 1 : Math.max(6, Math.min(30, (t.an - t.ab) || 10))};min-width:${schmal ? 0 : Math.min(linien.length > 5 ? 64 : 92, 16 + linieName(t.linie).length * 8)}px">${t.bus ? ic('bus') : ''}<em>${esc(linieName(t.linie))}</em></span>`;
   // mehr als zwei Fußwege passen nicht in eine Zeile, dann zählt der Umstieg nicht extra
   const teile = linien.filter((t, i) => t.linie || !schmal && (i === 0 || i === linien.length - 1));
   const eng = !schmal && teile.filter(t => t.linie).map(t => linieKurz(t.linie).replace(/ Line$/, '')).join('').length + teile.length * 3 > 36;
@@ -1397,7 +1397,7 @@ const nurFuss = (p, f) => mittel(p.weg) === 'fuss' && !f.length;
 // Linien als farbige Schilder, im Plan, unter „Jetzt“ und im Blatt gleich
 function wegMarken(p, vorAus) {
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
-  const marke = t => t.linie ? `<em style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieKurz(t.linie))}</em>` : `<span class="geh">${ic('fuss')}${t.an - t.ab}</span>`;
+  const marke = t => t.linie ? `<em style="--l:${kLesbar(t.farbe || '') || 'var(--c)'};--s:${t.farbe && hell(kLesbar(t.farbe)) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieKurz(t.linie))}</em>` : `<span class="geh">${ic('fuss')}${t.an - t.ab}</span>`;
   const namen1 = f.length ? [] : ausText(p), marken = f.length || namen1.length ? (f.length ? f : namen1).map(marke).join(ic('rechts')) : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<em style="--l:var(--c);--s:#fff">${ic(m)}${artWort(p)}</em>`;
   return { f, namen1, marken };
 }
@@ -1520,6 +1520,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['2.8', '02.01.2027', ['Linienfarben sind im Plan und auf der Karte gleich und besser zu lesen']],
   ['2.7', '02.01.2027', ['Die Suche findet jetzt auch Hilfen, Ideen, japanische Sätze und Orte in der Nähe']],
   ['2.6', '02.01.2027', ['Am Computer nutzen Buchungen, Ideen und Mehr die ganze Breite', 'Passende Zeichen für Züge und Gepäck bei den Buchungen', 'Nach der Reise: Erinnerung, wenn bei den Ausgaben noch etwas offen ist']],
   ['2.5', '02.01.2027', ['Tagesplan als kurze Nachricht schicken', 'Braucht weniger Akku und Datenvolumen, wenn das Handy nur daliegt']],
@@ -1948,6 +1949,9 @@ const kLaden = () => window.maplibregl ? Promise.resolve() : new Promise((gut, s
   const s = document.createElement('script'); s.src = 'karte.js?1ace59e7'; s.onload = gut; s.onerror = () => { s.remove(); schlecht(new Error('Karte')); }; document.head.appendChild(s);
 });
 const dunkel = () => matchMedia('(prefers-color-scheme: dark)').matches, LEER = { type: 'FeatureCollection', features: [] };
+// Linienfarben auf der Karte: dunkle Töne auf dunklem Grund aufhellen, sehr helle auf hellem Grund abdunkeln
+const kLesbar = f => { if (!/^#[0-9a-f]{6}$/i.test(f)) return f; let c = [1, 3, 5].map(i => parseInt(f.slice(i, i + 2), 16)); const l = () => c.reduce((s, v, i) => s + [.2126, .7152, .0722][i] * ((v / 255 + .055) / 1.055) ** 2.4, 0), d = dunkel();
+  for (let i = 0; i < 12 && (d ? l() < .2 : l() > .55); i++) { const voll = Math.max(...c) > 232; c = c.map(v => d ? voll ? v + (255 - v) * .1 : Math.min(255, v * 1.12) : v * .93); }; return '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); };
 const kFarbe = ort => (dunkel() ? { Tokyo: '#ff7566', Hakone: '#35c2b8', Kyoto: '#cf8be3', Osaka: '#ffa04d', Hiroshima: '#7fb0ff' } : { Tokyo: '#c8281a', Hakone: '#0b6f6a', Kyoto: '#76288a', Osaka: '#a94d00', Hiroshima: '#1c57b0' })[ort] || (dunkel() ? '#b4c0c5' : '#3a4650');
 function kZeichen(art) {
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 44; g.scale(2, 2); g.lineCap = g.lineJoin = 'round';
@@ -2098,7 +2102,7 @@ function kMalen(passend) {
   K.bild = bild; const f = [], g = [], grenze = [];
   const weg = (p, farbe, art, plan) => { const x = kAbschnitte(p, plan); x.teile.forEach(t => {
     const fuss = t.art === 'fuss', hellfuss = dunkel() ? '#e9eef0' : '#2b3437';
-    f.push({ type: 'Feature', properties: { farbe: art === 'war' ? (dunkel() ? '#66737a' : '#98a2a6') : art === 'dran' && fuss ? hellfuss : t.farbe && art === 'dran' ? t.farbe : farbe, dick: art === 'dran' ? 1.25 : art === 'war' ? .8 : 1, hoch: art === 'dran' ? 3 : art === 'war' ? 0 : 1, strich: fuss ? 'fuss' : ['schiff', 'seil', 'flug', 'offen', 'zahn'].includes(t.art) || !p.genau ? 'strich' : 'voll' }, geometry: { type: 'LineString', coordinates: t.l.map(x => [x[1], x[0]]) } });
+    f.push({ type: 'Feature', properties: { farbe: art === 'war' ? (dunkel() ? '#66737a' : '#98a2a6') : art === 'dran' && fuss ? hellfuss : t.farbe && art === 'dran' ? kLesbar(t.farbe) : farbe, dick: art === 'dran' ? 1.25 : art === 'war' ? .8 : 1, hoch: art === 'dran' ? 3 : art === 'war' ? 0 : 1, strich: fuss ? 'fuss' : ['schiff', 'seil', 'flug', 'offen', 'zahn'].includes(t.art) || !p.genau ? 'strich' : 'voll' }, geometry: { type: 'LineString', coordinates: t.l.map(x => [x[1], x[0]]) } });
     K.linien.push(t.l); grenze.push(...t.l);
   }); return x.halte; };
   K.linien = [];
@@ -2769,7 +2773,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='328ab82029e1';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='3d9c3cadb56f';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
