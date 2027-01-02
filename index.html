@@ -405,14 +405,17 @@ const telefon = text => { const m = String(text || '').match(/\+81[\d\s-]{8,}\d/
 const zeile = (tu, w, kern, rechts, vorn, klasse) => `<button class="r ${klasse || ''}" data-tu="${tu}" data-w="${esc(w)}">${vorn || ''}<span>${kern}</span>${rechts ? `<em>${rechts}</em>` : ''}${ic('rechts')}</button>`;
 const zeileLink = (url, text, klein) => `<a class="r" href="${esc(url)}" target="_blank" rel="noopener"><span><b>${esc(text)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</span>${ic('rechts')}</a>`;
 
+// Steht die Art schon auf dem Schild, sagt der Text sie nicht noch einmal
+const wegRest = p => p.weg.replace(/^Taxi(?=$|,| ·)[,·\s]*/, '').replace(/ · /g, ', ').replace(/\b(\d{2,3}) Min\b/g, (x, m) => lang(+m)).replace(/^[a-zäöü](?!u Fuß)/, c => c.toUpperCase()).replace(/^zu Fuß/, 'Zu Fuß');
 // Der Weg kurz: wann es losgeht und womit
 function weg(p, nun) {
   const fl = flugVon(p.was);
   if (fl) return `<div class="fahrt">${ic('flug')}<div><b>Flug ${esc(fl.name)}${fl.landung ? '' : ' um ' + esc(fl.f.ab)}</b><small>${flugDauer(p.weg) || esc([fl.schalter && `Spätestens um ${fl.schalter} Uhr am Schalter`, p.weg].filter(Boolean).join('. '))}</small></div></div>`;
   if (!p.weg) return '';
   const min = wegMin(p.weg), ab = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], m = mittel(p.weg);
+  if (m === 'hotel') return '';
   if (m === 'fuss') return `<div class="fahrt">${ic(m)}<div><b>${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</b></div></div>`;
-  return `<div class="fahrt">${ic(m)}<div>${ab && !(nun >= minuten(ab)) ? `<b>Bahn fährt um ${ab}</b>` : ''}${nurFuss(p, wegMarken(p).f) ? `<span class="marken">${wegMarken(p).marken}</span>` : kBalken(p, false, true)}<small>${ab ? (min ? lang(+min) + ' insgesamt' : '') : esc(p.weg.replace(/ · /g, ', ').replace(/\b(\d{2,3}) Min\b/g, (x, m) => lang(+m)))}</small></div></div>`;
+  return `<div class="fahrt">${ic(m)}<div>${ab && !(nun >= minuten(ab)) ? `<b>Bahn fährt um ${ab}</b>` : ''}${nurFuss(p, wegMarken(p).f) ? `<span class="marken">${wegMarken(p).marken}</span>` : kBalken(p, false, true)}<small>${ab ? (min ? lang(+min) + ' insgesamt' : '') : esc(wegRest(p))}</small></div></div>`;
 }
 
 // ---- Bahnfahrt Schritt für Schritt ----
@@ -1334,7 +1337,7 @@ function textSchritte(p) {
   return `<ol class="schritte">${o}${mittel(p.weg) === 'fuss' && !bahn ? '' : ende}</ol>`;
 }
 // Der Weg als Balken: zu Fuß mit Minuten, jede Bahn in ihrer Farbe, breiter bei längerer Fahrt
-const linieName = s => linieKurz(s).replace(/ Line$/, '').replace(/^(JR|Keio|Tokyu|Tobu|Hankyu|Keihan)\s+(?=\S)/, '').replace(/^Odakyu .*/, 'Odakyu').replace(/^.*\bBus\b.*?(\d+).*$/, 'Bus $1').replace(/^Tokyo Monorail.*/, 'Monorail').replace(/^.*\b(Hikari|Kodama|Nozomi|Sakura|Mizuho)\b(?: No\.?)?( \d+)?.*/i, '$1$2').replace(/^(.*) (Airport Rapid|Limited Express|Commuter Express|Semi Express|Rapid|Express|Local)( Service| Train)*$/, '$1').replace(/^(.*\S) Line$/, '$1');
+const linieName = s => linieKurz(s).replace(/ Line$/, '').replace(/^(JR|Keio|Tokyu|Tobu|Hankyu|Keihan)\s+(?=\S)/, '').replace(/^Odakyu .*/, 'Odakyu').replace(/^.*\bBus\b.*?(\d+).*$/, 'Bus $1').replace(/^Tokyo Monorail.*/, 'Monorail').replace(/^Hiroshima Electric Railway\b(?: Line)?( \d+)?.*/, 'Straßenbahn$1').replace(/^.*\b(Hikari|Kodama|Nozomi|Sakura|Mizuho)\b(?: No\.?)?( \d+)?.*/i, '$1$2').replace(/^(.*) (Airport Rapid|Limited Express|Commuter Express|Semi Express|Rapid|Express|Local)( Service| Train)*$/, '$1').replace(/^(.*\S) Line$/, '$1');
 function kBalken(p, vorAus, schmal) {
   const nurFlug = flugVon(p.was), arten = mittel(p.weg) === 'flug' && !nurFlug ? p.weg.split(', ').map(x => /bus/i.test(x) ? 'bus' : mittel(x)).filter((x, i, a) => x !== a[i - 1]) : [];
   if (arten.length > 1) return `<div class="kweg${schmal ? ' klein' : ''}">${arten.map(x => `<span style="--l:var(--c);--s:#fff;flex-grow:1"><em>${{ bahn: 'Bahn', bus: 'Bus', flug: 'Flug', fuss: 'Zu Fuß' }[x] || 'Fahrt'}</em></span>`).join('')}</div>`;
@@ -1355,7 +1358,7 @@ function wegMarken(p, vorAus) {
 }
 const altZeit = (neu, alt) => alt != null && Math.abs(neu - alt) >= 3 ? `<s>${uhr(alt)}</s>` : '';
 function bein(p, w, heute, auf, vorbei, faehrt, vorAus, zeit, zt) {
-  if (!p.weg || p.von === p.nach) return '';
+  if (!p.weg || p.von === p.nach || mittel(p.weg) === 'hotel') return '';
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
   const { marken } = wegMarken(p, vorAus);
   const bahnAb = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
@@ -1471,6 +1474,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 const VERSIONEN = [
+  ['2.1', '02.01.2027', ['Wege kürzer und klarer beschrieben', 'Kein Weg mehr, wenn ihr im Hotel bleibt', 'Hinweis zum Home-Bildschirm bei der ersten Anmeldung am iPhone']],
   ['2.0', '02.01.2027', ['Was tun bei einem Erdbeben, unter „Notfall“', 'Namen der Bahnlinien besser lesbar']],
   ['1.9', '02.01.2027', ['Im Flugzeug zeigt das Bild das Flugzeug', 'Restaurants in eurer Nähe finden']],
   ['1.8', '02.01.2027', ['Am Computer steht die Karte neben dem Tagesplan', 'Neue Ausgabe: der Ort, an dem ihr gerade seid, steht schon zum Antippen da']],
@@ -2409,8 +2413,8 @@ function geldDetail(x) {
   const aus = x.art === 'Ausgleich', s = schuldner(x), ok = s && beglichen(x);
   blatt(`<div class="gkopf">${gart(x.art)}<div><h2>${esc(x.was)}</h2><p>${esc(new Date(x.datum + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }))}</p></div></div>
     <div><div class="ggross">${euro(x.euro)}</div>${x.geld === '¥' ? `<p class="mut">${yen(x.betrag)}</p>` : ''}</div>
-    <div class="gteile"><div>${pers(x.von, true)}<span>${esc(x.von)} hat ${aus ? esc(x.fuer) + ' zurückgezahlt' : 'bezahlt'}</span><b>${euro(x.euro)}</b></div>${aus ? '' : GELD.personen.filter(p => anteil(x, p)).map(p => `<div>${pers(p, true)}<span>Anteil ${esc(p)}${p === s ? ok ? ', beglichen' : ', noch offen' : ''}</span><b>${euro(anteil(x, p))}</b></div>`).join('')}</div>
-    ${!s ? '' : ok === 'alles' ? '<p class="mut">Beglichen, als ihr alles ausgeglichen habt.</p>' : ok ? `<button class="k" data-tu="anteilOffen" data-w="${esc(x.kennung)}">Doch noch nicht bezahlt</button>` : `<button class="k voll" data-tu="anteilBezahlt" data-w="${esc(x.kennung)}">${ic('haken')}${esc(s)} hat ${euro(anteilCent(x))} bezahlt</button>`}
+    <div class="gteile"><div>${pers(x.von, true)}<span>${esc(x.von)} hat ${aus ? esc(x.fuer) + ' zurückgezahlt' : 'bezahlt'}</span><b>${euro(x.euro)}</b></div>${aus ? '' : GELD.personen.filter(p => anteil(x, p)).map(p => `<div>${pers(p, true)}<span>Anteil ${esc(p)}${p === s ? ok ? ', bezahlt' : ', noch offen' : ''}</span><b>${euro(anteil(x, p))}</b></div>`).join('')}</div>
+    ${!s ? '' : ok === 'alles' ? '<p class="mut">Bezahlt, als ihr alles ausgeglichen habt.</p>' : ok ? `<button class="k" data-tu="anteilOffen" data-w="${esc(x.kennung)}">Doch noch nicht bezahlt</button>` : `<button class="k voll" data-tu="anteilBezahlt" data-w="${esc(x.kennung)}">${ic('haken')}${esc(s)} hat ${euro(anteilCent(x))} bezahlt</button>`}
     <div class="paar">${aus ? '' : `<button class="k" data-tu="geldAendern" data-w="${esc(x.kennung)}">Bearbeiten</button>`}<button class="k warn" data-tu="geldWeg" data-w="${esc(x.kennung)}">Löschen</button></div>`);
 }
 // Wo ihr gerade seid und zuletzt wart, als Vorschlag zum Antippen
@@ -2610,10 +2614,12 @@ function kontoZeigen(art) {
   D = null; $('inhalt').innerHTML = ''; $('nav').hidden = true; $('pin').hidden = false; clearTimeout(kontoUhr);
   const link = (w, text) => `<button type="button" data-tu="kontoArt" data-w="${w}">${text}</button>`, warn = '<p class="warn" role="alert"></p>', email = feld('email', 'E-Mail', 'email', 'username'),
     spaeter = schluessel ? '<button type="button" data-tu="kontoSpaeter">Später, erst einmal zum Plan</button>' : '';
+  // Am iPhone teilen sich Safari und der Home-Bildschirm keine Anmeldung, darum vorher sagen
+  const heim = navigator.standalone === false && zugang ? '<p class="mut">Leg die Seite am besten zuerst auf den Home-Bildschirm: auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Melde dich danach dort an, sonst musst du es zweimal machen.</p>' : '';
   $('pin').innerHTML = art === 'wartet' ? `<h1>Fast fertig</h1><p>Dein Konto ist erstellt. Jetzt muss es noch am Computer in der Tabelle im Menü „Karte“ aktiviert werden. Danach geht es hier von selbst weiter.</p>${warn}<button class="k voll" data-tu="kontoPruefen">Jetzt prüfen</button><div class="klinks">${spaeter}<button type="button" data-tu="kontoVerwerfen">Mit einem anderen Konto anmelden</button></div>`
-    : art === 'neu' ? `<h1>Konto erstellen</h1><form data-konto="neu">${feld('name', 'Vorname', 'text', 'given-name')}${email}${feld('pw', 'Passwort, mindestens 10 Zeichen', 'password', 'new-password')}${warn}<button class="k voll">Konto erstellen</button></form><div class="klinks">${link('an', 'Ich habe schon ein Konto')}${spaeter}</div>`
+    : art === 'neu' ? `<h1>Konto erstellen</h1>${heim}<form data-konto="neu">${feld('name', 'Vorname', 'text', 'given-name')}${email}${feld('pw', 'Passwort, mindestens 10 Zeichen', 'password', 'new-password')}${warn}<button class="k voll">Konto erstellen</button></form><div class="klinks">${link('an', 'Ich habe schon ein Konto')}${spaeter}</div>`
     : art === 'code' ? `<h1>Neues Passwort</h1><p>Lass dir einen Code geben. Den gibt es am Computer in der Tabelle im Menü „Karte“ bei deinem Konto.</p><form data-konto="code">${email}${feld('code', 'Code', 'text', 'one-time-code', 'autocapitalize="characters" spellcheck="false"')}${feld('pw', NEUPW, 'password', 'new-password')}${warn}<button class="k voll">Passwort speichern</button></form><div class="klinks">${link('an', 'Zurück zur Anmeldung')}</div>`
-    : `<h1>Anmelden</h1><form data-konto="an">${email}${feld('pw', 'Passwort', 'password', 'current-password')}${warn}<button class="k voll">Anmelden</button></form><div class="klinks">${link('neu', 'Neues Konto erstellen')}${link('code', 'Passwort vergessen?')}${spaeter}</div>`;
+    : `<h1>Anmelden</h1>${heim}<form data-konto="an">${email}${feld('pw', 'Passwort', 'password', 'current-password')}${warn}<button class="k voll">Anmelden</button></form><div class="klinks">${link('neu', 'Neues Konto erstellen')}${link('code', 'Passwort vergessen?')}${spaeter}</div>`;
   scrollTo(0, 0);
   if (art === 'wartet') { kontoSeit = Date.now(); kontoUhr = setTimeout(kontoPruefen, 4000); }
 }
@@ -2684,7 +2690,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='70a0ffc0e04b';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='e84d0f5afef8';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
