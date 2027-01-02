@@ -68,7 +68,7 @@ nav button[aria-current=page]{color:var(--ct);font-weight:700}
 .bild .band{animation-name:band;animation-duration:var(--d)}.bild .schwebt{animation-name:schwebt;animation-duration:9s;animation-timing-function:ease-in-out}.bild .hof{animation-name:hof;animation-duration:7s;animation-timing-function:ease-in-out}
 .jetzt .regen:before{animation:regen .9s linear infinite}.jetzt .schnee:before{animation:schnee 9s linear infinite}.jetzt .dunst:before{animation:dunst 40s ease-in-out infinite}.jetzt .blitz.an,.sturm .bild .zacke{animation:blitz 11s linear infinite;animation-delay:calc(var(--t)*-1s)}.sturm .bild .zacke{animation-name:zacke}.sturm .bild .zwei{animation-name:zwei}.jetzt.sturm .regen:before{animation:guss .55s linear infinite}.sturm .bild .zweig{animation-duration:2.600s}.sturm .bild .laterne{animation-duration:1.700s}
 .bild .ballon,.bild .aufstieg{animation-name:aufstieg;animation-duration:80s;animation-timing-function:ease-in-out}.bild .kranich{animation-name:kranich;animation-duration:70s}.bild .drachen{animation-name:drachen;animation-duration:9s;animation-timing-function:ease-in-out}.bild .steigt{animation-name:steigt;animation-duration:42s}.bild .funke{animation-name:funke;animation-duration:7s;animation-timing-function:ease-out}.bild .ring{animation-name:ring;animation-duration:1.900s;animation-timing-function:ease-out}
-.bild.nass .faellt,.bild.nass .faellt svg{animation-timing-function:ease-in}.bild.still~.schnee:before,.bild.still~.dunst:before,.bild.still *,.bild.still~.regen:before{animation-play-state:paused!important}}
+.bild.nass .faellt,.bild.nass .faellt svg{animation-timing-function:ease-in}.bild.still~.schnee:before,.bild.still~.dunst:before,.bild.still *,.bild.still~.regen:before,.schlaf .jetzt *,.schlaf .jetzt :before{animation-play-state:paused!important}}
 @media(prefers-reduced-motion:reduce){.sturm .bild .zacke:not(.zwei){opacity:.9}.bild .funke{transform:scale(.8)}.bild .kranich{left:55%!important}.bild .schnuppe,.bild .flug{display:none}.bild .zieh{transform:translateX(calc(var(--v)/1s*1px))}.bild .fahrt{left:36%!important}.bild .zug{left:38%!important}.bild .start{left:55%!important;top:38%!important}.bild .faellt{display:none}}
 @keyframes funkel{50%{opacity:.35}}@keyframes schnuppe{0%,96%{opacity:0;transform:none}97%{opacity:.9}99%,to{opacity:0;transform:translate(calc(-130*var(--u)),calc(-48*var(--u)))}}
 @keyframes zieh{from{transform:translateX(calc(-100*var(--u)))}to{transform:translateX(calc(400*var(--u)))}}@keyframes hoch{0%{transform:translateX(calc(222*var(--u)));opacity:0}12%{opacity:.5}80%,to{transform:translateX(calc(400*var(--u)));opacity:.5}}@keyframes flug{from{transform:translate(calc(400*var(--u)),calc(20*var(--u)))}60%,to{transform:translate(calc(-60*var(--u)),calc(-14*var(--u)))}}@keyframes schlag{50%{transform:scaleY(.35)}}
@@ -1309,7 +1309,7 @@ function tagWerte(t) {
   const gehen = p.reduce((n, x) => n + (x.fahrt && x.fahrt.teile.length ? x.fahrt.teile.reduce((m, y) => m + (!y.linie && y.an > y.ab ? y.an - y.ab : 0), 0) : mittel(x.weg) === 'fuss' ? +wegMin(x.weg) || 0 : 0), 0);
   // Volle Züge: werktags etwa 7:30 bis 9:00 in den Großstädten
   const voll = werktag && /Tokyo|Osaka/.test(info(t.name).ort) ? l.zeiten.filter(z => { const f = fahrtZeiten(z.p), ab = f && f.passt ? f.null0 + (f.f.find(y => y.linie) || f.f[0]).ab : z.l; return !aus(z.p) && mittel(z.p.weg) === 'bahn' && ab >= 445 && ab <= 540; }) : [];
-  return { gehen, voll, fahrt: betrag(t.fahrt), rest: betrag(t.kosten), karte: !p.some(x => /Taxi|Flug|flug|Shinkansen|Kodama|Hikari|Nozomi|Aoniyoshi/.test(x.weg)) };
+  return { gehen, voll, fahrt: betrag(t.fahrt), rest: betrag(t.kosten), karte: !p.some(x => !(flugVon(x.was) || {}).landung && /Taxi|Flug|flug|Shinkansen|Kodama|Hikari|Nozomi|Aoniyoshi/.test(x.weg)) };
 }
 function zUeberblick(t) {
   const w = tagWerte(t), kurz = [w.fahrt > 1 ? yen(w.fahrt) + ' für Fahrten' : '', w.gehen > 9 ? 'etwa ' + lang(Math.round(w.gehen / 5) * 5) + ' zu Fuß' : ''].filter(Boolean);
@@ -1318,7 +1318,12 @@ function zUeberblick(t) {
 function ueberblickBlatt(name) {
   const t = D.tage[name], w = tagWerte(t), wt = wetterAm(name), summe = w.fahrt + w.rest;
   const fakten = [['Fahrten', w.fahrt > 1 && yen(w.fahrt)], ['Essen, Eintritt', w.rest > 1 && yen(w.rest)], ['Zusammen', w.fahrt > 1 && w.rest > 1 && yen(summe) + ', etwa ' + Math.round(summe / (D.reise.kurs || 172)) + ' €'], ['Fußwege', w.gehen > 9 && 'etwa ' + lang(Math.round(w.gehen / 5) * 5)], ['Sonnenuntergang', wt && wt.sonne]].filter(x => x[1]);
-  blatt(`<h2>${esc(name)}. im Überblick</h2>${fakten.length ? dl(fakten) : ''}${summe > 2 ? '<p class="mut">Beträge pro Person, laut Plan.</p>' : ''}${w.voll.length ? `<p><b>Volle Züge am Morgen.</b> Wenn ihr um ${uhr(w.voll[0].l)} losgeht, ist Berufsverkehr. Am Anfang oder Ende des Zuges ist oft mehr Platz.</p>` : ''}${zDabei(t, 'Dabei haben', w.karte && w.fahrt > 1 ? [['IC-Karte', 'mit mindestens ' + yen(Math.ceil(w.fahrt / 500) * 500) + ' Guthaben']] : [])}`);
+  blatt(`<h2>${esc(name)}. im Überblick</h2>${fakten.length ? dl(fakten) : ''}${summe > 2 ? '<p class="mut">Beträge pro Person, laut Plan.</p>' : ''}${w.voll.length ? `<p><b>Volle Züge am Morgen.</b> Wenn ihr um ${uhr(w.voll[0].l)} losgeht, ist Berufsverkehr. Am Anfang oder Ende des Zuges ist oft mehr Platz.</p>` : ''}${zDabei(t, 'Dabei haben', w.karte && w.fahrt > 1 ? [['IC-Karte', 'mit mindestens ' + yen(Math.ceil(w.fahrt / 500) * 500) + ' Guthaben']] : [])}<button class="k" style="width:100%" data-tu="tagSchicken" data-w="${esc(name)}">${ic('senden')}${kannTeilen() ? 'Tagesplan schicken' : 'Tagesplan kopieren'}</button>`);
+}
+// Der Tag als kurzer Text für Familie und Freunde: nur Zeiten und Orte, keine Adressen, Codes oder Preise
+function tagText(name) {
+  const t = D.tage[name], r = info(name), z = lage(t).zeiten.filter(x => !aus(x.p) && !/^Zurück zum Hotel/.test(x.p.was));
+  return [`${name}., ${r.ort}`].concat(z.map(x => uhr(x.a) + ' ' + name1(x.p))).join('\n');
 }
 
 // ---- Hilfe unterwegs ----
@@ -1503,6 +1508,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['2.5', '02.01.2027', ['Tagesplan als kurze Nachricht schicken', 'Braucht weniger Akku und Datenvolumen, wenn das Handy nur daliegt']],
   ['2.4', '02.01.2027', ['Jeder Tag im Überblick: Fahrgeld, Fußwege, volle Züge und was mit muss', 'Stelle merken, zum Beispiel ein Schließfach, und wiederfinden']],
   ['2.3', '02.01.2027', ['Hinweise und Knöpfe überall einfacher beschrieben']],
   ['2.2', '02.01.2027', ['U-Bahn und Umstiege klarer beschrieben', 'Bei der Gepäckaufbewahrung steht gleich, was dort zu tun ist']],
@@ -1772,9 +1778,10 @@ const tagAuftrag = (art, zeile, was, wert) => ({ art, tag: punktTag, zeile, was,
 
 // Über das Teilen-Menü des Handys, sonst in die Zwischenablage
 const kannTeilen = () => typeof navigator.share === 'function';
+// Ohne url nur den Text teilen: eine leere Adresse würde den Link dieser Seite mitschicken
 async function schicken(titel, url) {
-  if (kannTeilen()) { try { await navigator.share({ title: titel, text: titel, url }); } catch (e) { if (e.name !== 'AbortError') toast('Das hat nicht geklappt. Bitte noch einmal antippen.'); } return; }
-  try { await navigator.clipboard.writeText(titel + '\n' + url); toast('Kopiert, jetzt in eine Nachricht einfügen'); } catch (e) { blatt(`<h2>${esc(titel)}</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>`); }
+  if (kannTeilen()) { try { await navigator.share(url ? { title: titel, text: titel, url } : { text: titel }); } catch (e) { if (e.name !== 'AbortError') toast('Das hat nicht geklappt. Bitte noch einmal antippen.'); } return; }
+  try { await navigator.clipboard.writeText(titel + (url ? '\n' + url : '')); toast('Kopiert, jetzt in eine Nachricht einfügen'); } catch (e) { blatt(`<h2>${url ? esc(titel) : 'Zum Kopieren'}</h2><p style="overflow-wrap:anywhere;user-select:all;white-space:pre-line">${esc(url || titel)}</p>`); }
 }
 // Was schon geschafft ist und was noch kommt, alles aus dem Plan gezählt
 function reiseZahlen() {
@@ -1811,6 +1818,7 @@ const gehakt = id => { const s = $(id) && $(id).querySelector('.hak'); if (s && 
 const TU = {
   vorlesen: w => { const s = speechSynthesis, u = new SpeechSynthesisUtterance(w), v = s.getVoices().filter(x => /^ja/i.test(x.lang)); u.lang = 'ja-JP'; u.rate = .85; if (v.length) u.voice = v[0]; else if (s.getVoices().length) return toast('Auf diesem Gerät fehlt die japanische Stimme.'); s.cancel(); s.speak(u); },
   zahlen: zahlenBlatt, ueberblick: ueberblickBlatt,
+  tagSchicken: w => schicken(tagText(w), ''),
   stelleMerken: () => { toast('Standort wird gesucht …'); einmalOrt().then(p => { $('toast').hidden = true; stelleNeu(p, ortGenau); }, () => toast('Dein Standort ist gerade nicht zu finden.')); },
   stelleWas: w => { $('st-was').value = w; }, stelle: w => stelleZeigen(+w),
   stelleLoeschen: w => { const s = stellen[+w]; stellen.splice(+w, 1); stellenSichern(); $('blatt').close(); zeichne(); toast('Wird nicht mehr gemerkt', 'Rückgängig', () => { stellen.splice(+w, 0, s); stellenSichern(); zeichne(); }); },
@@ -2733,14 +2741,20 @@ window.HANDY = { stelle: () => JSON.stringify({ ansicht, tagName, teil, y: scrol
 }
 
 // Jede Sekunde die Uhr, alle 60 Sekunden auch den Stand der Tabelle (nur wenn die Seite zu sehen ist)
-setInterval(() => { if (!D || document.hidden || $('blatt').open) return; if (!window.PROBE && !arbeit) tagLaden(ansicht === 'jetzt' && heuteTag() ? heuteTag().name : tagName); }, 60000);
+// Akku und Datenvolumen: Liegt das Handy nur da, ruhen die Bilder nach zwei Minuten, und es wird seltener nachgefragt. Jede Berührung weckt alles.
+let beruehrt = Date.now(), gefragt = 0;
+const liegt = () => Date.now() - beruehrt > 120000, schlaf = () => document.documentElement.classList.toggle('schlaf', liegt());
+['pointerdown', 'scroll', 'keydown'].forEach(x => addEventListener(x, () => { beruehrt = Date.now(); schlaf(); }, { passive: true, capture: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { beruehrt = Date.now(); schlaf(); } });
+setInterval(schlaf, 20000);
+setInterval(() => { if (!D || document.hidden || $('blatt').open || (liegt() && Date.now() - gefragt < 290000)) return; gefragt = Date.now(); if (!window.PROBE && !arbeit) tagLaden(ansicht === 'jetzt' && heuteTag() ? heuteTag().name : tagName); }, 60000);
 setInterval(takt, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && D && !window.PROBE && !arbeit) frisch(); });
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='8139b7c219c3';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='5ae2cf247ca7';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
