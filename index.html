@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="symbol.png">
 <link rel="icon" href="symbol.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;700;900&text=%C4%81%C4%AB%C5%AB%C4%93%C5%8D%C4%80%C4%AA%C5%AA%C4%92%C5%8C&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eceeed,#101314);--card:light-dark(#fff,#1b2022);--ink:light-dark(#15191a,#f1f4f3);
 --mut:light-dark(#566062,#a3aeb0);--line:light-dark(#d5dad9,#333b3e);--soft:light-dark(#f3f5f4,#252c2f);--ok:light-dark(#17693c,#7fd4a0);
@@ -27,7 +28,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html{overscroll-behavior-y:contain}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:500 17px/1.4 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.4 "Zen Kaku Gothic New","M PLUS 1",-apple-system,"Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit}
 button,.k,#nav{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;touch-action:manipulation}
@@ -240,7 +241,7 @@ label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
 .gbalken{display:grid;gap:16px}.gbalken div{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:16px}.gbalken .gart{grid-row:span 2}.gbalken b{font-variant-numeric:tabular-nums}.gbalken i{grid-column:2/4;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.gbalken i:before{content:"";display:block;height:100%;width:var(--w);border-radius:3px;background:var(--ink)}
 .zurueck{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--ct);margin-left:-6px}.zurueck svg{width:20px;height:20px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 20px 12px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;min-height:44px;border-radius:22px;padding:0 16px;background:var(--card);font-size:16px}.chips [aria-pressed=true]{background:var(--c);color:#fff;font-weight:700}
-dialog .titel{padding-left:0;padding-right:0}.naehe+.z{margin-top:10px}dialog .vier button{padding:0 4px;white-space:nowrap}dialog .chips{padding:0;flex-wrap:wrap}dialog .chips.vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}dialog .chips button{background:var(--soft)}dialog .chips [aria-pressed=true]{background:var(--c)}
+dialog .titel{padding-left:0;padding-right:0}.naehe+.z{margin-top:10px}dialog .vier button{padding:0 4px;white-space:nowrap;text-align:center}dialog .chips{padding:0;flex-wrap:wrap}dialog .chips.vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important}dialog .chips button{background:var(--soft)}dialog .chips [aria-pressed=true]{background:var(--c)}
 .zwei{grid-template-columns:1fr 1fr}select{font:inherit;color:var(--ink);height:54px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;width:100%;font-size:17px}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-size:16px;color:var(--mut);padding:0 0 6px}
 @media(min-width:1100px){.doppelt .pcseite{position:fixed;top:24px;bottom:24px;left:calc(108px + 30px + 600px);right:30px;max-width:900px}.doppelt .pcseite #kartenplatz{height:100%}}@media(min-width:900px){#kartenplatz,.app #kartenplatz,.reise #kartenplatz{height:calc(100vh - 300px);border-radius:18px}.gkarte,.glist{margin-inline:0}.gneu{bottom:24px;margin-inline:0}}
@@ -1280,7 +1281,7 @@ const glatt = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u03
 // Auch Hilfen, Ideen und japanische Sätze lassen sich suchen: [was es öffnet, Wert, Name, weitere Wörter]
 const HILFEN = [['mehr', 'notruf', 'Notfall', 'notruf polizei krankenwagen feuerwehr botschaft konsulat hilfe erdbeben arzt unfall pass verloren'], ['mehr', 'yen', 'Yen und Euro', 'umrechnen kurs währung geld'], ['mehr', 'taxi', 'Taxi zum Hotel', 'adresse japanisch fahrer'], ['mehr', 'zeigen', 'Japanisch zeigen', 'sätze sprache übersetzen speisekarte'],
   ['geld', '', 'Ausgaben', 'geld bezahlt schulden ausgleichen kosten'], ['ideen', '', 'Ideen je Stadt', 'regen vorschläge'], ['standortBlatt', '', 'Standort schicken', 'wo bin ich teilen'], ['stelleMerken', '', 'Stelle merken', 'schließfach fahrrad treffpunkt koffer'], ['koffer', '', 'Koffer und Wäsche', 'gepäck waschen packen versand'],
-  ['mehr', 'aufgaben', 'Vor der Reise erledigen', 'aufgaben checkliste packen'], ['mehr', 'wissen', 'Gut zu wissen', 'strom stecker steuer zeitunterschied einreise suica pasmo'], ['alltag', '', 'So läuft es im Alltag', 'müll mülleimer trinkgeld rolltreppe schuhe rauchen zug benehmen last order'], ['zahlen', '', 'Reise in Zahlen', 'statistik'], ['vorrat', '', 'Ohne Internet', 'offline laden karte'], ['einstellungen', '', 'Einstellungen', 'passwort konto abmelden standort link']];
+  ['mehr', 'aufgaben', 'Vor der Reise erledigen', 'aufgaben checkliste packen'], ['mehr', 'wissen', 'Gut zu wissen', 'strom stecker steuer zeitunterschied einreise suica pasmo'], ['alltag', '', 'So läuft es im Alltag', 'müll mülleimer trinkgeld rolltreppe schuhe rauchen zug benehmen last order fotografieren gion'], ['zahlen', '', 'Reise in Zahlen', 'statistik'], ['vorrat', '', 'Ohne Internet', 'offline laden karte'], ['einstellungen', '', 'Einstellungen', 'passwort konto abmelden standort link']];
 function treffer(frage) {
   const woerter = glatt(frage).split(/\s+/).filter(Boolean), passt = t => { const g = glatt(t); return woerter.every(w => g.includes(w)); }, o = [], notizen = [];
   if (!woerter.length) return o;
@@ -1520,6 +1521,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['2.10', '02.01.2027', ['Ausgaben: Die Art wird beim Tippen erkannt, doppelte Einträge fallen auf', 'Neu: was ihr im Schnitt pro Tag ausgebt', 'Japanische Namen wie Gōtoku-ji sehen einheitlich aus']],
   ['2.9', '02.01.2027', ['Unter „Gut zu wissen“: So läuft es im Alltag, von Müll bis Trinkgeld', 'Der Ladekreis dreht sich gleichmäßig', 'Doppelt tippen bringt nichts mehr durcheinander']],
   ['2.8', '02.01.2027', ['Linienfarben sind im Plan und auf der Karte gleich und besser zu lesen']],
   ['2.7', '02.01.2027', ['Die Suche findet jetzt auch Hilfen, Ideen, japanische Sätze und Orte in der Nähe']],
@@ -1599,7 +1601,7 @@ const bebenBlatt = () => blatt(`<h2>Erdbeben: was tun?</h2>
   <h3>Am Meer</h3><p>Nach einem starken Beben sofort weg vom Wasser und nach oben. Nicht auf eine Warnung warten.</p>
   <h3>Danach</h3><p>Tut, was das Personal sagt, und rechnet mit Nachbeben.</p>
   <a class="k" href="https://apps.apple.com/DE/app/id858357174" target="_blank" rel="noopener">App „Safety tips“ laden</a><p class="mut">Die kostenlose App warnt auf Englisch vor Erdbeben, Tsunami und Unwetter. Sie entstand mit der japanischen Tourismusbehörde. Ladet sie am besten vor der Reise.</p>`);
-const ALLTAG = [['Müll', 'Mülleimer gibt es kaum. Nehmt eine kleine Tüte mit und werft den Müll im Hotel weg.'], ['Essen gehen', 'Die Küche nimmt oft 30 Minuten vor Ladenschluss die letzte Bestellung an. Fragt nach „Last Order“.'], ['Trinkgeld', 'Gibt man nicht, auch nicht im Taxi.'], ['Im Zug', 'Handy auf lautlos und nicht telefonieren. Rucksack nach vorn nehmen.'], ['Rolltreppe', 'In Tokyo steht man links, in Osaka meist rechts.'], ['Schuhe', 'Ausziehen, wo der Boden höher liegt oder Hausschuhe stehen. Im Tempel, in der Unterkunft und in manchen Lokalen.'], ['Bezahlen', 'Geld oder Karte in die kleine Schale an der Kasse legen.'], ['Rauchen', 'Auf der Straße meist verboten, nur in markierten Bereichen.']];
+const ALLTAG = [['Müll', 'Mülleimer gibt es kaum. Nehmt eine kleine Tüte mit und werft den Müll im Hotel weg.'], ['Essen gehen', 'Die Küche nimmt oft 30 Minuten vor Ladenschluss die letzte Bestellung an. Fragt nach „Last Order“.'], ['Trinkgeld', 'Gibt man nicht, auch nicht im Taxi.'], ['Im Zug', 'Handy auf lautlos und nicht telefonieren. Rucksack nach vorn nehmen.'], ['Rolltreppe', 'In Tokyo steht man links, in Osaka meist rechts.'], ['Schuhe', 'Ausziehen, wo der Boden höher liegt oder Hausschuhe stehen. Im Tempel, in der Unterkunft und in manchen Lokalen.'], ['Bezahlen', 'Geld oder Karte in die kleine Schale an der Kasse legen.'], ['Rauchen', 'Auf der Straße meist verboten, nur in markierten Bereichen.'], ['Fotos', 'Fragt, bevor ihr Menschen fotografiert, auch Geiko und Maiko. In Gion sind manche kleinen Gassen privat, dort kostet Betreten 10.000 ¥ Strafe.']];
 const alltagBlatt = () => blatt(`<h2>So läuft es im Alltag</h2>${dl(ALLTAG)}<button class="k" style="width:100%" data-tu="mehr" data-w="zeigen">Japanisch zeigen</button>`);
 const steuerBlatt = () => blatt(`<h2>Steuer zurückholen</h2><p class="mut">Seit November 2026 zahlt ihr im Laden den vollen Preis und bekommt die Steuer bei der Ausreise zurück. Ab 5.000 ¥ ohne Steuer je Laden und Tag.</p>
     <ol class="schritte1"><li><b>Im Laden</b><span>Reisepass zeigen und „Steuerfrei, bitte“ sagen. Kassenzettel behalten.</span></li><li><b>Nichts davon in den Koffer schließen</b><span>Alle Sachen vom selben Kassenzettel müssen am Flughafen dabei sein, sonst gilt der ganze Zettel nicht.</span></li><li><b>Am Flughafen zuerst zum Automaten</b><span>In der Abflughalle, vor der Gepäckabgabe. Jeder scannt seinen eigenen Pass.</span></li><li><b>Grün oder Rot</b><span>Bei Grün seid ihr fertig. Bei Rot zeigt ihr die Sachen nebenan beim Zoll.</span></li><li><b>Erst danach Koffer aufgeben</b><span>Plant dafür etwas mehr Zeit ein.</span></li></ol>
@@ -1909,7 +1911,7 @@ const TU = {
   kontoPasswort: () => blatt(`<h2>Passwort ändern</h2><p>Alle anderen Geräte werden dabei abgemeldet. Das hilft auch, wenn ein Handy verloren geht.</p><form class="kform" data-konto="wechsel"><input type="email" name="email" autocomplete="username" value="${esc(merken.lies('handy-email'))}" hidden>${feld('alt', 'Bisheriges Passwort', 'password', 'current-password')}${feld('pw', NEUPW, 'password', 'new-password')}<p class="warn" role="alert"></p><button class="k voll">Passwort ändern</button></form>`)
 };
 document.addEventListener('click', e => { const k = e.target.closest('[data-tu]'); if (k && $('blatt').contains(k) && !$('blatt').open) return; /* doppelt getippt, das Fenster geht schon zu */ if (k && !k.disabled) TU[k.dataset.tu](k.dataset.w); else if (e.target === $('blatt')) blattZu(); });
-document.addEventListener('input', e => { if (e.target.id === 'yen') rechneEuro(); if (e.target.id === 'suchfeld') sucheZeigen(); if (e.target.id === 'zeitfeld') folgenLos(); if (e.target.id === 'ortfeld') ortSuchen(); if (e.target.id === 'g-betrag') geldTeil(); if (e.target.id === 'n-nach') { neuLesen(); neuFolgen(); } });
+document.addEventListener('input', e => { if (e.target.id === 'yen') rechneEuro(); if (e.target.id === 'suchfeld') sucheZeigen(); if (e.target.id === 'zeitfeld') folgenLos(); if (e.target.id === 'ortfeld') ortSuchen(); if (e.target.id === 'g-betrag') geldTeil(); if (e.target.id === 'g-was') geldArtRaten(); if (e.target.id === 'n-nach') { neuLesen(); neuFolgen(); } });
 document.addEventListener('submit', e => {
   const st = e.target.dataset.stelle;
   if (st) { e.preventDefault(); stellen.unshift({ was: $('st-was').value.trim() || 'Gemerkte Stelle', hin: $('st-hin').value.trim(), p: st.split(',').map(Number), am: new Date(jetztMs() + 324e5).toISOString().slice(8, 10) + '.' + new Date(jetztMs() + 324e5).toISOString().slice(5, 7) + '.' }); stellen = stellen.slice(0, 8); stellenSichern(); $('blatt').close(); zeichne(); return toast('Gemerkt. Steht unter „Mehr“.'); }
@@ -2498,6 +2500,11 @@ function geldDetail(x) {
     ${!s ? '' : ok === 'alles' ? '<p class="mut">Bezahlt, als ihr alles ausgeglichen habt.</p>' : ok ? `<button class="k" data-tu="anteilOffen" data-w="${esc(x.kennung)}">Doch noch nicht bezahlt</button>` : `<button class="k voll" data-tu="anteilBezahlt" data-w="${esc(x.kennung)}">${ic('haken')}${esc(s)} hat ${euro(anteilCent(x))} bezahlt</button>`}
     <div class="paar">${aus ? '' : `<button class="k" data-tu="geldAendern" data-w="${esc(x.kennung)}">Bearbeiten</button>`}<button class="k warn" data-tu="geldWeg" data-w="${esc(x.kennung)}">Löschen</button></div>`);
 }
+function geldSchnitt() {
+  const r = D.reise.tage, von = datum(r[0].name), bis = datum(r[r.length - 1].name), heute = jetzt().tag, n = r.filter(t => datum(t.name) <= heute).length; if (n < 2) return '';
+  const s = geldListe().filter(x => x.art !== 'Ausgleich' && x.art !== 'Unterkunft' && x.datum >= von && x.datum <= bis).reduce((a, x) => a + x.euro, 0);
+  return s ? `<p class="mut">Auf der Reise bisher im Schnitt ${euro(s / n / GELD.personen.length)} pro Person und Tag, ohne Unterkunft.</p>` : '';
+}
 // Wo ihr gerade seid und zuletzt wart, als Vorschlag zum Antippen
 function geldOrte() {
   const h = heuteTag(), t = h && D.tage[h.name]; if (!t) return [];
@@ -2515,6 +2522,9 @@ function geldBlatt(x, vorab) {
     <label for="g-datum">Datum<input id="g-datum" type="date" value="${esc(A.datum)}"></label><div class="gspeichern"><button class="k voll" data-tu="geldSpeichern">Speichern</button></div>`);
   geldTeil(); if (!x) $('g-betrag').focus();
 }
+// Aus dem getippten Namen die Art erraten, solange niemand selbst eine antippt
+const GRATEN = [['Bahn', /suica|pasmo|icoca|bahn|zug|ticket bus|\bbus|taxi|metro|shinkansen|flug|fähre|schiff/i], ['Unterkunft', /hotel|airbnb|unterkunft|ryokan|hostel|kurtaxe|übernachtung/i], ['Eintritt', /eintritt|museum|tempel|schrein|ticket|turm|tower|onsen|garten|park|teamlab|karaoke|spielhalle/i], ['Einkauf', /souvenir|geschenk|kleidung|shirt|schuhe|manga|figur|pokemon|pokémon|uniqlo|don quijote|donki|drogerie|apotheke|kosmetik|einkauf/i], ['Sonstiges', /schließfach|wäsche|waschen|koffer|versand|sim\b|esim|spende|post\b/i], ['Essen', /ramen|sushi|essen|frühstück|mittag|abend|kaffee|café|bier|getränk|wasser|snack|eis\b|konbini|eleven|lawson|family ?mart|curry|udon|soba|restaurant|bar\b|izakaya/i]];
+function geldArtRaten() { if (!A || A.artFest || A.art) return; const t = $('g-was').value, x = GRATEN.find(g => g[1].test(t)); if (x && A.kategorie !== x[0]) { TU.geldWahl('kategorie|' + x[0]); A.artFest = false; } }
 const betragLesen = () => { let t = $('g-betrag').value.replace(/[^\d.,]/g, ''); if (A.geld === '¥') return +t.replace(/[.,]/g, '') || 0; if (/[.,]\d{1,2}$/.test(t)) { const i = Math.max(t.lastIndexOf(','), t.lastIndexOf('.')); return +(t.slice(0, i).replace(/[.,]/g, '') + '.' + t.slice(i + 1)) || 0; } return +t.replace(/[.,]/g, '') || 0; };
 function geldTeil() { const n = betragLesen(), e = A.geld === '€' ? n : n / (A.kurs || D.reise.kurs || 172), f = $('g-betrag'); f.style.width = Math.min(8, Math.max(1, f.value.length) * .62 + .15) + 'em'; $('g-geld').textContent = A.geld; f.inputMode = A.geld === '¥' ? 'numeric' : 'decimal';
   $('g-teil').textContent = !n ? 'Ganzer Betrag, nicht pro Person' : [A.geld === '¥' ? 'Etwa ' + euro(e) : '', A.fuer === 'beide' ? euro(e / 2) + ' pro Person' : 'Nur für ' + A.fuer].filter(Boolean).join(', '); }
@@ -2540,13 +2550,15 @@ Object.assign(TU, {
   geld: () => { ansicht = 'geld'; $('blatt').close(); zeichne(); scrollTo(0, 0); geldSenden(); },
   geldNeu: () => geldBlatt(), geldOrt: w => { const i = w.indexOf('|'); $('g-was').value = w.slice(i + 1); TU.geldWahl('kategorie|' + w.slice(0, i)); },
 
-  geldWahl: w => { const [f, v] = w.split('|'); A[f] = v; document.querySelectorAll(`[data-feld=${f}] button`).forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)); geldTeil(); },
+  geldWahl: w => { const [f, v] = w.split('|'); A[f] = v; if (f === 'kategorie') A.artFest = true; document.querySelectorAll(`[data-feld=${f}] button`).forEach(k => k.setAttribute('aria-pressed', k.dataset.w === w)); geldTeil(); },
   geldZeigen: w => { if (!w) return toast('Diese Ausgabe lässt sich nur am Computer ändern'); geldDetail(geldListe().find(y => y.kennung === w)); },
   geldAendern: w => geldBlatt(geldListe().find(y => y.kennung === w)),
   anteilBezahlt: w => { const x = geldListe().find(y => y.kennung === w); geldMerken({ kennung: ANTEIL + w, datum: new Date().toLocaleDateString('sv'), was: ('Anteil ' + x.was).slice(0, 100), betrag: anteilCent(x), geld: '€', kurs: 0, von: schuldner(x), fuer: x.von, kategorie: 'Ausgleich' }, ''); toast('Als bezahlt eingetragen', 'Rückgängig', () => TU.anteilOffen(w)); },
   anteilOffen: w => geldMerken({ kennung: ANTEIL + w, weg: true }, 'Ist wieder offen'),
-  geldArten: () => { const s = {}; let g = 0; geldListe().forEach(x => { if (x.art !== 'Ausgleich') { s[x.art] = (s[x.art] || 0) + x.euro; g += x.euro; } }); blatt(`<h2>Wofür ihr Geld ausgebt</h2><div class="gbalken">${Object.entries(s).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div>${gart(k)}<span>${esc(k)}</span><b>${euro(v)}</b><i style="--w:${Math.max(2, v / g * 100)}%"></i></div>`).join('')}</div>`); },
-  geldSpeichern: () => { const n = betragLesen(), was = $('g-was').value.trim() || A.kategorie; if (!n) { toast('Bitte einen Betrag eintippen.'); return $('g-betrag').focus(); } if (!A.von) return toast('Bitte antippen, wer bezahlt hat.'); const neu = { kennung: A.kennung, datum: $('g-datum').value || A.datum, was, betrag: n, geld: A.geld, kurs: A.kurs || D.reise.kurs || 172, von: A.von, fuer: A.fuer, kategorie: A.kategorie }, alt = geldListe().find(y => y.kennung === A.kennung);
+  geldArten: () => { const s = {}; let g = 0; geldListe().forEach(x => { if (x.art !== 'Ausgleich') { s[x.art] = (s[x.art] || 0) + x.euro; g += x.euro; } }); blatt(`<h2>Wofür ihr Geld ausgebt</h2><div class="gbalken">${Object.entries(s).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div>${gart(k)}<span>${esc(k)}</span><b>${euro(v)}</b><i style="--w:${Math.max(2, v / g * 100)}%"></i></div>`).join('')}</div>${geldSchnitt()}`); },
+  geldSpeichern: () => { const n = betragLesen(), was = $('g-was').value.trim() || A.kategorie; if (!n) { toast('Bitte einen Betrag eintippen.'); return $('g-betrag').focus(); } if (!A.von) return toast('Bitte antippen, wer bezahlt hat.');
+    const doppelt = !A.doppelt && !A.art && geldListe().find(y => y.art !== 'Ausgleich' && y.betrag === n && y.geld === A.geld && y.datum === ($('g-datum').value || A.datum)); if (doppelt) return toast(`${doppelt.was} mit dem gleichen Betrag steht schon da, bezahlt von ${doppelt.von}.`, 'Trotzdem speichern', () => { A.doppelt = true; TU.geldSpeichern(); });
+    const neu = { kennung: A.kennung, datum: $('g-datum').value || A.datum, was, betrag: n, geld: A.geld, kurs: A.kurs || D.reise.kurs || 172, von: A.von, fuer: A.fuer, kategorie: A.kategorie }, alt = geldListe().find(y => y.kennung === A.kennung);
     const auf = alt && anteilZeile(alt) && ['betrag', 'geld', 'von', 'fuer'].some(f => alt[f] !== neu[f]); geldMerken(auf ? [neu, { kennung: ANTEIL + A.kennung, weg: true }] : neu, auf ? 'Gespeichert. Der Anteil ist wieder offen, weil sich der Betrag geändert hat.' : 'Ausgabe gespeichert'); },
   geldWeg: w => { const x = geldListe().find(y => y.kennung === w), l = [x, anteilZeile(x)].filter(Boolean); geldMerken(l.map(y => ({ kennung: y.kennung, weg: true })), 'Gelöscht'); toast('Gelöscht', 'Rückgängig', () => geldMerken(l.map(y => ({ kennung: y.kennung, datum: y.datum, was: y.was, betrag: y.betrag, geld: y.geld, kurs: y.kurs || D.reise.kurs, von: y.von, fuer: y.fuer, kategorie: y.art })), 'Wieder da')); },
   geldAusgleich: () => { const st = geldStand(), [a, b] = GELD.personen, g = st.s >= 0 ? b : a, n = st.s >= 0 ? a : b; blatt(`<h2>Ausgleichen</h2><p>${esc(g)} hat ${esc(n)} diesen Betrag gegeben. Danach ist alles ausgeglichen.</p><div class="ggross">${euro(Math.abs(st.s))}</div><button class="k voll" data-tu="geldQuitt" data-w="${esc(g)}|${esc(n)}|${Math.abs(st.s)}">Als bezahlt eintragen</button>`); },
@@ -2777,7 +2789,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='0e9c2b3b4e04';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='d4139593910a';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
