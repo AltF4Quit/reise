@@ -1277,26 +1277,35 @@ function zeigen(w) {
 
 // ---- Suche und alle Tage ----
 const glatt = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+// Auch Hilfen, Ideen und japanische Sätze lassen sich suchen: [was es öffnet, Wert, Name, weitere Wörter]
+const HILFEN = [['mehr', 'notruf', 'Notfall', 'notruf polizei krankenwagen feuerwehr botschaft konsulat hilfe erdbeben arzt unfall pass verloren'], ['mehr', 'yen', 'Yen und Euro', 'umrechnen kurs währung geld'], ['mehr', 'taxi', 'Taxi zum Hotel', 'adresse japanisch fahrer'], ['mehr', 'zeigen', 'Japanisch zeigen', 'sätze sprache übersetzen speisekarte'],
+  ['geld', '', 'Ausgaben', 'geld bezahlt schulden ausgleichen kosten'], ['ideen', '', 'Ideen je Stadt', 'regen vorschläge'], ['standortBlatt', '', 'Standort schicken', 'wo bin ich teilen'], ['stelleMerken', '', 'Stelle merken', 'schließfach fahrrad treffpunkt koffer'], ['koffer', '', 'Koffer und Wäsche', 'gepäck waschen packen versand'],
+  ['mehr', 'aufgaben', 'Vor der Reise erledigen', 'aufgaben checkliste packen'], ['mehr', 'wissen', 'Gut zu wissen', 'strom stecker steuer zeitunterschied einreise suica pasmo'], ['zahlen', '', 'Reise in Zahlen', 'statistik'], ['vorrat', '', 'Ohne Internet', 'offline laden karte'], ['einstellungen', '', 'Einstellungen', 'passwort konto abmelden standort link']];
 function treffer(frage) {
-  const woerter = glatt(frage).split(/\s+/).filter(Boolean), passt = t => { const g = glatt(t); return woerter.every(w => g.includes(w)); }, o = [];
+  const woerter = glatt(frage).split(/\s+/).filter(Boolean), passt = t => { const g = glatt(t); return woerter.every(w => g.includes(w)); }, o = [], notizen = [];
   if (!woerter.length) return o;
   D.reise.tage.forEach(r => { const t = D.tage[r.name]; if (!t) return;
     t.punkte.forEach(p => { if (!/^Zurück/.test(p.was) && passt([p.was, p.nach, (D.ziele[p.ziel] || {}).name, r.ort, r.name].join(' '))) o.push(zeile('detail', r.name + '|' + p.zeile, `<b>${esc(name1(p))}</b><small>${esc(r.name)}., ${esc(r.ort)}${aus(p) ? ', weggelassen' : p.an ? ', ' + esc(p.an.slice(0, 5)) + ' Uhr' : ''}</small>`)); });
-    t.notizen.forEach(n => { if (passt(n.text)) o.push(zeile('notizen', r.name, `<b>${esc(n.text.length > 70 ? n.text.slice(0, 68) + ' …' : n.text)}</b><small>Notiz, ${esc(r.name)}.</small>`)); }); });
+    t.notizen.forEach(n => { if (passt(n.text)) notizen.push(zeile('notizen', r.name, `<b>${esc(n.text.length > 70 ? n.text.slice(0, 68) + ' …' : n.text)}</b><small>Notiz, ${esc(r.name)}.</small>`)); }); });
   const b = D.buchungen;
   const extra = [...b.unterkuenfte.filter(u => passt('hotel unterkunft ' + u.was + ' ' + u.adresse)).map(u => zeile('hotel', u.zeile, `<b>${esc(u.was)}</b><small>Unterkunft</small>`)), ...b.fluege.filter(f => passt('flug ' + f.was + ' ' + f.strecke)).map(f => zeile('flug', f.zeile, `<b>Flug ${esc(f.was)}</b><small>${esc(f.wann)}</small>`)),
     ...b.tickets.filter(x => passt('ticket buchung ' + x.was)).map(x => zeile('ticket', x.zeile, `<b>${esc(x.was)}</b><small class="${x.status === 'gebucht' ? 'gut' : ''}">Buchung, ${esc(x.status)}</small>`))];
-  return extra.concat(o);
+  const knopf = (tu, w, name, klein, icon) => zeile('finde', tu + '|' + w, `<b>${esc(name)}</b><small>${klein}</small>`, '', icon);
+  const hilfen = HILFEN.filter(x => passt(x[2] + ' ' + x[3]) && (x[0] !== 'koffer' || kofferListe().length)).map(x => knopf(x[0], x[1], x[2], 'Hilfe unter „Mehr“'))
+    .concat(NAEHE.filter(x => passt(x[0] + ' nähe')).map(x => `<a class="r" target="_blank" rel="noopener" href="${esc(sucheMaps(x[1]))}"><span><b>${x[0]} in der Nähe</b><small>Öffnet Google Maps</small></span>${ic('rechts')}</a>`));
+  const saetze = SAETZE.flatMap((g, i) => g[1].map((x, k) => passt(x[0]) ? zeile('satz', i + '|' + k, `<b>${esc(x[0])}</b><small>Auf Japanisch zeigen</small>`) : '')).filter(Boolean);
+  const ideen = (IDEEN || []).map((x, i) => passt([x.name, x.ort, x.darum].join(' ')) && !imPlan(x) ? zeile('idee', i, `<b>${esc(x.name)}</b><small>Idee für ${esc(x.ort)}</small>`) : '').filter(Boolean);
+  return glatt(frage).length < 3 ? extra.concat(o, notizen) : hilfen.concat(extra, o, saetze, ideen, notizen);
 }
 function sucheBlatt() {
   blatt(`<h2>Suchen</h2><input id="suchfeld" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ort, Essen, Hotel, Ticket …" aria-label="Im ganzen Plan suchen" value="${esc(letzteSuche)}"><div id="treffer"></div>`);
-  sucheZeigen(); $('suchfeld').focus();
+  sucheZeigen(); $('suchfeld').focus(); if (!IDEEN) ideenLaden();
 }
 let letzteSuche = '';
 function sucheZeigen() {
   letzteSuche = $('suchfeld').value;
   const o = treffer(letzteSuche);
-  $('treffer').innerHTML = o.length ? `<ul class="z">${o.slice(0, 40).map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="mut">${letzteSuche.trim() ? 'Nichts gefunden.' : 'Zum Beispiel „Ramen“, „Tempel“ oder „Hotel“.'}</p>`;
+  $('treffer').innerHTML = o.length ? `<ul class="z">${o.slice(0, 40).map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="mut">${letzteSuche.trim() ? 'Nichts gefunden.' : 'Zum Beispiel „Ramen“, „Hotel“, „Geldautomat“ oder „Notfall“.'}</p>`;
 }
 function alleTageBlatt() {
   let ort = '';
@@ -1321,7 +1330,7 @@ function zUeberblick(t) {
 function ueberblickBlatt(name) {
   const t = D.tage[name], w = tagWerte(t), wt = wetterAm(name), summe = w.fahrt + w.rest;
   const fakten = [['Fahrten', w.fahrt > 1 && yen(w.fahrt)], ['Essen, Eintritt', w.rest > 1 && yen(w.rest)], ['Zusammen', w.fahrt > 1 && w.rest > 1 && yen(summe) + ', etwa ' + Math.round(summe / (D.reise.kurs || 172)) + ' €'], ['Fußwege', w.gehen > 9 && 'etwa ' + lang(Math.round(w.gehen / 5) * 5)], ['Sonnenuntergang', wt && wt.sonne]].filter(x => x[1]);
-  blatt(`<h2>${esc(name)}. im Überblick</h2>${fakten.length ? dl(fakten) : ''}${summe > 2 ? '<p class="mut">Beträge pro Person, laut Plan.</p>' : ''}${w.voll.length ? `<p><b>Volle Züge am Morgen.</b> Wenn ihr um ${uhr(w.voll[0].l)} losgeht, ist Berufsverkehr. Am Anfang oder Ende des Zuges ist oft mehr Platz.</p>` : ''}${zDabei(t, 'Dabei haben', w.karte && w.fahrt > 1 ? [['IC-Karte', 'mit mindestens ' + yen(Math.ceil(w.fahrt / 500) * 500) + ' Guthaben']] : [])}<button class="k" style="width:100%" data-tu="tagSchicken" data-w="${esc(name)}">${ic('senden')}${kannTeilen() ? 'Tagesplan schicken' : 'Tagesplan kopieren'}</button>`);
+  blatt(`<h2>${esc(name)}. im Überblick</h2>${fakten.length ? dl(fakten) : ''}${summe > 2 ? '<p class="mut">Beträge pro Person, laut Plan.</p>' : ''}${w.voll.length ? `<p><b>Volle Züge am Morgen.</b> Wenn ihr um ${uhr(w.voll[0].l)} losgeht, ist Berufsverkehr. Am Anfang oder Ende des Zuges ist oft mehr Platz.</p>` : ''}${zDabei(t, 'Dabei haben', w.karte && w.fahrt > 1 ? [['IC-Karte, also Suica oder Pasmo', 'mit mindestens ' + yen(Math.ceil(w.fahrt / 500) * 500) + ' Guthaben']] : [])}<button class="k" style="width:100%" data-tu="tagSchicken" data-w="${esc(name)}">${ic('senden')}${kannTeilen() ? 'Tagesplan schicken' : 'Tagesplan kopieren'}</button>`);
 }
 // Der Tag als kurzer Text für Familie und Freunde: nur Zeiten und Orte, keine Adressen, Codes oder Preise
 function tagText(name) {
@@ -1511,6 +1520,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 // Allgemein schreiben, wie für eine App für alle: keine Tabelle, keine Namen, keine Orte oder Buchungen dieser Reise.
 const VERSIONEN = [
+  ['2.7', '02.01.2027', ['Die Suche findet jetzt auch Hilfen, Ideen, japanische Sätze und Orte in der Nähe']],
   ['2.6', '02.01.2027', ['Am Computer nutzen Buchungen, Ideen und Mehr die ganze Breite', 'Passende Zeichen für Züge und Gepäck bei den Buchungen', 'Nach der Reise: Erinnerung, wenn bei den Ausgaben noch etwas offen ist']],
   ['2.5', '02.01.2027', ['Tagesplan als kurze Nachricht schicken', 'Braucht weniger Akku und Datenvolumen, wenn das Handy nur daliegt']],
   ['2.4', '02.01.2027', ['Jeder Tag im Überblick: Fahrgeld, Fußwege, volle Züge und was mit muss', 'Stelle merken, zum Beispiel ein Schließfach, und wiederfinden']],
@@ -1822,6 +1832,7 @@ const gehakt = id => { const s = $(id) && $(id).querySelector('.hak'); if (s && 
 const TU = {
   vorlesen: w => { const s = speechSynthesis, u = new SpeechSynthesisUtterance(w), v = s.getVoices().filter(x => /^ja/i.test(x.lang)); u.lang = 'ja-JP'; u.rate = .85; if (v.length) u.voice = v[0]; else if (s.getVoices().length) return toast('Auf diesem Gerät fehlt die japanische Stimme.'); s.cancel(); s.speak(u); },
   zahlen: zahlenBlatt, ueberblick: ueberblickBlatt,
+  finde: w => { const [tu, x] = w.split('|'); $('blatt').close(); TU[tu](x); },
   tagSchicken: w => schicken(tagText(w), ''),
   stelleMerken: () => { toast('Standort wird gesucht …'); einmalOrt().then(p => { $('toast').hidden = true; stelleNeu(p, ortGenau); }, () => toast('Dein Standort ist gerade nicht zu finden.')); },
   stelleWas: w => { $('st-was').value = w; }, stelle: w => stelleZeigen(+w),
@@ -2758,7 +2769,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='4ee1c5f5c35d';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='328ab82029e1';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
