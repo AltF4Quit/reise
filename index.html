@@ -411,7 +411,7 @@ const zeileLink = (url, text, klein) => `<a class="r" href="${esc(url)}" target=
 // Steht die Art schon auf dem Schild, sagt der Text sie nicht noch einmal
 const ARTEN = { bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' };
 const artWort = p => (p.weg.match(/^(U-Bahn|Standseilbahn)(?= )/) || [])[1] || ARTEN[mittel(p.weg)] || 'Fahrt';
-const wegRest = p => p.weg.replace(/^(Taxi(?=$|,| ·)|(U-Bahn|Standseilbahn)(?= (ab|bis|von|um) ))[,·\s]*/, '').replace(/ · /g, ', ').replace(/\b(\d{2,3}) Min\b/g, (x, m) => lang(+m)).replace(/^[a-zäöü](?!u Fuß)/, c => c.toUpperCase()).replace(/^zu Fuß/, 'Zu Fuß');
+const wegRest = p => p.weg.replace(/^(Taxi(?=$|,| ·)|(U-Bahn|Standseilbahn)(?= (?!und )))[,·\s]*/, '').replace(/ · /g, ', ').replace(/\b(\d{2,3}) Min\b/g, (x, m) => lang(+m)).replace(/^[a-zäöü](?!u Fuß)/, c => c.toUpperCase()).replace(/^zu Fuß/, 'Zu Fuß');
 // Der Weg kurz: wann es losgeht und womit
 function weg(p, nun) {
   const fl = flugVon(p.was);
@@ -2696,7 +2696,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='02f5e351fbe8';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='61e220b1ce95';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
