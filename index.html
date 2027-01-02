@@ -1306,7 +1306,7 @@ function zPlan() {
 
 // Der Weg zwischen zwei Punkten wie in einer Zug-App: links die Linie in ihrer Farbe, daneben die Verkehrsmittel, antippen klappt die Halte auf
 const beinAuf = {}; let beinNeu = '';
-const hell = f => { const n = parseInt(f.slice(1), 16); return (n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114 > 150; };
+const hell = f => { const n = parseInt(f.slice(1), 16), l = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * l(n >> 16) + .7152 * l(n >> 8 & 255) + .0722 * l(n & 255) > .26; };
 // Farben der Linien, solange die Schritte einer Fahrt noch nicht geladen sind
 const LINIEN = { Ginza: '#ff9500', Marunouchi: '#f62e36', Hibiya: '#b5b5ac', Tozai: '#009bbf', Chiyoda: '#00bb85', Yurakucho: '#c1a470', Hanzomon: '#8f76d6', Namboku: '#00ac9b', Fukutoshin: '#9c5e31', Asakusa: '#e85298', Mita: '#0079c2', Shinjuku: '#6cbb5a', Oedo: '#b6007a', Yamanote: '#9acd32', 'Chuo-Sobu': '#ffd400', 'Keihin-Tohoku': '#00a7d8', Chuo: '#f15a22' };
 const ausText = p => { const m = p.weg.match(/^Bahn ab \d\d:\d\d · an \d\d:\d\d · (.*?)(?: · \d+ Min.*)?$/); return m ? m[1].split(/\s*(?:→|›|,|\+| und | dann )\s*/).filter(Boolean).slice(0, 4).map(linie => ({ linie, farbe: LINIEN[(Object.keys(LINIEN).find(k => new RegExp('(Metro|Toei|JR|^)\\b.*' + k + ' Line').test(linie)))] || '' })) : []; };
@@ -1359,7 +1359,7 @@ function bein(p, w, heute, auf, vorbei, faehrt, vorAus, zeit, zt) {
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
   const { marken } = wegMarken(p, vorAus);
   const bahnAb = (p.weg.match(/^Bahn ab (\d\d:\d\d)/) || [])[1], j = z && heute ? fahrtJetzt(p) : null, id = w + p.zeile;
-  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${zt ? uhr(zt.l) + altZeit(zt.l, zt.sl) : esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene"><i class="geh" style="flex:1;--l:var(--mut)"></i></span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}${auf ? `<b class="offen">${m === 'fuss' && !f.length ? (min ? min + ' Min zu Fuß' : 'Zu Fuß') : min ? lang(+min) + ' unterwegs' : 'Unterwegs'}</b>` : nurFuss(p, f) ? `<span class="marken">${marken}</span>` : `<span class="kurz"><b class="offen">${min ? lang(+min) : 'Unterwegs'}</b>${bahnAb && !vorAus ? `<small>Bahn um ${zt ? uhr(zt.l + minuten(bahnAb) - minuten(p.los)) : bahnAb}</small>` : ''}</span>${kBalken(p, vorAus, true)}`}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' kommt' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : nurFuss(p, f) && p.weg.length < 24 ? '' : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
+  return `<li${zeit || ''} class="bein${auf ? ' auf' : ''}${vorbei ? ' vorbei' : ''}${faehrt ? ' faehrt' : ''}"><button data-tu="bein" data-w="${esc(id)}|${auf ? 0 : 1}" aria-expanded="${auf}"><time>${zt ? uhr(zt.l) + altZeit(zt.l, zt.sl) : esc((p.los || '').slice(0, 5))}${p.los ? '<small>losgehen</small>' : ''}</time><span class="schiene"><i class="geh" style="flex:1;--l:var(--mut)"></i></span><span>${faehrt ? '<small class="jz" data-bis="an">Laut Plan unterwegs</small>' : ''}${auf ? `<b class="offen">${m === 'fuss' && !f.length ? (min ? min + ' Min zu Fuß' : 'Zu Fuß') : min ? lang(+min) + ' unterwegs' : 'Unterwegs'}</b>` : nurFuss(p, f) ? `<span class="marken">${marken}</span>` : `<span class="kurz"><b class="offen">${min ? lang(+min) : 'Unterwegs'}</b>${bahnAb && !vorAus ? `<small>Bahn um ${zt ? uhr(zt.l + minuten(bahnAb) - minuten(p.los)) : bahnAb}</small>` : ''}</span>${kBalken(p, vorAus, true)}`}${vorAus ? '<small class="warn">Weg bitte prüfen</small>' : ''}</span>${ic('rechts')}</button>${auf ? `<div class="innen${beinNeu === id ? ' kommt' : ''}">${vorAus ? '<p class="warn">Der Weg gilt noch ab dem weggelassenen Punkt. Bitte in Google Maps prüfen.</p>' : ''}${j ? `<p class="fjetzt">${esc(fahrtSatz(p))}</p>` : ''}${z ? fahrtSchritte(z, j) : nurFuss(p, f) && !/zu Fuß [^·\s]/.test(p.weg) ? '' : textSchritte(p)}${link(heute ? abHier(p) : p.karte && p.karte.url || abHier(p), 'Weg in Google Maps öffnen', '', 'route')}</div>` : ''}</li>`;
 }
 // Zeit zwischen „fertig“ und „losgehen“, aus den Zeiten der Tabelle gerechnet
 const puffer = (z, folgt, d) => { const n = z && folgt && minuten(z.p.an) != null ? folgt.l - z.a - d : 0; return n > 0 ? `<small class="fertig"><b>Fertig um ${uhr(z.a + d)}</b>, ${lang(n)} ${n > 30 ? 'frei' : 'Puffer'}</small>` : ''; };
@@ -1471,6 +1471,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 const VERSIONEN = [
+  ['2.0', '02.01.2027', ['Was tun bei einem Erdbeben, unter „Notfall“', 'Namen der Bahnlinien besser lesbar']],
   ['1.9', '02.01.2027', ['Im Flugzeug zeigt das Bild das Flugzeug', 'Restaurants in eurer Nähe finden']],
   ['1.8', '02.01.2027', ['Am Computer steht die Karte neben dem Tagesplan', 'Neue Ausgabe: der Ort, an dem ihr gerade seid, steht schon zum Antippen da']],
   ['1.7', '02.01.2027', ['App-Version mit allem, was neu ist', 'Alles für unterwegs ohne Internet auf einmal laden', 'Koffer und Wäsche der ganzen Reise auf einer Seite', 'Steuer zurückholen und deutsche Botschaft', '„Verspätet?“ und „Für heute reicht es“', 'Ohne Netz merkt sich das Handy eure Änderungen und trägt sie später ein', 'Die Karte zeigt unterwegs, wo ihr aussteigt, und springt von selbst zum nächsten Weg', 'Wetter für eure nächsten Tage, abends schon das von morgen', '„Mehr“ ist kürzer, Konto und Standort sind jetzt unter „Einstellungen“']],
@@ -1512,6 +1513,8 @@ async function vorratZeigen() {
 let vorratLauf = false;
 async function vorratLaden() {
   if (vorratLauf) return; vorratLauf = true; vorratZeigen();
+  // Bitte an das Handy, den Vorrat bei wenig Speicher nicht zu löschen
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   const basis = new URL('karte-2/', document.baseURI).href, o = await vorratStand(), liste = [...o.fotos]; let fehler = 0;
   for (let i = 0; i < TEILE; i++) liste.push(basis + String(i).padStart(3, '0') + '.bin');
   liste.push(...['f/Noto_Sans_Medium/0-255.pbf', 'f/Noto_Sans_Medium/256-511.pbf', 'f/Noto_Sans_Medium/7680-7935.pbf', 'f/Noto_Sans_Medium/8192-8447.pbf', 'f/Noto_Sans_Medium/9472-9727.pbf', 'f/Noto_Sans_Regular/0-255.pbf', 'f/Noto_Sans_Regular/256-511.pbf', 'f/Noto_Sans_Regular/7680-7935.pbf', 'f/Noto_Sans_Regular/8192-8447.pbf', 'bahnhoefe.json'].map(x => basis + encodeURI(x)), new URL('karte.js', document.baseURI).href);
@@ -1531,6 +1534,13 @@ function kofferBlatt() {
   blattAuf = kofferBlatt;
   blatt(`<h2>Koffer und Wäsche</h2><p class="mut">Die Häkchen gelten auch im Plan und in der Tabelle.</p>${rest.length ? teil(rest) : ''}${vorbei.length ? `<details class="alt"><summary>Schon vorbei</summary>${teil(vorbei)}</details>` : ''}`);
 }
+// Ratschläge der Feuerwehr Tokyo und der Tourismuszentrale JNTO, gehen auch ohne Netz auf
+const bebenBlatt = () => blatt(`<h2>Erdbeben: was tun?</h2>
+  <h3>Drinnen</h3><p>Unter einen festen Tisch, den Kopf schützen, weg von Fenstern und Regalen. Nicht nach draußen rennen.</p>
+  <h3>Draußen</h3><p>Den Kopf mit der Tasche schützen. Weg von Mauern, Schildern und Glasfassaden.</p>
+  <h3>Am Meer</h3><p>Nach einem starken Beben sofort weg vom Wasser und nach oben. Nicht auf eine Warnung warten.</p>
+  <h3>Danach</h3><p>Tut, was das Personal sagt, und rechnet mit Nachbeben.</p>
+  <a class="k" href="https://apps.apple.com/DE/app/id858357174" target="_blank" rel="noopener">App „Safety tips“ laden</a><p class="mut">Die kostenlose App warnt auf Englisch vor Erdbeben, Tsunami und Unwetter. Sie entstand mit der japanischen Tourismusbehörde. Ladet sie am besten vor der Reise.</p>`);
 const steuerBlatt = () => blatt(`<h2>Steuer zurückholen</h2><p class="mut">Seit November 2026 zahlt ihr im Laden den vollen Preis und bekommt die Steuer bei der Ausreise zurück. Ab 5.000 ¥ ohne Steuer je Laden und Tag.</p>
     <ol class="schritte1"><li><b>Im Laden</b><span>Reisepass zeigen und „Steuerfrei, bitte“ sagen. Kassenzettel behalten.</span></li><li><b>Nichts davon in den Koffer schließen</b><span>Alle Sachen vom selben Kassenzettel müssen am Flughafen dabei sein, sonst gilt der ganze Zettel nicht.</span></li><li><b>In Haneda zuerst zum Automaten</b><span>In der Abflughalle, 3. Stock, vor der Gepäckabgabe. Jeder scannt seinen eigenen Pass.</span></li><li><b>Grün oder Rot</b><span>Bei Grün seid ihr fertig. Bei Rot zeigt ihr die Sachen nebenan beim Zoll.</span></li><li><b>Erst danach Koffer aufgeben</b><span>Plant dafür etwas mehr Zeit ein.</span></li></ol>
     <ul class="z"><li>${zeile('satz', '2|0', '<b>„Steuerfrei, bitte“ zeigen</b>')}</li></ul>${link('https://www.japan.travel/en/us/blog/everything-you-need-to-know-japans-new-tax-free-shopping-system/', 'Mehr dazu (Englisch)')}`);
@@ -1563,7 +1573,7 @@ function mehrBlatt(w) {
     else blatt(`<h2>Taxi zum Hotel</h2><p class="mut">Auf der Reise steht hier gleich euer Hotel auf Japanisch.</p><dl>${us.map(x => `<div><dt>${esc(x.was.split(':')[0])}</dt><dd lang="ja">${esc(japanisch(x.adresse) || x.adresse)}</dd></div>`).join('')}</dl>`);
   }
   if (w === 'zeigen') blatt(`<h2>Japanisch zeigen</h2><p class="mut">Antippen und das Handy hinhalten</p>${link('https://translate.google.com/?sl=ja&tl=de&op=images', 'Speisekarte oder Schild übersetzen', '', 'sprache')}${SAETZE.map((g, i) => `<h3 class="mut">${g[0]}</h3><ul class="z">${g[1].map((x, k) => `<li>${zeile('satz', i + '|' + k, `<b>${esc(x[0])}</b>`)}</li>`).join('')}</ul>`).join('')}`);
-  if (w === 'notruf') blatt(`<h2>Notfall</h2>${D.reise.wissen.filter(not).map(x => `<a class="k voll" href="tel:${esc(x[1])}">${esc(x[0])}: ${esc(x[1])}</a>`).join('')}<a class="k" href="tel:05038162787">Hilfe auf Englisch: 050-3816-2787</a><p class="mut">Die Hotline der Tourismuszentrale hilft rund um die Uhr bei Unfall, Krankheit und Erdbeben.</p><a class="k" href="tel:+81357917700">Deutsche Botschaft Tokyo</a><a class="k" href="tel:+81664405070">Konsulat Osaka</a><a class="k" href="tel:+819017084823">Botschaft nachts und am Wochenende</a><p class="mut">Die Botschaft hilft zum Beispiel, wenn ein Reisepass weg ist. Meldet den Verlust zuerst bei der Polizei.</p><ul class="z"><li>${zeile('satz', '1|3', '<b>„Bitte helfen Sie mir“ zeigen</b>')}</li></ul>`);
+  if (w === 'notruf') blatt(`<h2>Notfall</h2>${D.reise.wissen.filter(not).map(x => `<a class="k voll" href="tel:${esc(x[1])}">${esc(x[0])}: ${esc(x[1])}</a>`).join('')}<a class="k" href="tel:05038162787">Hilfe auf Englisch: 050-3816-2787</a><p class="mut">Die Hotline der Tourismuszentrale hilft rund um die Uhr bei Unfall, Krankheit und Erdbeben.</p><a class="k" href="tel:+81357917700">Deutsche Botschaft Tokyo</a><a class="k" href="tel:+81664405070">Konsulat Osaka</a><a class="k" href="tel:+819017084823">Botschaft nachts und am Wochenende</a><p class="mut">Die Botschaft hilft zum Beispiel, wenn ein Reisepass weg ist. Meldet den Verlust zuerst bei der Polizei.</p><ul class="z"><li>${zeile('satz', '1|3', '<b>„Bitte helfen Sie mir“ zeigen</b>')}</li><li>${zeile('beben', '', '<b>Erdbeben: was tun?</b>')}</li></ul>`);
   if (w === 'wissen') blatt(`<h2>Gut zu wissen</h2><ul class="z oben0"><li>${zeile('steuer', '', '<b>Steuer zurückholen</b>')}</li></ul>${dl(D.reise.wissen.filter(x => !not(x)))}`);
   if (w === 'kosten') blatt(`<h2>Kosten pro Person</h2>${dl(D.reise.kosten.map(x => [x[0], x[2] + ', ' + x[1]]))}`);
   if (w === 'aufgaben') blatt(`<h2>Vor der Reise erledigen</h2><ul class="z">${D.buchungen.aufgaben.map(a => `<li>${zHaken('a' + a.zeile, a.haken, a.was, 'aufgabe', a.zeile, a.bis.replace(/\.$/, '') + ': ' + a.wie.replace('Name links antippen, um das Formular zu öffnen.', 'Formular ausfüllen.'))}${a.url ? `<div style="padding:0 20px 14px">${link(a.url, 'Seite öffnen')}</div>` : ''}</li>`).join('')}</ul>`);
@@ -1763,7 +1773,7 @@ const TU = {
   teil: w => { teil = w; zeichne(); }, bein: w => { const [tag, z, auf] = w.split('|'), p = D.tage[tag].punkte.find(x => x.zeile === +z); beinAuf[tag + '|' + z] = auf === '1'; beinNeu = auf === '1' ? tag + '|' + z : ''; zeichne(); beinNeu = ''; if (auf === '1' && p) { punktTag = tag; fahrtNachladen(p, tag); const i = BREIT.matches && K && K.da && K.zeigt === tag ? kPunkte(tag).findIndex(x => x.was === p.was && x.nach === p.nach) : -1; if (i >= 0) kWaehlen(i); } }, fach: w => { fach = w; zeichne(); }, mehr: mehrBlatt,
   notizen: w => { TU.tag(w); teil = 'notizen'; zeichne(); },
   version: versionBlatt, versionLaden: () => { const k = $('blatt').querySelector('[data-tu=versionLaden]'); if (k) { k.disabled = true; k.textContent = 'Wird geladen …'; } FASSUNG.laden().catch(() => { toast('Keine Verbindung. Bitte später noch einmal.'); versionBlatt(); }); },
-  vorrat: vorratBlatt, vorratLaden, koffer: kofferBlatt, steuer: steuerBlatt,
+  vorrat: vorratBlatt, vorratLaden, koffer: kofferBlatt, steuer: steuerBlatt, beben: bebenBlatt,
   kofferHaken: w => { const [tag, z] = w.split('|'); punktTag = tag; const n = D.tage[tag].notizen.find(x => x.zeile === +z), an = !n.haken; aendern(tagAuftrag('notiz', +z, n.text, an), () => { n.haken = an; if ($('blatt').open) kofferBlatt(); }, an ? 'Abgehakt' : 'Wieder offen'); if (an) gehakt('k' + tag + z); },
   einstellungen: () => einstellungen(),
   neuladen: () => { frisch().then(ok => ok && toast('Neu aus der Tabelle geladen')); },
@@ -2674,7 +2684,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='4f8c0baf35e6';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='70a0ffc0e04b';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
