@@ -387,7 +387,10 @@ function namen(was) {
   let t = sauber(was), klein = [], m = t.match(/^([^:(]{2,40}):\s+(.+)$/);
   const k = t.match(/^(.*\S)\s*\(([^()]+)\)$/);
   if (k) { t = k[1]; m = t.match(/^([^:(]{2,40}):\s+(.+)$/); }
+  // Bei der Gepäckaufbewahrung zählt, was ihr dort macht
+  if (m && m[1] === 'Bounce') m = [0, m[2], 'bei Bounce'];
   if (m) { if (/^(Mittagessen|Frühstück|Abendessen|Snack|Kaffeepause|BESONDERER)/.test(m[1])) { t = m[2]; klein.push(m[1].replace('BESONDERER ABEND', 'Besonderer Abend')); } else { t = m[1]; klein.push(m[2]); } }
+  t = t.replace(/^Zuerst (?=[A-ZÄÖÜ])/, '');
   const komma = t.indexOf(', '); if (komma > 2) { klein.push(t.slice(komma + 2)); t = t.slice(0, komma); }
   if (k) klein.push(k[2]);
   return { gross: t, klein: klein.join(', ') };
@@ -406,7 +409,9 @@ const zeile = (tu, w, kern, rechts, vorn, klasse) => `<button class="r ${klasse 
 const zeileLink = (url, text, klein) => `<a class="r" href="${esc(url)}" target="_blank" rel="noopener"><span><b>${esc(text)}</b>${klein ? `<small>${esc(klein)}</small>` : ''}</span>${ic('rechts')}</a>`;
 
 // Steht die Art schon auf dem Schild, sagt der Text sie nicht noch einmal
-const wegRest = p => p.weg.replace(/^Taxi(?=$|,| ·)[,·\s]*/, '').replace(/ · /g, ', ').replace(/\b(\d{2,3}) Min\b/g, (x, m) => lang(+m)).replace(/^[a-zäöü](?!u Fuß)/, c => c.toUpperCase()).replace(/^zu Fuß/, 'Zu Fuß');
+const ARTEN = { bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' };
+const artWort = p => (p.weg.match(/^(U-Bahn|Standseilbahn)(?= )/) || [])[1] || ARTEN[mittel(p.weg)] || 'Fahrt';
+const wegRest = p => p.weg.replace(/^(Taxi(?=$|,| ·)|(U-Bahn|Standseilbahn)(?= (ab|bis|von|um) ))[,·\s]*/, '').replace(/ · /g, ', ').replace(/\b(\d{2,3}) Min\b/g, (x, m) => lang(+m)).replace(/^[a-zäöü](?!u Fuß)/, c => c.toUpperCase()).replace(/^zu Fuß/, 'Zu Fuß');
 // Der Weg kurz: wann es losgeht und womit
 function weg(p, nun) {
   const fl = flugVon(p.was);
@@ -1330,8 +1335,8 @@ function textSchritte(p) {
   } else {
     const rest = [], teile = p.weg.split(/ · |, (?=\d+ (?:Min|h)\b(?! zu Fuß))/).filter(x => !/^(an \d\d:\d\d|\d+ (Min|h)\b.*)$/i.test(x) && !(/^(im Freepass|bis Odawara|dazu )/.test(x) && rest.push(x))).join(', ').split(/, (?:dann )?(?!vorher|Preis|Umstieg|mit )/);
     o = teile.map((t, i) => {
-      const zeit = (t.match(/ um (\d\d:\d\d)/) || [])[1] || '', text = t.replace(/ um \d\d:\d\d/, '').replace(/^./, c => c.toUpperCase());
-      return /^(kurz |das letzte Stück |\d+ Min )?zu Fuß|^mit Fußwegen/i.test(t) ? fuss(zeit, text) : fahrt(zeit, i && !/^(kurz|zu Fuß)/i.test(teile[i - 1]) ? 'Weiter mit' : 'Einsteigen', text, '', '', mittel(text) === 'fuss' ? 'bahn' : mittel(text));
+      const zeit = (t.match(/ um (\d\d:\d\d)/) || [])[1] || '', [, text, um] = t.replace(/ um \d\d:\d\d/, '').replace(/^./, c => c.toUpperCase()).match(/^(.*?)(?:, (Umstieg .*))?$/s);
+      return /^(kurz |das letzte Stück |\d+ Min )?zu Fuß|^mit Fußwegen/i.test(t) ? fuss(zeit, text) : fahrt(zeit, i && !/^(kurz|zu Fuß)/i.test(teile[i - 1]) ? 'Weiter mit' : 'Einsteigen', text, um, '', mittel(text) === 'fuss' ? 'bahn' : mittel(text));
     }).join('') + (rest.length ? `<li class="fuss"><time></time><div><small>${esc(rest.join(', ').replace(/^./, c => c.toUpperCase()))}</small></div></li>` : '');
   }
   return `<ol class="schritte">${o}${mittel(p.weg) === 'fuss' && !bahn ? '' : ende}</ol>`;
@@ -1346,14 +1351,14 @@ function kBalken(p, vorAus, schmal) {
   // mehr als zwei Fußwege passen nicht in eine Zeile, dann zählt der Umstieg nicht extra
   const teile = linien.filter((t, i) => t.linie || !schmal && (i === 0 || i === linien.length - 1));
   const eng = !schmal && teile.filter(t => t.linie).map(t => linieKurz(t.linie).replace(/ Line$/, '')).join('').length + teile.length * 3 > 36;
-  return `<div class="kweg${schmal ? ' klein' : ''}${eng ? ' eng' : ''}">${teile.length ? teile.map(t => t.linie ? bahn(t) : fuss(t.an - t.ab)).join('') : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<span style="--l:var(--c);--s:#fff">${ic(m)}<em>${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em></span>`}</div>`;
+  return `<div class="kweg${schmal ? ' klein' : ''}${eng ? ' eng' : ''}">${teile.length ? teile.map(t => t.linie ? bahn(t) : fuss(t.an - t.ab)).join('') : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<span style="--l:var(--c);--s:#fff">${ic(m)}<em>${artWort(p)}</em></span>`}</div>`;
 }
 const nurFuss = (p, f) => mittel(p.weg) === 'fuss' && !f.length;
 // Linien als farbige Schilder, im Plan, unter „Jetzt“ und im Blatt gleich
 function wegMarken(p, vorAus) {
   const z = vorAus ? null : fahrtZeiten(p), m = mittel(p.weg), min = wegMin(p.weg), f = z ? z.f.filter(t => t.an > t.ab) : [];
   const marke = t => t.linie ? `<em style="--l:${t.farbe || 'var(--c)'};--s:${t.farbe && hell(t.farbe) ? '#15191a' : '#fff'}">${ic(t.bus ? 'bus' : 'bahn')}${esc(linieKurz(t.linie))}</em>` : `<span class="geh">${ic('fuss')}${t.an - t.ab}</span>`;
-  const namen1 = f.length ? [] : ausText(p), marken = f.length || namen1.length ? (f.length ? f : namen1).map(marke).join(ic('rechts')) : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<em style="--l:var(--c);--s:#fff">${ic(m)}${({ bahn: 'Bahn', bus: 'Bus', taxi: 'Taxi', schiff: 'Schiff', flug: 'Flug', seil: 'Seilbahn' })[m] || 'Fahrt'}</em>`;
+  const namen1 = f.length ? [] : ausText(p), marken = f.length || namen1.length ? (f.length ? f : namen1).map(marke).join(ic('rechts')) : m === 'fuss' ? `<span class="geh">${ic('fuss')}${min ? min + ' Min zu Fuß' : 'Zu Fuß'}</span>` : `<em style="--l:var(--c);--s:#fff">${ic(m)}${artWort(p)}</em>`;
   return { f, namen1, marken };
 }
 const altZeit = (neu, alt) => alt != null && Math.abs(neu - alt) >= 3 ? `<s>${uhr(alt)}</s>` : '';
@@ -1474,6 +1479,7 @@ const zHotel = u => `${u.code ? `<div><p class="mut">Buchungscode</p><p class="c
 
 // Neueste zuerst. Bei jeder neuen Fassung oben eine Zeile dazu, in einfachen Worten.
 const VERSIONEN = [
+  ['2.2', '02.01.2027', ['Osaka durchgespielt: U-Bahn und Umstiege klarer', 'Bei Bounce steht gleich, dass ihr dort die Koffer abstellt']],
   ['2.1', '02.01.2027', ['Wege kürzer und klarer beschrieben', 'Kein Weg mehr, wenn ihr im Hotel bleibt', 'Hinweis zum Home-Bildschirm bei der ersten Anmeldung am iPhone']],
   ['2.0', '02.01.2027', ['Was tun bei einem Erdbeben, unter „Notfall“', 'Namen der Bahnlinien besser lesbar']],
   ['1.9', '02.01.2027', ['Im Flugzeug zeigt das Bild das Flugzeug', 'Restaurants in eurer Nähe finden']],
@@ -2690,7 +2696,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='e84d0f5afef8';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='02f5e351fbe8';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
