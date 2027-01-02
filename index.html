@@ -1672,7 +1672,7 @@ const steuerBlatt = () => blatt(`<h2>Steuer zurückholen</h2><p class="mut">Seit
     <ul class="z"><li>${zeile('satz', '2|0', '<b>„Steuerfrei, bitte“ zeigen</b>')}</li></ul>${link('https://www.japan.travel/en/us/blog/everything-you-need-to-know-japans-new-tax-free-shopping-system/', 'Mehr dazu (Englisch)')}`);
 // Selten gebraucht, darum nicht auf der Seite „Mehr“ selbst
 const einstellungen = () => blatt(`<h2 id="einst">Einstellungen</h2>
-    <ul class="z oben0"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an. Nur für Gehzeiten geht er gerundet an OpenStreetMap.' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Alles neu laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link für ${mitreise() ? esc(mitreise()) : 'die zweite Person'} ${kannTeilen() ? 'schicken' : 'kopieren'}</b>`)}</li></ul>
+    <ul class="z oben0"><li>${zeile('ortAn', '', `<b>Standort nutzen</b><small>${ortAn() ? 'Ist an. Nur für Gehzeiten geht er gerundet an OpenStreetMap.' : 'Ist aus, zum Einschalten antippen'}</small>`)}</li><li>${zeile('neuladen', '', '<b>Alles neu laden</b>')}</li><li>${zeile('linkKopieren', '', `<b>Link zum Mitreisen ${kannTeilen() ? 'schicken' : 'kopieren'}</b>`)}</li></ul>
     <h3 class="mut">Konto</h3><ul class="z">${merken.lies('handy-konto') ? `<li>${zeile('kontoPasswort', '', `<b>Passwort ändern</b><small>${esc('Angemeldet als ' + (D.ich || merken.lies('handy-konto')))}</small>`)}</li>` : `<li>${zeile('kontoAnlegen', '', '<b>Konto erstellen</b>')}</li>`}<li>${zeile('abmelden', '', '<b>Auf diesem Gerät abmelden</b>')}</li></ul>`);
 // ---- Eine Stelle merken, zum Beispiel ein Schließfach im Bahnhof. Bleibt nur auf diesem Handy. ----
 let stellen = []; try { stellen = JSON.parse(merken.lies('handy-stellen')) || []; } catch (e) {}
@@ -2548,7 +2548,6 @@ function beglichen(x, l) {
   const i = reihe.findIndex(y => y.kennung === x.kennung);
   return reihe.some((y, k) => k > i && y.art === 'Ausgleich' && !y.kennung.startsWith(ANTEIL) && !weg(y.kennung)) ? 'alles' : '';
 }
-const mitreise = () => GELD && GELD.personen.find(p => p !== (wer() || GELD.personen[0]));
 function zGeld() {
   const kopf = band('Ausgaben', '', '', zurueckKnopf('mehr', 'Mehr'));
   if (!GELD) return kopf + '<p class="laden">Wird geladen …</p>';
@@ -2865,7 +2864,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && D 
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // Neue Fassung von selbst laden: beim Öffnen und Zurückkommen, sonst nur, wenn eine Minute nichts getippt wurde
-{const S='a896b997ecac';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
+{const S='ee61c71d0786';let tipp=0,lauf=false;addEventListener('pointerdown',()=>{tipp=Date.now()},true);
 const pruef=async()=>{if(document.hidden||lauf)return;lauf=true;try{
  const n=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
  if(/^[0-9a-f]{12}$/.test(n)&&n!==S&&sessionStorage.getItem('neu')!==n){const a=await fetch(location.pathname,{cache:'reload'}),b=a.clone();
